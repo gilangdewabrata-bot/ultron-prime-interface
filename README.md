@@ -11,7 +11,7 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 `pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Simulator 3D Infinite Hub
-`index.html` adalah simulator v9.3.0: v9.2.0 ditambah Tukar Part antar-klan.
+`index.html` adalah simulator v9.4.0: v9.3.0 ditambah slot bahu dan paket acuan Sparky.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -19,12 +19,19 @@ Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena T
 
 Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
 
+### Acuan Sparky v9.4.0 (Fase 3)
+- Sparky dipecah menjadi enam slot (`HD`, `NK`, `SH`, `WG`, `TR`, `LM`) untuk semua fase dan opsi, tanpa mengubah bentuknya.
+- Ekspor "Paket acuan" berisi part `LOD0_CLAY` dan `LOD1_HERO`, sidecar, manifest, serta gambar putar clay dan hero.
+- Bahu (`SH`) kini slot sendiri di Tukar Part dan ekspor. Akibatnya, ekspor lengan (`LM`) tidak lagi memuat bahu.
+- Soket leher Sparky Baby hanya berupa catatan di manifest, karena modelnya tidak punya leher.
+- Soket yang belum punya part dicatat sebagai `sockets_unmapped`, misalnya 5 dari 14 pada fase Adult.
+
 ### Tukar Part v9.3.0 (Fase 2)
-- Sayap dan lengan bisa ditukar antar-klan di Pintu 1 sampai 8, pada fase dan opsi yang sama.
+- Sayap, bahu (sejak v9.4.0), dan lengan bisa ditukar antar-klan di Pintu 1 sampai 8, pada fase dan opsi yang sama.
 - Part donor menempati soket yang sudah ada, jadi jumlah soket tidak bertambah. Part asli dicatat sebagai `D-DORM`.
 - Kombinasi ditolak jika part donor masuk ke tubuh lebih dari 15 poin persen di atas part aslinya.
 - Tabrakan diukur pada pose diam terhadap tubuh. Sayap terhadap lengan dan pose bergerak belum diukur.
-- Tautan: tambahkan `&sayap=PXL` atau `&lengan=TRB`. Ekspor .GLB tetap memakai part asli.
+- Tautan: tambahkan `&sayap=PXL`, `&bahu=GBX`, atau `&lengan=TRB`. Ekspor .GLB tetap memakai part asli.
 
 ### Ekspor .GLB v9.2.0 (Fase 1)
 - Sayap (`WG`) dan lengan (`LM`) diekspor per part sebagai `.zip`: `LOD0_CLAY`, `LOD1_HERO`, dan sidecar masing-masing.

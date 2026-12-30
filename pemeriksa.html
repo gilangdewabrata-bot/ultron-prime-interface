@@ -118,7 +118,7 @@ const Check = (() => {
   };
   const run = async files => {
     const base = f => f.name.replace(/(\.sidecar)?\.(json|glb)$/i, ''), G = new Map(), list = [], other = [], dup = [];
-    const js = []; for (const f of files) { if (/\.glb$/i.test(f.name)) { G.has(base(f)) ? dup.push(f.name) : G.set(base(f), f); } else if (/\.sidecar\.json$/i.test(f.name)) js.push(f); else other.push(f.name); }
+    const js = []; for (const f of files) { if (/\.glb$/i.test(f.name)) { G.has(base(f)) ? dup.push(f.name) : G.set(base(f), f); } else if (/\.sidecar\.json$/i.test(f.name)) js.push(f); else if (!/_golden_manifest\.json$/i.test(f.name)) other.push(f.name); }
     const used = new Set();
     for (const f of js) {
       const r = {asset_id:null, bundle_id:null, lod_mode:null, connector:null, status:'', errors:[], sidecar:f.name, notes:[]}; list.push(r); let d = null;

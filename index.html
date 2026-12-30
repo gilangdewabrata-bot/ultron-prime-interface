@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040712" />
-  <meta name="description" content="Infinite Hub Universe v9.3.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
+  <meta name="description" content="Infinite Hub Universe v9.4.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- Open Graph / Social Link Preview (Netlify & GitHub Pages Ready) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.3.0)" />
+  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.4.0)" />
   <meta property="og:description" content="Jelajahi 12 Pintu Semesta Infinite Hub dalam 3D interaktif: Pahatan Anatomi Lengkap Part 9/9 (Turbo Opsi A & B + Pintu 12 Mega-Baby Titan) & Dewan Sesepuh Elder." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Infinite Hub Universe — 3D Character Simulator" />
   <meta name="twitter:description" content="Katalog 3D interaktif 12 Pintu Infinite Hub — pahatan 3D halus, auto-framing HP & stabil." />
   <!-- Built-in SVG Favicon (Zero External Asset Needed) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23040712'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='url(%23g)'/%3E%3C/svg%3E" />
-  <title>Infinite Hub Universe — v9.3.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
+  <title>Infinite Hub Universe — v9.4.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -67,7 +67,7 @@
     .fade-x { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
     .ex-btn { min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(167,139,250,.55); background: rgba(139,92,246,.24); color: #fff; font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
     .sw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-    .sw-grid b { grid-column: 1 / -1; font-size: 13px; color: #e2e8f0; }
+    .sw-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #334155; }
     .sw-btn { min-height: 44px; padding: 2px; border-radius: 10px; border: 1px solid #475569; background: rgba(30,41,59,.9); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .sw-btn[aria-pressed="true"] { border-color: #67e8f9; background: rgba(34,211,238,.25); }
     .sw-btn.sw-no { color: #94a3b8; border-style: dashed; text-decoration: line-through; }
@@ -119,7 +119,7 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white whitespace-nowrap">Infinite Hub<span class="brand-long"> Universe</span></h1>
             <span class="whitespace-nowrap shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-500/40 to-cyan-500/35 text-amber-100 border border-amber-400/50">
-              v9.3.0 • 9/9
+              v9.4.0 • 9/9
             </span>
           </div>
           <p class="hidden sm:block text-[10px] text-slate-400 truncate">
@@ -163,8 +163,8 @@
   <div id="swap-panel" role="dialog" aria-modal="true" aria-labelledby="swap-title" style="display:none;position:fixed;inset:0;z-index:45;align-items:flex-end;justify-content:center;padding:12px;">
     <div class="glass" style="width:100%;max-width:440px;border-radius:20px;padding:16px;background:rgba(15,23,42,.97);">
       <h2 id="swap-title" style="margin:0 0 10px;font-size:17px;font-weight:800;color:#fff;"></h2>
-      <div id="swap-WG" class="sw-grid" role="group" aria-label="Sayap"></div>
-      <div id="swap-LM" class="sw-grid" role="group" aria-label="Lengan"></div>
+      <div id="swap-tabs" class="sw-tabs" role="group" aria-label="Jenis part"></div>
+      <div id="swap-list" class="sw-grid" role="group" aria-label="Klan donor"></div>
       <p id="swap-note" role="status" style="margin:4px 0 12px;font-size:13px;line-height:1.4;color:#cbd5e1;min-height:36px;"></p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="ex-btn" id="swap-reset" style="background:transparent;text-align:center;">Kembalikan asli</button>
@@ -180,7 +180,9 @@
       <p id="export-sub" style="margin:4px 0 14px;font-size:14px;color:#cbd5e1;"></p>
       <div style="display:grid;gap:8px;">
         <button type="button" class="ex-btn" data-ex="WG"></button>
+        <button type="button" class="ex-btn" data-ex="SH"></button>
         <button type="button" class="ex-btn" data-ex="LM"></button>
+        <button type="button" class="ex-btn" data-ex="GOLD"></button>
         <button type="button" class="ex-btn" data-ex="ALL"></button>
         <button type="button" class="ex-btn" data-ex="" style="background:transparent;">Batal</button>
       </div>
@@ -265,7 +267,7 @@
 
   <script>
     // =========================================================================
-    // INFINITE HUB UNIVERSE — v9.3.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
+    // INFINITE HUB UNIVERSE — v9.4.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
 
@@ -534,7 +536,7 @@
     let customGLBModel = null;
     let customGLBMixer = null;
     let customGLBName = '';
-    let partSwap = { door: -1, WG: null, LM: null }; // Fase 2: indeks pintu donor per slot
+    let partSwap = { door: -1, WG: null, SH: null, LM: null }; // Fase 2: indeks pintu donor per slot
     let isSheetExpanded = false;
     let toastTimeout = null;
 
@@ -600,8 +602,8 @@
         if (ln === '1' || ln === 'true') isLineupMode = true;
 
         const donor = (k) => DOORS.findIndex((d) => IH_CODE[d.id] && IH_CODE[d.id] === (params.get(k) || '').toUpperCase());
-        const wg = donor('sayap'), lm = donor('lengan');
-        partSwap = { door: currentDoorIdx, WG: wg >= 0 && wg !== currentDoorIdx ? wg : null, LM: lm >= 0 && lm !== currentDoorIdx ? lm : null };
+const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx ? d : null; };
+        partSwap = { door: currentDoorIdx, WG: pick('sayap'), SH: pick('bahu'), LM: pick('lengan') };
       } catch (e) {}
     }
 
@@ -612,6 +614,7 @@
       if (isLineupActive()) q += '&lineup=1';
       else if (isSwapDoor()) {
         if (partSwap.WG !== null) q += `&sayap=${IH_CODE[DOORS[partSwap.WG].id]}`;
+        if (partSwap.SH !== null) q += `&bahu=${IH_CODE[DOORS[partSwap.SH].id]}`;
         if (partSwap.LM !== null) q += `&lengan=${IH_CODE[DOORS[partSwap.LM].id]}`;
       }
       return q;
@@ -635,7 +638,7 @@
           return `${window.location.origin}${window.location.pathname}${q}`;
         }
       } catch (e) {}
-      return `ifinitehub3dsim_v9.3.0.html${q}`;
+      return `ifinitehub3dsim_v9.4.0.html${q}`;
     }
 
     function copyTextSafe(text, successMsg) {
@@ -678,7 +681,7 @@
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `=== KARTU LORE INFINITE HUB (v9.3.0) ===`,
+          `=== KARTU LORE INFINITE HUB (v9.4.0) ===`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) — Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -1294,6 +1297,7 @@
     // Helper: sculpted heroic V-taper mecha chest carapace (no boxes!)
     function createSculptedChestGroup(m, wScale = 1.0, hScale = 1.0, isElder = false) {
       const grp = new THREE.Group();
+      grp.name = 'IH_TR';
       // Inner dark carbon mechanical spine & rib cage
       const inner = new THREE.Mesh(
         makeLatheProfile([
@@ -1330,6 +1334,7 @@
       );
       collar.rotation.set(Math.PI / 2.2, 0, Math.PI * -0.075);
       collar.position.set(0, 0.98 * hScale, 0.04);
+      collar.name = 'IH_NK';
       grp.add(collar);
 
       // Segmented sculpted abdominal plates (3 curved ribs)
@@ -1360,6 +1365,7 @@
     // Helper: sculpted Gunpla/mecha leg with organic Lathe thigh/calf + beveled knee & boot
     function createSculptedMechaLeg(m, s, legLen, thick = 1.0, isElder = false) {
       const leg = new THREE.Group();
+      leg.name = 'IH_LEG';
       const thighLen = legLen * 0.48;
       const shinLen = legLen * 0.46;
 
@@ -1473,7 +1479,10 @@
       );
       pauldron.position.set(s * 0.08 * thick, 0.08 * thick, 0);
       if (s < 0) pauldron.rotation.y = Math.PI;
-      arm.add(pauldron);
+      const shoulder = new THREE.Group();
+      shoulder.name = 'IH_SH'; // v9.4.0: bahu jadi slot sendiri, posisi dan bentuk tetap
+      shoulder.add(pauldron);
+      arm.add(shoulder);
 
       const paulAccent = new THREE.Mesh(
         new THREE.TorusGeometry(0.15 * thick, 0.022 * thick, 8, 16, Math.PI * 0.9),
@@ -1481,7 +1490,7 @@
       );
       paulAccent.position.set(s * 0.16 * thick, 0.12 * thick, 0.19 * thick);
       paulAccent.rotation.z = s * -0.4;
-      arm.add(paulAccent);
+      shoulder.add(paulAccent);
 
       // Sculpted bicep (dark carbon + golden sleeve)
       const bicep = new THREE.Mesh(
@@ -1598,6 +1607,7 @@
     // Helper: sculpted heroic stag-beetle mecha head (faceted curved dome, cheek guards, brow V-crest)
     function createSculptedSparkyHead(m, scale = 1.0, isElder = false) {
       const head = new THREE.Group();
+      head.name = 'IH_HD';
       // Main sculpted helmet cranium
       const cranium = new THREE.Mesh(
         makeLatheProfile([
@@ -1698,6 +1708,7 @@
 
       // Chubby sculpted beetle head dome
       const head = new THREE.Group();
+      head.name = 'IH_HD';
       head.position.set(0, 1.20, 0.08);
       const dome = new THREE.Mesh(
         makeLatheProfile([
@@ -1741,7 +1752,10 @@
         );
         const mitt = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), m.joint);
         mitt.position.set(0, -0.38, 0.04);
-        arm.add(sh, shRing, fore, mitt);
+        const shoulder = new THREE.Group();
+        shoulder.name = 'IH_SH';
+        shoulder.add(sh, shRing);
+        arm.add(shoulder, fore, mitt);
         body.add(arm);
         rig.arms.push({ mesh: arm, side: s });
 
@@ -1752,6 +1766,7 @@
         foot.scale.set(1.0, 0.65, 1.35); foot.position.set(0, -0.26, 0.06);
         const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), m.armor);
         toeCap.scale.set(1.0, 0.6, 1.1); toeCap.position.set(0, -0.26, 0.14);
+        leg.name = 'IH_LEG';
         leg.add(thigh, foot, toeCap);
         body.add(leg);
       });
@@ -2157,6 +2172,7 @@
       const sc = scale;
       const isElder = tier === 'elder';
       const head = new THREE.Group();
+      head.name = 'IH_HD';
       head.userData.glows = [];
 
       const cranium = new THREE.Mesh(
@@ -2313,6 +2329,7 @@
 
       // Kawaii head: round dome, big LED eyes, blush, heart antennae
       const head = new THREE.Group();
+      head.name = 'IH_HD';
       head.position.set(0, 1.20, 0.08);
       const dHead = new THREE.Mesh(
         makeLatheProfile([[0.28, -0.26], [0.44, -0.10], [0.47, 0.08], [0.42, 0.26], [0.24, 0.38], [0.02, 0.42]], 20),
@@ -2353,7 +2370,10 @@
         const fore = new THREE.Mesh(makeLatheProfile([[0.12, -0.34], [0.16, -0.18], [0.12, 0]], 14), m.armor);
         const mitt = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), m.secondary);
         mitt.position.set(0, -0.38, 0.04);
-        arm.add(sh, shRing, fore, mitt);
+        const shoulder = new THREE.Group();
+        shoulder.name = 'IH_SH';
+        shoulder.add(sh, shRing);
+        arm.add(shoulder, fore, mitt);
         body.add(arm);
         rig.arms.push({ mesh: arm, side: s });
 
@@ -2364,6 +2384,7 @@
         foot.scale.set(1.0, 0.65, 1.35); foot.position.set(0, -0.26, 0.06);
         const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), m.armor);
         toeCap.scale.set(1.0, 0.6, 1.1); toeCap.position.set(0, -0.26, 0.14);
+        leg.name = 'IH_LEG';
         leg.add(thigh, foot, toeCap);
         body.add(leg);
       });
@@ -10095,7 +10116,15 @@
       HD: ['B-BALL', 'H-HEX', 'R-RAIL'], NK: ['B-BALL', 'X-AXLE'], SH: ['X-AXLE', 'R-RAIL', 'B-BALL'],
       WG: ['X-AXLE', 'R-RAIL', 'H-HEX'], TR: ['H-HEX', 'D-DORM', 'X-AXLE'], LM: ['B-BALL', 'X-AXLE', 'R-RAIL']
     };
-    const IH_PART = { WG: { list: 'wings', conn: 'X-AXLE', label: 'Sayap' }, LM: { list: 'arms', conn: 'B-BALL', label: 'Lengan' } };
+    const IH_PART = { WG: { list: 'wings', conn: 'X-AXLE', label: 'Sayap' }, SH: { list: 'shoulders', conn: 'R-RAIL', label: 'Bahu' }, LM: { list: 'arms', conn: 'B-BALL', label: 'Lengan' } };
+    const SWAP_SLOTS = ['LM', 'SH', 'WG']; // lengan dulu, karena bahu menempel pada lengan
+    const IH_BUDGET = [6, 10, 14, 18];
+
+    function shoulderOf(arm) { let n = null; arm.traverse((o) => { if (!n && o.name === 'IH_SH') n = o; }); return n; }
+    function collectShoulders(rig) {
+      rig.shoulders = rig.arms.map((rec) => ({ mesh: shoulderOf(rec.mesh), side: rec.side })).filter((r) => r.mesh);
+      return rig;
+    }
     let isExporting = false;
 
     // Rig baru yang belum pernah dianimasikan, jadi pose dan pivot selalu sama
@@ -10109,7 +10138,7 @@
         drop.forEach((o) => { if (o.parent) o.parent.remove(o); disposeHierarchy({ children: [o], remove() {} }); });
         rig.root.traverse((o) => { o.userData = {}; });
         rig.root.updateMatrixWorld(true);
-        return rig;
+        return collectShoulders(rig);
       } finally { [isSilhouette, isSuperGear, isLineupMode] = keep; }
     }
 
@@ -10154,55 +10183,168 @@
       });
     }
 
+    const makeClay = () => new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 1, metalness: 0, side: THREE.DoubleSide });
+
+    // Label satu part: ID, konektor, dan posisi soket pada tubuh
+    function describePart(rig, node, ctx, slot, index, conn, hasBaby) {
+      const no = String(index + 1).padStart(2, '0'), code = conn.replace('-', ''), { clan, generation, gender } = ctx;
+      const p = new THREE.Vector3(), q = new THREE.Quaternion(), scale = new THREE.Vector3(), r = (v) => Number(v.toFixed(5));
+      new THREE.Matrix4().copy(rig.body.matrixWorld).invert().multiply(node.matrixWorld).decompose(p, q, scale);
+      return {
+        node, scale,
+        tag: {
+          id: `IH-${clan}-${generation}-${gender}-${slot}${no}-${code}`, clan, generation, gender, slot, connector: conn,
+          accepts: IH_ALLOW[slot].slice(), state: 'active',
+          dormantFallback: hasBaby ? `IH-${clan}-G1-${gender}-${slot}${no}-${code}` : null,
+          anchor: { position: p.toArray().map(r), quaternion: q.toArray().map(r) }
+        }
+      };
+    }
+
+    async function writePart({ node, tag, scale }, clay) {
+      const files = [];
+      if (node.parent) node.parent.remove(node);
+      node.position.set(0, 0, 0); node.quaternion.identity(); node.scale.copy(scale); // pivot soket = titik nol berkas
+      node.name = tag.id;
+      for (const lodMode of ['LOD0_CLAY', 'LOD1_HERO']) {
+        const t = { ...tag, lodMode }, hero = [];
+        node.userData = { ihSchema: t, preservePivotOnExport: true };
+        node.traverse((o) => {
+          if (!o.isMesh) return;
+          o.userData = { ihSchema: t, preservePivotOnExport: true };
+          hero.push([o, o.material]);
+          if (lodMode === 'LOD0_CLAY') o.material = clay;
+        });
+        let buf;
+        try { buf = await sceneToGLB(node); } finally { hero.forEach(([o, mat]) => { o.material = mat; }); }
+        files.push({ name: `${tag.id}_${lodMode}.glb`, data: new Uint8Array(buf) });
+        files.push({ name: `${tag.id}_${lodMode}.sidecar.json`, data: new TextEncoder().encode(JSON.stringify(makeSidecar(t), null, 2)) });
+      }
+      return files;
+    }
+
+    function partContext(cfg, phaseIdx, variant) {
+      return { clan: IH_CODE[cfg.id], generation: `G${phaseIdx + 1}`, gender: variant === 'A' ? 'M' : 'F' };
+    }
+
     async function exportParts(cfg, phaseIdx, variant, slot) {
-      const kind = IH_PART[slot], clan = IH_CODE[cfg.id], generation = `G${phaseIdx + 1}`, gender = variant === 'A' ? 'M' : 'F';
-      const rig = buildExportRig(cfg, phaseIdx);
+      const kind = IH_PART[slot], ctx = partContext(cfg, phaseIdx, variant), rig = buildExportRig(cfg, phaseIdx);
       let babyCount = 0;
       if (phaseIdx > 0) { const baby = buildExportRig(cfg, 0); babyCount = baby[kind.list].length; disposeHierarchy(baby.root); }
-      const clay = new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 1, metalness: 0, side: THREE.DoubleSide });
-      const files = [], toBody = new THREE.Matrix4().copy(rig.body.matrixWorld).invert();
+      const clay = makeClay(), files = [], recs = rig[kind.list], loose = recs.map((r) => r.mesh);
       try {
         // Jangkar dihitung sebelum ada part yang dilepas
-        const parts = rig[kind.list].map((rec, i) => {
-          const no = String(i + 1).padStart(2, '0'), code = kind.conn.replace('-', '');
-          const m = new THREE.Matrix4().multiplyMatrices(toBody, rec.mesh.matrixWorld);
-          const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-          m.decompose(p, q, sc);
-          const r = (v) => Number(v.toFixed(5));
-          return {
-            node: rec.mesh, scale: sc,
-            tag: {
-              id: `IH-${clan}-${generation}-${gender}-${slot}${no}-${code}`, clan, generation, gender, slot, connector: kind.conn,
-              accepts: IH_ALLOW[slot].slice(), state: 'active',
-              dormantFallback: i < babyCount ? `IH-${clan}-G1-${gender}-${slot}${no}-${code}` : null,
-              anchor: { position: p.toArray().map(r), quaternion: q.toArray().map(r) }
-            }
-          };
-        });
-        for (const { node, tag, scale } of parts) {
-          if (node.parent) node.parent.remove(node);
-          node.position.set(0, 0, 0); node.quaternion.identity(); node.scale.copy(scale); // pivot soket = titik nol berkas
-          node.name = tag.id;
-          for (const lodMode of ['LOD0_CLAY', 'LOD1_HERO']) {
-            const t = { ...tag, lodMode }, hero = [];
-            node.userData = { ihSchema: t, preservePivotOnExport: true };
-            node.traverse((o) => {
-              if (!o.isMesh) return;
-              o.userData = { ihSchema: t, preservePivotOnExport: true };
-              hero.push([o, o.material]);
-              if (lodMode === 'LOD0_CLAY') o.material = clay;
-            });
-            let buf;
-            try { buf = await sceneToGLB(node); } finally { hero.forEach(([o, mat]) => { o.material = mat; }); }
-            files.push({ name: `${tag.id}_${lodMode}.glb`, data: new Uint8Array(buf) });
-            files.push({ name: `${tag.id}_${lodMode}.sidecar.json`, data: new TextEncoder().encode(JSON.stringify(makeSidecar(t), null, 2)) });
-          }
-        }
+        const parts = recs.map((rec, i) => describePart(rig, rec.mesh, ctx, slot, i, kind.conn, i < babyCount));
+        if (slot === 'LM') rig.shoulders.forEach((r) => { r.mesh.parent.remove(r.mesh); loose.push(r.mesh); }); // bahu punya slot sendiri
+        for (const part of parts) files.push(...await writePart(part, clay));
         return files;
       } finally {
-        rig[kind.list].forEach((rec) => { if (!rec.mesh.parent) disposeHierarchy({ children: [rec.mesh], remove() {} }); });
+        loose.forEach((o) => { if (!o.parent) disposeHierarchy({ children: [o], remove() {} }); });
         disposeHierarchy(rig.root); clay.dispose();
       }
+    }
+
+    // =========================================================================
+    // FASE 3: SPARKY SEBAGAI ACUAN EMAS (6 SLOT INTI, UJI TUKAR, MANIFEST)
+    // =========================================================================
+    // Kelompokkan rig Sparky ke HD, NK, SH, WG, TR, LM tanpa mengubah letak apa pun
+    function splitSixSlots(rig) {
+      const named = (n) => { const out = []; rig.body.traverse((o) => { if (o.name === n) out.push(o); }); return out; };
+      const head = named('IH_HD')[0], collar = named('IH_NK')[0] || null, chest = named('IH_TR')[0] || null, legs = named('IH_LEG').sort((a, b) => a.position.x - b.position.x);
+      const box = head.parent, arms = rig.arms.map((r) => r.mesh), wings = rig.wings.map((r) => r.mesh);
+      const keep = new Set([head, ...legs, ...arms, ...wings]), hd = new THREE.Group(), tr = new THREE.Group();
+      hd.position.copy(head.position);
+      tr.position.copy(chest ? chest.position : new THREE.Vector3(0, 0.68, 0));
+      const rest = box.children.filter((o) => !keep.has(o));
+      box.add(hd, tr); rig.root.updateMatrixWorld(true);
+      hd.attach(head);
+      rest.forEach((o) => {
+        const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+        (c.y > head.getWorldPosition(new THREE.Vector3()).y + 0.12 ? hd : tr).attach(o); // tanduk, antena, mahkota
+      });
+      if (collar) box.attach(collar);
+      rig.shoulders.forEach((r) => box.attach(r.mesh));
+      rig.root.updateMatrixWorld(true);
+      return { HD: [hd], NK: collar ? [collar] : [], SH: rig.shoulders.map((r) => r.mesh), WG: wings, TR: [tr], LM: [...arms, ...legs] };
+    }
+
+    // Lembar gambar: model yang sama dari beberapa sudut
+    function renderSheet(cfg, phaseIdx, angles, cols, isClay) {
+      if (webglContextLost) throw new Error('Grafis 3D sedang berhenti, muat ulang halaman.');
+      const W = 560, H = 560, rig = buildExportRig(cfg, phaseIdx), clay = makeClay(), heroMats = [];
+      const sheet = document.createElement('canvas'), ctx = sheet.getContext('2d');
+      sheet.width = W * cols; sheet.height = H * Math.ceil(angles.length / cols);
+      const size = renderer.getSize(new THREE.Vector2()), ratio = renderer.getPixelRatio();
+      const set = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, W / H, 0.1, 100);
+      try {
+        rig.body.traverse((o) => { if (isClay && o.isMesh) { heroMats.push(o.material); o.material = clay; } });
+        set.background = rawColor(isClay ? 0xdfe3ea : 0x101a38);
+        set.environment = isClay ? null : scene.environment;
+        const key = new THREE.DirectionalLight(0xffffff, 1.5), rim = new THREE.DirectionalLight(0xbcd4ff, 0.7);
+        key.position.set(3, 6, 7); rim.position.set(-5, 5, -6);
+        set.add(new THREE.HemisphereLight(0xffffff, 0x64708c, isClay ? 0.75 : 0.6), key, rim);
+        rig.root.children.forEach((o) => { if (o !== rig.body) o.visible = false; }); // tanpa alas dan bayangan
+        const turn = new THREE.Group(); turn.add(rig.root); set.add(turn);
+        const b = new THREE.Box3().setFromObject(rig.body), c = b.getCenter(new THREE.Vector3()), v = b.getSize(new THREE.Vector3());
+        rig.root.position.set(-c.x, 0, 0);
+        const wide = Math.hypot(v.x, v.z), t = Math.tan(cam.fov * Math.PI / 360), dist = Math.max(v.y / 2 / t, wide / 2 / (t * cam.aspect)) * 1.08 + wide / 2;
+        cam.position.set(0, c.y + dist * 0.06, dist); cam.lookAt(0, c.y, 0);
+        renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+        angles.forEach((deg, i) => {
+          turn.rotation.y = deg * Math.PI / 180;
+          renderer.render(set, cam);
+          ctx.drawImage(renderer.domElement, (i % cols) * W, Math.floor(i / cols) * H, W, H);
+        });
+      } finally {
+        renderer.setPixelRatio(ratio); renderer.setSize(size.x, size.y); renderer.render(scene, camera);
+        heroMats.forEach(disposeMaterialSafe); disposeHierarchy(rig.root); clay.dispose();
+      }
+      return new Promise((ok, no) => sheet.toBlob((blob) => { blob ? blob.arrayBuffer().then((x) => ok(new Uint8Array(x)), no) : no(new Error('Gambar gagal dibuat.')); }, 'image/png'));
+    }
+
+    async function exportGolden(cfg, phaseIdx, variant) {
+      const hostIdx = DOORS.indexOf(cfg), ctx = partContext(cfg, phaseIdx, variant), id = `IH-${ctx.clan}-${ctx.generation}-${ctx.gender}`;
+      const conn = { HD: 'B-BALL', NK: 'B-BALL', SH: 'R-RAIL', WG: 'X-AXLE', TR: 'H-HEX', LM: 'B-BALL' };
+      const tests = [['WG', 'pixel'], ['SH', 'gearbox']].map(([slot, name]) => {
+        const donorIdx = DOORS.findIndex((d) => d.id === name), res = checkSwap(hostIdx, donorIdx, phaseIdx, slot), k = conn[slot].replace('-', '');
+        return {
+          slot, basis: `${id}-${slot}01-${k}`, donor: `IH-${IH_CODE[name]}-${ctx.generation}-${ctx.gender}-${slot}01-${k}`, result: res.ok ? 'PASS' : res.clip === undefined ? 'NOT_AVAILABLE' : 'BLOCKED', reason: res.why || null,
+          clip_original: res.own === undefined ? null : Number(res.own.toFixed(3)), clip_donor: res.clip === undefined ? null : Number(res.clip.toFixed(3)), clip_tolerance: SWAP_CLIP_LIMIT
+        };
+      });
+      const clayPng = await renderSheet(cfg, phaseIdx, [0, 45, 90, 135, 180, 225, 270, 315], 4, true);
+      const heroPng = await renderSheet(cfg, phaseIdx, [0, 45, 90, 180], 4, false);
+      const babyHas = { HD: 1, NK: 0, SH: 2, WG: 2, TR: 1, LM: 4 };
+      const rig = buildExportRig(cfg, phaseIdx), clay = makeClay(), files = [], ids = {}, nodes = [];
+      try {
+        const slots = splitSixSlots(rig), parts = [];
+        Object.keys(slots).forEach((slot) => {
+          const list = slots[slot].map((node, i) => describePart(rig, node, ctx, slot, i, conn[slot], phaseIdx > 0 && i < babyHas[slot]));
+          if (slot === 'WG' && phaseIdx === 0) list.forEach((x) => { x.tag.state = 'dormant_fallback'; }); // G1: sayap opsional
+          ids[slot] = list.map((x) => ({ id: x.tag.id, side: Math.sign(Math.round(x.tag.anchor.position[0] * 100)), anchor: x.tag.anchor }));
+          parts.push(...list); nodes.push(...slots[slot]);
+        });
+        nodes.forEach((n) => { if (n.parent) n.parent.remove(n); });
+        for (const part of parts) files.push(...await writePart(part, clay));
+      } finally {
+        nodes.forEach((n) => { if (!n.parent) disposeHierarchy({ children: [n], remove() {} }); });
+        disposeHierarchy(rig.root); clay.dispose();
+      }
+      const of = (slot, side) => ids[slot].filter((x) => side === undefined || x.side === side).map((x) => x.id);
+      const row = (socket, slot, side) => ({ socket, slot, connector: conn[slot], has_mesh: of(slot, side).length > 0, parts: of(slot, side) });
+      const sockets = [row('HD', 'HD'), row('NK', 'NK'), row('SH_L', 'SH', -1), row('SH_R', 'SH', 1), row('TR', 'TR')];
+      if (phaseIdx > 0) sockets.push(row('WG_L', 'WG', -1), row('WG_R', 'WG', 1));
+      if (phaseIdx < 2) sockets.push(row('LM_BASE', 'LM')); else sockets.push(row('LM_L', 'LM', -1), row('LM_R', 'LM', 1));
+      const manifest = {
+        schema: 'IH-GOLDEN-MANIFEST-V1', simulator: 'v9.4.0', character_id: id, name: `${cfg.name} ${['Baby', 'Teen', 'Adult', 'Elder'][phaseIdx]}`,
+        bundle_id: `BND-${String(phaseIdx * 8 + IH_CLANS.indexOf(ctx.clan) + 1).padStart(2, '0')}-${ctx.clan}-${ctx.generation}`, material_profile: IH_MATERIAL[ctx.clan],
+        socket_budget: IH_BUDGET[phaseIdx], sockets_mapped: sockets.length, sockets_unmapped: IH_BUDGET[phaseIdx] - sockets.length, sockets,
+        dormant: phaseIdx === 0 ? [{ socket: 'WG_OPT', connector: 'D-DORM', parts: of('WG') }] : [],
+        anchors: Object.fromEntries(Object.values(ids).flat().map((x) => [x.id, x.anchor])), swap_tests: tests, files: files.map((f) => f.name)
+      };
+      files.push({ name: `${id}_golden_manifest.json`, data: new TextEncoder().encode(JSON.stringify(manifest, null, 2)) });
+      files.push({ name: `${id}_LOD0_CLAY_turntable.png`, data: clayPng }, { name: `${id}_LOD1_HERO_turnaround.png`, data: heroPng });
+      return files;
     }
 
     async function exportCharacter(cfg, phaseIdx, variant) {
@@ -10257,7 +10399,7 @@
       if (isExporting) { showToast('Ekspor sebelumnya masih berjalan.'); return; }
       isMasterTour = false; isEvolving = false;
       const phase = getShownPhaseIdx(), rig = buildExportRig(cfg, phase);
-      const count = { WG: rig.wings.length, LM: rig.arms.length };
+      const count = { WG: rig.wings.length, SH: rig.shoulders.length, LM: rig.arms.length };
       disposeHierarchy(rig.root);
       const panel = document.getElementById('export-panel');
       panel.dataset.door = currentDoorIdx; panel.dataset.phase = phase; panel.dataset.variant = currentVariant;
@@ -10266,6 +10408,7 @@
         const k = b.dataset.ex;
         if (IH_PART[k]) { b.disabled = !count[k]; b.textContent = count[k] ? `${IH_PART[k].label}: ${count[k]} part dan sidecar (.zip)` : `${IH_PART[k].label}: tidak ada part terpisah`; }
         else if (k === 'ALL') b.textContent = 'Karakter utuh (.glb)';
+        else if (k === 'GOLD') { b.style.display = cfg.id === 'sparky' ? '' : 'none'; b.textContent = 'Paket acuan 6 slot, manifest, gambar (.zip)'; }
       });
       panel.style.display = 'flex';
       panel.querySelector('[data-ex]:not(:disabled)').focus();
@@ -10284,6 +10427,10 @@
           const f = await exportCharacter(cfg, phase, variant);
           saveBlob(new Blob([f.data], { type: 'model/gltf-binary' }), f.name);
           showToast(`${f.name} tersimpan.`);
+        } else if (kind === 'GOLD') {
+          const files = await exportGolden(cfg, phase, variant);
+          saveBlob(makeZip(files), `IH-${IH_CODE[cfg.id]}-G${phase + 1}-${variant === 'A' ? 'M' : 'F'}_ACUAN.zip`);
+          showToast('Paket acuan tersimpan.');
         } else {
           const files = await exportParts(cfg, phase, variant, kind);
           saveBlob(makeZip(files), `IH-${IH_CODE[cfg.id]}-G${phase + 1}-${variant === 'A' ? 'M' : 'F'}_${kind}.zip`);
@@ -10303,7 +10450,7 @@
     const swapCache = new Map();
 
     function isSwapDoor() {
-      return partSwap.door === currentDoorIdx && Boolean(IH_CODE[DOORS[currentDoorIdx].id]) && (partSwap.WG !== null || partSwap.LM !== null);
+      return partSwap.door === currentDoorIdx && Boolean(IH_CODE[DOORS[currentDoorIdx].id]) && SWAP_SLOTS.some((k) => partSwap[k] !== null);
     }
 
     // Pasangkan soket dengan part: sisi yang sama, dari yang paling atas
@@ -10328,10 +10475,12 @@
         const o = r && (r.mesh || r);
         if (o && o.traverse) o.traverse((q) => skip.add(q));
       });
-      const parts = (list) => list.map((rec) => {
+      const shoulderMeshes = new Set();
+      rig.shoulders.forEach((r) => r.mesh.traverse((o) => shoulderMeshes.add(o)));
+      const parts = (list, cut) => list.map((rec) => {
         const pos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().multiplyMatrices(inv, rec.mesh.matrixWorld)), pts = [];
         rec.mesh.traverse((o) => {
-          if (!o.isMesh) return;
+          if (!o.isMesh || (cut && cut.has(o))) return;
           const a = o.geometry.attributes.position, m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), step = Math.max(1, Math.floor(a.count / 120));
           for (let i = 0; i < a.count; i += step) pts.push(new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(m).sub(pos));
         });
@@ -10345,7 +10494,7 @@
         const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), sc = new THREE.Vector3().setFromMatrixScale(m);
         if (8 * h.x * h.y * h.z * sc.x * sc.y * sc.z >= 0.01) solids.push({ m: m.invert(), c, h });
       });
-      const res = { WG: parts(rig.wings), LM: parts(rig.arms), solids };
+      const res = { WG: parts(rig.wings), SH: parts(rig.shoulders), LM: parts(rig.arms, shoulderMeshes), solids };
       disposeHierarchy(rig.root);
       swapCache.set(doorIdx, res);
       return res;
@@ -10370,19 +10519,21 @@
       if (!host[slot].length) return { ok: false, why: `${DOORS[hostIdx].name} tidak punya soket ${label} di fase ini.` };
       if (!donor[slot].length) return { ok: false, why: `${name} tidak punya ${label} terpisah di fase ini.` };
       if (!pairSockets(host[slot], donor[slot]).length) return { ok: false, why: `Sisi soket ${label} ${name} tidak cocok.` };
-      if (clipShare(host, donor, slot) - clipShare(host, host, slot) > SWAP_CLIP_LIMIT) return { ok: false, why: `Ditolak: ${label} ${name} menembus tubuh ${DOORS[hostIdx].name}.` };
-      return { ok: true, why: '' };
+      const clip = clipShare(host, donor, slot), own = clipShare(host, host, slot);
+      if (clip - own > SWAP_CLIP_LIMIT) return { ok: false, clip, own, why: `Ditolak: ${label} ${name} menembus tubuh ${DOORS[hostIdx].name}.` };
+      return { ok: true, why: '', clip, own };
     }
 
     function applyPartSwaps(rig) {
       if (!isSwapDoor() || customGLBModel) return;
       const hostIdx = partSwap.door;
-      ['WG', 'LM'].forEach((slot) => {
+      collectShoulders(rig);
+      SWAP_SLOTS.forEach((slot) => {
         const donorIdx = partSwap[slot];
         if (donorIdx === null) return;
         const res = checkSwap(hostIdx, donorIdx, rig.phaseIdx, slot);
         if (!res.ok) { partSwap[slot] = null; showToast(`${res.why} Part asli dipakai.`); return; }
-        const list = IH_PART[slot].list, donor = buildCharacterInstance(DOORS[donorIdx], rig.phaseIdx, 0, null);
+        const list = IH_PART[slot].list, donor = collectShoulders(buildCharacterInstance(DOORS[donorIdx], rig.phaseIdx, 0, null));
         rig.root.updateMatrixWorld(true); donor.root.updateMatrixWorld(true);
         const wrap = (r, recs) => { const inv = new THREE.Matrix4().copy(r.body.matrixWorld).invert(); return recs.map((rec) => ({ rec, side: rec.side, m: new THREE.Matrix4().multiplyMatrices(inv, rec.mesh.matrixWorld) })).map((x) => ({ ...x, pos: new THREE.Vector3().setFromMatrixPosition(x.m) })); };
         const pairs = pairSockets(wrap(rig, rig[list]), wrap(donor, donor[list]));
@@ -10396,6 +10547,11 @@
           if (d.rec.mesh.parent) d.rec.mesh.parent.remove(d.rec.mesh);
           local.decompose(d.rec.mesh.position, d.rec.mesh.quaternion, d.rec.mesh.scale);
           parent.add(d.rec.mesh);
+          if (slot === 'LM') { // bahu tuan rumah tetap dipakai pada lengan baru
+            const hs = shoulderOf(h.rec.mesh), ds = hs && shoulderOf(d.rec.mesh);
+            if (ds) donor.root.add(ds);
+            if (hs) d.rec.mesh.add(hs);
+          }
           d.rec.mesh.traverse((o) => moved.add(o));
           fresh.push(d.rec);
         });
@@ -10406,6 +10562,7 @@
         });
         rig.dormant = (rig.dormant || []).concat({ slot, from: IH_CODE[rig.cfg.id], connector: 'D-DORM', count: rig[list].length });
         rig[list] = fresh;
+        if (slot === 'LM') collectShoulders(rig);
         ['spinners', 'floaters', 'orbiters', 'corePulseMeshes'].forEach((k) => {
           rig[k] = rig[k].filter((r) => !gone.has(r.mesh || r)).concat(donor[k].filter((r) => moved.has(r.mesh || r)));
         });
@@ -10415,29 +10572,28 @@
 
     function swapSummary() {
       if (!isSwapDoor() || isLineupActive()) return '';
-      return ['WG', 'LM'].filter((s) => partSwap[s] !== null).map((s) => `${IH_PART[s].label.toLowerCase()} ${DOORS[partSwap[s]].name}`).join(', ');
+      return ['WG', 'SH', 'LM'].filter((s) => partSwap[s] !== null).map((s) => `${IH_PART[s].label.toLowerCase()} ${DOORS[partSwap[s]].name}`).join(', ');
     }
 
+    let swapTab = 'WG';
     function renderSwapPanel(note) {
       const cfg = DOORS[currentDoorIdx], phase = getShownPhaseIdx();
       document.getElementById('swap-title').textContent = `Tukar part ${cfg.name} ${['Baby', 'Teen', 'Adult', 'Elder'][phase]}, Opsi ${currentVariant}`;
-      ['WG', 'LM'].forEach((slot) => {
-        const box = document.getElementById(`swap-${slot}`), focus = box.contains(document.activeElement) ? document.activeElement.dataset.donor : null;
-        box.textContent = '';
-        const head = document.createElement('b');
-        head.textContent = IH_PART[slot].label;
-        box.appendChild(head);
-        [currentDoorIdx, ...[0, 1, 2, 3, 4, 5, 6, 7].filter((i) => i !== currentDoorIdx)].forEach((i) => {
-          const own = i === currentDoorIdx, res = own ? { ok: true } : checkSwap(currentDoorIdx, i, phase, slot);
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'sw-btn' + (res.ok ? '' : ' sw-no');
-          b.dataset.donor = i; b.dataset.slot = slot;
-          b.textContent = own ? 'Asli' : DOORS[i].name;
-          b.setAttribute('aria-pressed', String((partSwap[slot] === null ? currentDoorIdx : partSwap[slot]) === i));
-          if (!res.ok) b.setAttribute('aria-label', `${DOORS[i].name}, tidak bisa dipasang`);
-          box.appendChild(b);
-          if (focus === String(i)) b.focus();
-        });
+      const had = document.activeElement && document.activeElement.dataset ? { ...document.activeElement.dataset } : {};
+      const tabs = document.getElementById('swap-tabs'), box = document.getElementById('swap-list'), slot = swapTab;
+      const add = (parent, text, on, data, no) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sw-btn' + (no ? ' sw-no' : ''); b.textContent = text;
+        b.setAttribute('aria-pressed', String(on)); Object.assign(b.dataset, data);
+        if (no) b.setAttribute('aria-label', `${text}, tidak bisa dipasang`);
+        parent.appendChild(b);
+        if ((data.tab && had.tab === data.tab) || (data.donor && had.donor === data.donor)) b.focus();
+      };
+      tabs.textContent = ''; box.textContent = '';
+      ['WG', 'SH', 'LM'].forEach((k) => add(tabs, IH_PART[k].label, k === slot, { tab: k }));
+      [currentDoorIdx, ...[0, 1, 2, 3, 4, 5, 6, 7].filter((i) => i !== currentDoorIdx)].forEach((i) => {
+        const own = i === currentDoorIdx;
+        add(box, own ? 'Asli' : DOORS[i].name, (partSwap[slot] === null ? currentDoorIdx : partSwap[slot]) === i, { donor: String(i), slot }, !own && !checkSwap(currentDoorIdx, i, phase, slot).ok);
       });
       document.getElementById('swap-note').textContent = note || 'Nama yang dicoret tidak bisa dipasang. Ketuk untuk melihat alasannya.';
     }
@@ -10448,10 +10604,10 @@
       if (!IH_CODE[cfg.id]) { showToast('Tukar Part tersedia di Pintu 1–8.'); return; }
       if (isLineupActive()) { showToast('Matikan Lineup dulu, lalu pilih satu fase.'); return; }
       isMasterTour = false; isEvolving = false;
-      if (partSwap.door !== currentDoorIdx) partSwap = { door: currentDoorIdx, WG: null, LM: null };
+      if (partSwap.door !== currentDoorIdx) partSwap = { door: currentDoorIdx, WG: null, SH: null, LM: null };
       renderSwapPanel();
       document.getElementById('swap-panel').style.display = 'flex';
-      document.querySelector('#swap-WG .sw-btn').focus();
+      document.querySelector('#swap-tabs [aria-pressed="true"]').focus();
     }
 
     function closeSwapPanel() {
@@ -10842,9 +10998,10 @@
         document.getElementById('btn-swap').addEventListener('click', openSwapPanel);
         const swPanel = document.getElementById('swap-panel');
         swPanel.addEventListener('click', (e) => {
-          const b = e.target.closest('[data-donor]');
-          if (b) chooseSwap(b.dataset.slot, Number(b.dataset.donor));
-          else if (e.target.id === 'swap-reset') { partSwap.WG = null; partSwap.LM = null; rebuildStage(); renderSwapPanel('Semua part asli terpasang lagi.'); }
+          const b = e.target.closest('[data-donor]'), tab = e.target.closest('[data-tab]');
+          if (tab) { swapTab = tab.dataset.tab; renderSwapPanel(); }
+          else if (b) chooseSwap(b.dataset.slot, Number(b.dataset.donor));
+          else if (e.target.id === 'swap-reset') { SWAP_SLOTS.forEach((k) => { partSwap[k] = null; }); rebuildStage(); renderSwapPanel('Semua part asli terpasang lagi.'); }
           else if (e.target.id === 'swap-close' || e.target === swPanel) closeSwapPanel();
         });
         swPanel.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') closeSwapPanel(); });
