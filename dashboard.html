@@ -46,7 +46,7 @@ select{width:100%;min-height:46px;padding:0 12px;border:2px solid var(--line);bo
 </head>
 <body>
 <header class="band hero"><div class="in">
-<h1>12 pintu siap dijelajahi di simulator v9.2.0</h1>
+<h1>12 pintu siap dijelajahi di simulator v9.3.0</h1>
 <p>Dashboard ULTRON-PRIME untuk Semesta Infinite Hub. Ketuk sebuah pintu untuk langsung membukanya di simulator.</p>
 <a class="btn" href="index.html">Buka simulator</a>
 <a class="btn" href="karakter.html">Jelajahi 64 karakter</a>
@@ -99,7 +99,7 @@ const QA = [
   ['glb','Ekspor sayap lalu impor kembali berhasil','Pakai tombol Ekspor .GLB, lalu + .GLB',0]
 ];
 const HOLD = [
-  ['Kepala, leher, bahu, dan torso belum jadi part terpisah','Simulator bisa mengekspor sayap dan lengan per part. Slot lain baru ikut dalam ekspor karakter utuh.'],
+  ['Kepala, leher, bahu, dan torso belum jadi part terpisah','Simulator bisa mengekspor dan menukar sayap serta lengan per part. Slot lain baru ikut dalam ekspor karakter utuh.'],
   ['Skrip validator di Drive masih salah','Skrip lama mencari A.sidecar.glb, bukan A.glb. Pakai halaman Pemeriksa aset 3D sebagai gantinya.'],
   ['where_old_worlds_meet.mp4 mengandung vokal','Jangan dipakai di konten anak sebelum vokalnya dipisahkan.'],
   ['Cue sheet belum berisi waktu asli','Durasi dan titik potong 10 trek menunggu pemeriksaan langsung.']
@@ -114,7 +114,7 @@ const PH = [
 const ST = ['Belum mulai','Berjalan','Selesai'];
 const GEN = [['Baby (G1)',6],['Teen (G2)',10],['Adult (G3)',14],['Elder (G4)',18]];
 const KEY = 'ultron-prime-dashboard-v3', $ = id => document.getElementById(id);
-const fresh = () => ({qa:Object.fromEntries(QA.map(q => [q[0], !!q[3]])), ph:PH.map((_, i) => i ? 0 : 1)});
+const fresh = () => ({qa:Object.fromEntries(QA.map(q => [q[0], !!q[3]])), ph:PH.map((_, i) => i < 2 ? 1 : 0)});
 let S = fresh();
 try {
   const o = JSON.parse(localStorage.getItem(KEY));
@@ -135,7 +135,7 @@ $('qa').addEventListener('change', e => { S.qa[e.target.id.slice(3)] = e.target.
 $('phases').addEventListener('change', e => { S.ph[+e.target.id.slice(3)] = +e.target.value; save(); });
 $('reset').addEventListener('click', () => { if (!confirm('Kembalikan semua centang dan status ke data awal?')) return; S = fresh(); save(); draw(); $('msg').textContent = 'Data awal dikembalikan.'; });
 $('copy').addEventListener('click', async () => {
-  const t = ['Status Infinite Hub, ' + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}), 'Simulator: v9.2.0', '', 'Uji HP:', ...QA.map(q => (S.qa[q[0]] ? '[x] ' : '[ ] ') + q[1]), '', 'Fase:', ...PH.map((p, i) => (i + 1) + '. ' + p[0] + ': ' + ST[S.ph[i]]), '', 'Tertahan:', ...HOLD.map(h => '- ' + h[0])].join('\n');
+  const t = ['Status Infinite Hub, ' + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}), 'Simulator: v9.3.0', '', 'Uji HP:', ...QA.map(q => (S.qa[q[0]] ? '[x] ' : '[ ] ') + q[1]), '', 'Fase:', ...PH.map((p, i) => (i + 1) + '. ' + p[0] + ': ' + ST[S.ph[i]]), '', 'Tertahan:', ...HOLD.map(h => '- ' + h[0])].join('\n');
   let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
     const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove();

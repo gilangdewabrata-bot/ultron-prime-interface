@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040712" />
-  <meta name="description" content="Infinite Hub Universe v9.2.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
+  <meta name="description" content="Infinite Hub Universe v9.3.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- Open Graph / Social Link Preview (Netlify & GitHub Pages Ready) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.2.0)" />
+  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.3.0)" />
   <meta property="og:description" content="Jelajahi 12 Pintu Semesta Infinite Hub dalam 3D interaktif: Pahatan Anatomi Lengkap Part 9/9 (Turbo Opsi A & B + Pintu 12 Mega-Baby Titan) & Dewan Sesepuh Elder." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Infinite Hub Universe — 3D Character Simulator" />
   <meta name="twitter:description" content="Katalog 3D interaktif 12 Pintu Infinite Hub — pahatan 3D halus, auto-framing HP & stabil." />
   <!-- Built-in SVG Favicon (Zero External Asset Needed) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23040712'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='url(%23g)'/%3E%3C/svg%3E" />
-  <title>Infinite Hub Universe — v9.2.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
+  <title>Infinite Hub Universe — v9.3.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -66,6 +66,12 @@
     .pill-btn:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
     .fade-x { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
     .ex-btn { min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(167,139,250,.55); background: rgba(139,92,246,.24); color: #fff; font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
+    .sw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .sw-grid b { grid-column: 1 / -1; font-size: 13px; color: #e2e8f0; }
+    .sw-btn { min-height: 44px; padding: 2px; border-radius: 10px; border: 1px solid #475569; background: rgba(30,41,59,.9); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .sw-btn[aria-pressed="true"] { border-color: #67e8f9; background: rgba(34,211,238,.25); }
+    .sw-btn.sw-no { color: #94a3b8; border-style: dashed; text-decoration: line-through; }
+    .sw-btn:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
     .ex-btn:disabled { opacity: .45; cursor: default; }
     .ex-btn:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
     .brand-long { display: none; }
@@ -113,7 +119,7 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white whitespace-nowrap">Infinite Hub<span class="brand-long"> Universe</span></h1>
             <span class="whitespace-nowrap shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-500/40 to-cyan-500/35 text-amber-100 border border-amber-400/50">
-              v9.2.0 • 9/9
+              v9.3.0 • 9/9
             </span>
           </div>
           <p class="hidden sm:block text-[10px] text-slate-400 truncate">
@@ -151,6 +157,20 @@
   <!-- Toast Notification -->
   <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300 max-w-[92vw]">
     <div id="toast-text" class="glass rounded-full px-4 py-1.5 text-xs font-semibold text-cyan-100 border-cyan-400/50 shadow-2xl text-center">Siap!</div>
+  </div>
+
+  <!-- v9.3.0: Fase 2, tukar part antar-klan -->
+  <div id="swap-panel" role="dialog" aria-modal="true" aria-labelledby="swap-title" style="display:none;position:fixed;inset:0;z-index:45;align-items:flex-end;justify-content:center;padding:12px;">
+    <div class="glass" style="width:100%;max-width:440px;border-radius:20px;padding:16px;background:rgba(15,23,42,.97);">
+      <h2 id="swap-title" style="margin:0 0 10px;font-size:17px;font-weight:800;color:#fff;"></h2>
+      <div id="swap-WG" class="sw-grid" role="group" aria-label="Sayap"></div>
+      <div id="swap-LM" class="sw-grid" role="group" aria-label="Lengan"></div>
+      <p id="swap-note" role="status" style="margin:4px 0 12px;font-size:13px;line-height:1.4;color:#cbd5e1;min-height:36px;"></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="ex-btn" id="swap-reset" style="background:transparent;text-align:center;">Kembalikan asli</button>
+        <button type="button" class="ex-btn" id="swap-close" style="text-align:center;">Selesai</button>
+      </div>
+    </div>
   </div>
 
   <!-- v9.2.0: Fase 1, ekspor part dengan data soket -->
@@ -238,13 +258,14 @@
         <button id="btn-rec" type="button" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-rose-500/40 bg-rose-500/15 text-rose-100">Rekam 4d</button>
         <button id="btn-glb" type="button" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-100">+ .GLB</button>
         <button id="btn-export" type="button" aria-haspopup="dialog" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-100">Ekspor .GLB</button>
+        <button id="btn-swap" type="button" aria-haspopup="dialog" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-100">Tukar Part</button>
       </div>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // INFINITE HUB UNIVERSE — v9.2.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
+    // INFINITE HUB UNIVERSE — v9.3.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
 
@@ -513,6 +534,7 @@
     let customGLBModel = null;
     let customGLBMixer = null;
     let customGLBName = '';
+    let partSwap = { door: -1, WG: null, LM: null }; // Fase 2: indeks pintu donor per slot
     let isSheetExpanded = false;
     let toastTimeout = null;
 
@@ -576,6 +598,10 @@
 
         const ln = params.get('lineup');
         if (ln === '1' || ln === 'true') isLineupMode = true;
+
+        const donor = (k) => DOORS.findIndex((d) => IH_CODE[d.id] && IH_CODE[d.id] === (params.get(k) || '').toUpperCase());
+        const wg = donor('sayap'), lm = donor('lengan');
+        partSwap = { door: currentDoorIdx, WG: wg >= 0 && wg !== currentDoorIdx ? wg : null, LM: lm >= 0 && lm !== currentDoorIdx ? lm : null };
       } catch (e) {}
     }
 
@@ -584,6 +610,10 @@
       const fase = getShownPhaseIdx() + 1;
       let q = `?pintu=${pintu}&fase=${fase}&opsi=${currentVariant}`;
       if (isLineupActive()) q += '&lineup=1';
+      else if (isSwapDoor()) {
+        if (partSwap.WG !== null) q += `&sayap=${IH_CODE[DOORS[partSwap.WG].id]}`;
+        if (partSwap.LM !== null) q += `&lengan=${IH_CODE[DOORS[partSwap.LM].id]}`;
+      }
       return q;
     }
 
@@ -605,7 +635,7 @@
           return `${window.location.origin}${window.location.pathname}${q}`;
         }
       } catch (e) {}
-      return `ifinitehub3dsim_v9.2.0.html${q}`;
+      return `ifinitehub3dsim_v9.3.0.html${q}`;
     }
 
     function copyTextSafe(text, successMsg) {
@@ -648,7 +678,7 @@
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `=== KARTU LORE INFINITE HUB (v9.2.0) ===`,
+          `=== KARTU LORE INFINITE HUB (v9.3.0) ===`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) — Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -9804,6 +9834,7 @@
           applyLineupHighlightVisuals();
         } else {
           const rig = buildCharacterInstance(cfg, cfg.id === 'megababy' ? 3 : currentPhaseIdx, 0, null);
+          applyPartSwaps(rig);
           characterGroup.add(rig.root);
           activeRigs.push(rig);
         }
@@ -9938,6 +9969,9 @@
           be.textContent = isEvolving ? '■ Stop Evo' : '▶ Evolusi!';
           be.classList.toggle('pill-active', isEvolving);
         }
+        const swapText = customGLBModel ? '' : swapSummary();
+        if (swapText && roleEl) roleEl.textContent = `Uji tukar part: ${swapText}`;
+        document.getElementById('btn-swap').classList.toggle('pill-active', Boolean(swapText));
         const bglb = document.getElementById('btn-glb');
         if (bglb) {
           bglb.textContent = customGLBModel ? '✕ .GLB' : '+ .GLB';
@@ -10227,7 +10261,7 @@
       disposeHierarchy(rig.root);
       const panel = document.getElementById('export-panel');
       panel.dataset.door = currentDoorIdx; panel.dataset.phase = phase; panel.dataset.variant = currentVariant;
-      document.getElementById('export-sub').textContent = `${cfg.name} ${['Baby', 'Teen', 'Adult', 'Elder'][phase]}, Opsi ${currentVariant}`;
+      document.getElementById('export-sub').textContent = `${cfg.name} ${['Baby', 'Teen', 'Adult', 'Elder'][phase]}, Opsi ${currentVariant}${swapSummary() ? '. Yang diekspor tetap part asli.' : ''}`;
       panel.querySelectorAll('[data-ex]').forEach((b) => {
         const k = b.dataset.ex;
         if (IH_PART[k]) { b.disabled = !count[k]; b.textContent = count[k] ? `${IH_PART[k].label}: ${count[k]} part dan sidecar (.zip)` : `${IH_PART[k].label}: tidak ada part terpisah`; }
@@ -10258,6 +10292,181 @@
       } catch (e) {
         showToast('Ekspor gagal: ' + (e && e.message ? e.message : 'coba lagi.'));
       } finally { isExporting = false; }
+    }
+
+    // =========================================================================
+    // FASE 2: TUKAR PART ANTAR-KLAN + PENCEGAH TABRAKAN
+    // Urutan IH-REG-V2: daftar izin konektor, lalu ukuran tabrakan. Part donor hanya mengisi soket
+    // yang sudah ada, jadi anggaran soket generasi tidak terlampaui. Part asli dicatat dorman.
+    // =========================================================================
+    const SWAP_CLIP_LIMIT = 0.15; // toleransi di atas kontak part asli dengan tubuhnya sendiri
+    const swapCache = new Map();
+
+    function isSwapDoor() {
+      return partSwap.door === currentDoorIdx && Boolean(IH_CODE[DOORS[currentDoorIdx].id]) && (partSwap.WG !== null || partSwap.LM !== null);
+    }
+
+    // Pasangkan soket dengan part: sisi yang sama, dari yang paling atas
+    function pairSockets(hostParts, donorParts) {
+      const out = [];
+      [-1, 1].forEach((side) => {
+        const pick = (list) => list.filter((x) => Math.sign(x.side) === side).sort((a, b) => b.pos.y - a.pos.y);
+        const h = pick(hostParts), d = pick(donorParts);
+        for (let i = 0; i < Math.min(h.length, d.length); i++) out.push([h[i], d[i]]);
+      });
+      return out;
+    }
+
+    // Titik contoh tiap part dan kotak padat tubuh, dalam koordinat tubuh
+    function measureRig(doorIdx, phaseIdx) {
+      const tag = `${currentVariant}${phaseIdx}`;
+      if (swapCache.tag !== tag) { swapCache.clear(); swapCache.tag = tag; }
+      if (swapCache.has(doorIdx)) return swapCache.get(doorIdx);
+      const rig = buildExportRig(DOORS[doorIdx], phaseIdx);
+      const inv = new THREE.Matrix4().copy(rig.body.matrixWorld).invert(), skip = new Set();
+      [...rig.wings, ...rig.arms, ...rig.spinners, ...rig.floaters, ...rig.orbiters].forEach((r) => {
+        const o = r && (r.mesh || r);
+        if (o && o.traverse) o.traverse((q) => skip.add(q));
+      });
+      const parts = (list) => list.map((rec) => {
+        const pos = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().multiplyMatrices(inv, rec.mesh.matrixWorld)), pts = [];
+        rec.mesh.traverse((o) => {
+          if (!o.isMesh) return;
+          const a = o.geometry.attributes.position, m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), step = Math.max(1, Math.floor(a.count / 120));
+          for (let i = 0; i < a.count; i += step) pts.push(new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(m).sub(pos));
+        });
+        return { side: rec.side, pos, pts };
+      });
+      const solids = [];
+      rig.body.traverse((o) => {
+        if (!o.isMesh || skip.has(o) || o.geometry.type.includes('Torus') || (o.material.transparent && o.material.opacity < 0.75)) return;
+        o.geometry.computeBoundingBox();
+        const b = o.geometry.boundingBox, c = b.getCenter(new THREE.Vector3()), h = b.getSize(new THREE.Vector3()).multiplyScalar(0.425);
+        const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), sc = new THREE.Vector3().setFromMatrixScale(m);
+        if (8 * h.x * h.y * h.z * sc.x * sc.y * sc.z >= 0.01) solids.push({ m: m.invert(), c, h });
+      });
+      const res = { WG: parts(rig.wings), LM: parts(rig.arms), solids };
+      disposeHierarchy(rig.root);
+      swapCache.set(doorIdx, res);
+      return res;
+    }
+
+    function clipShare(host, donor, slot) {
+      const p = new THREE.Vector3(), q = new THREE.Vector3();
+      return pairSockets(host[slot], donor[slot]).reduce((worst, [h, d]) => {
+        let hit = 0;
+        d.pts.forEach((v) => {
+          p.copy(v).add(h.pos);
+          if (host.solids.some((s) => { q.copy(p).applyMatrix4(s.m).sub(s.c); return Math.abs(q.x) < s.h.x && Math.abs(q.y) < s.h.y && Math.abs(q.z) < s.h.z; })) hit++;
+        });
+        return Math.max(worst, hit / (d.pts.length || 1));
+      }, 0);
+    }
+
+    function checkSwap(hostIdx, donorIdx, phaseIdx, slot) {
+      const name = DOORS[donorIdx].name, label = IH_PART[slot].label.toLowerCase();
+      if (!IH_ALLOW[slot].includes(IH_PART[slot].conn)) return { ok: false, why: 'Konektor tidak diizinkan di slot ini.' };
+      const host = measureRig(hostIdx, phaseIdx), donor = measureRig(donorIdx, phaseIdx);
+      if (!host[slot].length) return { ok: false, why: `${DOORS[hostIdx].name} tidak punya soket ${label} di fase ini.` };
+      if (!donor[slot].length) return { ok: false, why: `${name} tidak punya ${label} terpisah di fase ini.` };
+      if (!pairSockets(host[slot], donor[slot]).length) return { ok: false, why: `Sisi soket ${label} ${name} tidak cocok.` };
+      if (clipShare(host, donor, slot) - clipShare(host, host, slot) > SWAP_CLIP_LIMIT) return { ok: false, why: `Ditolak: ${label} ${name} menembus tubuh ${DOORS[hostIdx].name}.` };
+      return { ok: true, why: '' };
+    }
+
+    function applyPartSwaps(rig) {
+      if (!isSwapDoor() || customGLBModel) return;
+      const hostIdx = partSwap.door;
+      ['WG', 'LM'].forEach((slot) => {
+        const donorIdx = partSwap[slot];
+        if (donorIdx === null) return;
+        const res = checkSwap(hostIdx, donorIdx, rig.phaseIdx, slot);
+        if (!res.ok) { partSwap[slot] = null; showToast(`${res.why} Part asli dipakai.`); return; }
+        const list = IH_PART[slot].list, donor = buildCharacterInstance(DOORS[donorIdx], rig.phaseIdx, 0, null);
+        rig.root.updateMatrixWorld(true); donor.root.updateMatrixWorld(true);
+        const wrap = (r, recs) => { const inv = new THREE.Matrix4().copy(r.body.matrixWorld).invert(); return recs.map((rec) => ({ rec, side: rec.side, m: new THREE.Matrix4().multiplyMatrices(inv, rec.mesh.matrixWorld) })).map((x) => ({ ...x, pos: new THREE.Vector3().setFromMatrixPosition(x.m) })); };
+        const pairs = pairSockets(wrap(rig, rig[list]), wrap(donor, donor[list]));
+        const moved = new Set(), gone = new Set(), fresh = [];
+        const scale = new THREE.Vector3(), quat = new THREE.Quaternion(), tmp = new THREE.Vector3();
+        pairs.forEach(([h, d]) => {
+          d.m.decompose(tmp, quat, scale);
+          const parent = h.rec.mesh.parent;
+          // Part donor memakai titik soket tuan rumah, tetapi arah dan ukurannya sendiri
+          const local = new THREE.Matrix4().copy(parent.matrixWorld).invert().multiply(rig.body.matrixWorld).multiply(new THREE.Matrix4().compose(h.pos, quat, scale));
+          if (d.rec.mesh.parent) d.rec.mesh.parent.remove(d.rec.mesh);
+          local.decompose(d.rec.mesh.position, d.rec.mesh.quaternion, d.rec.mesh.scale);
+          parent.add(d.rec.mesh);
+          d.rec.mesh.traverse((o) => moved.add(o));
+          fresh.push(d.rec);
+        });
+        rig[list].forEach((rec) => {
+          rec.mesh.traverse((o) => gone.add(o));
+          if (rec.mesh.parent) rec.mesh.parent.remove(rec.mesh);
+          disposeHierarchy({ children: [rec.mesh], remove() {} });
+        });
+        rig.dormant = (rig.dormant || []).concat({ slot, from: IH_CODE[rig.cfg.id], connector: 'D-DORM', count: rig[list].length });
+        rig[list] = fresh;
+        ['spinners', 'floaters', 'orbiters', 'corePulseMeshes'].forEach((k) => {
+          rig[k] = rig[k].filter((r) => !gone.has(r.mesh || r)).concat(donor[k].filter((r) => moved.has(r.mesh || r)));
+        });
+        disposeHierarchy(donor.root);
+      });
+    }
+
+    function swapSummary() {
+      if (!isSwapDoor() || isLineupActive()) return '';
+      return ['WG', 'LM'].filter((s) => partSwap[s] !== null).map((s) => `${IH_PART[s].label.toLowerCase()} ${DOORS[partSwap[s]].name}`).join(', ');
+    }
+
+    function renderSwapPanel(note) {
+      const cfg = DOORS[currentDoorIdx], phase = getShownPhaseIdx();
+      document.getElementById('swap-title').textContent = `Tukar part ${cfg.name} ${['Baby', 'Teen', 'Adult', 'Elder'][phase]}, Opsi ${currentVariant}`;
+      ['WG', 'LM'].forEach((slot) => {
+        const box = document.getElementById(`swap-${slot}`), focus = box.contains(document.activeElement) ? document.activeElement.dataset.donor : null;
+        box.textContent = '';
+        const head = document.createElement('b');
+        head.textContent = IH_PART[slot].label;
+        box.appendChild(head);
+        [currentDoorIdx, ...[0, 1, 2, 3, 4, 5, 6, 7].filter((i) => i !== currentDoorIdx)].forEach((i) => {
+          const own = i === currentDoorIdx, res = own ? { ok: true } : checkSwap(currentDoorIdx, i, phase, slot);
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'sw-btn' + (res.ok ? '' : ' sw-no');
+          b.dataset.donor = i; b.dataset.slot = slot;
+          b.textContent = own ? 'Asli' : DOORS[i].name;
+          b.setAttribute('aria-pressed', String((partSwap[slot] === null ? currentDoorIdx : partSwap[slot]) === i));
+          if (!res.ok) b.setAttribute('aria-label', `${DOORS[i].name}, tidak bisa dipasang`);
+          box.appendChild(b);
+          if (focus === String(i)) b.focus();
+        });
+      });
+      document.getElementById('swap-note').textContent = note || 'Nama yang dicoret tidak bisa dipasang. Ketuk untuk melihat alasannya.';
+    }
+
+    function openSwapPanel() {
+      const cfg = DOORS[currentDoorIdx];
+      if (customGLBModel) { showToast('Tutup model .GLB kustom dulu, lalu tukar part.'); return; }
+      if (!IH_CODE[cfg.id]) { showToast('Tukar Part tersedia di Pintu 1–8.'); return; }
+      if (isLineupActive()) { showToast('Matikan Lineup dulu, lalu pilih satu fase.'); return; }
+      isMasterTour = false; isEvolving = false;
+      if (partSwap.door !== currentDoorIdx) partSwap = { door: currentDoorIdx, WG: null, LM: null };
+      renderSwapPanel();
+      document.getElementById('swap-panel').style.display = 'flex';
+      document.querySelector('#swap-WG .sw-btn').focus();
+    }
+
+    function closeSwapPanel() {
+      const p = document.getElementById('swap-panel');
+      if (p.style.display !== 'none') { p.style.display = 'none'; document.getElementById('btn-swap').focus(); }
+    }
+
+    function chooseSwap(slot, donorIdx) {
+      const own = donorIdx === currentDoorIdx, label = IH_PART[slot].label;
+      const res = own ? { ok: true } : checkSwap(currentDoorIdx, donorIdx, getShownPhaseIdx(), slot);
+      if (!res.ok) { renderSwapPanel(res.why); playTone('E4', '16n'); return; }
+      partSwap[slot] = own ? null : donorIdx;
+      rebuildStage();
+      playTone(['C5', 'G5'], '16n');
+      renderSwapPanel(own ? `${label} asli terpasang lagi.` : `${label} ${DOORS[donorIdx].name} terpasang. ${label} asli disimpan sebagai dorman.`);
     }
 
     // Baca dan periksa data soket dari .glb yang diimpor
@@ -10630,6 +10839,15 @@
           playTone('G5', '16n');
         });
 
+        document.getElementById('btn-swap').addEventListener('click', openSwapPanel);
+        const swPanel = document.getElementById('swap-panel');
+        swPanel.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-donor]');
+          if (b) chooseSwap(b.dataset.slot, Number(b.dataset.donor));
+          else if (e.target.id === 'swap-reset') { partSwap.WG = null; partSwap.LM = null; rebuildStage(); renderSwapPanel('Semua part asli terpasang lagi.'); }
+          else if (e.target.id === 'swap-close' || e.target === swPanel) closeSwapPanel();
+        });
+        swPanel.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') closeSwapPanel(); });
         document.getElementById('btn-export').addEventListener('click', openExportPanel);
         const exPanel = document.getElementById('export-panel');
         exPanel.addEventListener('click', (e) => {

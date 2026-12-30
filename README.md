@@ -11,13 +11,20 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 `pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Simulator 3D Infinite Hub
-`index.html` adalah simulator v9.2.0: v9.1.0 ditambah ekspor .GLB dengan data soket.
+`index.html` adalah simulator v9.3.0: v9.2.0 ditambah Tukar Part antar-klan.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
 Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
 
 Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
+
+### Tukar Part v9.3.0 (Fase 2)
+- Sayap dan lengan bisa ditukar antar-klan di Pintu 1 sampai 8, pada fase dan opsi yang sama.
+- Part donor menempati soket yang sudah ada, jadi jumlah soket tidak bertambah. Part asli dicatat sebagai `D-DORM`.
+- Kombinasi ditolak jika part donor masuk ke tubuh lebih dari 15 poin persen di atas part aslinya.
+- Tabrakan diukur pada pose diam terhadap tubuh. Sayap terhadap lengan dan pose bergerak belum diukur.
+- Tautan: tambahkan `&sayap=PXL` atau `&lengan=TRB`. Ekspor .GLB tetap memakai part asli.
 
 ### Ekspor .GLB v9.2.0 (Fase 1)
 - Sayap (`WG`) dan lengan (`LM`) diekspor per part sebagai `.zip`: `LOD0_CLAY`, `LOD1_HERO`, dan sidecar masing-masing.
