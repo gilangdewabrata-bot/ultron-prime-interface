@@ -11,13 +11,21 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 `pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Simulator 3D Infinite Hub
-`index.html` adalah simulator v9.0.4: v9.0.3 ditambah perbaikan bug, tanpa perubahan model, palet, atau teks kanon.
+`index.html` adalah simulator v9.1.0: v9.0.4 ditambah polesan visual, tanpa perubahan bentuk karakter atau teks kanon.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
 Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
 
 Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
+
+### Polesan v9.1.0
+- Warna hex dikonversi dengan benar, jadi karakter tidak lagi pucat.
+- Palet Gearbox, Melody, Nova, Flora, dan Turbo yang dulu digelapkan untuk mengakali warna pucat disetel ulang.
+- Pencahayaan, latar, lantai, bayangan, portal pintu, dan cahaya Elder diperbarui.
+- Bintang dan gerbang tidak lagi menghalangi karakter.
+- Tombol lebih besar di HP dan nama aplikasi tidak terpotong.
+- Belum diuji di HP asli.
 
 ### Perbaikan v9.0.4
 - Lineup tidak lagi terpotong di layar HP portrait, juga saat kamera Close-Up.

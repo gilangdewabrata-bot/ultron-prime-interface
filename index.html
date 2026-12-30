@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040712" />
-  <meta name="description" content="Infinite Hub Universe v9.0.4 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
+  <meta name="description" content="Infinite Hub Universe v9.1.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- Open Graph / Social Link Preview (Netlify & GitHub Pages Ready) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.0.4)" />
+  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.1.0)" />
   <meta property="og:description" content="Jelajahi 12 Pintu Semesta Infinite Hub dalam 3D interaktif: Pahatan Anatomi Lengkap Part 9/9 (Turbo Opsi A & B + Pintu 12 Mega-Baby Titan) & Dewan Sesepuh Elder." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Infinite Hub Universe — 3D Character Simulator" />
   <meta name="twitter:description" content="Katalog 3D interaktif 12 Pintu Infinite Hub — pahatan 3D halus, auto-framing HP & stabil." />
   <!-- Built-in SVG Favicon (Zero External Asset Needed) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23040712'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='url(%23g)'/%3E%3C/svg%3E" />
-  <title>Infinite Hub Universe — v9.0.4 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
+  <title>Infinite Hub Universe — v9.1.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -61,6 +61,13 @@
       color: #ffffff !important;
       box-shadow: 0 0 14px rgba(236, 72, 153, 0.38);
     }
+    /* v9.1.0: tombol lebih mudah disentuh, tepi baris memudar sebagai tanda bisa digeser */
+    .pill-btn { min-height: 34px; font-size: 12px !important; }
+    .pill-btn:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+    .fade-x { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
+    .brand-long { display: none; }
+    @media (min-width: 640px) { .brand-long { display: inline; } .pill-btn { min-height: 30px; font-size: 11px !important; } }
+    @media (prefers-reduced-motion: reduce) { .pill-btn { transition: none; } }
     @keyframes bootspin { to { transform: rotate(360deg); } }
     #dossier-body { max-height: 28vh; overflow-y: auto; }
     @media (min-width: 640px) {
@@ -97,13 +104,13 @@
   <!-- Top Studio Header -->
   <header id="top-header" class="fixed top-2 left-2 right-2 z-20 pointer-events-none max-w-6xl mx-auto">
     <div class="glass pointer-events-auto rounded-2xl px-2.5 py-1.5 flex items-center justify-between gap-2 shadow-2xl">
-      <div class="flex items-center gap-2 min-w-0">
+      <div class="flex items-center gap-2 shrink-0">
         <span id="brand-dot" class="w-3 h-3 rounded-full shrink-0 shadow-lg" style="background:#facc15; box-shadow:0 0 10px #facc15;"></span>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">Infinite Hub Universe</h1>
+            <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white whitespace-nowrap">Infinite Hub<span class="brand-long"> Universe</span></h1>
             <span class="whitespace-nowrap shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-500/40 to-cyan-500/35 text-amber-100 border border-amber-400/50">
-              v9.0.4 • 9/9
+              v9.1.0 • 9/9
             </span>
           </div>
           <p class="hidden sm:block text-[10px] text-slate-400 truncate">
@@ -112,7 +119,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+      <div class="fade-x flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
         <button id="btn-evolusi" type="button" class="pill-btn glass rounded-xl px-2 py-1 text-[10px] sm:text-[11px] font-bold text-amber-200 border-amber-400/40">
           ▶ Evolusi!
         </button>
@@ -189,11 +196,11 @@
 
     <!-- 12 Doors Selector Bar -->
     <div class="glass pointer-events-auto rounded-2xl p-1.5 shadow-xl">
-      <div id="door-bar" class="flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+      <div id="door-bar" class="fade-x flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
     </div>
 
     <!-- Phase + Studio Tools Bar -->
-    <div class="glass pointer-events-auto rounded-2xl p-1.5 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar shadow-xl">
+    <div class="glass pointer-events-auto rounded-2xl p-1.5 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar shadow-xl phase-bar">
       <div class="flex items-center gap-1 shrink-0">
         <button data-phase="0" type="button" class="phase-btn pill-btn rounded-xl px-2.5 py-1 text-[11px] font-bold border border-slate-700 bg-slate-800/80 text-slate-200">1. Baby</button>
         <button data-phase="1" type="button" class="phase-btn pill-btn rounded-xl px-2.5 py-1 text-[11px] font-bold border border-slate-700 bg-slate-800/80 text-slate-200">2. Teen</button>
@@ -219,7 +226,7 @@
 
   <script>
     // =========================================================================
-    // INFINITE HUB UNIVERSE — v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
+    // INFINITE HUB UNIVERSE — v9.1.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
 
@@ -267,8 +274,8 @@
       {
         id: 'gearbox', door: 3, name: 'Gearbox', species: 'Builder Ant Mecha',
         hex: '#22c55e',
-        palA: { primary: 0x1f3306, secondary: 0x7a3a0c, core: 0xfbbf24, wing: 0x84cc16 },
-        palB: { primary: 0x33200f, secondary: 0x0a5f78, core: 0x14b8a6, wing: 0x5eead4 },
+        palA: { primary: 0x4d7c0f, secondary: 0xb4692a, core: 0xfbbf24, wing: 0x84cc16 },
+        palB: { primary: 0x78553a, secondary: 0x1f93b3, core: 0x14b8a6, wing: 0x5eead4 },
         workplace: 'Bengkel Konstruksi & Galangan Baja (Forge Workshop)',
         titleA: 'Option A: Heavy Industrial Forge (Male/Builder)',
         titleB: 'Option B: Sleek Precision Scout (Female/Worker)',
@@ -287,8 +294,8 @@
       {
         id: 'melody', door: 4, name: 'Melody', species: 'Resonance Cicada & Silk Moth',
         hex: '#f472b6',
-        palA: { primary: 0x581c6b, secondary: 0x6b3a12, core: 0xf59e0b, wing: 0xd97706 },
-        palB: { primary: 0xc84b8a, secondary: 0xdbd3e8, core: 0xe879f9, wing: 0x8b5cf6 },
+        palA: { primary: 0x8b3fb0, secondary: 0xa86a30, core: 0xf59e0b, wing: 0xd97706 },
+        palB: { primary: 0xe8609f, secondary: 0xdbd3e8, core: 0xe879f9, wing: 0x8b5cf6 },
         workplace: 'Amfiteater Gema (Echo Stage)',
         titleA: 'Option A: Cicada Sonic Bass (Male/Resonator)',
         titleB: 'Option B: Silk Moth Cymatic Harmony (Female/Diva)',
@@ -327,8 +334,8 @@
       {
         id: 'nova', door: 6, name: 'Nova', species: 'Cosmic Space Firefly',
         hex: '#818cf8',
-        palA: { primary: 0x1b1954, secondary: 0xc97b06, core: 0xfacc15, wing: 0x60a5fa },
-        palB: { primary: 0x3b2d8f, secondary: 0x8b3fd9, core: 0xfde047, wing: 0x818cf8 },
+        palA: { primary: 0x4a48b8, secondary: 0xc97b06, core: 0xfacc15, wing: 0x60a5fa },
+        palB: { primary: 0x6a58d6, secondary: 0x8b3fd9, core: 0xfde047, wing: 0x818cf8 },
         workplace: 'Observatorium Antariksa (Space-Lab Dome)',
         titleA: 'Option A: Stellar Graviton Guardian (Male/Astronomer)',
         titleB: 'Option B: Celestial Aurora Beacon (Female/Starry Night)',
@@ -347,8 +354,8 @@
       {
         id: 'flora', door: 7, name: 'Flora', species: 'Botanical Leaf-Insect & Butterfly',
         hex: '#10b981',
-        palA: { primary: 0x0a3d1c, secondary: 0x35560a, core: 0x10b981, wing: 0x16a34a },
-        palB: { primary: 0x04472f, secondary: 0xb0245f, core: 0x34d399, wing: 0xe879a9 },
+        palA: { primary: 0x1f9150, secondary: 0x6f9a24, core: 0x10b981, wing: 0x16a34a },
+        palB: { primary: 0x12a077, secondary: 0xd94f8c, core: 0x34d399, wing: 0xe879a9 },
         workplace: 'Rumah Kaca Kanopi (Eco-Garden Dome)',
         titleA: 'Option A: Verdant Canopy Guardian (Male/Leaf-Insect)',
         titleB: 'Option B: Solar Flora Regenerator (Female/Butterfly)',
@@ -367,8 +374,8 @@
       {
         id: 'turbo', door: 8, name: 'Turbo', species: 'Supersonic Dragonfly',
         hex: '#f97316',
-        palA: { primary: 0xc2410c, secondary: 0x1e293b, core: 0x0284c7, wing: 0xfb923c },
-        palB: { primary: 0x0e7490, secondary: 0xdc4a5a, core: 0x0891b2, wing: 0x38bdf8 },
+        palA: { primary: 0xf0701a, secondary: 0x475569, core: 0x0284c7, wing: 0xfb923c },
+        palB: { primary: 0x1696b4, secondary: 0xe86a76, core: 0x0891b2, wing: 0x38bdf8 },
         workplace: 'Menara Koridor Langit (Smart-City Skyport)',
         titleA: 'Option A: Supersonic Vector Interceptor (Male/Racer)',
         titleB: 'Option B: Aero-Glide Navigator (Female/Courier)',
@@ -580,7 +587,7 @@
           return `${window.location.origin}${window.location.pathname}${q}`;
         }
       } catch (e) {}
-      return `ifinitehub3dsim_v9.0.4.html${q}`;
+      return `ifinitehub3dsim_v9.1.0.html${q}`;
     }
 
     function copyTextSafe(text, successMsg) {
@@ -623,7 +630,7 @@
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `=== KARTU LORE INFINITE HUB (v9.0.4) ===`,
+          `=== KARTU LORE INFINITE HUB (v9.1.0) ===`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) — Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -757,18 +764,79 @@
     // =========================================================================
     // PROCEDURAL STUDIO ENV MAP & MICRO TEXTURES
     // =========================================================================
+    // v9.1.0: Three r128 menganggap warna hex sudah linear, sehingga palet kanon tampak pucat.
+    // Hex kini dikonversi dari sRGB agar warna di layar sama dengan palet kanon.
+    function installColorManagement() {
+      const P = THREE.Color.prototype;
+      if (P.ihManaged) return;
+      const setHex = P.setHex, getHex = P.getHex;
+      P.setHex = function (hex) { return setHex.call(this, hex).convertSRGBToLinear(); };
+      P.getHex = function () { return getHex.call(new THREE.Color().copy(this).convertLinearToSRGB()); };
+      P.ihManaged = true;
+    }
+
+    // Warna latar polos ditulis langsung ke layar oleh r128, jadi tidak boleh dikonversi
+    function rawColor(hex) {
+      return new THREE.Color((hex >> 16 & 255) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255);
+    }
+
+    let backdropTex = null, backdropKey = '';
+    function getBackdropTexture(hex, mode) {
+      const key = `${hex}|${mode}`;
+      if (backdropTex && backdropKey === key) return backdropTex;
+      const c = backdropTex ? backdropTex.image : document.createElement('canvas');
+      c.width = 256; c.height = 512;
+      const ctx = c.getContext('2d'), studio = mode === 'Studio';
+      const g = ctx.createLinearGradient(0, 0, 0, 512);
+      if (studio) { g.addColorStop(0, '#27364f'); g.addColorStop(0.62, '#5b6f8f'); g.addColorStop(1, '#1b2638'); }
+      else { g.addColorStop(0, '#070a1c'); g.addColorStop(0.5, '#141a3d'); g.addColorStop(1, '#070a1a'); }
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 512);
+      ctx.save(); ctx.translate(128, 235); ctx.scale(1, 1.35);
+      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 190);
+      glow.addColorStop(0, hex); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = studio ? 0.26 : 0.34; ctx.fillStyle = glow; ctx.fillRect(-128, -235, 256, 512); ctx.restore();
+      if (!backdropTex) { backdropTex = new THREE.CanvasTexture(c); backdropTex.encoding = THREE.sRGBEncoding; sharedTextures.add(backdropTex); }
+      backdropTex.needsUpdate = true; backdropKey = key;
+      return backdropTex;
+    }
+
+    const softTex = {};
+    function getSoftTexture(kind) {
+      if (softTex[kind]) return softTex[kind];
+      const c = document.createElement('canvas'); c.width = kind === 'fade' ? 4 : 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      if (kind === 'fade') {
+        const g = ctx.createLinearGradient(0, 256, 0, 0);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, '#6b6b6b'); g.addColorStop(1, '#000000');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 4, 256);
+      } else if (kind === 'floor') {
+        const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+        g.addColorStop(0, '#5a6db0'); g.addColorStop(0.3, '#2c376e'); g.addColorStop(0.75, '#151b3c'); g.addColorStop(1, '#0c1029');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+      } else {
+        const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+        const rgb = kind === 'shadow' ? '3,5,18' : '255,255,255';
+        g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(0.45, `rgba(${rgb},0.72)`); g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+      }
+      const t = new THREE.CanvasTexture(c);
+      if (kind !== 'fade') t.encoding = THREE.sRGBEncoding;
+      sharedTextures.add(t); softTex[kind] = t;
+      return t;
+    }
+
     function createStudioEnvMap(rend) {
       try {
         const pmrem = new THREE.PMREMGenerator(rend);
         pmrem.compileEquirectangularShader();
         const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x0b1224);
+        envScene.background = new THREE.Color(0x4a5a86);
 
-        const p1 = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, side: THREE.DoubleSide }));
+        const p1 = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 3.3, 3.5), side: THREE.DoubleSide }));
         p1.position.set(0, 7, 4); p1.rotation.x = Math.PI / 2.6;
-        const p2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), new THREE.MeshBasicMaterial({ color: 0xfef3c7, side: THREE.DoubleSide }));
+        const p2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.1, 1.7), side: THREE.DoubleSide }));
         p2.position.set(8, 2, -2); p2.rotation.y = -Math.PI / 2;
-        const p3 = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
+        const p3 = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 1.3, 2.0), side: THREE.DoubleSide }));
         p3.position.set(-8, 2, -2); p3.rotation.y = Math.PI / 2;
         envScene.add(p1, p2, p3);
 
@@ -789,13 +857,14 @@
       const t = new THREE.CanvasTexture(c);
       t.wrapS = THREE.RepeatWrapping;
       t.wrapT = THREE.RepeatWrapping;
+      t.encoding = THREE.sRGBEncoding;
       return t;
     }
 
     function makeHexTexture() {
       return makeCanvasTex(128, (ctx, s) => {
-        ctx.fillStyle = '#0e7490'; ctx.fillRect(0, 0, s, s);
-        ctx.strokeStyle = 'rgba(103, 232, 249, 0.72)'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#8fdcee'; ctx.fillRect(0, 0, s, s);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'; ctx.lineWidth = 2;
         const r = 16;
         for (let y = 0; y < s + r; y += r * 1.5) {
           for (let x = 0; x < s + r; x += r * 1.73) {
@@ -903,7 +972,9 @@
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.strokeRect(4, 4, 152, 72);
       ctx.fillStyle = fg; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(label, 80, 42);
-      return new THREE.CanvasTexture(c);
+      const t = new THREE.CanvasTexture(c);
+      t.encoding = THREE.sRGBEncoding;
+      return t;
     }
 
     function makeLabelSprite(text, colorHex = '#38bdf8') {
@@ -917,6 +988,7 @@
       ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, 160, 35);
       const t = new THREE.CanvasTexture(c);
+      t.encoding = THREE.sRGBEncoding;
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true }));
       sp.scale.set(2.35, 0.50, 1);
       return sp;
@@ -960,7 +1032,7 @@
             color: armorColor,
             metalness: isPixelB ? 0.25 : (isBaby ? 0.16 : 0.68),
             roughness: isPixelB ? 0.10 : (isBaby ? 0.28 : (isElder ? 0.16 : 0.24)),
-            clearcoat: 0.88, clearcoatRoughness: 0.12,
+            clearcoat: 0.6, clearcoatRoughness: 0.16,
             transparent: isPixelB, opacity: isPixelB ? 0.82 : 1.0,
             map: isPixelA ? tex.hex : null,
             emissive: isElder ? (isPixelA ? 0x22d3ee : pal.primary) : 0x000000,
@@ -991,7 +1063,7 @@
           map: tex.soundDisc, emissive: 0xf97316, emissiveIntensity: 0.38,
           transparent: true, opacity: 0.88, roughness: 0.16, metalness: 0.3, side: THREE.DoubleSide
         }),
-        joint: new THREE.MeshStandardMaterial({ color: 0x111827, map: tex.carbon, metalness: 0.45, roughness: 0.58 }),
+        joint: new THREE.MeshStandardMaterial({ color: 0xc3cde0, map: tex.carbon, metalness: 0.3, roughness: 0.58 }),
         visor: new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.82, roughness: 0.12 }),
         holo: new THREE.MeshBasicMaterial({ color: pal.core, wireframe: true, transparent: true, opacity: 0.82 }),
         gold: new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.40, metalness: 0.86, roughness: 0.18 }),
@@ -1012,7 +1084,7 @@
           emissive: currentVariant === 'A' ? 0xec4899 : 0x38bdf8,
           emissiveIntensity: 0.44, transparent: true, opacity: 0.46, roughness: 0.15, side: THREE.DoubleSide
         }),
-        bark: new THREE.MeshStandardMaterial({ map: tex.bark, color: 0x7c5334, roughness: 0.78, metalness: 0.08 }),
+        bark: new THREE.MeshStandardMaterial({ map: tex.bark, color: 0xd9b48f, roughness: 0.78, metalness: 0.08 }),
         solar: new THREE.MeshStandardMaterial({ map: tex.solar, metalness: 0.72, roughness: 0.18 }),
         glassWing: new THREE.MeshStandardMaterial({
           map: tex.stained, emissive: 0x10b981, emissiveIntensity: 0.34,
@@ -3514,7 +3586,7 @@
     function gearCopper(m) {
       if (isSilhouette) return m.warmCopper;
       const c = m.warmCopper.clone();
-      c.color.setHex(0x8f4512);
+      c.color.setHex(0xb8622a);
       c.emissive.setHex(0x9a3412);
       c.emissiveIntensity = 0.32;
       c.metalness = 0.66;
@@ -6347,7 +6419,7 @@
     function floraWoodMat(m) {
       if (isSilhouette) return m.armor;
       const w = m.bark.clone();
-      w.color.setHex(0x6e3f22);
+      w.color.setHex(0xa86c40);
       w.emissive.setHex(0x1f0f05);
       w.emissiveIntensity = 0.12;
       w.roughness = 0.78;
@@ -8393,8 +8465,8 @@
       innerMandala.rotation.x = Math.PI / 2; innerMandala.position.y = 0.07;
 
       const auraMat = new THREE.MeshBasicMaterial({
-        color: 0xfde047, transparent: true, opacity: isSuperGear ? 0.18 : 0.11,
-        side: THREE.DoubleSide, depthWrite: false
+        color: 0xffd166, transparent: true, opacity: isSuperGear ? 0.2 : 0.12, alphaMap: getSoftTexture('fade'),
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending
       });
       const auraPillar = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.38, 3.85, 24, 1, true), auraMat);
       auraPillar.position.y = 1.95;
@@ -9069,9 +9141,14 @@
 
       const ped = new THREE.Mesh(
         new THREE.CylinderGeometry(1.05, 1.18, 0.08, 24),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.28 })
+        new THREE.MeshStandardMaterial({ color: 0x1b2450, metalness: 0.0, roughness: 1.0, envMapIntensity: 0.25 })
       );
       ped.position.y = -0.04;
+      if (!isSilhouette) {
+        const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: getSoftTexture('shadow'), transparent: true, opacity: 0.8, depthWrite: false }));
+        shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.06; shadow.userData.isAura = true; shadow.userData.isGroundShadow = true;
+        rig.root.add(shadow);
+      }
       const pedRim = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.028, 8, 32), phaseIdx === 3 ? m.gold : m.core);
       pedRim.rotation.x = Math.PI / 2; pedRim.position.y = 0.01;
       if (!isSilhouette) {
@@ -9197,10 +9274,12 @@
       const starGeo = new THREE.BufferGeometry();
       const pos = [];
       for (let i = 0; i < 420; i++) {
-        pos.push((Math.random() - 0.5) * 90, 2 + Math.random() * 45, (Math.random() - 0.5) * 90);
+        // v9.1.0: bintang hanya di kejauhan, tidak pernah di antara kamera dan karakter
+        const sa = Math.random() * Math.PI * 2, sr = 46 + Math.random() * 16;
+        pos.push(Math.cos(sa) * sr, 2 + Math.random() * 52, Math.sin(sa) * sr);
       }
       starGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.22, transparent: true, opacity: 0.85 }));
+      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.7, map: getSoftTexture('dot'), transparent: true, opacity: 0.9, depthWrite: false }));
       cosmicGroup.add(stars);
 
       const planet = new THREE.Mesh(new THREE.SphereGeometry(3.6, 20, 16), new THREE.MeshStandardMaterial({ color: 0x312e81, emissive: 0x1e1b4b, roughness: 0.6 }));
@@ -9211,12 +9290,29 @@
 
       const floor = new THREE.Mesh(
         new THREE.CylinderGeometry(8.8, 9.2, 0.16, 48),
-        new THREE.MeshStandardMaterial({ color: 0x091124, metalness: 0.65, roughness: 0.28 })
+        new THREE.MeshStandardMaterial({ color: 0x1a2148, metalness: 0.2, roughness: 0.7 })
       );
       floor.position.y = -0.16;
       const floorRing = new THREE.Mesh(new THREE.TorusGeometry(8.85, 0.04, 8, 64), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 }));
       floorRing.rotation.x = Math.PI / 2; floorRing.position.y = -0.06;
-      floorGroup.add(floor, floorRing);
+      const floorTop = new THREE.Mesh(new THREE.CircleGeometry(8.8, 48), new THREE.MeshBasicMaterial({ map: getSoftTexture('floor') }));
+      floorTop.rotation.x = -Math.PI / 2; floorTop.position.y = -0.075;
+      const inlayMat = new THREE.MeshBasicMaterial({ color: 0x9fb4ff, transparent: true, opacity: 0.16, depthWrite: false });
+      [2.6, 5.4].forEach((r) => {
+        const inlay = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.05, 64), inlayMat);
+        inlay.rotation.x = -Math.PI / 2; inlay.position.y = -0.068;
+        floorGroup.add(inlay);
+      });
+      floorGroup.add(floor, floorTop, floorRing);
+
+      // v9.1.0: portal mengikuti lengkung gerbang (dulu kotak yang keluar dari lengkungnya)
+      const portalShape = new THREE.Shape();
+      portalShape.moveTo(-1.1, 0); portalShape.lineTo(1.1, 0); portalShape.lineTo(1.1, 1.2);
+      portalShape.absarc(0, 1.2, 1.1, 0, Math.PI, false); portalShape.lineTo(-1.1, 0);
+      const portalGeo = new THREE.ShapeGeometry(portalShape, 16);
+      const pp = portalGeo.attributes.position, puv = portalGeo.attributes.uv;
+      for (let i = 0; i < pp.count; i++) puv.setXY(i, pp.getX(i) / 2.2 + 0.5, pp.getY(i) / 2.3);
+      const postGeo = new THREE.CylinderGeometry(0.09, 0.11, 1.2, 8);
 
       const radius = 13.5;
       DOORS.forEach((d, idx) => {
@@ -9228,14 +9324,18 @@
 
         const arch = new THREE.Mesh(
           new THREE.TorusGeometry(1.15, 0.09, 8, 20, Math.PI),
-          new THREE.MeshStandardMaterial({ color: d.hex, emissive: d.hex, emissiveIntensity: 0.55 })
+          new THREE.MeshStandardMaterial({ color: d.hex, emissive: d.hex, emissiveIntensity: 0.3 })
         );
         arch.position.y = 1.2;
         const portal = new THREE.Mesh(
-          new THREE.PlaneGeometry(1.9, 2.1),
-          new THREE.MeshBasicMaterial({ color: d.hex, transparent: true, opacity: 0.18, side: THREE.DoubleSide })
+          portalGeo,
+          new THREE.MeshBasicMaterial({ color: d.hex, alphaMap: getSoftTexture('fade'), transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false })
         );
-        portal.position.y = 1.1;
+        [-1.15, 1.15].forEach((x) => {
+          const post = new THREE.Mesh(postGeo, arch.material);
+          post.position.set(x, 0.6, 0);
+          gate.add(post);
+        });
         gate.add(arch, portal);
         doorsRingGroup.add(gate);
         doorNodes.push({ gate, arch, portal, idx });
@@ -9262,7 +9362,7 @@
         doorNodes.forEach((dn) => {
           const active = dn.idx === currentDoorIdx;
           dn.gate.position.y = active ? 0.45 : 0;
-          dn.portal.material.opacity = active ? 0.52 : 0.14;
+          dn.portal.material.opacity = active ? 0.95 : 0.5;
         });
         if (energyBeamMesh) {
           const node = doorNodes[currentDoorIdx];
@@ -9614,26 +9714,28 @@
         const btnLight = document.getElementById('btn-light');
         if (btnLight) btnLight.textContent = `Light: ${mode}`;
         if (isSilhouette) {
-          scene.background = new THREE.Color(0xf8fafc);
+          scene.background = rawColor(0xf8fafc);
           cosmicGroup.visible = false;
           doorsRingGroup.visible = false;
           floorGroup.visible = false;
         } else if (mode === 'Green') {
-          scene.background = new THREE.Color(0x00b140);
+          scene.background = rawColor(0x00b140);
           cosmicGroup.visible = false;
           doorsRingGroup.visible = false;
           floorGroup.visible = false;
         } else if (mode === 'Studio') {
-          scene.background = new THREE.Color(0x1e293b);
+          scene.background = getBackdropTexture(DOORS[currentDoorIdx].hex, mode);
           cosmicGroup.visible = true;
           doorsRingGroup.visible = true;
           floorGroup.visible = true;
         } else {
-          scene.background = new THREE.Color(0x040712);
+          scene.background = getBackdropTexture(DOORS[currentDoorIdx].hex, mode);
           cosmicGroup.visible = true;
           doorsRingGroup.visible = true;
           floorGroup.visible = true;
         }
+        // Bayangan lantai ikut hilang bersama lantai, agar latar Green tetap bersih untuk chroma key
+        characterGroup.traverse((o) => { if (o.userData.isGroundShadow) o.visible = floorGroup.visible; });
       } catch (e) {}
     }
 
@@ -10488,12 +10590,13 @@
         return;
       }
 
+      installColorManagement();
       readDeepLinkFromURL();
 
       const canvas = document.getElementById('stage-canvas');
       clock = new THREE.Clock();
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x040712);
+      scene.background = rawColor(0x040712);
 
       camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 160);
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -10501,7 +10604,7 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.0;
 
       canvas.addEventListener('webglcontextlost', (e) => {
         e.preventDefault(); webglContextLost = true;
@@ -10526,12 +10629,12 @@
       Object.values(tex).forEach((t) => { if (t) sharedTextures.add(t); });
       sharedParticleGeo = new THREE.OctahedronGeometry(0.095, 0);
 
-      ambLight = new THREE.AmbientLight(0xdbeafe, 0.72);
-      dirLight = new THREE.DirectionalLight(0xffffff, 1.35);
+      ambLight = new THREE.HemisphereLight(0xe8f0ff, 0x5a5f8c, 0.75);
+      dirLight = new THREE.DirectionalLight(0xfff4e2, 1.75);
       dirLight.position.set(6, 11, 8);
-      fillLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+      fillLight = new THREE.DirectionalLight(0x9cc9ff, 0.7);
       fillLight.position.set(-7, 5, 4);
-      rimLight = new THREE.DirectionalLight(0xfbbf24, 0.75);
+      rimLight = new THREE.DirectionalLight(0xffd9a0, 1.5);
       rimLight.position.set(0, 7, -9);
       scene.add(ambLight, dirLight, fillLight, rimLight);
 
@@ -10801,6 +10904,12 @@
           const s = 1 + Math.sin(t * 3.8 * gearMul) * (isActing ? 0.14 : 0.08);
           c.scale.setScalar(s);
         });
+      });
+
+      // v9.1.0: gerbang di antara kamera dan karakter disembunyikan (terlihat saat Lineup)
+      doorNodes.forEach((dn) => {
+        const g = dn.gate.position;
+        dn.gate.visible = !(orb.dist > 10 && (g.x * camera.position.x + g.z * camera.position.z) > 6.5 * Math.hypot(camera.position.x, camera.position.z));
       });
 
       workplaceSpinners.forEach((s) => {
