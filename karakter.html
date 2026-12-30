@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penjelajah 64 karakter</title>
+<meta name="description" content="Jelajahi 64 karakter Infinite Hub menurut klan, gender, dan generasi, lalu periksa konektornya.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1430);--ink:light-dark(#21183d,#f6f1ff);--mute:light-dark(#5c5375,#beb4d6);--line:light-dark(#ddd6ec,#40365f);--soft:light-dark(#f3effb,#261d44);--act:light-dark(#5b2bd6,#c9b3ff);--deep:#21183d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800}h3{font-size:17px}
+a{color:var(--act)}.sub{color:var(--mute);margin-top:6px;max-width:66ch}
+.top{background:#ffc62e;color:var(--deep)}.top .sub,.top a{color:var(--deep)}.top nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px}.top nav a{padding:10px 0;font-weight:700}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.fil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{font-weight:700;font-size:14px}select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;font-weight:600}
+#count{margin:14px 0 4px;color:var(--mute)}
+.head,.row{display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr));gap:8px;align-items:center}
+.head{font-size:14px;font-weight:700;text-align:center;color:var(--mute);padding:6px 0}.row{padding:5px 0}.row>b{line-height:1.2}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.cell{min-height:50px;border:3px solid transparent;border-radius:12px;background:var(--c);color:var(--deep);font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:0}
+.cell.off{background:transparent;border-color:var(--line);color:var(--mute);font-weight:500}
+.cell[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg) inset}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.card{position:sticky;top:16px;border-radius:20px;overflow:hidden;background:var(--soft);scroll-margin-top:12px}
+.face{background:var(--c);color:var(--deep);padding:22px}.face p{margin-top:6px;font-weight:600}.face code{display:block;font:700 15px/1.4 ui-monospace,Menlo,monospace;margin-top:10px}
+.body{padding:20px 22px 24px}.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.dots i{width:20px;height:20px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}.dots i.no{background:transparent;border:2px dashed var(--mute)}
+dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 14px}dt{color:var(--mute)}dd{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;margin-top:20px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.soft{background:var(--soft)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}
+.res{list-style:none;padding:0;margin:18px 0 0}.res li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.ok{font-weight:800}.un{color:var(--mute)}
+.slots{list-style:none;padding:0;margin:16px 0 0}.slots li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.slots small{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.main,.two{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+@media(max-width:560px){.fil{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fil label:last-child{grid-column:1/-1}.head,.row{grid-template-columns:repeat(4,minmax(0,1fr))}.head span:first-child{display:none}.row>b{grid-column:1/-1}.cell{min-height:46px;border-radius:9px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<nav><a href="dashboard.html">Dashboard</a><a href="index.html">Simulator</a></nav>
+<h1>Penjelajah 64 karakter</h1>
+<p class="sub">Delapan klan, dua gender, empat generasi. Pilih satu kotak untuk melihat datanya.</p>
+</div></header>
+<main>
+<section class="band"><div class="in main">
+<div>
+<div class="fil">
+<label for="f-gen">Generasi<select id="f-gen"><option value="">Semua</option><option value="1">Baby (G1)</option><option value="2">Teen (G2)</option><option value="3">Adult (G3)</option><option value="4">Elder (G4)</option></select></label>
+<label for="f-sex">Gender<select id="f-sex"><option value="">Semua</option><option>M</option><option>F</option></select></label>
+<label for="f-con">Konektor<select id="f-con"><option value="">Semua</option><option>X-AXLE</option><option>B-BALL</option><option>R-RAIL</option><option>H-HEX</option></select></label>
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="head"><span></span><span>Baby</span><span>Teen</span><span>Adult</span><span>Elder</span></div>
+<div id="grid"></div>
+</div>
+<article class="card" id="card" aria-live="polite"></article>
+</div></section>
+<section class="band soft"><div class="in two">
+<div><h2>Uji sambungan</h2><p class="sub" id="cmp-sub"></p>
+<label for="other" style="display:block;margin-top:16px">Pasangkan dengan<select id="other"></select></label>
+<ul class="res" id="res"></ul>
+<p class="sub">Skema V2 baru memberi satu contoh lintas konektor: X-AXLE menerima R-RAIL dan H-HEX. Pasangan lain menunggu keputusan Anda. Ukuran dan tabrakan bentuk belum diperiksa di sini.</p></div>
+<div><h2>Enam slot organ</h2><p class="sub">Berlaku untuk semua klan.</p><ul class="slots" id="slots"></ul></div>
+</div></section>
+</main>
+<script>
+{
+const CLANS = [{"k":"SPK","name":"Sparky","door":1,"hex":"#facc15","sp":"Kumbang Listrik","org":"Tanduk koil, bahu kapasitor, sayap elytra konduktif.","c1":"B-BALL","c2":"X-AXLE","mat":"IH_MAT_CHITIN_CYBER_SPARKY","v":["Bzzzt-hihi! Percikan kecil siap nyalain lampu!","Colokin semangatnya, ZAP, kita mulai!","Daya inti 100%! Menara Pembangkit menyala!","Setiap cahaya besar bermula dari satu percikan kecil."]},
+  {"k":"GBX","name":"Gearbox","door":3,"hex":"#22c55e","sp":"Semut Pekerja","org":"Mandibula torsi, lengan kunci/derek, punggung rak-gear.","c1":"X-AXLE","c2":"R-RAIL","mat":"IH_MAT_ALLOY_GEARBOX","v":["Tumpuk-tumpuk balok! Ayo bangun jembatan mainan!","Satu balok, satu langkah, pasti jadi!","Hidrolik terkunci, struktur kokoh untuk semua!","Bangunan yang baik berdiri untuk generasi berikutnya."]},
+  {"k":"DOC","name":"Doc-Bot","door":2,"hex":"#38bdf8","sp":"Belalang Medis","org":"Optik pembesar, lengan instrumen, sayap steril lipat.","c1":"B-BALL","c2":"H-HEX","mat":"IH_MAT_CERAMIC_DOC","v":["Sini periksa senyumnya, empuk, lembut sekali!","Senyum lebar, gigi sehat, hati senang!","Presisi bedah steril aktif, lembut, stabil, dan menenangkan.","Tarik napas pelan, semuanya akan baik-baik saja."]},
+  {"k":"MLD","name":"Melody","door":4,"hex":"#f472b6","sp":"Tonggeret Akustik","org":"Resonator dada, sayap membran, antena garpu tala.","c1":"R-RAIL","c2":"B-BALL","mat":"IH_MAT_RESONATOR_MELODY","v":["La-la-la! Dengar gelembung nadanya meletup!","Dengar iramanya? Ayo ikut bernyanyi!","Harmoni selaras, perisai nada pelindung aktif!","Tidurlah, Hub, nadanya akan menjagamu."]},
+  {"k":"PXL","name":"Pixel","door":5,"hex":"#06b6d4","sp":"Lebah Kristal","org":"Inti heksagon, faset mata matriks, sayap fraktal.","c1":"H-HEX","c2":"R-RAIL","mat":"IH_MAT_PRISM_PIXEL","v":["Bip-bip... CILUKBA! Lampu pantatku ketahuan lagi!","Cilukba! Ada rahasia di sini!","Kedip-kedip, cari celah... BZZT-KETEMU!","Rahasia terbaik menunggu yang sabar mencari."]},
+  {"k":"NVA","name":"Nova","door":6,"hex":"#818cf8","sp":"Kunang-Kunang Kosmik","org":"Lentera abdomen, kubah star-visor, sirip navigasi.","c1":"B-BALL","c2":"H-HEX","mat":"IH_MAT_PHOSPHOR_NOVA","v":["Bintang kecil kelap-kelip... ayo tidur nyenyak!","Lihat bintang itu? Aku tahu jalan ke sana!","Medan gravitasi lembut aktif, orbit bintang stabil!","Setiap bintang punya cerita, mari kubacakan."]},
+  {"k":"FLR","name":"Flora","door":7,"hex":"#10b981","sp":"Kupu-Kupu Botani","org":"Sayap venasi daun, lengan mist/hidro, antena sulur.","c1":"R-RAIL","c2":"B-BALL","mat":"IH_MAT_BIOFIBRE_FLORA","v":["Siram-siram tunasnya, hihi, mekarlah bunga!","Sabar ya, tunas, kamu pasti mekar!","Fotosintesis penuh, oksigen segar untuk seluruh taman!","Akar yang dalam tak takut badai."]},
+  {"k":"TRB","name":"Turbo","door":8,"hex":"#f97316","sp":"Capung Supersonik","org":"Rotor tandem, kaki jet-skate, hidung aerodinamis.","c1":"X-AXLE","c2":"R-RAIL","mat":"IH_MAT_AERO_TURBO","v":["Wuuush! Paket senyum tiba tepat waktu!","Siap meluncur, jalur tercepat milikku!","Koridor udara terbuka, semua jalur aman dan lancar!","Jalan terbaik bukan yang tercepat, tapi yang membawa semua pulang."]}];
+const GEN = [,
+  {n:'Baby', b:6, t:'Kepala, dua bahu, pinggang, dan dua kaki atau sayap dasar.'},
+  {n:'Teen', b:10, t:'Tambahan soket dorsal atau sayap, pod lengan bawah, dan rel sensor ringan.'},
+  {n:'Adult', b:14, t:'Tambahan titik paha dan lutut, rel ganda punggung, dan port fusi antar-klan.'},
+  {n:'Elder', b:18, t:'Tambahan halo atau mahkota 4D, sub-port energi, dan jangkar Combiner.'}];
+const SLOTS = [['HD','Kepala dan optik','B-BALL + H-HEX'],['NK','Leher','B-BALL'],['SH','Bahu','X-AXLE + R-RAIL'],['WG','Sayap dan dorsal','X-AXLE + R-RAIL'],['TR','Torso dan inti','H-HEX + D-DORM'],['LM','Lengan dan kaki','B-BALL + X-AXLE']];
+const SEX = {M:'Opsi A', F:'Opsi B'}, ACCEPT = {'X-AXLE':['R-RAIL','H-HEX']};
+const $ = id => document.getElementById(id);
+const ALL = CLANS.flatMap(c => [1,2,3,4].flatMap(g => ['M','F'].map(s => ({id:'IH-' + c.k + '-G' + g + '-' + s, c, g, s}))));
+const find = id => ALL.find(x => x.id === id);
+let sel = find(location.hash.slice(1)) || ALL[0];
+const label = x => x.c.name + ' ' + GEN[x.g].n + ' ' + x.s;
+const hit = x => (!$('f-gen').value || +$('f-gen').value === x.g) && (!$('f-sex').value || $('f-sex').value === x.s) && (!$('f-con').value || [x.c.c1, x.c.c2].includes($('f-con').value));
+$('grid').innerHTML = CLANS.map(c => '<div class="row" style="--c:' + c.hex + '"><b>' + c.name + '</b>' + [1,2,3,4].map(g => '<div class="pair">' + ['M','F'].map(s => { const id = 'IH-' + c.k + '-G' + g + '-' + s; return '<button class="cell" id="' + id + '-btn" data-id="' + id + '" aria-label="' + label(find(id)) + '">' + s + '</button>'; }).join('') + '</div>').join('') + '</div>').join('');
+$('slots').innerHTML = SLOTS.map(s => '<li><b>' + s[0] + '</b><span>' + s[1] + '<small>' + s[2] + '</small></span></li>').join('');
+$('other').innerHTML = ALL.map(x => '<option value="' + x.id + '">' + label(x) + '</option>').join('');
+$('other').value = 'IH-GBX-G3-F';
+const verdict = (a, b) => a === b ? ['ok','Cocok, konektor sama'] : (ACCEPT[a] || []).includes(b) || (ACCEPT[b] || []).includes(a) ? ['ok','Cocok menurut contoh skema'] : ['un','Belum diatur di skema'];
+const compare = () => {
+  const o = find($('other').value);
+  $('cmp-sub').textContent = label(sel) + ' dan ' + label(o) + ', memakai konektor utama dan kedua tiap klan.';
+  $('res').innerHTML = [sel.c.c1, sel.c.c2].flatMap(a => [o.c.c1, o.c.c2].map(b => { const v = verdict(a, b); return '<li><span>' + a + ' ke ' + b + '</span><span class="' + v[0] + '">' + v[1] + '</span></li>'; })).join('');
+};
+const filter = () => { let n = 0; ALL.forEach(x => { const h = hit(x); n += h; $(x.id + '-btn').classList.toggle('off', !h); }); $('count').textContent = n + ' dari 64 karakter sesuai saringan'; };
+const show = () => {
+  const {c, g, s} = sel, G = GEN[g];
+  ALL.forEach(x => $(x.id + '-btn').setAttribute('aria-pressed', x === sel));
+  $('card').style.setProperty('--c', c.hex);
+  $('card').innerHTML = '<div class="face"><h2>' + c.name + ' ' + G.n + '</h2><p>' + c.v[g - 1] + '</p><code>' + sel.id + '</code></div><div class="body"><h3>' + G.b + ' dari 18 soket terbuka</h3><div class="dots">' + Array.from({length:18}, (_, i) => '<i' + (i < G.b ? '' : ' class="no"') + '></i>').join('') + '</div><dl><dt>Spesies</dt><dd>' + c.sp + '</dd><dt>Gender</dt><dd>' + s + ' (' + SEX[s] + ' di simulator)</dd><dt>Ciri organ</dt><dd>' + c.org + '</dd><dt>Soket</dt><dd>' + G.t + '</dd><dt>Konektor</dt><dd>' + c.c1 + ' utama, ' + c.c2 + ' kedua</dd><dt>Material</dt><dd>' + c.mat + '</dd></dl><a class="btn" href="index.html?pintu=' + c.door + '&amp;fase=' + g + '&amp;opsi=' + (s === 'M' ? 'A' : 'B') + '">Lihat dalam 3D</a></div>';
+  compare();
+};
+$('grid').addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b) return; sel = find(b.dataset.id); history.replaceState(null, '', '#' + sel.id); show(); if (innerWidth <= 860) $('card').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); });
+window.addEventListener('hashchange', () => { const x = find(location.hash.slice(1)); if (x) { sel = x; show(); } });
+['f-gen','f-sex','f-con'].forEach(i => $(i).addEventListener('change', filter));
+$('other').addEventListener('change', compare);
+filter(); show();
+}
+</script>
+</body>
+</html>
