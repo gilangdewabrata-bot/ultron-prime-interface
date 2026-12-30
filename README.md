@@ -11,13 +11,20 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 `pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Simulator 3D Infinite Hub
-`index.html` adalah simulator v9.1.0: v9.0.4 ditambah polesan visual, tanpa perubahan bentuk karakter atau teks kanon.
+`index.html` adalah simulator v9.2.0: v9.1.0 ditambah ekspor .GLB dengan data soket.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
 Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
 
 Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
+
+### Ekspor .GLB v9.2.0 (Fase 1)
+- Sayap (`WG`) dan lengan (`LM`) diekspor per part sebagai `.zip`: `LOD0_CLAY`, `LOD1_HERO`, dan sidecar masing-masing.
+- Titik nol tiap berkas adalah pivot soketnya. Posisi pada tubuh disimpan di `ihSchema.anchor`.
+- `LOD0_CLAY` memakai bentuk yang sama dengan `LOD1_HERO`, hanya materialnya yang polos.
+- Karakter utuh diekspor sebagai satu `.glb` tanpa sidecar. Hanya untuk Pintu 1 sampai 8.
+- Belum diuji di HP asli atau di Blender.
 
 ### Polesan v9.1.0
 - Warna hex dikonversi dengan benar, jadi karakter tidak lagi pucat.

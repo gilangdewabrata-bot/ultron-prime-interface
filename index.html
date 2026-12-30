@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040712" />
-  <meta name="description" content="Infinite Hub Universe v9.1.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
+  <meta name="description" content="Infinite Hub Universe v9.2.0 — Part 9/9 Turbo Opsi A & B + Pintu 12 Mega-Baby Titan + Flora + Nova + Pixel + Melody + Gearbox + Doc-Bot + Sparky A & B Sculpted + Framing Sinematik & Stabilitas. Simulator 3D Interaktif 12 Pintu Kanon." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- Open Graph / Social Link Preview (Netlify & GitHub Pages Ready) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.1.0)" />
+  <meta property="og:title" content="Infinite Hub Universe — 3D Character Simulator (v9.2.0)" />
   <meta property="og:description" content="Jelajahi 12 Pintu Semesta Infinite Hub dalam 3D interaktif: Pahatan Anatomi Lengkap Part 9/9 (Turbo Opsi A & B + Pintu 12 Mega-Baby Titan) & Dewan Sesepuh Elder." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Infinite Hub Universe — 3D Character Simulator" />
   <meta name="twitter:description" content="Katalog 3D interaktif 12 Pintu Infinite Hub — pahatan 3D halus, auto-framing HP & stabil." />
   <!-- Built-in SVG Favicon (Zero External Asset Needed) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23040712'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='url(%23g)'/%3E%3C/svg%3E" />
-  <title>Infinite Hub Universe — v9.1.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
+  <title>Infinite Hub Universe — v9.2.0 (Part 9/9: Turbo Opsi A & B + Pintu 12 Mega-Baby Titan Sculpted)</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -65,6 +65,9 @@
     .pill-btn { min-height: 34px; font-size: 12px !important; }
     .pill-btn:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
     .fade-x { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
+    .ex-btn { min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(167,139,250,.55); background: rgba(139,92,246,.24); color: #fff; font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
+    .ex-btn:disabled { opacity: .45; cursor: default; }
+    .ex-btn:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
     .brand-long { display: none; }
     @media (min-width: 640px) { .brand-long { display: inline; } .pill-btn { min-height: 30px; font-size: 11px !important; } }
     @media (prefers-reduced-motion: reduce) { .pill-btn { transition: none; } }
@@ -110,7 +113,7 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white whitespace-nowrap">Infinite Hub<span class="brand-long"> Universe</span></h1>
             <span class="whitespace-nowrap shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-500/40 to-cyan-500/35 text-amber-100 border border-amber-400/50">
-              v9.1.0 • 9/9
+              v9.2.0 • 9/9
             </span>
           </div>
           <p class="hidden sm:block text-[10px] text-slate-400 truncate">
@@ -148,6 +151,20 @@
   <!-- Toast Notification -->
   <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300 max-w-[92vw]">
     <div id="toast-text" class="glass rounded-full px-4 py-1.5 text-xs font-semibold text-cyan-100 border-cyan-400/50 shadow-2xl text-center">Siap!</div>
+  </div>
+
+  <!-- v9.2.0: Fase 1, ekspor part dengan data soket -->
+  <div id="export-panel" role="dialog" aria-modal="true" aria-labelledby="export-title" style="display:none;position:fixed;inset:0;z-index:45;align-items:flex-end;justify-content:center;padding:12px;background:rgba(4,7,18,.6);">
+    <div class="glass" style="width:100%;max-width:440px;border-radius:20px;padding:18px;background:rgba(15,23,42,.97);">
+      <h2 id="export-title" style="margin:0;font-size:18px;font-weight:800;color:#fff;">Ekspor .GLB</h2>
+      <p id="export-sub" style="margin:4px 0 14px;font-size:14px;color:#cbd5e1;"></p>
+      <div style="display:grid;gap:8px;">
+        <button type="button" class="ex-btn" data-ex="WG"></button>
+        <button type="button" class="ex-btn" data-ex="LM"></button>
+        <button type="button" class="ex-btn" data-ex="ALL"></button>
+        <button type="button" class="ex-btn" data-ex="" style="background:transparent;">Batal</button>
+      </div>
+    </div>
   </div>
 
   <input type="file" id="glb-file-input" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
@@ -220,13 +237,14 @@
         <button id="btn-png" type="button" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-cyan-500/40 bg-cyan-500/15 text-cyan-100">PNG Bening</button>
         <button id="btn-rec" type="button" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-rose-500/40 bg-rose-500/15 text-rose-100">Rekam 4d</button>
         <button id="btn-glb" type="button" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-100">+ .GLB</button>
+        <button id="btn-export" type="button" aria-haspopup="dialog" class="pill-btn rounded-xl px-2 py-1 text-[11px] font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-100">Ekspor .GLB</button>
       </div>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // INFINITE HUB UNIVERSE — v9.1.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
+    // INFINITE HUB UNIVERSE — v9.2.0 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
 
@@ -587,7 +605,7 @@
           return `${window.location.origin}${window.location.pathname}${q}`;
         }
       } catch (e) {}
-      return `ifinitehub3dsim_v9.1.0.html${q}`;
+      return `ifinitehub3dsim_v9.2.0.html${q}`;
     }
 
     function copyTextSafe(text, successMsg) {
@@ -630,7 +648,7 @@
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `=== KARTU LORE INFINITE HUB (v9.1.0) ===`,
+          `=== KARTU LORE INFINITE HUB (v9.2.0) ===`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) — Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -9928,6 +9946,8 @@
         if (customGLBModel) {
           if (badgeEl) badgeEl.textContent = 'MODEL KUSTOM .GLB • KETUK ✕ .GLB / PINTU UNTUK KEMBALI';
           if (titleEl) titleEl.textContent = customGLBName || 'Model .GLB Kustom';
+          const pt = customGLBModel.userData.partTag;
+          if (roleEl) roleEl.textContent = pt ? `Slot ${pt.slot}, konektor ${pt.connector}` : 'Tanpa data soket';
         }
       } catch (e) {}
     }
@@ -10024,6 +10044,229 @@
       } catch (e) {
         showToast('Rekam klip tidak tersedia di perangkat ini.');
       }
+    }
+
+    // =========================================================================
+    // FASE 1: JEMBATAN .GLB (EKSPOR PART + DATA SOKET V2)
+    // Sayap (WG) dan lengan (LM) punya titik putar sendiri di rig. Slot lain belum terpisah,
+    // jadi hanya ikut dalam ekspor karakter utuh dan tidak diberi label slot.
+    // =========================================================================
+    const IH_CLANS = ['SPK', 'GBX', 'DOC', 'MLD', 'PXL', 'NVA', 'FLR', 'TRB'];
+    const IH_CODE = { sparky: 'SPK', gearbox: 'GBX', docbot: 'DOC', melody: 'MLD', pixel: 'PXL', nova: 'NVA', flora: 'FLR', turbo: 'TRB' };
+    const IH_MATERIAL = {
+      SPK: 'IH_MAT_CHITIN_CYBER_SPARKY', GBX: 'IH_MAT_ALLOY_GEARBOX', DOC: 'IH_MAT_CERAMIC_DOC', MLD: 'IH_MAT_RESONATOR_MELODY',
+      PXL: 'IH_MAT_PRISM_PIXEL', NVA: 'IH_MAT_PHOSPHOR_NOVA', FLR: 'IH_MAT_BIOFIBRE_FLORA', TRB: 'IH_MAT_AERO_TURBO'
+    };
+    const IH_ALLOW = {
+      HD: ['B-BALL', 'H-HEX', 'R-RAIL'], NK: ['B-BALL', 'X-AXLE'], SH: ['X-AXLE', 'R-RAIL', 'B-BALL'],
+      WG: ['X-AXLE', 'R-RAIL', 'H-HEX'], TR: ['H-HEX', 'D-DORM', 'X-AXLE'], LM: ['B-BALL', 'X-AXLE', 'R-RAIL']
+    };
+    const IH_PART = { WG: { list: 'wings', conn: 'X-AXLE', label: 'Sayap' }, LM: { list: 'arms', conn: 'B-BALL', label: 'Lengan' } };
+    let isExporting = false;
+
+    // Rig baru yang belum pernah dianimasikan, jadi pose dan pivot selalu sama
+    function buildExportRig(cfg, phaseIdx) {
+      const keep = [isSilhouette, isSuperGear, isLineupMode];
+      try {
+        isSilhouette = false; isSuperGear = false; isLineupMode = false;
+        const rig = buildCharacterInstance(cfg, phaseIdx, 0, null);
+        const drop = [];
+        rig.body.traverse((o) => { if (o.userData.isAura || o.isSprite) drop.push(o); });
+        drop.forEach((o) => { if (o.parent) o.parent.remove(o); disposeHierarchy({ children: [o], remove() {} }); });
+        rig.root.traverse((o) => { o.userData = {}; });
+        rig.root.updateMatrixWorld(true);
+        return rig;
+      } finally { [isSilhouette, isSuperGear, isLineupMode] = keep; }
+    }
+
+    function makeSidecar(tag) {
+      const n = (Number(tag.generation[1]) - 1) * 8 + IH_CLANS.indexOf(tag.clan) + 1;
+      return {
+        schema_version: 'IH-SIDECAR-V2', bundle_id: `BND-${String(n).padStart(2, '0')}-${tag.clan}-${tag.generation}`,
+        asset_id: tag.id, staging_group: 'STAGING_GLB', lod_mode: tag.lodMode, material_profile: IH_MATERIAL[tag.clan],
+        gltf_extras_mapping: {
+          ih_part_id: tag.id, clan: tag.clan, generation: tag.generation, gender: tag.gender, slot: tag.slot,
+          connector: tag.connector, accepts: tag.accepts, state: tag.state, preserve_pivot_on_export: true, anchor: tag.anchor
+        },
+        dormant_fallback: { connector: 'D-DORM', policy: 'preserve_D_DORM', notes: 'Arsip soket warisan tidak dihapus saat swap lintas-klan', part_id: tag.dormantFallback },
+        swap_candidates: []
+      };
+    }
+
+    function ensureGLTFExporter() {
+      if (typeof THREE.GLTFExporter === 'function') return Promise.resolve();
+      const load = (src) => new Promise((ok, no) => {
+        const el = document.createElement('script');
+        const timer = setTimeout(() => { el.remove(); no(new Error('waktu habis')); }, 9000);
+        el.src = src;
+        el.onload = () => { clearTimeout(timer); typeof THREE.GLTFExporter === 'function' ? ok() : no(new Error('tidak tersedia')); };
+        el.onerror = () => { clearTimeout(timer); el.remove(); no(new Error('terblokir')); };
+        document.head.appendChild(el);
+      });
+      const path = '/three@0.128.0/examples/js/exporters/GLTFExporter.js';
+      return load('https://cdn.jsdelivr.net/npm' + path).catch(() => load('https://unpkg.com' + path))
+        .catch(() => { throw new Error('Pustaka ekspor gagal dimuat. Periksa koneksi internet.'); });
+    }
+
+    function sceneToGLB(node) {
+      return new Promise((ok, no) => {
+        const timer = setTimeout(() => no(new Error('Ekspor terlalu lama di perangkat ini.')), 45000);
+        try {
+          new THREE.GLTFExporter().parse(node, (buf) => {
+            clearTimeout(timer);
+            buf instanceof ArrayBuffer ? ok(buf) : no(new Error('Hasil ekspor bukan .glb.'));
+          }, { binary: true, trs: true });
+        } catch (e) { clearTimeout(timer); no(e); }
+      });
+    }
+
+    async function exportParts(cfg, phaseIdx, variant, slot) {
+      const kind = IH_PART[slot], clan = IH_CODE[cfg.id], generation = `G${phaseIdx + 1}`, gender = variant === 'A' ? 'M' : 'F';
+      const rig = buildExportRig(cfg, phaseIdx);
+      let babyCount = 0;
+      if (phaseIdx > 0) { const baby = buildExportRig(cfg, 0); babyCount = baby[kind.list].length; disposeHierarchy(baby.root); }
+      const clay = new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 1, metalness: 0, side: THREE.DoubleSide });
+      const files = [], toBody = new THREE.Matrix4().copy(rig.body.matrixWorld).invert();
+      try {
+        // Jangkar dihitung sebelum ada part yang dilepas
+        const parts = rig[kind.list].map((rec, i) => {
+          const no = String(i + 1).padStart(2, '0'), code = kind.conn.replace('-', '');
+          const m = new THREE.Matrix4().multiplyMatrices(toBody, rec.mesh.matrixWorld);
+          const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+          m.decompose(p, q, sc);
+          const r = (v) => Number(v.toFixed(5));
+          return {
+            node: rec.mesh, scale: sc,
+            tag: {
+              id: `IH-${clan}-${generation}-${gender}-${slot}${no}-${code}`, clan, generation, gender, slot, connector: kind.conn,
+              accepts: IH_ALLOW[slot].slice(), state: 'active',
+              dormantFallback: i < babyCount ? `IH-${clan}-G1-${gender}-${slot}${no}-${code}` : null,
+              anchor: { position: p.toArray().map(r), quaternion: q.toArray().map(r) }
+            }
+          };
+        });
+        for (const { node, tag, scale } of parts) {
+          if (node.parent) node.parent.remove(node);
+          node.position.set(0, 0, 0); node.quaternion.identity(); node.scale.copy(scale); // pivot soket = titik nol berkas
+          node.name = tag.id;
+          for (const lodMode of ['LOD0_CLAY', 'LOD1_HERO']) {
+            const t = { ...tag, lodMode }, hero = [];
+            node.userData = { ihSchema: t, preservePivotOnExport: true };
+            node.traverse((o) => {
+              if (!o.isMesh) return;
+              o.userData = { ihSchema: t, preservePivotOnExport: true };
+              hero.push([o, o.material]);
+              if (lodMode === 'LOD0_CLAY') o.material = clay;
+            });
+            let buf;
+            try { buf = await sceneToGLB(node); } finally { hero.forEach(([o, mat]) => { o.material = mat; }); }
+            files.push({ name: `${tag.id}_${lodMode}.glb`, data: new Uint8Array(buf) });
+            files.push({ name: `${tag.id}_${lodMode}.sidecar.json`, data: new TextEncoder().encode(JSON.stringify(makeSidecar(t), null, 2)) });
+          }
+        }
+        return files;
+      } finally {
+        rig[kind.list].forEach((rec) => { if (!rec.mesh.parent) disposeHierarchy({ children: [rec.mesh], remove() {} }); });
+        disposeHierarchy(rig.root); clay.dispose();
+      }
+    }
+
+    async function exportCharacter(cfg, phaseIdx, variant) {
+      const rig = buildExportRig(cfg, phaseIdx), id = `IH-${IH_CODE[cfg.id]}-G${phaseIdx + 1}-${variant === 'A' ? 'M' : 'F'}`;
+      try {
+        rig.root.remove(rig.body);
+        rig.body.name = id;
+        rig.body.userData = { ihCharacter: { id, name: cfg.name } };
+        return { name: `${id}.glb`, data: new Uint8Array(await sceneToGLB(rig.body)) };
+      } finally { rig.root.add(rig.body); disposeHierarchy(rig.root); }
+    }
+
+    // ZIP tanpa kompresi: satu unduhan untuk banyak berkas
+    function makeZip(files) {
+      const table = makeZip.table || (makeZip.table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }));
+      const crc = (d) => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = table[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+      const out = [], dir = []; let at = 0, dirLen = 0;
+      files.forEach((f) => {
+        const nm = new TextEncoder().encode(f.name), sum = crc(f.data);
+        const head = (sig, central) => {
+          const b = new Uint8Array((central ? 46 : 30) + nm.length), v = new DataView(b.buffer), o = central ? 2 : 0;
+          v.setUint32(0, sig, true); if (central) v.setUint16(4, 20, true);
+          v.setUint16(4 + o, 20, true); v.setUint16(12 + o, 0x21, true);
+          v.setUint32(14 + o, sum, true); v.setUint32(18 + o, f.data.length, true); v.setUint32(22 + o, f.data.length, true); v.setUint16(26 + o, nm.length, true);
+          if (central) v.setUint32(42, at, true);
+          b.set(nm, central ? 46 : 30); return b;
+        };
+        const c = head(0x02014b50, true), l = head(0x04034b50, false);
+        dir.push(c); dirLen += c.length; out.push(l, f.data); at += l.length + f.data.length;
+      });
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+      end.setUint32(12, dirLen, true); end.setUint32(16, at, true);
+      return new Blob([...out, ...dir, end.buffer], { type: 'application/zip' });
+    }
+
+    function saveBlob(blob, name) {
+      const a = document.createElement('a'), url = URL.createObjectURL(blob);
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 20000);
+    }
+
+    function closeExportPanel() {
+      const p = document.getElementById('export-panel');
+      if (p && p.style.display !== 'none') { p.style.display = 'none'; document.getElementById('btn-export').focus(); }
+    }
+
+    function openExportPanel() {
+      const cfg = DOORS[currentDoorIdx];
+      if (customGLBModel) { showToast('Tutup model .GLB kustom dulu, lalu ekspor karakter.'); return; }
+      if (!IH_CODE[cfg.id]) { showToast('Ekspor tersedia untuk 64 karakter di Pintu 1–8.'); return; }
+      if (isExporting) { showToast('Ekspor sebelumnya masih berjalan.'); return; }
+      isMasterTour = false; isEvolving = false;
+      const phase = getShownPhaseIdx(), rig = buildExportRig(cfg, phase);
+      const count = { WG: rig.wings.length, LM: rig.arms.length };
+      disposeHierarchy(rig.root);
+      const panel = document.getElementById('export-panel');
+      panel.dataset.door = currentDoorIdx; panel.dataset.phase = phase; panel.dataset.variant = currentVariant;
+      document.getElementById('export-sub').textContent = `${cfg.name} ${['Baby', 'Teen', 'Adult', 'Elder'][phase]}, Opsi ${currentVariant}`;
+      panel.querySelectorAll('[data-ex]').forEach((b) => {
+        const k = b.dataset.ex;
+        if (IH_PART[k]) { b.disabled = !count[k]; b.textContent = count[k] ? `${IH_PART[k].label}: ${count[k]} part dan sidecar (.zip)` : `${IH_PART[k].label}: tidak ada part terpisah`; }
+        else if (k === 'ALL') b.textContent = 'Karakter utuh (.glb)';
+      });
+      panel.style.display = 'flex';
+      panel.querySelector('[data-ex]:not(:disabled)').focus();
+    }
+
+    async function runExport(kind) {
+      if (isExporting) return;
+      const d = document.getElementById('export-panel').dataset, cfg = DOORS[Number(d.door)], phase = Number(d.phase), variant = d.variant;
+      closeExportPanel();
+      isExporting = true;
+      try {
+        showToast('Menyiapkan ekspor...');
+        await ensureGLTFExporter();
+        if (currentVariant !== variant) throw new Error('Opsi berubah, buka lagi panel Ekspor.');
+        if (kind === 'ALL') {
+          const f = await exportCharacter(cfg, phase, variant);
+          saveBlob(new Blob([f.data], { type: 'model/gltf-binary' }), f.name);
+          showToast(`${f.name} tersimpan.`);
+        } else {
+          const files = await exportParts(cfg, phase, variant, kind);
+          saveBlob(makeZip(files), `IH-${IH_CODE[cfg.id]}-G${phase + 1}-${variant === 'A' ? 'M' : 'F'}_${kind}.zip`);
+          showToast(`${files.length / 4} part tersimpan dalam satu .zip.`);
+        }
+      } catch (e) {
+        showToast('Ekspor gagal: ' + (e && e.message ? e.message : 'coba lagi.'));
+      } finally { isExporting = false; }
+    }
+
+    // Baca dan periksa data soket dari .glb yang diimpor
+    function readPartTag(root) {
+      let tag = null;
+      root.traverse((o) => { if (!tag && o.userData && o.userData.ihSchema && typeof o.userData.ihSchema === 'object') tag = o.userData.ihSchema; });
+      if (!tag) return null;
+      const allow = Object.prototype.hasOwnProperty.call(IH_ALLOW, tag.slot) ? IH_ALLOW[tag.slot] : [];
+      return { id: String(tag.id), slot: String(tag.slot), connector: String(tag.connector), ok: allow.includes(tag.connector) };
     }
 
     function disposeCustomGLB() {
@@ -10177,7 +10420,10 @@
                   }
                   disposeCustomGLB();
                   const wrapper = new THREE.Group();
+                  wrapper.name = 'STAGING_GLB'; // terpisah dari rig kanon
                   wrapper.userData.isCustomGLB = true;
+                  const partTag = readPartTag(root);
+                  wrapper.userData.partTag = partTag;
                   const scale = 3.2 / maxDim;
                   root.scale.multiplyScalar(scale);
                   root.updateMatrixWorld(true);
@@ -10202,7 +10448,9 @@
                   rebuildStage();
                   playTone(['C5', 'E5', 'G5'], '16n');
                   spawnBurst(DOORS[currentDoorIdx].hex, 22);
-                  showToast(`Model .GLB "${name}" dimuat! Ketuk ✕ .GLB atau Pintu untuk kembali.`);
+                  showToast(partTag
+                    ? (partTag.ok ? `Part ${partTag.id} dimuat, soket ${partTag.slot} cocok dengan ${partTag.connector}.` : `Part ${partTag.id} dimuat, tetapi ${partTag.connector} tidak diizinkan di slot ${partTag.slot}.`)
+                    : `Model .GLB "${name}" dimuat! Ketuk ✕ .GLB atau Pintu untuk kembali.`);
                 } catch (innerErr) {
                   showToast('Kendala menata model .GLB: ' + (innerErr && innerErr.message ? innerErr.message : 'Coba berkas lain.'));
                 }
@@ -10381,6 +10629,15 @@
           copyTextSafe(getShareableLink(), 'Deep Link karakter disalin!');
           playTone('G5', '16n');
         });
+
+        document.getElementById('btn-export').addEventListener('click', openExportPanel);
+        const exPanel = document.getElementById('export-panel');
+        exPanel.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-ex]');
+          if (b && b.dataset.ex) runExport(b.dataset.ex);
+          else if (b || e.target === exPanel) closeExportPanel();
+        });
+        exPanel.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') closeExportPanel(); });
 
         const glbInput = document.getElementById('glb-file-input');
         document.getElementById('btn-glb').addEventListener('click', () => {

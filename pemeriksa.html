@@ -33,11 +33,11 @@ label{font-weight:700;font-size:14px}select{display:block;width:100%;min-height:
 <header class="band top"><div class="in">
 <nav><a href="dashboard.html">Dashboard</a><a href="karakter.html">64 karakter</a><a href="index.html">Simulator</a></nav>
 <h1>Pemeriksa aset 3D</h1>
-<p class="sub">Pilih berkas .glb bersama .sidecar.json pasangannya. Semua diperiksa di perangkat Anda, tidak ada yang diunggah.</p>
+<p class="sub">Pilih .zip dari simulator, atau berkas .glb bersama .sidecar.json pasangannya. Semua diperiksa di perangkat Anda, tidak ada yang diunggah.</p>
 </div></header>
 <main>
 <section class="band"><div class="in">
-<input class="vis" type="file" id="files" multiple><label class="drop" for="files" id="drop"><b>Pilih berkas</b><span>Pilih semua .glb dan .sidecar.json sekaligus</span></label>
+<input class="vis" type="file" id="files" multiple><label class="drop" for="files" id="drop"><b>Pilih berkas</b><span>Satu .zip dari simulator, atau semua .glb dan .sidecar.json sekaligus</span></label>
 <div class="act"><button class="btn" id="demo">Coba dengan contoh</button><button class="btn pri" id="dl" hidden>Unduh manifest_sync.json</button></div>
 <p id="sum" role="status"></p><div id="out"></div>
 </div></section>
@@ -137,6 +137,26 @@ const Check = (() => {
     list.forEach(r => { r.status = r.errors.length ? 'FAIL' : 'PASS'; });
     return {list, other, dup};
   };
+  // Buka .zip hasil ekspor simulator (dan .zip biasa) langsung di browser
+  const unzip = async file => {
+    const b = await file.arrayBuffer(), v = new DataView(b), out = []; let e = b.byteLength - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('zip');
+    let p = v.getUint32(e + 16, true);
+    for (let i = v.getUint16(e + 10, true); i > 0; i--) {
+      if (v.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+      const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(new Uint8Array(b, p + 46, nl)).split('/').pop();
+      const from = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+      p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+      if (!/\.(glb|json)$/i.test(name) || name.startsWith('._')) continue;
+      let d = new Blob([new Uint8Array(b, from, size)]);
+      if (how === 8) d = await new Response(d.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob(); else if (how) throw new Error('zip');
+      out.push(new File([d], name));
+    }
+    return out;
+  };
+  const expand = async files => (await Promise.all(files.map(async f => { if (!/\.zip$/i.test(f.name)) return [f]; try { return await unzip(f); } catch (e) { return [f]; } }))).flat();
   const manifest = list => ({schema:'IH-MANIFEST-SYNC-V2', total:list.length, entries:list.map(({notes, ...r}) => r)});
   const sampleGlb = id => {
     let j = JSON.stringify({asset:{version:'2.0'}, scenes:[{nodes:[0]}], nodes:[{mesh:0, extras:{ihSchema:{id}}}], meshes:[{primitives:[{attributes:{POSITION:0}}]}], accessors:[{bufferView:0, componentType:5126, count:3, type:'VEC3', min:[0,0,0], max:[1,1,0]}], bufferViews:[{buffer:0, byteLength:36}], buffers:[{byteLength:36}]});
@@ -146,7 +166,7 @@ const Check = (() => {
     const o = 20 + j.length; v.setUint32(o, 36, true); v.setUint32(o + 4, 0x004e4942, true); [0,0,0,1,0,0,0,1,0].forEach((x, i) => v.setFloat32(o + 8 + i * 4, x, true));
     return b;
   };
-  return {CLANS, ALLOW, LODS, make, run, manifest, sampleGlb};
+  return {CLANS, ALLOW, LODS, make, expand, run, manifest, sampleGlb};
 })();
 </script>
 <script>
@@ -156,7 +176,7 @@ let last = null, turn = 0;
 const save = (name, data) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'})); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
 const check = async (files, demo) => {
   const me = ++turn; $('sum').textContent = 'Memeriksa ' + files.length + ' berkas'; $('out').innerHTML = ''; $('dl').hidden = true; last = null;
-  let r; try { r = await Check.run(files); } catch (e) { if (me === turn) $('sum').textContent = 'Berkas gagal dibaca. Coba pilih ulang.'; return; }
+  let r; try { r = await Check.run(await Check.expand(files)); } catch (e) { if (me === turn) $('sum').textContent = 'Berkas gagal dibaca. Coba pilih ulang.'; return; }
   if (me !== turn) return;
   const ok = r.list.filter(x => x.status === 'PASS').length;
   $('sum').textContent = (demo ? 'Contoh: ' : '') + (r.list.length ? ok + ' dari ' + r.list.length + ' aset lolos' : 'Tidak ada berkas .glb atau .sidecar.json yang dipilih');
