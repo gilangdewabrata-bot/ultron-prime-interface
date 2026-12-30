@@ -4,7 +4,9 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 ## Simulator 3D Infinite Hub
 `index.html` adalah simulator v9.0.4: v9.0.3 ditambah perbaikan bug, tanpa perubahan model, palet, atau teks kanon.
 
-Buka `index.html` di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
+Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
+
+Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
 
 Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
 
