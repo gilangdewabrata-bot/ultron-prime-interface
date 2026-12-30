@@ -39,7 +39,7 @@ dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 14px}dt{color:
 </head>
 <body>
 <header class="band top"><div class="in">
-<nav><a href="dashboard.html">Dashboard</a><a href="index.html">Simulator</a></nav>
+<nav><a href="dashboard.html">Dashboard</a><a href="index.html">Simulator</a><a href="pemeriksa.html">Pemeriksa aset</a></nav>
 <h1>Penjelajah 64 karakter</h1>
 <p class="sub">Delapan klan, dua gender, empat generasi. Pilih satu kotak untuk melihat datanya.</p>
 </div></header>
@@ -61,7 +61,7 @@ dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 14px}dt{color:
 <div><h2>Uji sambungan</h2><p class="sub" id="cmp-sub"></p>
 <label for="other" style="display:block;margin-top:16px">Pasangkan dengan<select id="other"></select></label>
 <ul class="res" id="res"></ul>
-<p class="sub">Skema V2 baru memberi satu contoh lintas konektor: X-AXLE menerima R-RAIL dan H-HEX. Pasangan lain menunggu keputusan Anda. Ukuran dan tabrakan bentuk belum diperiksa di sini.</p></div>
+<p class="sub">Dua konektor cocok di slot yang mengizinkan keduanya, menurut draf patch Fase 1. Ukuran dan tabrakan bentuk belum diperiksa di sini.</p></div>
 <div><h2>Enam slot organ</h2><p class="sub">Berlaku untuk semua klan.</p><ul class="slots" id="slots"></ul></div>
 </div></section>
 </main>
@@ -81,7 +81,7 @@ const GEN = [,
   {n:'Adult', b:14, t:'Tambahan titik paha dan lutut, rel ganda punggung, dan port fusi antar-klan.'},
   {n:'Elder', b:18, t:'Tambahan halo atau mahkota 4D, sub-port energi, dan jangkar Combiner.'}];
 const SLOTS = [['HD','Kepala dan optik','B-BALL + H-HEX'],['NK','Leher','B-BALL'],['SH','Bahu','X-AXLE + R-RAIL'],['WG','Sayap dan dorsal','X-AXLE + R-RAIL'],['TR','Torso dan inti','H-HEX + D-DORM'],['LM','Lengan dan kaki','B-BALL + X-AXLE']];
-const SEX = {M:'Opsi A', F:'Opsi B'}, ACCEPT = {'X-AXLE':['R-RAIL','H-HEX']};
+const SEX = {M:'Opsi A', F:'Opsi B'}, ALLOW = {HD:['B-BALL','H-HEX','R-RAIL'], NK:['B-BALL','X-AXLE'], SH:['X-AXLE','R-RAIL','B-BALL'], WG:['X-AXLE','R-RAIL','H-HEX'], TR:['H-HEX','D-DORM','X-AXLE'], LM:['B-BALL','X-AXLE','R-RAIL']};
 const $ = id => document.getElementById(id);
 const ALL = CLANS.flatMap(c => [1,2,3,4].flatMap(g => ['M','F'].map(s => ({id:'IH-' + c.k + '-G' + g + '-' + s, c, g, s}))));
 const find = id => ALL.find(x => x.id === id);
@@ -89,10 +89,10 @@ let sel = find(location.hash.slice(1)) || ALL[0];
 const label = x => x.c.name + ' ' + GEN[x.g].n + ' ' + x.s;
 const hit = x => (!$('f-gen').value || +$('f-gen').value === x.g) && (!$('f-sex').value || $('f-sex').value === x.s) && (!$('f-con').value || [x.c.c1, x.c.c2].includes($('f-con').value));
 $('grid').innerHTML = CLANS.map(c => '<div class="row" style="--c:' + c.hex + '"><b>' + c.name + '</b>' + [1,2,3,4].map(g => '<div class="pair">' + ['M','F'].map(s => { const id = 'IH-' + c.k + '-G' + g + '-' + s; return '<button class="cell" id="' + id + '-btn" data-id="' + id + '" aria-label="' + label(find(id)) + '">' + s + '</button>'; }).join('') + '</div>').join('') + '</div>').join('');
-$('slots').innerHTML = SLOTS.map(s => '<li><b>' + s[0] + '</b><span>' + s[1] + '<small>' + s[2] + '</small></span></li>').join('');
+$('slots').innerHTML = SLOTS.map(s => '<li><b>' + s[0] + '</b><span>' + s[1] + '<small>Standar: ' + s[2] + '. Diizinkan: ' + ALLOW[s[0]].join(', ') + '.</small></span></li>').join('');
 $('other').innerHTML = ALL.map(x => '<option value="' + x.id + '">' + label(x) + '</option>').join('');
 $('other').value = 'IH-GBX-G3-F';
-const verdict = (a, b) => a === b ? ['ok','Cocok, konektor sama'] : (ACCEPT[a] || []).includes(b) || (ACCEPT[b] || []).includes(a) ? ['ok','Cocok menurut contoh skema'] : ['un','Belum diatur di skema'];
+const verdict = (a, b) => { const s = Object.keys(ALLOW).filter(k => ALLOW[k].includes(a) && ALLOW[k].includes(b)); return s.length ? ['ok', 'Cocok di ' + s.join(', ')] : ['un', 'Tidak ada slot yang cocok']; };
 const compare = () => {
   const o = find($('other').value);
   $('cmp-sub').textContent = label(sel) + ' dan ' + label(o) + ', memakai konektor utama dan kedua tiap klan.';

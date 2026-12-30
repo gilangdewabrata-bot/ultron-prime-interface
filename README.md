@@ -7,6 +7,9 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 ## Penjelajah 64 karakter
 `karakter.html` menyaring 64 karakter menurut generasi, gender, dan konektor. Tautan langsung: `karakter.html#IH-SPK-G3-M`.
 
+## Pemeriksa aset 3D
+`pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
+
 ## Simulator 3D Infinite Hub
 `index.html` adalah simulator v9.0.4: v9.0.3 ditambah perbaikan bug, tanpa perubahan model, palet, atau teks kanon.
 
