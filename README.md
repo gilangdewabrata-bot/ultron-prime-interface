@@ -1,6 +1,9 @@
 # ultron-prime-interface
 Dashboard antarmuka untuk sistem ULTRON-PRIME.
 
+## Dashboard
+`dashboard.html` menampilkan pintasan 12 pintu, uji HP, antrean lima fase, dan aset. Perubahan status tersimpan di browser masing-masing.
+
 ## Simulator 3D Infinite Hub
 `index.html` adalah simulator v9.0.4: v9.0.3 ditambah perbaikan bug, tanpa perubahan model, palet, atau teks kanon.
 

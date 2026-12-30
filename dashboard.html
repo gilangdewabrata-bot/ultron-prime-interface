@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard ULTRON-PRIME</title>
+<meta name="description" content="Status proyek Infinite Hub: simulator, uji HP, antrean fase, dan aset.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1430);--ink:light-dark(#21183d,#f6f1ff);--mute:light-dark(#5c5375,#beb4d6);--line:light-dark(#ddd6ec,#40365f);--soft:light-dark(#f3effb,#261d44);--gold:#ffc62e;--deep:#21183d;--act:light-dark(#5b2bd6,#c9b3ff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5.6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;font-weight:800}h3{font-size:18px;line-height:1.3}
+a{color:var(--act)}
+.hero{background:var(--gold);color:var(--deep)}
+.hero p{max-width:58ch;margin-top:12px;font-size:17px}
+.doors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:32px}
+.doors a{color:var(--deep);text-decoration:none;text-align:center;font-weight:700;font-size:14px;line-height:1.2}
+.doors i{display:grid;place-items:center;aspect-ratio:3/4;margin-bottom:8px;border:5px solid var(--deep);border-radius:999px 999px 6px 6px;background:linear-gradient(105deg,#ffffff66 0 34%,transparent 34%),var(--c);font-weight:800;font-size:clamp(20px,2.3vw,30px);line-height:1;font-style:normal;transition:transform .15s}
+.doors a:hover i{transform:translateY(-5px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer}
+.hero .btn{background:var(--deep);border-color:var(--deep);color:#fff;margin-top:22px}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}.hero :focus-visible{outline-color:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.sub{color:var(--mute);margin-top:6px}
+.qa{list-style:none;margin:18px 0 0;padding:0}.qa li{border-top:1px solid var(--line)}
+.qa label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;min-height:44px;cursor:pointer}
+.qa input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#5b2bd6}.qa small{display:block;color:var(--mute);font-size:14px}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:16px}.bar b{display:block;height:100%;background:var(--gold)}
+.hold{list-style:none;padding:0;margin:18px 0 0}.hold li{padding:13px 0;border-top:1px solid var(--line)}
+.ph{background:var(--soft)}
+.phase{display:grid;grid-template-columns:52px minmax(0,1fr) 170px;gap:6px 18px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.phase>b{font-size:34px;line-height:1}.phase p{color:var(--mute)}
+select{width:100%;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-weight:600;font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}.nums b{display:block;font-size:clamp(34px,5vw,54px);line-height:1;font-weight:800}
+.gen{display:grid;gap:12px;margin-top:26px}.gen div{display:grid;grid-template-columns:120px minmax(0,1fr) 34px;gap:12px;align-items:center}
+.gen i{display:block;height:24px;border-radius:6px;background:var(--gold)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+@media(max-width:900px){.doors{grid-template-columns:repeat(6,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}.doors i{border-width:4px;aspect-ratio:1/1.1}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.phase{grid-template-columns:36px minmax(0,1fr)}.phase select{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>12 pintu siap dijelajahi di simulator v9.0.4</h1>
+<p>Dashboard ULTRON-PRIME untuk Semesta Infinite Hub. Ketuk sebuah pintu untuk langsung membukanya di simulator.</p>
+<a class="btn" href="index.html">Buka simulator</a>
+<nav class="doors" id="doors" aria-label="Pintu simulator"></nav>
+</div></header>
+<main>
+<section class="band"><div class="in two">
+<div><h2>Uji di HP</h2><p class="sub" id="qa-sum" aria-live="polite"></p><div class="bar"><b id="qa-bar"></b></div><ul class="qa" id="qa"></ul></div>
+<div><h2>Yang masih tertahan</h2><p class="sub">Perlu dibereskan sebelum bagian terkait bisa selesai.</p><ul class="hold" id="hold"></ul></div>
+</div></section>
+<section class="band ph"><div class="in">
+<h2>Antrean lima fase</h2><p class="sub">Urutan dari dokumen handoff 30 Desember 2026. Ubah statusnya saat pekerjaan bergerak.</p>
+<div id="phases" style="margin-top:18px"></div>
+</div></section>
+<section class="band"><div class="in">
+<h2>Aset yang tercatat</h2>
+<div class="nums"><div><b>64</b>karakter: 8 klan, 2 gender, 4 generasi</div><div><b>768</b>soket dengan 5 jenis konektor</div><div><b>17</b>berkas WAV: leitmotif, efek, kalibrasi</div><div><b>10</b>trek musik MP4, belum jadi master WAV</div></div>
+<h3 style="margin-top:36px">Soket per karakter bertambah di tiap generasi</h3>
+<div class="gen" id="gen"></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="in">
+<p>Data proyek per 31 Desember 2026. Centang dan status yang Anda ubah hanya tersimpan di browser ini, jadi gunakan tombol salin untuk membagikannya.</p>
+<div class="act"><button class="btn" id="copy">Salin laporan status</button><button class="btn" id="reset">Kembalikan ke data awal</button></div>
+<p id="msg" role="status" style="margin-top:12px;min-height:1.5em"></p>
+</div></footer>
+<script>
+{
+const DOORS = [ { "n": 1, "name": "Sparky", "hex": "#facc15", "place": "Menara Pembangkit Inti (Core Power Hub)" },
+  { "n": 2, "name": "Doc-Bot", "hex": "#38bdf8", "place": "Klinik Bio-Sains Steril (Healing Lab)" },
+  { "n": 3, "name": "Gearbox", "hex": "#22c55e", "place": "Bengkel Konstruksi & Galangan Baja (Forge Workshop)" },
+  { "n": 4, "name": "Melody", "hex": "#f472b6", "place": "Amfiteater Gema (Echo Stage)" },
+  { "n": 5, "name": "Pixel", "hex": "#06b6d4", "place": "Labirin Kristal 4D (Prism Vault)" },
+  { "n": 6, "name": "Nova", "hex": "#818cf8", "place": "Observatorium Antariksa (Space-Lab Dome)" },
+  { "n": 7, "name": "Flora", "hex": "#10b981", "place": "Rumah Kaca Kanopi (Eco-Garden Dome)" },
+  { "n": 8, "name": "Turbo", "hex": "#f97316", "place": "Menara Koridor Langit (Smart-City Skyport)" },
+  { "n": 9, "name": "Sparky + Doc", "hex": "#38bdf8", "place": "Jembatan Daya & Klinik (Hub Sector A)" },
+  { "n": 10, "name": "Gear + Melo", "hex": "#e879f9", "place": "Galangan Akustik (Hub Sector B)" },
+  { "n": 11, "name": "Pixel + Turbo", "hex": "#22d3ee", "place": "Koridor Portal Langit (Hub Sector C)" },
+  { "n": 12, "name": "Mega-Baby Titan", "hex": "#fbbf24", "place": "Jantung Central Hub — Pintu 12 (Gabungan 4 Robot)" }
+];
+const QA = [
+  ['lineup','Lineup empat fase terlihat utuh','Termasuk sayap Elder',1],
+  ['lancar','Pintu 12 Opsi B dan Duet 11 Opsi B Elder lancar','',1],
+  ['audio','Musik dan nada tombol terdengar','Setelah ketukan pertama',1],
+  ['gestur','Cubit-zoom responsif dan klip 4 detik tersimpan','',1],
+  ['warna','Warna Turbo Elder A dan Pintu 12 terbaca di layar sempit','Coba juga saat HP dalam mode gelap',0],
+  ['png','PNG bening dan tautan langsung berfungsi','Bagikan tautan, lalu buka di HP lain',0],
+  ['glb','Impor berkas .GLB berhasil','Pakai model tanpa kompresi Draco',0]
+];
+const HOLD = [
+  ['Ekspor .GLB belum ada','Simulator baru bisa mengimpor. Ini pekerjaan Fase 1.'],
+  ['Validator manifest salah mencari pasangan','Untuk A.sidecar.json, skrip mencari A.sidecar.glb, bukan A.glb. Pemeriksaan pasangan LOD0 dan LOD1 juga belum ada.'],
+  ['where_old_worlds_meet.mp4 mengandung vokal','Jangan dipakai di konten anak sebelum vokalnya dipisahkan.'],
+  ['Cue sheet belum berisi waktu asli','Durasi dan titik potong 10 trek menunggu pemeriksaan langsung.']
+];
+const PH = [
+  ['Jembatan .GLB','Impor dan ekspor .GLB beserta data soketnya.','Satu part bolak-balik tanpa kehilangan pivot atau soket.'],
+  ['Integrasi Katalog V2','Menyatukan registri 768 soket dan anggaran per generasi.','Pencegah tabrakan part antar-klan aktif.'],
+  ['Pintu 1, Sparky','Enam slot inti Sparky dan satu uji tukar silang.','Satu clay, satu hero, dan satu manifest JSON valid.'],
+  ['Dunia D 1/6 dan Pintu 5/6','Pemetaan muka portal dan audit aset Pintu 5 dan 6.','Daftar selisih dan cadangan siap digabung ke 12 Pintu.'],
+  ['Desain suara dan serah-terima','Leitmotif delapan klan dan cue konektor.','Paket serah-terima siap dipakai.']
+];
+const ST = ['Belum mulai','Berjalan','Selesai'];
+const GEN = [['Baby (G1)',6],['Teen (G2)',10],['Adult (G3)',14],['Elder (G4)',18]];
+const KEY = 'ultron-prime-dashboard-v1', $ = id => document.getElementById(id);
+const fresh = () => ({qa:Object.fromEntries(QA.map(q => [q[0], !!q[3]])), ph:PH.map(() => 0)});
+let S = fresh();
+try {
+  const o = JSON.parse(localStorage.getItem(KEY));
+  if (o) { QA.forEach(q => { if (typeof o.qa?.[q[0]] === 'boolean') S.qa[q[0]] = o.qa[q[0]]; }); PH.forEach((_, i) => { if (ST[o.ph?.[i]]) S.ph[i] = o.ph[i]; }); }
+} catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { $('msg').textContent = 'Browser ini tidak mengizinkan penyimpanan, jadi perubahan hilang saat halaman ditutup.'; } };
+const sum = () => { const n = QA.filter(q => S.qa[q[0]]).length; $('qa-sum').textContent = n + ' dari ' + QA.length + ' butir lulus'; $('qa-bar').style.width = n / QA.length * 100 + '%'; };
+const draw = () => {
+  $('qa').innerHTML = QA.map(q => '<li><label><input type="checkbox" id="qa-' + q[0] + '"' + (S.qa[q[0]] ? ' checked' : '') + '><span>' + q[1] + (q[2] ? '<small>' + q[2] + '</small>' : '') + '</span></label></li>').join('');
+  $('phases').innerHTML = PH.map((p, i) => '<div class="phase"><b>' + (i + 1) + '</b><div><h3>' + p[0] + '</h3><p>' + p[1] + '</p><p>Selesai jika: ' + p[2] + '</p></div><select id="ph-' + i + '" aria-label="Status fase ' + (i + 1) + '">' + ST.map((s, j) => '<option value="' + j + '"' + (S.ph[i] === j ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div>').join('');
+  sum();
+};
+$('doors').innerHTML = DOORS.map(d => '<a href="index.html?pintu=' + d.n + '&amp;fase=4&amp;opsi=A" style="--c:' + d.hex + '"><i>' + d.n + '</i>' + d.name + '</a>').join('');
+$('hold').innerHTML = HOLD.map(h => '<li><h3>' + h[0] + '</h3><p class="sub">' + h[1] + '</p></li>').join('');
+$('gen').innerHTML = GEN.map(g => '<div><span>' + g[0] + '</span><i style="width:' + g[1] / 18 * 100 + '%"></i><b>' + g[1] + '</b></div>').join('');
+draw();
+$('qa').addEventListener('change', e => { S.qa[e.target.id.slice(3)] = e.target.checked; save(); sum(); });
+$('phases').addEventListener('change', e => { S.ph[+e.target.id.slice(3)] = +e.target.value; save(); });
+$('reset').addEventListener('click', () => { if (!confirm('Kembalikan semua centang dan status ke data awal?')) return; S = fresh(); save(); draw(); $('msg').textContent = 'Data awal dikembalikan.'; });
+$('copy').addEventListener('click', async () => {
+  const t = ['Status Infinite Hub, ' + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}), 'Simulator: v9.0.4', '', 'Uji HP:', ...QA.map(q => (S.qa[q[0]] ? '[x] ' : '[ ] ') + q[1]), '', 'Fase:', ...PH.map((p, i) => (i + 1) + '. ' + p[0] + ': ' + ST[S.ph[i]]), '', 'Tertahan:', ...HOLD.map(h => '- ' + h[0])].join('\n');
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove();
+  }
+  $('msg').textContent = ok ? 'Laporan disalin.' : 'Laporan gagal disalin di browser ini.';
+});
+}
+</script>
+</body>
+</html>
