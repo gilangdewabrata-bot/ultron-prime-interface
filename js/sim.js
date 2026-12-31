@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.5: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v11.5.1: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -411,7 +411,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.5)`,
+          `Kartu lore Infinite Hub (v11.5.1)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -916,6 +916,12 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           indices.push(a, b, d, b, c, d);
         }
       }
+      // tutup kedua ujung supaya tabung benar-benar padat
+      [0, tubularSegs].forEach((i) => {
+        const p = curve.getPointAt(i / tubularSegs), k = positions.length / 3;
+        positions.push(p.x, p.y, p.z);
+        for (let j = 0; j < radialSegs; j++) { const q = i * stride + j; if (i) indices.push(k, q + 1, q); else indices.push(k, q, q + 1); }
+      });
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
       geo.setIndex(indices);
@@ -1030,7 +1036,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       geo.computeVertexNormals();
       return geo;
     }
+    // Mesin fokus: satu karakter = detail penuh, barisan karakter = lebih ringan
+    const ihFokus = (n, min) => (n > min && isLineupActive() ? Math.max(min, Math.round(n * 0.66)) : n);
     function ihLoft(S, seg = 14, rows = 8, capped = true) {
+      seg = ihFokus(seg, 8); rows = ihFokus(rows, 3);
       const pos = [], uv = [], idx = [], W = seg + 1, n = S.length - 1;
       for (let j = 0; j <= rows; j++) {
         for (let i = 0; i <= seg; i++) {
@@ -1062,7 +1071,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // o: { a:[a0,a1], u:[u0,u1], t, n, k, round, sink, back } ; a/u boleh fungsi (v|c dalam 0..1)
     function ihPlate(S, o) {
       const f = (x, v) => (typeof x === 'function' ? x(v) : x);
-      const n = o.n || 8, k = o.k || 4, t = o.t || 0.03, rd = o.round || 0, sink = o.sink === undefined ? 0.35 : o.sink;
+      const n = ihFokus(o.n || 8, 4), k = ihFokus(o.k || 4, 2), t = o.t || 0.03, rd = o.round || 0, sink = o.sink === undefined ? 0.35 : o.sink;
       const deep = 0.022 * S.reduce((q, r) => Math.max(q, r[1]), 0); // tepi pelat selalu tertanam, supaya batasnya rapi
       const cols = [0, 0.05], rws = [0, 0.09];
       for (let i = 1; i < n; i++) cols.push(0.05 + 0.90 * (i / n));
@@ -1793,100 +1802,50 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildSparkyBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
+      const fr = ihFrame(m), arm = m.armor, PI = Math.PI, b = ihBin();
 
-      // Smooth rounded inner chassis (dark carbon seams visible between yellow plates)
-      const innerCore = new THREE.Mesh(new THREE.SphereGeometry(0.49, 20, 16), m.joint);
-      innerCore.scale.set(1.06, 0.94, 1.02);
-      innerCore.position.set(0, 0.68, 0);
-      body.add(innerCore);
+      // Badan kumbang rusa: lebar dan padat, perut beruas di depan
+      const S = [[0.24, 0.20, 0.19, 0.20], [0.33, 0.34, 0.31, 0.32], [0.50, 0.43, 0.37, 0.39], [0.68, 0.46, 0.38, 0.41], [0.84, 0.45, 0.37, 0.40], [0.97, 0.36, 0.31, 0.33], [1.05, 0.20, 0.18, 0.19]].map((q) => [...q, 0, 0, 2.4]);
+      b.add(ihLoft(S, 24, 14), fr);
+      b.add(ihPlate(S, { a: [-1.22, 1.22], u: [(c) => 3.02 - 0.35 * Math.sin(PI * c), 5.35], t: 0.054, n: 15, k: 5, round: 0.06, back: true }), arm);
+      [0, 1, 2].forEach((i) => b.add(ihPlate(S, { a: [-1.18 + 0.10 * (2 - i), 1.18 - 0.10 * (2 - i)], u: [(c) => 0.62 + i * 0.70 - 0.24 * Math.sin(PI * c), (c) => 1.20 + i * 0.70 - 0.24 * Math.sin(PI * c)], t: 0.040, n: 13, k: 2, back: true }), i === 1 ? m.gold : arm));
+      b.add(ihLens(0.128, 0.060), fr, [0, 0.815, 0.375]);
+      b.add(new THREE.TorusGeometry(0.108, 0.020, 8, 24), m.gold, [0, 0.815, 0.438]);
+      const orb = new THREE.Mesh(ihBall(0.088, 16, 10), m.core); orb.scale.z = 0.55; orb.position.set(0, 0.815, 0.432); body.add(orb); rig.corePulseMeshes.push(orb);
 
-      // Segmented rounded golden chest & belly shell plates (Lathe)
-      const bellyPlate = new THREE.Mesh(
-        makeLatheProfile([
-          [0.24, 0.26], [0.46, 0.44], [0.54, 0.68], [0.48, 0.92], [0.28, 1.06]
-        ], 20, -Math.PI * 0.48, Math.PI * 0.96),
-        m.armor
-      );
-      // v9.5.0: pelat perut menghadap depan (sebelumnya berputar 90 derajat ke samping)
-      bellyPlate.position.z = 0.04;
-      body.add(bellyPlate);
-
-      // Cute glowing chest core badge
-      const coreBadge = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.032, 8, 20), m.core);
-      coreBadge.position.set(0, 0.70, 0.60);
-      const coreOrb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), m.core);
-      coreOrb.position.set(0, 0.70, 0.575);
-      body.add(coreBadge, coreOrb);
-      rig.corePulseMeshes.push(coreOrb);
-
-      // Twin sculpted curved beetle elytra shells on the back (with glowing spine seam!)
-      [-1, 1].forEach((s) => {
-        // v9.5.0: sepasang elytra yang simetris dengan celah punggung lurus
-        const ES = [[0.24, 0.20, 0.20, 0.24], [0.36, 0.42, 0.36, 0.50], [0.62, 0.56, 0.46, 0.66], [0.86, 0.53, 0.44, 0.62], [1.06, 0.38, 0.32, 0.46], [1.16, 0.18, 0.16, 0.24]];
-        const sb = ihBin(), shell = new THREE.Group();
-        sb.add(ihPlate(ES, { a: [1.62, 3.08], u: [(c) => 0.35 + 0.35 * (1 - c), 4.7], t: 0.05, n: 12, k: 10, round: 0.10, back: true }), m.armor);
-        sb.into(shell, s);
-        body.add(shell);
-
-        // Cute mini translucent beetle wing peeking out
-        mountSculptedWing(body, rig, s, [0.34, 0.98, -0.34], 0.58, 0.24, 0.38, m.wing, null, 8.0, 0.42);
+      // Perisai tengkuk dan dua cangkang sayap, celah punggung lurus dan menyala
+      const E = [[0.20, 0.24, 0.22, 0.27], [0.34, 0.42, 0.34, 0.47], [0.58, 0.52, 0.40, 0.58], [0.82, 0.52, 0.40, 0.56], [0.99, 0.42, 0.34, 0.45], [1.07, 0.24, 0.20, 0.26]].map((q) => [...q, 0, 0, 2.3]);
+      [1, -1].forEach((s) => {
+        b.add(ihPlate(E, { a: [1.66, 3.075], u: [(c) => 0.12 + 0.70 * Math.pow(1 - c, 1.6), 4.02], t: 0.056, n: 14, k: 10, round: 0.05, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        [2.02, 2.42, 2.80].forEach((a) => b.add(ihPlate(E, { a: [a - 0.035, a + 0.035], u: [1.0, 3.75], t: 0.074, n: 2, k: 8, round: 0.3, back: true }), m.gold, [0, 0, 0], [0, 0, 0], [s, 1, 1]));
+        mountSculptedWing(body, rig, s, [0.36, 0.92, -0.36], 0.58, 0.24, 0.38, m.wing, null, 8.0, 0.42);
       });
+      b.add(ihPlate(E, { a: [PI - 1.50, PI + 1.50], u: [(c) => 4.18 - 0.22 * Math.sin(PI * c), 5.0], t: 0.074, n: 18, k: 3, round: 0.08, back: true }), arm);
+      const seam = new THREE.Mesh(ihPlate(E, { a: [PI - 0.045, PI + 0.045], u: [0.5, 3.9], t: 0.030, n: 2, k: 9, back: true }), m.core); body.add(seam); rig.corePulseMeshes.push(seam);
+      b.add(ihBone([[0, 0.17], [0.5, 0.15], [1, 0.18]], [0, 0.99, 0.02], [0, 1.12, 0.05], 16, 3), fr);
 
-      // Chubby sculpted beetle head dome
-      const head = new THREE.Group();
-      head.name = 'IH_HD';
-      head.position.set(0, 1.20, 0.08);
-      const [dome, visor] = ihBabySkull(m, m.armor, 0.47, 0.49);
-      const crest = new THREE.Mesh(
-        makeBeveledExtrude([[0, 0.02], [0.14, 0.14], [0, 0.22], [-0.14, 0.14]], 0.10, 0.02, 0.02),
-        m.gold
-      );
-      crest.position.set(0, 0.22, 0.38);
-      head.add(dome, visor, crest);
-      addExpressionFace(head, -0.02, 0.49, 1.08, m);
-      body.add(head);
-
-      // Twin sculpted beveled lightning-bolt antennae (matches concept art!)
-      [-1, 1].forEach((s) => {
-        const bolt = new THREE.Mesh(makeLightningBoltGeo(0.92, 0.05), m.core);
-        bolt.position.set(s * 0.22, 1.54, 0.14);
-        bolt.rotation.z = s * -0.26;
-        if (s < 0) bolt.rotation.y = Math.PI;
-        body.add(bolt);
-        rig.corePulseMeshes.push(bolt);
+      // Kepala: dahi lebar, dua tunas tanduk, dua antena petir
+      const head = new THREE.Group(); head.name = 'IH_HD'; head.position.set(0, 1.32, 0.10);
+      const h = ihBin();
+      const H = [[-0.315, 0.180, 0.200, 0.160], [-0.240, 0.330, 0.340, 0.290], [-0.100, 0.445, 0.425, 0.400], [0.050, 0.485, 0.440, 0.440], [0.190, 0.465, 0.395, 0.430], [0.290, 0.350, 0.290, 0.340], [0.355, 0.190, 0.155, 0.200], [0.370, 0.055, 0.045, 0.055]].map((q) => [...q, 0, 0, 2.35]);
+      ihBabyHead(m, h, head, H, { u: [1.05, 4.10], w: 1.00, rim: m.gold });
+      h.add(ihPlate(H, { a: [-0.30, 0.30], u: [4.42, 6.3], t: 0.046, n: 6, k: 5, round: 0.12, back: true }), m.gold);
+      [1, -1].forEach((s) => {
+        h.add(ihPlate(H, { a: [0.42, 1.55], u: [4.42, 6.1], t: 0.036, n: 9, k: 5, round: 0.12, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        h.add(ihPlate(H, { a: [1.72, 3.05], u: [1.4, 6.0], t: 0.036, n: 12, k: 8, round: 0.07, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        // tunas tanduk: Baby belum bertanduk, baru dudukan bercincin dan kuncup tumpul
+        h.add(ihBone([[0, 0.118], [0.35, 0.126], [1, 0.100]], [s * 0.40, 0.092, 0.055], [s * 0.505, 0.130, 0.075], 18, 4), m.gold);
+        h.add(ihBone([[0, 0.092], [0.45, 0.084], [0.80, 0.060], [0.95, 0.032], [1, 0.010]], [s * 0.47, 0.118, 0.068], [s * 0.655, 0.225, 0.095], 16, 7), fr);
+        h.add(ihBone([[0, 0.052], [0.7, 0.048], [1, 0.034]], [s * 0.20, 0.30, 0.05], [s * 0.235, 0.41, 0.05], 12, 3), fr);
+        const bolt = new THREE.Mesh(makeLightningBoltGeo(0.62, 0.05), m.core);
+        bolt.position.set(s * 0.225, 0.40, 0.05); bolt.rotation.z = s * -0.20; if (s < 0) bolt.rotation.y = PI;
+        head.add(bolt); rig.corePulseMeshes.push(bolt);
       });
+      h.into(head); body.add(head);
+      b.into(body);
 
-      // Chubby layered arms & chunky beetle feet
-      [-1, 1].forEach((s) => {
-        const arm = new THREE.Group();
-        arm.position.set(s * 0.56, 0.78, 0.08);
-        const sh = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), m.armor);
-        const shRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.022, 8, 16), m.core);
-        shRing.rotation.y = Math.PI / 2; shRing.position.x = s * 0.13;
-        const fore = new THREE.Mesh(ihBabyArmGeo(0.16, 0.34),
-          m.armor
-        );
-        const mitt = new THREE.Mesh(ihMittGeo(0.13), m.frame);
-        mitt.position.set(0, -0.38, 0.04);
-        const shoulder = new THREE.Group();
-        shoulder.name = 'IH_SH';
-        shoulder.add(sh, shRing);
-        arm.add(shoulder, fore, mitt);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        const leg = new THREE.Group();
-        leg.position.set(s * 0.28, 0.34, 0.04);
-        const thigh = new THREE.Mesh(makeLatheProfile([[0.14, -0.22], [0.18, -0.08], [0.13, 0]], 12), m.armor);
-        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), m.joint);
-        foot.scale.set(1.0, 0.65, 1.35); foot.position.set(0, -0.26, 0.06);
-        const toeCap = new THREE.Mesh(ihToesGeo(0.11 * 1.35), m.armor);
-        toeCap.scale.set(1.0, 0.6, 1.1); toeCap.position.set(0, -0.26, 0.14);
-        leg.name = 'IH_LEG';
-        leg.add(thigh, foot, toeCap);
-        ihMidLeg(leg, s, m.armor, m.joint, m.armor);
-        body.add(leg);
-      });
+      ihArmKit(rig, body, [0.525, 0.86, 0.05], 0.94, arm, m.gold, fr);
+      ihBootLegs(body, 0.235, 0.35, 0.03, 1.05, arm, m.joint, fr);
     }
 
     function buildSparkyTeenA(m, rig) {
@@ -2821,80 +2780,59 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildDocBotBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
-      const foam = docSolid(m, 0xf8fafc);
+      const fr = ihFrame(m), arm = m.armor, teal = m.secondary, foam = docSolid(m, 0xf8fafc), PI = Math.PI;
 
-      const innerCore = new THREE.Mesh(new THREE.SphereGeometry(0.49, 20, 16), m.joint);
-      innerCore.scale.set(0.92, 0.88, 0.90);
-      innerCore.position.set(0, 0.68, 0);
-      body.add(innerCore);
+      // Dada depan belalang sembah: tegak, panjang, dan ramping
+      const pro = new THREE.Group(), pb = ihBin(); pro.position.set(0, 0.56, -0.06); pro.rotation.x = 0.30;
+      const P = [[-0.10, 0.12, 0.11, 0.11], [0.00, 0.215, 0.195, 0.20], [0.14, 0.215, 0.195, 0.20], [0.30, 0.175, 0.165, 0.165], [0.46, 0.215, 0.195, 0.19], [0.57, 0.235, 0.20, 0.20], [0.66, 0.13, 0.12, 0.12]].map((q) => [...q, 0, 0, 2.3]);
+      pb.add(ihLoft(P, 18, 12), fr);
+      pb.add(ihPlate(P, { a: [-1.05, 1.05], u: [2.15, (c) => 5.15 + 0.35 * Math.abs(c * 2 - 1)], t: 0.040, n: 12, k: 7, round: 0.06, back: true }), arm);
+      pb.add(ihPlate(P, { a: [-1.05, 1.05], u: [0.70, 2.02], t: 0.036, n: 10, k: 4, back: true, round: 0.08 }), arm);
+      pb.add(ihPlate(P, { a: [PI - 1.35, PI + 1.35], u: [0.7, 5.3], t: 0.040, n: 14, k: 8, round: 0.05, back: true }), arm);
+      pb.add(ihPlate(P, { a: [PI - 0.24, PI + 0.24], u: [0.9, 5.1], t: 0.062, n: 4, k: 6, round: 0.15, back: true }), teal);
+      const badge = new THREE.Mesh(makePlusGeo(0.155, 0.045), m.core); badge.position.set(0, 0.405, 0.215); pro.add(badge); rig.corePulseMeshes.push(badge);
+      pb.into(pro); body.add(pro);
 
-      // Round white torso shell, teal belly band, cross badge
-      body.add(new THREE.Mesh(makeLatheProfile([[0.22, 0.24], [0.44, 0.42], [0.52, 0.68], [0.46, 0.94], [0.26, 1.08]], 22), m.armor));
-      const band = new THREE.Mesh(new THREE.TorusGeometry(0.472, 0.036, 8, 28), m.secondary);
-      band.rotation.x = Math.PI / 2; band.position.y = 0.50;
-      body.add(band);
-      const badge = new THREE.Mesh(makePlusGeo(0.20, 0.05), m.core);
-      badge.position.set(0, 0.78, 0.51);
-      body.add(badge);
-      rig.corePulseMeshes.push(badge);
+      // Perut panjang sedikit terangkat, lima ruas
+      const G = [[0, 0.10, 0.10, 0.10], [0.08, 0.20, 0.17, 0.18], [0.26, 0.255, 0.20, 0.22], [0.48, 0.265, 0.205, 0.225], [0.70, 0.225, 0.175, 0.19], [0.90, 0.140, 0.115, 0.125], [1.00, 0.055, 0.050, 0.050]];
+      const abd = ihTail(G, [[0.60, 1.52, arm], [1.63, 2.52, teal], [2.63, 3.50, arm], [3.61, 4.45, arm], [4.56, 5.62, arm]], fr, teal, { t: 0.040 });
+      abd.position.set(0, 0.60, -0.08); abd.rotation.x = -1.18; body.add(abd);
+      const tip = new THREE.Mesh(ihBall(0.070, 14, 10), m.core); tip.position.y = 0.985; abd.add(tip); rig.corePulseMeshes.push(tip);
+      [-1, 1].forEach((s) => mountSculptedWing(body, rig, s, [0.15, 0.88, -0.22], 0.60, 0.22, 0.34, m.wing, null, 8.0, 0.42));
 
-      // Round mantis abdomen at the back (teal rings)
-      const abd = createMantisAbdomen(m, 0.80, 0.42, m.secondary, m.armor);
-      abd.position.set(0, 0.60, -0.34);
-      abd.rotation.x = -1.30;
-      body.add(abd);
-      rig.corePulseMeshes.push(abd.userData.tip);
-
-      // Tiny teal wings
-      [-1, 1].forEach((s) => {
-        mountSculptedWing(body, rig, s, [0.20, 1.00, -0.30], 0.62, 0.26, 0.40, m.wing, null, 8.0, 0.42);
+      // Kepala segitiga: lebar di atas, dagu kecil, mata kubah di kedua sudut
+      const head = new THREE.Group(); head.name = 'IH_HD'; head.position.set(0, 1.42, 0.20);
+      const h = ihBin();
+      h.add(ihBone([[0, 0.105], [0.5, 0.085], [1, 0.110]], [0, -0.32, -0.08], [0, -0.17, -0.02], 14, 3), fr);
+      const H = [[-0.330, 0.085, 0.150, 0.100], [-0.250, 0.190, 0.275, 0.200], [-0.100, 0.345, 0.395, 0.330], [0.060, 0.470, 0.430, 0.405], [0.190, 0.505, 0.405, 0.410], [0.290, 0.430, 0.320, 0.350], [0.365, 0.250, 0.190, 0.220], [0.388, 0.060, 0.050, 0.055]].map((q) => [...q, 0, 0, 2.15]);
+      ihBabyHead(m, h, head, H, { u: [1.25, 4.45], w: 0.98, rim: teal, dy: 0.015, face: 1.04 });
+      h.add(ihPlate(H, { a: [-0.24, 0.24], u: [4.78, 6.4], t: 0.036, n: 5, k: 5, round: 0.15, back: true }), teal);
+      [1, -1].forEach((s) => {
+        h.add(ihBall(0.170, 18, 12), fr, [s * 0.440, 0.170, 0.030], [0, 0, -s * 0.45], [0.66, 1.02, 1.0]);
+        h.add(ihBall(0.150, 18, 12), teal, [s * 0.480, 0.182, 0.038], [0, 0, -s * 0.45], [0.66, 1.02, 1.0]);
+        h.add(ihLens(0.050, 0.024), arm, [s * 0.525, 0.195, 0.125], [0, s * 0.75, 0]);
+        ihAntenna(h, [s * 0.150, 0.350, 0.060], [s * 0.235, 0.560, 0.060], [s * 0.215, 0.720, -0.030], teal, fr);
+        const bulb = new THREE.Mesh(ihBone([[0, 0.020], [0.3, 0.050], [0.75, 0.050], [1, 0.014]], [s * 0.217, 0.705, -0.022], [s * 0.205, 0.820, -0.088], 12, 6), m.core);
+        head.add(bulb); rig.corePulseMeshes.push(bulb);
       });
+      h.into(head); body.add(head);
 
-      // Round head: dark visor with glowing smile, side pods, bulb antennae
-      const head = new THREE.Group(); head.name = 'IH_HD';
-      head.position.set(0, 1.20, 0.08);
-      const [dHead, visor] = ihBabySkull(m, m.armor, 0.47, 0.49);
-      head.add(dHead, visor);
-      addExpressionFace(head, -0.02, 0.49, 1.08, m);
-      [-1, 1].forEach((s) => {
-        const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.08, 16), m.secondary);
-        pod.rotation.z = Math.PI / 2;
-        pod.position.set(s * 0.49, -0.02, 0.0);
-        const ant = new THREE.Mesh(
-          makeCurvedHorn([[s * 0.14, 0.40, 0.04], [s * 0.20, 0.58, 0.0], [s * 0.20, 0.74, -0.06]], 0.022, 0.014, 12, 6),
-          m.secondary
-        );
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 10), m.core);
-        bulb.position.set(s * 0.20, 0.79, -0.06);
-        head.add(pod, ant, bulb);
-        rig.corePulseMeshes.push(bulb);
+      // Lengan lipat khas belalang sembah, ujungnya bantalan busa
+      [1, -1].forEach((s) => {
+        const a = new THREE.Group(), b = ihBin(); a.position.set(s * 0.235, 1.00, 0.10);
+        const e = [s * 0.200, -0.270, 0.085], k = [s * 0.155, 0.020, 0.360], w = [s * 0.130, -0.225, 0.420];
+        b.add(ihBall(0.098, 14, 10), fr);
+        b.add(ihBone([[0, 0.050], [0.25, 0.082], [0.8, 0.074], [1, 0.054]], [s * 0.01, 0.03, 0], e, 14, 6), arm);
+        b.add(ihBall(0.072, 12, 8), fr, e);
+        b.add(ihBone([[0, 0.052], [0.25, 0.088, 0.105], [0.7, 0.080, 0.095], [1, 0.052]], e, k, 14, 7), arm);
+        [0.30, 0.50, 0.70].forEach((t) => b.add(ihBall(0.034, 10, 8), teal, e.map((v, i) => v + (k[i] - v) * t + (i === 2 ? 0.066 : i === 1 ? -0.050 : 0))));
+        b.add(ihBone([[0, 0.052], [0.12, 0.060], [0.88, 0.060], [1, 0.052]], [k[0] - 0.060, k[1], k[2]], [k[0] + 0.060, k[1], k[2]], 14, 3), fr);
+        b.add(ihBone([[0, 0.044], [0.3, 0.064], [0.8, 0.058], [1, 0.046]], k, w, 12, 6), teal);
+        b.add(ihBone([[0, 0.052], [0.25, 0.094, 0.098], [0.72, 0.096, 0.100], [0.95, 0.056], [1, 0.024]], [w[0], w[1] + 0.03, w[2]], [w[0] - s * 0.01, w[1] - 0.175, w[2] + 0.025], 14, 8), foam);
+        b.into(a); body.add(a); rig.arms.push({ mesh: a, side: s });
       });
-      body.add(head);
-
-      // Chubby arms with fluffy foam mitts, soft boots
-      [-1, 1].forEach((s) => {
-        const arm = new THREE.Group();
-        arm.position.set(s * 0.56, 0.78, 0.08);
-        const sh = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), m.armor);
-        const shRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.022, 8, 16), m.secondary);
-        shRing.rotation.y = Math.PI / 2; shRing.position.x = s * 0.13;
-        const fore = new THREE.Mesh(ihBabyArmGeo(0.16, 0.32), m.armor);
-        arm.add(sh, shRing, fore);
-        addFoamMitt(arm, [0, -0.42, 0.05], 0.17, m, foam, m.secondary);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        const leg = new THREE.Group(); leg.name = 'IH_LEG';
-        leg.position.set(s * 0.28, 0.34, 0.04);
-        const thigh = new THREE.Mesh(makeLatheProfile([[0.14, -0.22], [0.18, -0.08], [0.13, 0]], 12), m.armor);
-        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), m.secondary);
-        foot.scale.set(1.0, 0.65, 1.35); foot.position.set(0, -0.26, 0.06);
-        const toe = new THREE.Mesh(ihToesGeo(0.11 * 1.35), m.armor);
-        toe.scale.set(1.0, 0.6, 1.1); toe.position.set(0, -0.26, 0.14);
-        leg.add(thigh, foot, toe);
-        ihMidLeg(leg, s, m.armor, m.secondary, m.armor);
-        body.add(leg);
-      });
+      ihJointLegs(body, [0.17, 0.55, 0.06, 0.44, 0.56, 0.20, 0.50, 0.32], 0.92, arm, teal, fr);
+      ihJointLegs(body, [0.17, 0.55, -0.14, 0.46, 0.60, -0.32, 0.56, -0.50], 0.92, arm, teal, fr);
     }
 
     // Slim jointed mantis leg as a tapered tube with knee joint and teal foot pad
@@ -3703,6 +3641,98 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Rebahkan loft: sumbu tegak menjadi arah depan (+z), sisi belakang menjadi sisi atas
     const ihLay = (g) => { g.rotateX(Math.PI / 2); return g; };
 
+    const ihFlat = (g) => { const f = g.toNonIndexed(); f.computeVertexNormals(); return f; };
+    // Lensa bulat menghadap depan
+    const ihLens = (r, d) => { const g = ihDisc(r, d, 18); g.rotateY(-Math.PI / 2); return g; };
+
+    // Sepasang kaki: pangkal, paha berotot, engsel lutut berbaut, betis berpelindung, telapak karet
+    // q: [pangkal x y z, lutut x y z, pergelangan x z], k: ketebalan
+    function ihJointLegs(body, q, k, shell, foot, fr) {
+      [1, -1].forEach((s) => {
+        const hip = [s * q[0], q[1], q[2]], knee = [s * q[3], q[4], q[5]], ank = [s * q[6], 0.115 * k, q[7]], leg = ihBin();
+        const out = new THREE.Vector3(knee[0] - hip[0], 0, knee[2] - hip[2]).normalize(), ax = new THREE.Vector3(-out.z, 0, out.x);
+        const at = (o, d) => [o[0] + ax.x * d * k, o[1], o[2] + ax.z * d * k], mix = (A, B, t) => A.map((v, i) => v + (B[i] - v) * t);
+        const K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v))), Y = (S) => S.map((e) => e.map((v) => v * k));
+        leg.add(ihBall(0.092 * k, 12, 8), fr, hip);
+        leg.add(ihBone(K([[0, 0.052], [0.22, 0.078, 0.084], [0.55, 0.082, 0.092], [0.86, 0.058, 0.064], [1, 0.046, 0.050]]), mix(hip, knee, 0.10), knee, 12, 6), shell);
+        leg.add(ihBone(K([[0, 0.066], [0.10, 0.074], [0.90, 0.074], [1, 0.066]]), at(knee, -0.066), at(knee, 0.066), 14, 3), fr);
+        [1, -1].forEach((e) => leg.add(ihBone(K([[0, 0.046], [0.7, 0.046], [1, 0.036]]), at(knee, e * 0.058), at(knee, e * 0.086), 6, 3), foot));
+        leg.add(ihBone(K([[0, 0.046], [0.25, 0.058], [0.6, 0.046], [1, 0.036]]), knee, ank, 10, 5), fr);
+        leg.add(ihBone(K([[0, 0.050], [0.10, 0.074, 0.078], [0.45, 0.076, 0.082], [0.88, 0.054, 0.058], [1, 0.044]]), mix(knee, ank, 0.16), mix(knee, ank, 0.80), 12, 6), shell);
+        leg.add(ihBall(0.050 * k, 10, 6), fr, ank);
+        const yaw = Math.atan2(out.x, out.z) * 0.45, ps = [ank[0], 0, ank[2] + 0.02 * k];
+        leg.add(ihLoft(Y([[0.000, 0.088, 0.122, 0.080], [0.024, 0.098, 0.134, 0.088], [0.040, 0.094, 0.128, 0.084]]), 16, 2), fr, ps, [0, yaw, 0]);
+        leg.add(ihLoft(Y([[0.036, 0.086, 0.118, 0.078], [0.070, 0.084, 0.108, 0.076], [0.112, 0.060, 0.062, 0.060], [0.132, 0.040, 0.040, 0.040]]), 16, 5), foot, ps, [0, yaw, 0]);
+        leg.into(ihHipGroup(body, hip));
+      });
+    }
+
+    // Lengan bayi: bola bahu bertutup, engsel siku, sarung tangan tiga jari dan jempol. Titik asal = bahu
+    function ihArmKit(rig, body, pos, k, shell, glove, fr) {
+      return [1, -1].map((s) => {
+        const arm = new THREE.Group(), b = ihBin(), K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v))), P = (x, y, z) => [s * x * k, y * k, z * k];
+        arm.position.set(s * pos[0], pos[1], pos[2]);
+        const el = P(0.10, -0.20, 0.01), wr = P(0.085, -0.375, 0.115);
+        b.add(ihBall(0.105 * k, 14, 10), fr);
+        b.add(ihBone(K([[0, 0.045], [0.30, 0.125, 0.135], [0.75, 0.140, 0.150], [1, 0.110, 0.120]]), P(0.015, 0.140, 0), P(0.06, -0.075, 0), 16, 7), shell);
+        b.add(ihBone(K([[0, 0.064], [1, 0.058]]), P(0.04, -0.05, 0), el, 12, 2), fr);
+        b.add(ihBone(K([[0, 0.060], [0.12, 0.068], [0.88, 0.068], [1, 0.060]]), P(0.035, -0.20, 0.01), P(0.165, -0.20, 0.01), 14, 3), fr);
+        b.add(ihBone(K([[0, 0.066], [0.25, 0.092, 0.096], [0.80, 0.100, 0.104], [1, 0.082]]), [el[0], el[1] - 0.03 * k, el[2] + 0.02 * k], wr, 14, 6), shell);
+        b.add(ihBone(K([[0, 0.060], [1, 0.054]]), wr, P(0.082, -0.425, 0.145), 12, 2), fr);
+        b.add(ihBone(K([[0, 0.052, 0.060], [0.35, 0.078, 0.092], [0.80, 0.074, 0.090], [1, 0.050, 0.070]]), P(0.082, -0.405, 0.135), P(0.074, -0.530, 0.200), 14, 6), glove);
+        [-0.052, 0, 0.052].forEach((z) => b.add(ihBone(K([[0, 0.030], [0.55, 0.033], [0.90, 0.024], [1, 0.010]]), P(0.074, -0.505, 0.200 + z), P(0.050, -0.625, 0.235 + z * 1.15), 10, 5), glove));
+        b.add(ihBone(K([[0, 0.028], [0.6, 0.032], [0.92, 0.022], [1, 0.010]]), P(0.050, -0.450, 0.215), P(0.012, -0.520, 0.285), 10, 5), glove);
+        b.into(arm); body.add(arm); rig.arms.push({ mesh: arm, side: s });
+        return arm;
+      });
+    }
+
+    // Kaki pendek bersepatu: pinggul bola, betis, sepatu dengan sol dan pelindung jari
+    function ihBootLegs(body, x, y, z, k, shell, boot, fr) {
+      [1, -1].forEach((s) => {
+        const leg = new THREE.Group(), b = ihBin(), dy = -y, Y = (S) => S.map((e) => e.map((v) => v * k)), at = [s * 0.02, dy, 0.03 * k], ry = [0, s * 0.16, 0];
+        leg.name = 'IH_LEG'; leg.position.set(s * x, y, z);
+        b.add(ihBall(0.115 * k, 14, 10), fr);
+        b.add(ihBone([[0, 0.100 * k], [0.4, 0.148 * k, 0.155 * k], [0.85, 0.128 * k, 0.138 * k], [1, 0.100 * k]], [0, 0.02, 0], [s * 0.015, dy + 0.125 * k, 0.01], 16, 6), shell);
+        b.add(ihLoft(Y([[0.000, 0.135, 0.215, 0.135], [0.030, 0.148, 0.232, 0.145], [0.052, 0.142, 0.224, 0.140]]), 18, 2), fr, at, ry);
+        b.add(ihLoft(Y([[0.046, 0.132, 0.208, 0.130], [0.100, 0.130, 0.195, 0.128], [0.150, 0.115, 0.135, 0.115], [0.190, 0.098, 0.100, 0.098]]), 18, 6), boot, at, ry);
+        const cap = Y([[0.046, 0.132, 0.208, 0.130], [0.100, 0.130, 0.195, 0.128], [0.150, 0.115, 0.135, 0.115]]);
+        b.add(ihPlate(cap, { a: [-0.95, 0.95], u: [0.05, 1.45], t: 0.020 * k, n: 8, k: 3, back: true }), shell, at, ry);
+        b.into(leg); body.add(leg);
+      });
+    }
+
+    // Kepala bayi dari profil S: cangkang, bingkai, kaca, wajah. u: tinggi bawah dan atas kaca
+    function ihBabyHead(m, h, head, S, o = {}) {
+      const u = o.u || [1.15, 4.20], w = o.w || 1.03, pad = 0.13;
+      h.add(ihLoft(S, 26, 14), o.shell || m.armor);
+      h.add(ihPlate(S, { a: [-w - 0.10, w + 0.10], u: [u[0] - pad, u[1] + pad], t: 0.026, n: 14, k: 6, round: 0.14, back: true }), o.rim || m.trim || m.secondary);
+      head.add(new THREE.Mesh(ihPlate(S, { a: [-w, w], u, t: 0.022, lift: 0.026, n: 18, k: 8, round: 0.14, back: true }), m.visor));
+      const f = ihPoint(S, u[0] + (u[1] - u[0]) * 0.5, 0, 0.050);
+      addExpressionFace(head, f[1] + (o.dy || 0), f[2], o.face || 1.04, o.eye || m);
+      head.userData.wajah = { grup: head.children[head.children.length - 1], kaca: m.visor, di: [f[1] + (o.dy || 0), f[2], o.face || 1.04] };
+    }
+
+    // Perut beruas mengarah ke belakang. belt: [u0, u1, bahan]; perut bawah diberi pelat bahan under
+    function ihTail(G, belts, fr, under, o = {}) {
+      const g = new THREE.Group(), b = ihBin();
+      b.add(ihLoft(G, 18, o.rows || 12), fr);
+      belts.forEach((q, i) => {
+        const bow = (c) => (o.bow === undefined ? 0.14 : o.bow) * Math.pow(Math.abs(c * 2 - 1), 2);
+        b.add(ihPlate(G, { a: [-1.95, 1.95], u: [(c) => q[0] - bow(c), (c) => q[1] - bow(c)], t: (o.t || 0.045), n: 12, k: 3, back: true }), q[2]);
+        if (under) b.add(ihPlate(G, { a: [Math.PI - 0.98, Math.PI + 0.98], u: [q[0] + 0.04, q[1] - 0.04], t: (o.t || 0.045) * 0.6, n: 6, k: 2, back: true }), under);
+      });
+      b.into(g);
+      return g;
+    }
+    // Antena beruas dengan engsel; mengembalikan ujungnya
+    function ihAntenna(h, p0, p1, p2, shell, fr, k = 1) {
+      h.add(ihBall(0.050 * k, 10, 7), fr, p0);
+      h.add(ihBone([[0, 0.030 * k], [0.15, 0.033 * k], [0.8, 0.024 * k], [1, 0.028 * k]], p0, p1, 10, 4), shell);
+      h.add(ihBall(0.036 * k, 10, 7), fr, p1);
+      h.add(ihBone([[0, 0.021 * k], [1, 0.018 * k]], p1, p2, 10, 2), fr);
+    }
+
     function buildGearboxBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
@@ -3786,23 +3816,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       rig.corePulseMeshes.push(lamp);
       h.into(head); body.add(head);
 
-      // Enam kaki: pangkal, paha berotot, engsel lutut berbaut, betis dengan pelindung, telapak karet
-      [[0.20, 0.60, 0.30, 0.50, 0.66, 0.46, 0.60, 0.62], [0.21, 0.60, 0.08, 0.58, 0.68, 0.06, 0.74, 0.05], [0.18, 0.61, -0.10, 0.52, 0.70, -0.34, 0.68, -0.56]].forEach((q) => [1, -1].forEach((s) => {
-        const hip = [s * q[0], q[1], q[2]], knee = [s * q[3], q[4], q[5]], ank = [s * q[6], 0.115, q[7]], leg = ihBin();
-        const out = new THREE.Vector3(knee[0] - hip[0], 0, knee[2] - hip[2]).normalize(), ax = new THREE.Vector3(-out.z, 0, out.x);
-        const at = (o, k) => [o[0] + ax.x * k, o[1], o[2] + ax.z * k], mix = (A, B, t) => A.map((v, i) => v + (B[i] - v) * t);
-        leg.add(ihBall(0.092, 12, 8), fr, hip);
-        leg.add(ihBone([[0, 0.052], [0.22, 0.078, 0.084], [0.55, 0.082, 0.092], [0.86, 0.058, 0.064], [1, 0.046, 0.050]], mix(hip, knee, 0.10), knee, 12, 6), cop);
-        leg.add(ihBone([[0, 0.066], [0.10, 0.074], [0.90, 0.074], [1, 0.066]], at(knee, -0.066), at(knee, 0.066), 14, 3), fr);
-        [1, -1].forEach((e) => leg.add(ihBone([[0, 0.046], [0.7, 0.046], [1, 0.036]], at(knee, e * 0.058), at(knee, e * 0.086), 6, 3), arm));
-        leg.add(ihBone([[0, 0.046], [0.25, 0.058], [0.6, 0.046], [1, 0.036]], knee, ank, 10, 5), fr);
-        leg.add(ihBone([[0, 0.050], [0.10, 0.074, 0.078], [0.45, 0.076, 0.082], [0.88, 0.054, 0.058], [1, 0.044]], mix(knee, ank, 0.16), mix(knee, ank, 0.80), 12, 6), cop);
-        leg.add(ihBall(0.050, 10, 6), fr, ank);
-        const F = [[0.000, 0.088, 0.122, 0.080], [0.024, 0.098, 0.134, 0.088], [0.040, 0.094, 0.128, 0.084]], yaw = Math.atan2(out.x, out.z) * 0.45;
-        leg.add(ihLoft(F, 16, 2), fr, [ank[0], 0, ank[2] + 0.02], [0, yaw, 0]);
-        leg.add(ihLoft([[0.036, 0.086, 0.118, 0.078], [0.070, 0.084, 0.108, 0.076], [0.112, 0.060, 0.062, 0.060], [0.132, 0.040, 0.040, 0.040]], 16, 5), arm, [ank[0], 0, ank[2] + 0.02], [0, yaw, 0]);
-        leg.into(ihHipGroup(body, hip));
-      }));
+      [[0.20, 0.60, 0.30, 0.50, 0.66, 0.46, 0.60, 0.62], [0.21, 0.60, 0.08, 0.58, 0.68, 0.06, 0.74, 0.05], [0.18, 0.61, -0.10, 0.52, 0.70, -0.34, 0.68, -0.56]].forEach((q) => ihJointLegs(body, q, 1, cop, arm, fr));
     }
 
     // Shared body for Opsi A Teen / Adult / Elder (heavy forge mecha with ant heritage)
@@ -4328,75 +4342,54 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildMelodyBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
-      const bronze = melodyWarmBronze(m);
+      const bronze = melodyWarmBronze(m), fr = ihFrame(m), arm = m.armor, PI = Math.PI, b = ihBin();
 
-      // Chubby round speaker-bot sphere
-      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 18), bronze);
-      shell.scale.set(1.04, 0.96, 0.94);
-      shell.position.set(0, 0.72, 0);
-      body.add(shell);
-
-      // Purple-magenta collar band & acoustic belly bezel
-      const belt = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.075, 10, 26), m.armor);
-      belt.rotation.x = Math.PI / 2;
-      belt.position.set(0, 0.60, 0);
-      body.add(belt);
-
-      // Large front bass speaker cone
-      const speaker = createTymbalCore(0.24, m.armor, m.gold, m.core);
-      speaker.position.set(0, 0.46, 0.53);
-      speaker.rotation.x = 0.30;
-      body.add(speaker);
-      rig.corePulseMeshes.push(speaker.userData.core);
-
-      // v9.5.0: wajah utuh di atas pengeras suara (acuan konsep), bukan lagi mata yang tertutup cincin
-      const headG = new THREE.Group(), head = new THREE.Group();
-      headG.name = 'IH_HD'; headG.position.set(0, 0.96, 0); head.position.y = -0.96; headG.add(head); body.add(headG);
-      const faceS = [-60, -35, -10, 15, 40, 62, 80].map((d) => { const c = Math.cos(d * Math.PI / 180); return [0.72 + 0.595 * Math.sin(d * Math.PI / 180), 0.645 * c, 0.583 * c, 0.583 * c]; });
-      head.add(new THREE.Mesh(ihPlate(faceS, { a: [-0.92, 0.92], u: [2.24, 4.40], t: 0.026, n: 12, k: 7, round: 0.18 }), m.armor));
-      head.add(new THREE.Mesh(ihPlate(faceS, { a: [-0.82, 0.82], u: [2.38, 4.24], t: 0.022, lift: 0.018, n: 12, k: 7, round: 0.18 }), m.visor));
-      const faceG = new THREE.Group();
-      faceG.position.set(0, 0.965, 0.565);
-      faceG.rotation.x = -0.36;
-      addExpressionFace(faceG, 0, 0, 0.92, m);
-      head.add(faceG);
-
-      // Big rounded headphone / carry handle arch on top
-      const hp = createHeadphoneArch(0.68, m.armor, bronze, m.core);
-      hp.position.set(0, 0.84, 0);
-      head.add(hp);
-
-      // Stubby arms & tiny round clawed feet
-      [-1, 1].forEach((s) => {
-        const arm = new THREE.Group();
-        arm.position.set(s * 0.62, 0.62, 0.08);
-        const stub = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), m.armor);
-        stub.scale.set(0.9, 1.25, 0.9);
-        stub.position.set(s * 0.04, -0.10, 0.04);
-        const hand = new THREE.Mesh(ihMittGeo(0.12), m.armor);
-        hand.position.set(s * 0.10, -0.36, 0.10);
-        arm.add(stub, hand);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        const leg = ihHipGroup(body, [s * 0.26, 0.24, 0.04]);
-        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), m.armor);
-        foot.scale.set(1.1, 0.68, 1.35);
-        foot.position.set(s * 0.26, 0.11, 0.08);
-        leg.add(foot);
-        [-0.07, 0, 0.07].forEach((tx) => {
-          const toe = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), bronze);
-          toe.position.set(s * 0.26 + tx, 0.06, 0.26);
-          leg.add(toe);
-        });
+      // Badan tonggeret: bahu lebar, mengecil ke bawah seperti perisai
+      const S = [[0.17, 0.10, 0.10, 0.10], [0.25, 0.24, 0.22, 0.22], [0.42, 0.38, 0.34, 0.34], [0.62, 0.48, 0.41, 0.42], [0.80, 0.52, 0.42, 0.44], [0.93, 0.44, 0.36, 0.38], [1.01, 0.24, 0.21, 0.22]].map((q) => [...q, 0, 0, 2.25]);
+      b.add(ihLoft(S, 24, 14), bronze);
+      [1, -1].forEach((s) => {
+        b.add(ihPlate(S, { a: [0.62, 1.95], u: [(c) => 3.05 + 0.35 * c, 5.35], t: 0.055, n: 10, k: 5, round: 0.12, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        [0, 1, 2].forEach((i) => b.add(ihPlate(S, { a: [0.85 + 0.05 * i, 2.35], u: [0.95 + i * 0.68, 1.48 + i * 0.68], t: 0.034, n: 9, k: 2, back: true }), i === 1 ? m.gold : arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]));
       });
+      b.add(ihPlate(S, { a: [PI - 0.75, PI + 0.75], u: [3.1, 5.4], t: 0.062, n: 10, k: 5, round: 0.12, back: true }), arm);
+      b.add(ihPlate(S, { a: [-0.60, 0.60], u: [4.35, 5.45], t: 0.044, n: 10, k: 3, round: 0.08, back: true }), arm);
+      const sp = createTymbalCore(0.225, arm, m.gold, m.core); sp.position.set(0, 0.56, 0.385); sp.rotation.x = 0.06; body.add(sp); rig.corePulseMeshes.push(sp.userData.core);
 
-      // Tiny floating musical note orbs (direct children of body for rig.floaters)
+      // Sayap terlipat seperti atap di punggung
+      [1, -1].forEach((s) => {
+        const w = ihLeaf(0.92, 0.23, 0.040, { n: 12, peak: 0.55, cup: 0.030, arch: 0.04, root: 0.35 });
+        b.add(w, m.wing, [s * 0.20, 0.96, -0.46], [0.16, 0, -PI / 2 + s * 0.10], [1, s, 1]);
+        [-0.09, 0.03].forEach((z) => b.add(ihBone([[0, 0.016], [0.8, 0.012], [1, 0.006]], [s * 0.215, 0.94, -0.46 + z * 0.3], [s * 0.245, 0.24, -0.545 + z], 8, 3), m.gold));
+        b.add(ihBall(0.070, 12, 9), fr, [s * 0.19, 0.93, -0.43]);
+      });
+      b.add(ihBone([[0, 0.17], [0.5, 0.15], [1, 0.19]], [0, 0.95, 0], [0, 1.08, 0.02], 16, 3), fr);
+
+      // Kepala lebar dan pipih, mata samping sekaligus corong pendengar
+      const head = new THREE.Group(); head.name = 'IH_HD'; head.position.set(0, 1.27, 0.04);
+      const h = ihBin();
+      const H = [[-0.265, 0.190, 0.200, 0.180], [-0.195, 0.360, 0.330, 0.300], [-0.070, 0.500, 0.410, 0.380], [0.060, 0.545, 0.425, 0.400], [0.180, 0.500, 0.380, 0.390], [0.270, 0.360, 0.260, 0.290], [0.325, 0.180, 0.130, 0.150], [0.338, 0.055, 0.045, 0.050]].map((q) => [...q, 0, 0, 2.35]);
+      ihBabyHead(m, h, head, H, { u: [0.95, 4.20], w: 0.90, shell: bronze, rim: arm, face: 0.98 });
+      h.add(ihPlate(H, { a: [-0.42, 0.42], u: [4.48, 6.3], t: 0.038, n: 7, k: 5, round: 0.12, back: true }), arm);
+      h.add(ihPlate(H, { a: [PI - 0.95, PI + 0.95], u: [3.55, 6.2], t: 0.040, n: 14, k: 6, round: 0.10, back: true }), arm);
+      [0, 1, 2].forEach((i) => h.add(ihPlate(H, { a: [PI - 0.90 + i * 0.10, PI + 0.90 - i * 0.10], u: [2.72 - i * 0.72, 3.18 - i * 0.72], t: 0.034, n: 12, k: 2, back: true }), i === 1 ? m.gold : arm));
+      [1, -1].forEach((s) => {
+        h.add(ihDisc(0.205, 0.080, 22), fr, [s * 0.475, 0.030, 0], [0, 0, 0], [s, 1, 1]);
+        h.add(ihDisc(0.190, 0.090, 22), arm, [s * 0.535, 0.030, 0], [0, 0, 0], [s, 1, 1]);
+        h.add(ihDisc(0.128, 0.040, 20), bronze, [s * 0.610, 0.030, 0], [0, 0, 0], [s, 1, 1]);
+        const lens = new THREE.Mesh(ihDisc(0.074, 0.034, 18), m.core); lens.position.set(s * 0.642, 0.030, 0); if (s < 0) lens.rotation.y = PI; head.add(lens); rig.corePulseMeshes.push(lens);
+      });
+      // Pegangan lengkung: ruas-ruas berbantalan dari telinga ke telinga
+      const arch = (t) => [Math.cos(t) * 0.585, 0.06 + Math.sin(t) * 0.54, -0.02];
+      for (let i = 0; i < 8; i++) { const t0 = 0.22 + i * (PI - 0.44) / 8, t1 = t0 + (PI - 0.44) / 8; h.add(ihBone([[0, 0.046], [0.14, 0.066, 0.078], [0.86, 0.066, 0.078], [1, 0.046]], arch(t0), arch(t1), 12, 4), i === 3 || i === 4 ? m.gold : arm); }
+      h.into(head); body.add(head);
+      b.into(body);
+
+      ihArmKit(rig, body, [0.545, 0.80, 0.05], 0.80, arm, arm, fr);
+      ihBootLegs(body, 0.20, 0.29, 0.03, 0.98, arm, bronze, fr);
       [-1, 1].forEach((s) => {
-        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), m.core);
-        orb.position.set(s * 0.86, 1.28, 0.10);
-        body.add(orb);
-        rig.floaters.push({ mesh: orb, baseY: 1.28, amp: 0.09, speed: 3.0 + s * 0.4 });
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 9), m.core);
+        orb.position.set(s * 0.96, 1.42, 0.10); body.add(orb);
+        rig.floaters.push({ mesh: orb, baseY: 1.42, amp: 0.09, speed: 3.0 + s * 0.4 });
       });
     }
 
@@ -5034,52 +5027,40 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildPixelBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
+      const fr = ihFrame(m), arm = m.armor, lav = m.secondary, PI = Math.PI, b = ihBin();
 
-      const thorax = new THREE.Mesh(new THREE.SphereGeometry(0.40, 18, 14), m.armor);
-      thorax.scale.set(1.0, 0.92, 1.08);
-      thorax.position.set(0, 0.72, 0.16);
-      body.add(thorax);
+      // Dada lebah: pelat bersegi dan kerah kristal
+      const T = [[-0.20, 0.10, 0.09, 0.09], [-0.10, 0.22, 0.20, 0.21], [0.06, 0.29, 0.25, 0.28], [0.22, 0.29, 0.25, 0.28], [0.36, 0.21, 0.19, 0.20], [0.44, 0.12, 0.12, 0.12]];
+      b.add(ihLay(ihLoft(T, 18, 10)), fr, [0, 0.72, 0]);
+      b.add(ihLay(ihPlate(T, { a: [PI - 1.45, PI + 1.45], u: [1.95, 3.75], t: 0.046, n: 14, k: 4, back: true })), arm, [0, 0.72, 0]);
+      b.add(ihLay(ihPlate(T, { a: [PI - 1.30, PI + 1.30], u: [0.70, 1.82], t: 0.042, n: 12, k: 3, back: true })), lav, [0, 0.72, 0]);
+      b.add(ihLay(ihPlate(T, { a: [-0.85, 0.85], u: [1.2, 3.7], t: 0.028, n: 8, k: 4, round: 0.10, back: true })), lav, [0, 0.72, 0]);
+      for (let i = 0; i < 12; i++) { const t = i / 12 * PI * 2, c = Math.cos(t), s = Math.sin(t); b.add(ihFlat(ihBone([[0, 0.052], [0.45, 0.084, 0.060], [0.88, 0.044, 0.034], [1, 0.014]], [s * 0.13, 0.80 + c * 0.12, 0.30], [s * 0.335, 0.80 + c * 0.315, 0.39], 6, 3)), i % 2 ? lav : m.warmWhite); }
+      b.add(ihBone([[0, 0.14], [0.5, 0.12], [1, 0.15]], [0, 0.76, 0.30], [0, 0.92, 0.50], 14, 4), fr);
 
-      // Belly hex lamp with hex rim
-      const belly = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.07, 6), m.core);
-      belly.rotation.x = Math.PI / 2;
-      belly.position.set(0, 0.66, 0.60);
-      const bellyRim = pixelHexRing(0.17, 0.018, m.secondary);
-      bellyRim.position.set(0, 0.66, 0.59);
-      body.add(belly, bellyRim);
-      rig.corePulseMeshes.push(belly);
-
-      // Banded abdomen with the Hexagon Butt-Lamp (Lampu Pantat Heksagon)
-      const abd = createPixelAbdomen(m, 1.12, 0.50, m.secondary, 'A');
-      abd.position.set(0, 0.74, -0.08);
-      abd.rotation.x = -1.48;
+      // Perut segi enam: lima gelang kristal yang mengecil, lampu heksagon di ujung
+      const abd = new THREE.Group(), ab = ihBin(); abd.position.set(0, 0.74, -0.14); abd.rotation.x = -1.42;
+      ab.add(ihLoft([[-0.04, 0.09, 0.09, 0.09], [0.10, 0.20, 0.20, 0.20], [0.40, 0.33, 0.33, 0.33], [0.75, 0.22, 0.22, 0.22], [0.98, 0.10, 0.10, 0.10]], 18, 8), fr);
+      [[0.03, 0.17, 0.245, 0.355], [0.205, 0.37, 0.385, 0.435], [0.405, 0.57, 0.440, 0.405], [0.605, 0.75, 0.385, 0.300], [0.785, 0.91, 0.275, 0.185]].forEach((q, i) => {
+        const d = 0.022; ab.add(ihFlat(ihLoft([[q[0], q[2] - d, q[2] - d, q[2] - d], [q[0] + d, q[2], q[2], q[2]], [q[1] - d, q[3], q[3], q[3]], [q[1], q[3] - d, q[3] - d, q[3] - d]], 6, 3)), i % 2 ? lav : arm);
+      });
+      ab.into(abd);
+      const lamp = new THREE.Mesh(ihFlat(ihLoft([[0.92, 0.150, 0.150, 0.150], [0.97, 0.150, 0.150, 0.150], [1.02, 0.085, 0.085, 0.085]], 6, 2)), m.core); abd.add(lamp); rig.corePulseMeshes.push(lamp);
       body.add(abd);
-      rig.corePulseMeshes.push(abd.userData.tip);
+      b.into(body);
 
-      const head = createPixelHeadA(m, 1.40, 'baby');
-      head.position.set(0, 1.04, 0.56);
-      body.add(head);
+      const head = createPixelHeadA(m, 1.40, 'baby'); head.position.set(0, 1.06, 0.60); body.add(head);
       head.userData.glows.forEach((g) => rig.corePulseMeshes.push(g));
 
-      // Six stubby legs with lavender pads
-      [-1, 1].forEach((s) => {
-        addJointedLeg(body, m, [s * 0.24, 0.58, 0.32], [s * 0.50, 0.50, 0.46], [s * 0.54, 0.0, 0.54], 0.070, 0.045, m.armor, m.secondary);
-        addJointedLeg(body, m, [s * 0.30, 0.58, 0.04], [s * 0.62, 0.48, 0.06], [s * 0.70, 0.0, 0.06], 0.070, 0.045, m.armor, m.secondary);
-        addJointedLeg(body, m, [s * 0.28, 0.60, -0.20], [s * 0.56, 0.48, -0.36], [s * 0.66, 0.0, -0.50], 0.070, 0.045, m.armor, m.secondary);
-      });
+      [[0.20, 0.60, 0.28, 0.47, 0.65, 0.42, 0.56, 0.58], [0.22, 0.60, 0.08, 0.56, 0.66, 0.07, 0.71, 0.06], [0.19, 0.61, -0.10, 0.50, 0.68, -0.32, 0.64, -0.53]].forEach((q) => ihJointLegs(body, q, 0.90, arm, lav, fr));
 
-      // Two tiny crystal wings
       const facet = docGlass(m, 0xa855f7, 0x7e22ce, 0.5, 0.42);
-      [-1, 1].forEach((s) => mountCrystalWing(body, rig, s, [0.14, 1.02, -0.02], 1.20, 0.58, 0.62, m.wing, facet, 7.0, 0.36));
+      [-1, 1].forEach((s) => mountCrystalWing(body, rig, s, [0.14, 1.00, -0.02], 1.20, 0.58, 0.62, m.wing, facet, 7.0, 0.36));
 
-      // Bola Cilukba: floating light orb with a spinning hex ring
-      const bola = new THREE.Group();
-      const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.17, 1), m.core);
-      const ring = pixelHexRing(0.27, 0.020, m.secondary);
-      bola.add(orb, ring);
-      bola.position.set(0.80, 1.10, 0.42);
-      body.add(bola);
-      rig.floaters.push({ mesh: bola, baseY: 1.10, amp: 0.12, speed: 3.2 });
+      // Bola Cilukba
+      const bola = new THREE.Group(), orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.17, 1), m.core), ring = pixelHexRing(0.27, 0.020, lav);
+      bola.add(orb, ring); bola.position.set(0.86, 1.14, 0.42); body.add(bola);
+      rig.floaters.push({ mesh: bola, baseY: 1.14, amp: 0.12, speed: 3.2 });
       rig.spinners.push({ mesh: ring, dir: 1.4, zSpin: true });
       rig.corePulseMeshes.push(orb);
     }
@@ -5562,85 +5543,53 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildNovaBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
-      const brass = novaBrassMat(m);
-      const wingMat = makeNovaNebulaWingMat(m, false, false);
+      const brass = novaBrassMat(m), wingMat = makeNovaNebulaWingMat(m, false, false), fr = ihFrame(m), arm = m.armor, PI = Math.PI, b = ihBin();
 
-      // Soft pear-shaped cosmic firefly body (Lathe)
-      const pear = new THREE.Mesh(
-        makeLatheProfile([
-            [0.22, 0.24],
-            [0.46, 0.40],
-            [0.54, 0.62],
-            [0.46, 0.88],
-            [0.32, 1.06],
-            [0.20, 1.14]
-          ], 20),
-        m.armor
-      );
-      body.add(pear);
+      // Badan kunang-kunang: lonjong dan ramping, seperti baju antariksa
+      const S = [[0.24, 0.15, 0.14, 0.14], [0.33, 0.27, 0.25, 0.24], [0.50, 0.33, 0.30, 0.28], [0.68, 0.32, 0.28, 0.28], [0.86, 0.35, 0.30, 0.31], [0.98, 0.29, 0.26, 0.27], [1.06, 0.17, 0.16, 0.16]].map((q) => [...q, 0, 0, 2.2]);
+      b.add(ihLoft(S, 20, 13), fr);
+      b.add(ihPlate(S, { a: [-1.20, 1.20], u: [(c) => 3.15 - 0.40 * Math.sin(PI * c), 5.35], t: 0.046, n: 14, k: 5, round: 0.05, back: true }), arm);
+      [0, 1, 2].forEach((i) => b.add(ihPlate(S, { a: [-1.10 + 0.08 * (2 - i), 1.10 - 0.08 * (2 - i)], u: [(c) => 0.62 + i * 0.72 - 0.30 * Math.sin(PI * c), (c) => 1.22 + i * 0.72 - 0.30 * Math.sin(PI * c)], t: 0.036, n: 12, k: 2, back: true }), i === 1 ? brass : arm));
+      b.add(ihLens(0.110, 0.055), brass, [0, 0.845, 0.290]);
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.082, 0), m.core); star.scale.z = 0.6; star.position.set(0, 0.845, 0.355); body.add(star); rig.corePulseMeshes.push(star);
 
-      // Brass belly collar & glowing starlight chest core
-      const belt = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.032, 8, 24), brass);
-      belt.rotation.x = Math.PI / 2; belt.position.y = 0.56;
-      const coreStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), m.core);
-      coreStar.position.set(0, 0.78, 0.49);
-      body.add(belt, coreStar);
-      rig.corePulseMeshes.push(coreStar);
-
-      // Glowing night-lamp firefly tail lantern (Lentera Bintang)
-      const tail = createMantisAbdomen(m, 0.86, 0.40, brass, m.armor, 'round');
-      tail.position.set(0, 0.58, -0.34);
-      tail.rotation.x = -1.42;
-      body.add(tail);
-      const nightLamp = createNovaPhotonLantern(m, 1.35, true);
-      nightLamp.position.set(0, 0.50, -1.16);
-      body.add(nightLamp);
-      rig.corePulseMeshes.push(nightLamp.userData.core);
-
-      // Small starry firefly wings
-      [-1, 1].forEach((s) => {
-          mountIridescentWing(body, rig, s, [0.26, 0.96, -0.28], 0.66, 0.30, 0.44, wingMat, m.gold, 7.6, 0.40);
+      // Dua tutup sayap panjang di punggung, sedikit terbuka
+      const E = [[-0.70, 0.06, 0.06, 0.06], [-0.58, 0.17, 0.12, 0.12], [-0.30, 0.27, 0.16, 0.18], [0.0, 0.30, 0.18, 0.20], [0.14, 0.24, 0.15, 0.16], [0.20, 0.13, 0.09, 0.09]];
+      [1, -1].forEach((s) => {
+        const o = [s * 0.055, 0.88, -0.27], rt = [0.42, 0, s * 0.17];
+        b.add(ihPlate(E, { a: [PI - 1.75, PI + 0.12], u: [0.15, 4.75], t: 0.040, n: 12, k: 10, round: 0.05, back: true }), arm, o, rt, [s, 1, 1]);
+        b.add(ihPlate(E, { a: [PI - 0.98, PI - 0.72], u: [0.7, 4.3], t: 0.058, n: 3, k: 8, round: 0.2, back: true }), brass, o, rt, [s, 1, 1]);
+        mountIridescentWing(body, rig, s, [0.20, 0.94, -0.24], 0.72, 0.28, 0.40, wingMat, m.gold, 7.6, 0.40);
       });
 
-      // Cute round astronomer head with starlight antennae
-      const head = new THREE.Group(); head.name = 'IH_HD';
-      head.position.set(0, 1.24, 0.08);
-      const [dome, visor] = ihBabySkull(m, m.armor, 0.46, 0.48);
-      head.add(dome, visor);
-      addExpressionFace(head, -0.02, 0.48, 1.06, m);
+      // Perut dengan tiga ruas lentera yang menyala
+      const G = [[0, 0.09, 0.09, 0.09], [0.07, 0.17, 0.15, 0.16], [0.24, 0.225, 0.19, 0.20], [0.44, 0.22, 0.18, 0.19], [0.62, 0.165, 0.14, 0.15], [0.74, 0.085, 0.075, 0.08], [0.77, 0.035, 0.03, 0.03]];
+      const tail = ihTail(G, [[0.55, 1.50, arm], [1.62, 2.40, brass]], fr, null, { t: 0.036 });
+      [[2.55, 3.30], [3.42, 4.08], [4.20, 5.30]].forEach((u) => { const g = new THREE.Mesh(ihPlate(G, { a: [-PI, PI], u, t: 0.040, n: 20, k: 3, back: true }), m.core); tail.add(g); rig.corePulseMeshes.push(g); });
+      tail.position.set(0, 0.50, -0.14); tail.rotation.x = -1.72; body.add(tail);
 
-      [-1, 1].forEach((s) => {
-          const ant = new THREE.Mesh(
-            makeCurvedHorn([[s * 0.14, 0.38, 0.04], [s * 0.24, 0.58, 0.06], [s * 0.28, 0.74, 0.02]], 0.024, 0.012, 12, 6),
-            brass
-          );
-          const starTip = new THREE.Mesh(new THREE.OctahedronGeometry(0.062, 0), m.core);
-          starTip.position.set(s * 0.28, 0.76, 0.02);
-          head.add(ant, starTip);
-          rig.corePulseMeshes.push(starTip);
+      b.add(ihBone([[0, 0.135], [0.5, 0.115], [1, 0.14]], [0, 1.02, 0], [0, 1.13, 0.04], 14, 3), fr);
+
+      // Kepala di bawah tudung lebar, ciri khas kunang-kunang
+      const head = new THREE.Group(); head.name = 'IH_HD'; head.position.set(0, 1.31, 0.08);
+      const h = ihBin();
+      const H = [[-0.310, 0.150, 0.180, 0.140], [-0.235, 0.290, 0.320, 0.260], [-0.100, 0.405, 0.420, 0.380], [0.050, 0.440, 0.440, 0.430], [0.190, 0.410, 0.395, 0.420], [0.300, 0.310, 0.285, 0.330], [0.370, 0.170, 0.150, 0.180], [0.388, 0.050, 0.045, 0.050]].map((q) => [...q, 0, 0, 2.2]);
+      ihBabyHead(m, h, head, H, { u: [1.15, 4.20], w: 1.00, rim: brass });
+      const K = [[-0.16, 0.445, 0.40, 0.445], [0.02, 0.520, 0.50, 0.500], [0.17, 0.535, 0.56, 0.495], [0.31, 0.440, 0.50, 0.410], [0.42, 0.270, 0.30, 0.250], [0.465, 0.060, 0.06, 0.060]].map((q) => [...q, -0.02, 0, 2.2]);
+      h.add(ihPlate(K, { a: [-PI, PI], u: [(c) => 2.72 - 2.55 * Math.pow(Math.abs(c * 2 - 1), 0.62), 4.72], t: 0.036, n: 34, k: 7, back: true, sink: 0.2 }), arm);
+      h.add(ihPlate(K, { a: [-PI, PI], u: [(c) => 2.62 - 2.55 * Math.pow(Math.abs(c * 2 - 1), 0.62), (c) => 2.86 - 2.55 * Math.pow(Math.abs(c * 2 - 1), 0.62)], t: 0.052, n: 34, k: 1, back: true, sink: 0.6 }), brass);
+      h.add(ihDisc(0.095, 0.045, 18), brass, [0, 0.440, -0.02], [0, 0, PI / 2]);
+      [1, -1].forEach((s) => {
+        ihAntenna(h, [s * 0.170, 0.415, 0.110], [s * 0.270, 0.610, 0.150], [s * 0.310, 0.760, 0.080], brass, fr, 0.95);
+        const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.070, 0), m.core); st.position.set(s * 0.315, 0.800, 0.062); head.add(st); rig.corePulseMeshes.push(st);
       });
-      body.add(head);
+      h.into(head); body.add(head);
+      b.into(body);
 
-      // Chubby arms & soft boots
-      [-1, 1].forEach((s) => {
-          const arm = new THREE.Group();
-          arm.position.set(s * 0.52, 0.78, 0.08);
-          const sh = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), brass);
-          const fore = new THREE.Mesh(ihBabyArmGeo(0.14, 0.32), m.armor);
-          const mitt = new THREE.Mesh(ihMittGeo(0.12), m.gold);
-          mitt.position.set(0, -0.36, 0.04);
-          arm.add(sh, fore, mitt);
-          body.add(arm);
-          rig.arms.push({ mesh: arm, side: s });
-
-          const leg = new THREE.Group(); leg.name = 'IH_LEG';
-          leg.position.set(s * 0.26, 0.34, 0.04);
-          const thigh = new THREE.Mesh(makeLatheProfile([[0.13, -0.22], [0.17, -0.08], [0.12, 0]], 12), m.armor);
-          const foot = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), brass);
-          foot.scale.set(1.0, 0.65, 1.32); foot.position.set(0, -0.26, 0.06);
-          leg.add(thigh, foot);
-          body.add(leg);
-      });
+      const lamp = createNovaPhotonLantern(m, 0.74, true);
+      const arms = ihArmKit(rig, body, [0.400, 0.86, 0.04], 0.90, arm, m.gold, fr);
+      lamp.position.set(0.075, -0.70, 0.235); arms[0].add(lamp); rig.corePulseMeshes.push(lamp.userData.core);
+      ihBootLegs(body, 0.185, 0.35, 0.03, 0.98, arm, brass, fr);
     }
 
     // =========================================================================
@@ -6199,88 +6148,55 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildFloraBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
-      const moss = floraMossMat(m, 0x3b7a2a);
-      const wingMat = makeFloraPetalWingMat(m, false, false);
+      const moss = floraMossMat(m, 0x3b7a2a), wingMat = makeFloraPetalWingMat(m, false, false), fr = ihFrame(m), arm = m.armor, leafM = m.secondary, PI = Math.PI, b = ihBin();
 
-      // 3-segment chubby botanical caterpillar body
-      const segs = [
-        { r: 0.44, y: 0.56, z: 0.14, mat: m.armor },
-        { r: 0.40, y: 0.52, z: -0.28, mat: m.secondary },
-        { r: 0.33, y: 0.48, z: -0.66, mat: m.armor }
-      ];
-      segs.forEach((sg, idx) => {
-        const sMesh = new THREE.Mesh(new THREE.SphereGeometry(sg.r, 16, 12), sg.mat);
-        sMesh.scale.set(1.06, 0.94, 1.02);
-        sMesh.position.set(0, sg.y, sg.z);
-        body.add(sMesh);
-        if (idx > 0) {
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(sg.r * 0.92, 0.028, 6, 18), moss);
-          ring.position.set(0, sg.y, sg.z + 0.16);
-          body.add(ring);
-        }
-      });
-
-      // Glowing emerald belly seed
-      const seed = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), m.core);
-      seed.position.set(0, 0.56, 0.56);
-      body.add(seed);
-      rig.corePulseMeshes.push(seed);
-
-      // Cute round head + prominent twin-leaf sprout on top
-      const head = new THREE.Group(); head.name = 'IH_HD';
-      head.position.set(0, 1.06, 0.30);
-      const [dome, visor] = ihBabySkull(m, m.armor, 0.45, 0.45);
-      head.add(dome, visor);
-      addExpressionFace(head, -0.02, 0.45, 1.04, m);
-
-      // Twin-leaf head sprout (tunas kepala)
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.036, 0.30, 8), m.secondary);
-      stem.position.set(0, 0.52, 0.02);
-      head.add(stem);
-      [-1, 1].forEach((s) => {
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), m.core);
-        leaf.scale.set(1.55, 0.38, 0.78);
-        leaf.position.set(s * 0.16, 0.66, 0.02);
-        leaf.rotation.z = s * 0.38;
-        head.add(leaf);
-        rig.corePulseMeshes.push(leaf);
-      });
-      body.add(head);
-
-      // Tiny translucent leaf-bud wings on back
-      [-1, 1].forEach((s) => {
-        mountIridescentWing(body, rig, s, [0.24, 0.86, -0.14], 0.58, 0.28, 0.44, wingMat, m.gold, 7.2, 0.38);
-      });
-
-      // Chubby arms (right arm carries cute leaf watering can in child group!) & 6 tiny rounded feet
-      [-1, 1].forEach((s) => {
-        const arm = new THREE.Group();
-        arm.position.set(s * 0.48, 0.66, 0.24);
-        const sh = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), moss);
-        const fore = new THREE.Mesh(ihBabyArmGeo(0.12, 0.26), m.armor);
-        const mitt = new THREE.Mesh(ihMittGeo(0.10), m.secondary);
-        mitt.position.set(0, -0.29, 0.03);
-        arm.add(sh, fore, mitt);
-        if (s > 0) {
-          const canHolder = new THREE.Group();
-          canHolder.position.set(0.10, -0.34, 0.14);
-          canHolder.rotation.y = 0.35;
-          const can = createFloraWateringCan(m, 0.95);
-          canHolder.add(can);
-          arm.add(canHolder);
-          rig.corePulseMeshes.push(can.userData.core);
-        }
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        [0.14, -0.26, -0.62].forEach((fz) => {
-          const foot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), moss);
-          foot.scale.set(0.95, 0.68, 1.25);
-          foot.position.set(s * 0.26, 0.10, fz);
-          foot.name = 'IH_LEG';
-          body.add(foot);
+      // Ulat daun: lima ruas rendah yang mengecil, sisi melebar seperti helai daun
+      const seg = [[0.30, 0.60, 0.10, 0.29], [0.33, 0.50, -0.22, 0.42], [0.33, 0.45, -0.53, 0.46], [0.29, 0.41, -0.82, 0.37], [0.22, 0.38, -1.06, 0.25]];
+      seg.forEach((q, i) => {
+        const r = q[0], S = [[-0.185, r * 0.52, r * 0.46, r * 0.50], [-0.110, r * 0.92, r * 0.76, r * 0.88], [0.0, r, r * 0.80, r * 0.98], [0.110, r * 0.92, r * 0.76, r * 0.88], [0.185, r * 0.52, r * 0.46, r * 0.50]];
+        const o = [0, q[1], q[2]], rt = [i === 0 ? -0.50 : i === 1 ? -0.18 : 0, 0, 0];
+        b.add(ihLay(ihLoft(S, 16, 8)), fr, o, rt);
+        b.add(ihLay(ihPlate(S, { a: [PI - 1.62, PI + 1.62], u: [(c) => 0.55 + 0.18 * Math.sin(PI * c), (c) => 3.55 + 0.16 * Math.sin(PI * c)], t: 0.046, n: 13, k: 4, back: true })), i % 2 ? moss : arm, o, rt);
+        b.add(ihLay(ihPlate(S, { a: [-0.95, 0.95], u: [0.75, 3.25], t: 0.028, n: 7, k: 3, round: 0.10, back: true })), leafM, o, rt);
+        if (i) [1, -1].forEach((s) => {
+          b.add(ihLeaf(q[3], 0.165, 0.040, { n: 8, peak: 0.45, rise: -0.07, arch: 0.05, root: 0.55 }), i % 2 ? arm : moss, [s * r * 0.72, q[1] - 0.02, q[2]], [0, s > 0 ? 0.30 : PI - 0.30, 0]);
+          b.add(ihBone([[0, 0.018], [0.8, 0.012], [1, 0.006]], [s * r * 0.90, q[1] + 0.035, q[2] - 0.05], [s * (r * 0.72 + q[3] * 0.86), q[1] - 0.030, q[2] - q[3] * 0.27], 8, 3), leafM);
         });
       });
+      b.add(ihLeaf(0.44, 0.15, 0.045, { n: 9, peak: 0.42, rise: 0.12, arch: 0.05, root: 0.5 }), leafM, [0, 0.40, -1.16], [0, PI / 2, 0]);
+      b.add(ihLens(0.105, 0.055), moss, [0, 0.585, 0.300], [0.10, 0, 0]);
+      const seed = new THREE.Mesh(ihBone([[0, 0.040], [0.3, 0.068, 0.068], [0.75, 0.054], [1, 0.012]], [0, 0.515, 0.345], [0, 0.680, 0.330], 14, 7), m.core); body.add(seed); rig.corePulseMeshes.push(seed);
+      b.add(ihBone([[0, 0.16], [0.5, 0.13], [1, 0.16]], [0, 0.70, 0.10], [0, 0.90, 0.20], 14, 4), fr);
+
+      // Kepala dengan kelopak pelindung dan tunas
+      const head = new THREE.Group(); head.name = 'IH_HD'; head.position.set(0, 1.10, 0.28);
+      const h = ihBin();
+      const H = [[-0.315, 0.170, 0.195, 0.150], [-0.240, 0.320, 0.330, 0.270], [-0.100, 0.440, 0.425, 0.390], [0.050, 0.465, 0.440, 0.440], [0.190, 0.415, 0.385, 0.420], [0.300, 0.300, 0.270, 0.310], [0.375, 0.150, 0.135, 0.150], [0.392, 0.050, 0.045, 0.050]].map((q) => [...q, 0, 0, 2.1]);
+      ihBabyHead(m, h, head, H, { u: [1.10, 4.10], w: 1.02, rim: moss });
+      // lima kelopak bertumpuk menutup kepala, seperti kuncup
+      [[0, 0.62], [1.18, 0.60], [-1.18, 0.60], [2.36, 0.66], [-2.36, 0.66]].forEach((q, i) => h.add(ihPlate(H, { a: [(v) => q[0] - q[1] * Math.sqrt(Math.max(0.02, 1 - Math.pow(v, 1.6) * 0.92)), (v) => q[0] + q[1] * Math.sqrt(Math.max(0.02, 1 - Math.pow(v, 1.6) * 0.92))], u: [(c) => (i ? (i > 2 ? 1.6 : 3.1) : 4.56) + 0.75 * Math.pow(Math.abs(c * 2 - 1), 1.8), 6.55], t: i ? 0.040 : 0.052, lift: i ? 0.004 * i : 0.016, n: 9, k: 6, back: true }), i > 2 ? moss : i ? arm : leafM));
+      h.add(ihBone([[0, 0.052], [0.4, 0.034], [1, 0.028]], [0, 0.36, 0], [0.01, 0.62, 0.01], 12, 4), leafM);
+      h.into(head);
+      [1, -1].forEach((s) => {
+        const g = ihBin(), lf = new THREE.Group();
+        g.add(ihLeaf(0.36, 0.125, 0.044, { n: 10, peak: 0.45, rise: 0.02, arch: 0.10, cup: 0.02, root: 0.25 }), m.core);
+        g.into(lf); lf.position.set(0.01, 0.60, 0.01); lf.rotation.set(0.25, s > 0 ? 0.15 : PI - 0.15, 0.34); head.add(lf); rig.corePulseMeshes.push(lf.children[0]);
+      });
+      body.add(head);
+      [-1, 1].forEach((s) => mountIridescentWing(body, rig, s, [0.20, 0.80, -0.10], 0.60, 0.28, 0.44, wingMat, m.gold, 7.2, 0.38));
+
+      const arms = ihArmKit(rig, body, [0.355, 0.735, 0.17], 0.76, arm, leafM, fr);
+      const holder = new THREE.Group(), can = createFloraWateringCan(m, 0.95);
+      holder.position.set(0.10, -0.46, 0.22); holder.rotation.y = 0.35; holder.add(can); arms[0].add(holder); rig.corePulseMeshes.push(can.userData.core);
+
+      // Kaki semu: pendek, kokoh, telapak berbantalan
+      seg.slice(0, 4).forEach((q, i) => [1, -1].forEach((s) => {
+        const x = q[0] * 0.62, z = q[2] + (i ? 0 : 0.06), hip = [s * x, q[1] - q[0] * 0.55, z], l = ihBin();
+        l.add(ihBone([[0, 0.075], [0.35, 0.098], [0.85, 0.074], [1, 0.062]], hip, [s * (x + 0.05), 0.075, z + 0.01], 12, 5), i % 2 ? moss : arm);
+        l.add(ihLoft([[0, 0.082, 0.108, 0.080], [0.030, 0.092, 0.120, 0.088], [0.070, 0.082, 0.100, 0.078], [0.098, 0.052, 0.056, 0.052]], 14, 5), leafM, [s * (x + 0.05), 0, z + 0.01]);
+        l.into(ihHipGroup(body, hip));
+      }));
+      b.into(body);
     }
 
     // =========================================================================
@@ -6921,88 +6837,69 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildTurboBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
-      const slate = turboSlateMat(m);
-      const wingMat = makeTurboWingMat(m, false, false);
-      const wingPair = createTurboWingGeo(0.68, 0.24);
+      const slate = turboSlateMat(m), fr = ihFrame(m), arm = m.armor, PI = Math.PI, b = ihBin();
+      const wingMat = makeTurboWingMat(m, false, false), wingPair = createTurboWingGeo(0.86, 0.22);
 
-      // Chubby aero dragonfly drone torso
-      const torso = new THREE.Mesh(
-        makeLatheProfile([[0.20, 0.34], [0.44, 0.50], [0.50, 0.72], [0.44, 0.96], [0.26, 1.08]], 18),
-        m.armor
-      );
-      torso.scale.set(1.04, 1.0, 1.12);
-      body.add(torso);
+      // Dada capung: punggung menonjol tempat otot sayap, pinggang ramping
+      const T = [[0.34, 0.14, 0.13, 0.13], [0.44, 0.22, 0.21, 0.23], [0.58, 0.29, 0.27, 0.32], [0.76, 0.35, 0.31, 0.40], [0.92, 0.30, 0.28, 0.34], [1.03, 0.17, 0.17, 0.19]];
+      b.add(ihLoft(T, 20, 12), fr);
+      b.add(ihPlate(T, { a: [(v) => -0.70 - 0.42 * v, (v) => 0.70 + 0.42 * v], u: [(c) => 2.05 + 0.45 * Math.abs(c * 2 - 1), 4.55], t: 0.048, n: 12, k: 5, back: true }), arm);
+      b.add(ihPlate(T, { a: [-0.78, 0.78], u: [(c) => 1.10 + 0.30 * Math.abs(c * 2 - 1), (c) => 1.92 + 0.42 * Math.abs(c * 2 - 1)], t: 0.036, n: 10, k: 3, back: true }), slate);
+      b.add(ihPlate(T, { a: [-0.66, 0.66], u: [0.25, (c) => 0.98 + 0.28 * Math.abs(c * 2 - 1)], t: 0.030, n: 8, k: 2, back: true }), arm);
+      b.add(ihPlate(T, { a: [PI - 1.35, PI + 1.35], u: [1.1, 4.6], t: 0.050, n: 14, k: 6, round: 0.10, back: true }), arm);
+      b.add(ihPlate(T, { a: [PI - 0.20, PI + 0.20], u: [1.4, 4.4], t: 0.085, n: 4, k: 5, round: 0.2, back: true }), slate);
+      b.add(ihLens(0.112, 0.060), fr, [0, 0.775, 0.300]);
+      const core = new THREE.Mesh(ihFlat(ihLoft([[0, 0.080, 0.080, 0.080], [0.030, 0.078, 0.078, 0.078], [0.050, 0.046, 0.046, 0.046]], 6, 2)), m.core);
+      core.rotation.x = PI / 2; core.position.set(0, 0.775, 0.340); body.add(core); rig.corePulseMeshes.push(core);
 
-      // Cyan chest speed core & belt stripe
-      const belt = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.034, 6, 20), slate);
-      belt.rotation.x = Math.PI / 2; belt.position.y = 0.60;
-      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), m.core);
-      core.position.set(0, 0.78, 0.54);
-      body.add(belt, core);
-      rig.corePulseMeshes.push(core);
+      // Ekor capung: panjang, ramping, delapan ruas, sepasang capit tumpul
+      const G = [[0, 0.080, 0.080, 0.080], [0.09, 0.175, 0.150, 0.160], [0.24, 0.180, 0.155, 0.165], [0.44, 0.125, 0.110, 0.115], [0.70, 0.098, 0.090, 0.092], [0.96, 0.102, 0.092, 0.095], [1.18, 0.118, 0.104, 0.108], [1.32, 0.075, 0.066, 0.070], [1.35, 0.030, 0.028, 0.028]];
+      const tail = ihTail(G, [[0.55, 1.38, arm], [1.48, 2.30, slate], [2.40, 3.10, arm], [3.20, 3.88, arm], [3.98, 4.66, slate], [4.76, 5.42, arm], [5.52, 6.55, arm]], fr, null, { t: 0.030, rows: 14, bow: 0.10 });
+      tail.position.set(0, 0.70, -0.24); tail.rotation.x = -1.36; body.add(tail);
+      const tc = ihBin();
+      [1, -1].forEach((s) => tc.add(ihBone([[0, 0.030], [0.5, 0.034], [0.9, 0.022], [1, 0.009]], [s * 0.035, 1.28, 0], [s * 0.075, 1.50, 0.02], 10, 5), slate));
+      tc.into(tail);
+      const tip = new THREE.Mesh(ihBall(0.044, 12, 8), m.core); tip.position.y = 1.36; tail.add(tip); rig.corePulseMeshes.push(tip);
 
-      // Banded cute dragonfly tail abdomen at back
-      const tail = createMantisAbdomen(m, 0.78, 0.26, slate, m.armor, 'round');
-      tail.position.set(0, 0.66, -0.34);
-      tail.rotation.x = -1.52;
-      body.add(tail);
-      rig.corePulseMeshes.push(tail.userData.tip);
+      b.add(ihBone([[0, 0.125], [0.5, 0.105], [1, 0.130]], [0, 0.98, -0.01], [0, 1.12, 0.05], 14, 4), fr);
 
-      // Round racer head with mini toy helmet & aviator goggles
-      const head = new THREE.Group(); head.name = 'IH_HD';
-      head.position.set(0, 1.24, 0.10);
-      const [dome, visor] = ihBabySkull(m, m.armor, 0.42, 0.44);
-      head.add(dome, visor);
-      addExpressionFace(head, -0.03, 0.44, 1.02, m);
-
-      const helm = createToyHelmet(0.46, m.armor, m.gold, m.core);
-      helm.position.set(0, 0.165, -0.04);
-      helm.rotation.x = -0.16;
-      head.add(helm);
-      rig.corePulseMeshes.push(helm.userData.lamp);
-
-      const gog = createTurboGoggles(m, 1.18, false);
-      gog.position.set(0, 0.30, 0.385);
-      gog.rotation.x = -0.45;
-      head.add(gog);
-      gog.userData.glows.forEach((gl) => rig.corePulseMeshes.push(gl));
-      body.add(head);
-
-      // Signature "TURBO" Flag (tex.turboFlag, silhouette-safe)
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.05, 8), m.gold);
-      pole.position.set(0.50, 1.38, -0.26);
-      const poleCap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 6), m.core);
-      poleCap.position.set(0.50, 1.92, -0.26);
-      const flagMat = isSilhouette ? m.armor : new THREE.MeshBasicMaterial({ map: tex.turboFlag, side: THREE.DoubleSide });
-      const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.32), flagMat);
-      flag.position.set(0.82, 1.72, -0.26);
-      body.add(pole, poleCap, flag);
-
-      // 4 mini rounded dragonfly wings (shared geometry!) + chubby arms + roller skates
-      [-1, 1].forEach((s) => {
-        mountTurboWing(body, rig, s, [0.24, 0.96, -0.30], 1.0, 1.0, 0.38, wingPair, wingMat, m.gold, 9.2, 0.26);
-        mountTurboWing(body, rig, s, [0.22, 0.78, -0.32], 0.80, 0.82, -0.18, wingPair, wingMat, slate, 9.2, 0.34);
-
-        const arm = new THREE.Group();
-        arm.position.set(s * 0.50, 0.78, 0.08);
-        const sh = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), slate);
-        const fore = new THREE.Mesh(ihBabyArmGeo(0.12, 0.26), m.armor);
-        const mitt = new THREE.Mesh(ihMittGeo(0.10), m.gold);
-        mitt.position.set(0, -0.30, 0.04);
-        arm.add(sh, fore, mitt);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        // Roller-skating legs
-        const leg = new THREE.Group(); leg.name = 'IH_LEG';
-        leg.position.set(s * 0.26, 0.38, 0.02);
-        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.09, 0.16, 10), slate);
-        thigh.position.y = -0.08;
-        const skate = createTurboRollerSkates(m, s, 0.96);
-        skate.position.y = -0.38;
-        leg.add(thigh, skate);
-        body.add(leg);
+      // Kepala: dua mata majemuk besar di samping, helm balap bersirip
+      const head = new THREE.Group(); head.name = 'IH_HD'; head.position.set(0, 1.30, 0.10);
+      const h = ihBin();
+      const H = [[-0.300, 0.140, 0.180, 0.130], [-0.230, 0.260, 0.310, 0.240], [-0.100, 0.375, 0.405, 0.350], [0.040, 0.425, 0.425, 0.420], [0.180, 0.415, 0.390, 0.430], [0.290, 0.330, 0.300, 0.360], [0.360, 0.180, 0.160, 0.210], [0.378, 0.050, 0.045, 0.055]].map((q) => [...q, 0, 0, 2.2]);
+      ihBabyHead(m, h, head, H, { u: [1.10, 4.05], w: 0.94, rim: slate, dy: -0.01, face: 0.98 });
+      const K = [[0.115, 0.440, 0.425, 0.450], [0.205, 0.440, 0.410, 0.465], [0.315, 0.375, 0.335, 0.430], [0.410, 0.255, 0.225, 0.330], [0.465, 0.125, 0.105, 0.190], [0.478, 0.040, 0.036, 0.050]].map((q) => [...q, -0.012, 0, 2.2]);
+      h.add(ihLoft(K, 26, 10), arm);
+      h.add(ihPlate(K, { a: [-PI, PI], u: [-0.02, 0.36], t: 0.028, n: 24, k: 1, back: true }), m.gold);
+      h.add(ihPlate(K, { a: [PI - 0.24, PI + 0.24], u: [0.6, 4.6], t: 0.130, n: 4, k: 7, round: 0.10, back: true, sink: 0.15 }), slate);
+      [1, -1].forEach((s) => {
+        h.add(ihPlate(K, { a: [1.00, 1.42], u: [0.75, 3.1], t: 0.030, n: 4, k: 5, round: 0.12, back: true }), slate, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        h.add(ihBall(0.180, 18, 12), fr, [s * 0.375, 0.005, 0.030], [0, s * 0.35, 0], [0.62, 1.08, 1.06]);
+        h.add(ihBall(0.158, 18, 12), m.core, [s * 0.418, 0.005, 0.045], [0, s * 0.35, 0], [0.62, 1.08, 1.06]);
       });
+      const gog = createTurboGoggles(m, 1.12, false);
+      gog.position.set(0, 0.315, 0.375); gog.rotation.x = -0.55; head.add(gog);
+      gog.userData.glows.forEach((gl) => rig.corePulseMeshes.push(gl));
+      h.into(head); body.add(head);
+
+      // Bendera TURBO di tiang punggung
+      b.add(ihBone([[0, 0.055], [0.7, 0.055], [1, 0.034]], [0.27, 0.86, -0.28], [0.37, 1.02, -0.32], 12, 3), fr);
+      b.add(ihBone([[0, 0.026], [1, 0.020]], [0.34, 0.95, -0.31], [0.50, 1.94, -0.36], 10, 2), m.gold);
+      b.add(ihBall(0.040, 10, 8), m.gold, [0.50, 1.95, -0.36]);
+      const flagMat = isSilhouette ? arm : new THREE.MeshBasicMaterial({ map: tex.turboFlag, side: THREE.DoubleSide });
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.32), flagMat); flag.position.set(0.80, 1.76, -0.355); body.add(flag);
+      b.into(body);
+
+      [-1, 1].forEach((s) => {
+        mountTurboWing(body, rig, s, [0.20, 0.96, -0.24], 1.0, 1.0, 0.34, wingPair, wingMat, m.gold, 9.2, 0.26);
+        mountTurboWing(body, rig, s, [0.20, 0.78, -0.30], 0.88, 0.92, -0.10, wingPair, wingMat, slate, 9.2, 0.34);
+        const leg = new THREE.Group(), lb = ihBin(); leg.name = 'IH_LEG'; leg.position.set(s * 0.19, 0.42, 0.02);
+        lb.add(ihBall(0.100, 14, 10), fr);
+        lb.add(ihBone([[0, 0.075], [0.4, 0.112, 0.120], [0.85, 0.095, 0.105], [1, 0.075]], [0, 0.0, 0], [s * 0.045, -0.225, 0.01], 14, 6), arm);
+        lb.into(leg);
+        const skate = createTurboRollerSkates(m, s, 0.96); skate.position.set(s * 0.05, -0.42, 0); leg.add(skate); body.add(leg);
+      });
+      ihArmKit(rig, body, [0.385, 0.86, 0.05], 0.86, slate, m.gold, fr);
     }
 
     // =========================================================================

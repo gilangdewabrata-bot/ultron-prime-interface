@@ -14,13 +14,23 @@
   function tempat(D) {
     const root = make(`<div class="tempat"><div class="t-pick" role="group" aria-label="Pilih tempat">${D.tempat.map((t) => `<button type="button" data-t="${t.id}"><img src="${pic(t)}" alt="" width="128" height="72" loading="lazy"><span>${esc(t.nama)}</span></button>`).join('')}</div><div class="t-isi" aria-live="polite"></div></div>`);
     const show = (id) => {
+      if (IH.balai) IH.balai.tutup();
       const t = D.tempat.find((x) => x.id === id);
       root.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === id)));
-      root.querySelector('.t-isi').innerHTML = `<img src="${pic(t)}" alt="Gambar ${esc(t.nama)}" width="800" height="450"><div><h3>${esc(t.nama)}</h3><p class="sub">${esc(who(t))}</p><p class="gagasan">${esc(t.gagasan)}</p><dl><dt>Alam</dt><dd>${esc(t.alam)}</dd><dt>Perabot</dt><dd>${esc(t.perabot)}</dd><dt>Suara</dt><dd>${esc(t.suara)}</dd></dl><ul class="bahan" aria-label="Material">${t.material.map((m) => `<li><i style="background:${esc(m.hex)}"></i>${esc(m.nama)}</li>`).join('')}</ul></div>`;
+      root.querySelector('.t-isi').innerHTML = `<img src="${pic(t)}" alt="Gambar ${esc(t.nama)}" width="800" height="450"><div><h3>${esc(t.nama)}</h3><p class="sub">${esc(who(t))}</p><p class="gagasan">${esc(t.gagasan)}</p>${id === 'inti' ? '<button class="btn" type="button" data-3d>Buka dalam 3D</button>' : ''}<dl><dt>Alam</dt><dd>${esc(t.alam)}</dd><dt>Perabot</dt><dd>${esc(t.perabot)}</dd><dt>Suara</dt><dd>${esc(t.suara)}</dd></dl><ul class="bahan" aria-label="Material">${t.material.map((m) => `<li><i style="background:${esc(m.hex)}"></i>${esc(m.nama)}</li>`).join('')}</ul></div>`;
     };
-    root.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); });
+    root.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); else if (e.target.closest('[data-3d]')) buka3D(root.querySelector('.t-isi')); });
     show(D.tempat[0].id);
     return root;
+  }
+
+  // Model 3D dimuat hanya saat diminta, supaya halaman tetap ringan
+  const muat = {};
+  const skrip = (src) => muat[src] || (muat[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete muat[src]; s.remove(); no(new Error(src)); }; document.head.append(s); }));
+  function buka3D(isi) {
+    const b = isi.querySelector('[data-3d]'), kepala = isi.querySelector('h3').textContent;
+    b.disabled = true; b.textContent = 'Memuat model 3D';
+    IH.muatThree().then(() => skrip('js/menara.js')).then(() => skrip('js/balai.js')).then(() => { if (isi.querySelector('h3').textContent === kepala && isi.isConnected) IH.balai.pasang(isi); }).catch((e) => { console.warn('[IH] model balai', e); b.disabled = false; b.textContent = 'Gagal dimuat. Coba lagi'; });
   }
 
   // ---------- Peta 120 Ruang ----------

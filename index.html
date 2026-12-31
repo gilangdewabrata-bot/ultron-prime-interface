@@ -5,7 +5,7 @@
 <title>Infinite Hub Universe</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v11.5: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
+<meta name="description" content="Infinite Hub Universe v11.5.1: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -247,6 +247,10 @@ body.sheet-on #stage-side{display:none}
 .cari{display:flex;align-items:center;gap:10px;margin-bottom:16px}.cari label{font-weight:600}.cari input{width:84px;height:44px;padding:0 10px;font:600 16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
 .info h3{font-size:26px;outline:0}.info .judul{font-weight:700;margin:2px 0 8px}.info p{max-width:52ch}.info .sub{margin-top:14px}.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tet{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 18px}
 .info button{min-height:44px;border:0;border-radius:12px;font:700 17px inherit;font-family:inherit;color:#21183d;background:color-mix(in oklab,var(--clan) 45%,#fff);cursor:pointer}.info .dua button{padding:8px 12px;text-align:left;font-size:22px;background:#fff}.info .dua small{display:block;font-size:14px;font-weight:600}.info .kuning{border:4px solid #d99a00}.info .hijau{border:4px dashed #2f8f4e}
+.balai{grid-column:1/-1;--p:#dfba78;--s:#ebcd97;--t:#0f2c3f;border-radius:18px;overflow:hidden;background:var(--p);color:var(--t);transition:background-color .7s,color .7s}.balai.malam{--p:#123547;--s:#1f4a5f;--t:#f7ead0}
+.balai .layar{position:relative;height:min(62svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab}.balai .layar::before{content:"";position:absolute;left:50%;top:46%;height:92%;aspect-ratio:1;border-radius:50%;background:var(--s);transform:translate(-50%,-50%);transition:background-color .7s}.balai canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.balai .tanda{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}.balai .tanda svg{position:absolute;inset:0;width:100%;height:100%}.balai .tanda line{stroke:var(--t);stroke-width:1.4}.balai .tanda circle{fill:var(--t)}.balai .tanda span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--p);font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap}
+.balai .bab{padding:18px 20px 8px;min-height:196px}.balai .bab h3{font-size:24px}.balai .bab p{margin:8px 0 0;max-width:60ch}.balai .bab a{color:inherit}.balai .kendali{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 20px 20px}.balai .kendali button{min-height:44px;padding:10px 18px;border:0;border-radius:22px;background:var(--t);color:var(--p);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.balai .kendali button:disabled{opacity:.35;cursor:default}.balai .kendali .lain{background:none;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}.balai .kendali span{font-variant-numeric:tabular-nums}
 @media(min-width:760px){.t-isi{grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}.p120{grid-template-columns:minmax(320px,520px) 1fr;gap:12px 32px;align-items:center}.legenda{grid-column:1/-1}}
 </style>
 </head>
@@ -328,7 +332,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '11.5',
+    VERSION: '11.5.1',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {

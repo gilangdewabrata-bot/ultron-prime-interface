@@ -118,14 +118,17 @@
   // ---------- pemuatan panggung ----------
   const step = (pct, text) => { const b = document.querySelector('#boot-bar i'); if (b) b.style.width = pct + '%'; const t = $('boot-text'); if (t && text) t.textContent = text; };
   const script = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
+  let three = null;   // dipakai bersama oleh panggung dan model balai, dimuat sekali
+  IH.muatThree = () => three || (three = script('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
+    .catch(() => script('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'))
+    .catch((e) => { three = null; throw e; }));
   let ready = null;
   function stage() {
     if (ready) return ready;
     $('panel').inert = true;
     readDeepLinkFromURL(); buildDoorButtons(); updateDossierAndHUD();
     step(12, 'Memuat mesin 3D');
-    ready = script('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
-      .catch(() => script('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'))
+    ready = IH.muatThree()
       .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/fitur.js'); })
       .then(() => { step(78, 'Membangun ' + DOORS[currentDoorIdx].name); return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))); })
       .then(() => { IHStartStage(); step(100, 'Siap'); $('panel').inert = false; })

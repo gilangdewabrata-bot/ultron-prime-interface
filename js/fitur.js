@@ -2128,24 +2128,29 @@ Permintaan: ${text.slice(0, 400)}`;
       rig = buildCharacterInstance(DOORS[0], 0);
       const body = rig.body.children[0];
       [rig.pedestal, rig.pedRim].forEach((o) => { if (o) rig.root.remove(o); });
-      const head = body.children.find((c) => c.type === 'Group' && Math.abs(c.position.y - 1.2) < 0.02 && c.children.length > 3);
-      const bolts = body.children.filter((c) => c.isMesh && Math.abs(c.position.y - 1.54) < 0.02);
-      const pivot = new THREE.Group(); pivot.position.set(0, 1.0, 0.05); body.add(pivot);
-      [head, ...bolts].forEach((o) => { if (!o) return; body.remove(o); o.position.sub(pivot.position); pivot.add(o); });
+      const head = body.children.find((c) => c.name === 'IH_HD');
+      const bolts = head.children.filter((c) => c.isMesh && c.geometry.type === 'ExtrudeGeometry');
+      const pivot = new THREE.Group(); pivot.position.set(0, 1.08, 0.04); body.add(pivot);
+      body.remove(head); head.position.sub(pivot.position); pivot.add(head);
       const faces = [];
-      if (head) {
-        const first = head.children[head.children.length - 1];
-        const eye = { core: first.children[0].material, visor: head.children[1].material, warmWhite: new THREE.MeshBasicMaterial({ color: 0xffffff }) };
+      {
+        const { grup: first, kaca, di } = head.userData.wajah;
+        const eye = { core: first.children[0].material, visor: kaca, warmWhite: new THREE.MeshBasicMaterial({ color: 0xffffff }) };
         head.remove(first);
         first.children.forEach((c) => c.geometry.dispose());
-        [0, 1, 2].forEach((i) => { exprIdx = i; addExpressionFace(head, -0.02, 0.49, 1.08, eye); faces[i] = head.children[head.children.length - 1]; });
+        [0, 1, 2].forEach((i) => { exprIdx = i; addExpressionFace(head, ...di, eye); faces[i] = head.children[head.children.length - 1]; });
       }
       const hornMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#ffcf3f').convertSRGBToLinear(), emissive: new THREE.Color('#ffb703').convertSRGBToLinear(), emissiveIntensity: 0.5, metalness: 0.45, roughness: 0.25 });
-      const horns = new THREE.Group(); pivot.add(horns);
+      const horns = new THREE.Group(); head.add(horns);
       [-1, 1].forEach((side) => {
-        const h = new THREE.Group(); h.position.set(side * 0.36, 0.47, 0.14); h.rotation.z = -side * 0.55; horns.add(h);
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.34, 16), hornMat); cone.position.y = 0.14; h.add(cone);
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), hornMat); tip.position.y = 0.33; h.add(tip);
+        // tanduk rusa tumbuh dari dudukan di pelipis, bercabang satu, ujung tumpul
+        const o = [side * 0.46, 0.112, 0.066], at = (x, y, z) => [side * x - o[0], y - o[1], z - o[2]];
+        const h = new THREE.Group(); h.position.set(...o); horns.add(h);
+        const put = (g, p) => { const q = new THREE.Mesh(g, hornMat); if (p) q.position.set(...p); h.add(q); };
+        put(makeCurvedHorn([at(0.46, 0.112, 0.066), at(0.62, 0.18, 0.09), at(0.74, 0.35, 0.12), at(0.72, 0.56, 0.14), at(0.57, 0.73, 0.16)], 0.108, 0.040, 26, 16));
+        put(new THREE.SphereGeometry(0.044, 14, 10), at(0.57, 0.73, 0.16));
+        put(makeCurvedHorn([at(0.74, 0.35, 0.12), at(0.65, 0.385, 0.17), at(0.58, 0.46, 0.20)], 0.054, 0.032, 12, 12));
+        put(new THREE.SphereGeometry(0.035, 12, 9), at(0.58, 0.46, 0.20));
       });
       // simulator materials use raw sRGB values; decode the bright ones so ACES does not wash them to cream
       const done = new Map();
@@ -2154,7 +2159,7 @@ Permintaan: ${text.slice(0, 400)}`;
         let m = done.get(o.material);
         if (!m) {
           m = o.material.clone();
-          [m.color, m.emissive].forEach((c) => { if (c && c.r + c.g + c.b > 0.75) c.convertSRGBToLinear(); });
+          [m.color, m.emissive].forEach((c) => { if (c && c.r + c.g + c.b > 0.75) { const asli = c.clone(); c.convertSRGBToLinear(); if (m.metalness > 0.5) c.lerp(asli, 0.45); } });
           done.set(o.material, m);
         }
         o.material = m;
@@ -2329,8 +2334,8 @@ Permintaan: ${text.slice(0, 400)}`;
 
   // Titik di dunia untuk tangan dan antena, dibaca setelah pose Sparky dipasang
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-  const hand = (side, drop) => { const a = set.sparky.rig.arms.find((q) => q.side === side); a.mesh.updateWorldMatrix(true, false); return a.mesh.localToWorld(V3(0, drop, 0.06)); };
-  const onBolt = (y) => { const b = set.sparky.bolt; b.updateWorldMatrix(true, false); return b.localToWorld(V3(0, y, 0.03)); };
+  const hand = (side, drop) => { const a = set.sparky.rig.arms.find((q) => q.side === side); a.mesh.updateWorldMatrix(true, false); return a.mesh.localToWorld(V3(side * 0.07, drop - 0.12, 0.2)); };
+  const onBolt = (y) => { const b = set.sparky.bolt; b.updateWorldMatrix(true, false); return b.localToWorld(V3(0, y * 0.68, 0.03)); };
   const inHug = (tk) => V3(tk.x + Math.sin(tk.yaw) * 0.19, tk.y + 0.23, tk.z + Math.cos(tk.yaw) * 0.19);
   const bend = (a, m, b, k) => a.multiplyScalar((1 - k) * (1 - k)).addScaledVector(m, 2 * (1 - k) * k).addScaledVector(b, k * k);
 
@@ -2444,7 +2449,7 @@ Permintaan: ${text.slice(0, 400)}`;
     const blink = !th && sp.face === 0 && ((t + 0.6) % 3.4) < 0.11 ? 0.18 : 1;
     k.faces.forEach((f) => { f.scale.y = blink; });
     k.horns.visible = sp.horn > 0.02;
-    k.horns.scale.setScalar(Math.max(0.001, sp.horn));
+    k.horns.children.forEach((h) => h.scale.setScalar(Math.max(0.001, sp.horn)));
     k.hornMat.emissiveIntensity = 0.45 + 2.1 * chargeAt(t);
     k.rig.arms.forEach((a) => {
       a.mesh.rotation.x = a.side > 0 ? sp.rxa : sp.lx;
@@ -2528,7 +2533,7 @@ Permintaan: ${text.slice(0, 400)}`;
       for (let i = 0; i < 26; i++) {
         const side = i % 2 ? 1 : -1;
         const u = (t * 1.5 + i / 26) % 1;
-        const from = tmpA().set(sp.x + side * 0.56, 1.88, sp.z + 0.15);
+        const from = tmpA().set(sp.x + side * 0.56, 2.08, sp.z + 0.28);
         const mid = tmpA().set((from.x + to.x) / 2 + side * 0.2, 2.95 + side * 0.08, (from.z + to.z) / 2 + 0.3);
         const x = (1 - u) * (1 - u) * from.x + 2 * (1 - u) * u * mid.x + u * u * to.x;
         const y = (1 - u) * (1 - u) * from.y + 2 * (1 - u) * u * mid.y + u * u * to.y;
@@ -2585,7 +2590,7 @@ Permintaan: ${text.slice(0, 400)}`;
       { t: B.find, blend: 0, P: { at: [0.4, 0.9, 0.7], hw: 1.12, hh: 1.74, yaw: 0.02, pitch: 0.13, push: 0.05 }, L: { at: [0.4, 0.5, 0.7], hw: 1.12, hh: 1.4, yaw: 0.02, pitch: 0.1, push: 0.05 } },
       { t: B.win, blend: 0.55, P: { at: [0, 0.92, 0.5], hw: 1.16, hh: 1.7, yaw: 0.02, pitch: 0.1, push: 0.04 }, L: { at: [0, 0.86, 0.5], hw: 1.1, hh: 1.4, yaw: 0.02, pitch: 0.08, push: 0.05 } },
       { t: B.banana, blend: 0.6, P: { at: [0.12, 0.9, 0.3], hw: 1.14, hh: 1.62, yaw: 0.04, pitch: 0.1, push: 0.03 }, L: { at: [0.2, 0.6, 0.3], hw: 1.1, hh: 1.4, yaw: 0.04, pitch: 0.08, push: 0.05 } },
-      { t: B.horn, blend: 0.65, P: { at: [-0.5, 0.86, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07 }, L: { at: [0.1, 1.2, -0.25], hw: 1.16, hh: 1.74, yaw: 0.2, pitch: 0.08, push: 0.07 } },
+      { t: B.horn, blend: 0.65, P: { at: [-0.44, 0.9, -0.25], hw: 1.32, hh: 1.94, yaw: 0.2, pitch: 0.08, push: 0.07 }, L: { at: [0.1, 1.2, -0.25], hw: 1.16, hh: 1.74, yaw: 0.2, pitch: 0.08, push: 0.07 } },
       { t: B.share, blend: 0, P: { at: [0.04, 0.94, 0.3], hw: 0.86, hh: 1.4, yaw: 0.02, pitch: 0.12, push: 0.05 }, L: { at: [0.2, 1.06, 0.3], hw: 0.9, hh: 1.06, yaw: 0.02, pitch: 0.1, push: 0.05 } },
       { t: B.wave, blend: 0.6, P: { at: [-0.36, 0.84, 0.2], hw: 1.16, hh: 1.8, yaw: 0.02, pitch: 0.11, push: 0.03 }, L: { at: [0.4, 0.84, 0.2], hw: 1.2, hh: 1.4, yaw: 0.02, pitch: 0.1, push: 0.03 } },
       { t: B.end, blend: 0, P: { at: [1.52, 0.03, -1.7], hw: 0.62, hh: 1.0, yaw: 0.16, pitch: 0.1, push: 0.05 }, L: { at: [1.6, 0.26, -1.7], hw: 0.7, hh: 0.66, yaw: 0.24, pitch: 0.08, push: 0.05 } }

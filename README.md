@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.5: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.5.1: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -38,6 +38,14 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v11.5.1
+- Bayi Opsi A delapan klan dipahat ulang: kumbang rusa, belalang sembah, semut, tonggeret, lebah, kunang-kunang, ulat daun, dan capung. Tiap part tertutup dan punya engsel sendiri.
+- Film Episode 1 memakai Sparky yang baru. Tunas tanduknya tumbuh menjadi tanduk kumbang rusa saat adegan mengisi daya.
+- Mesin fokus: satu karakter di panggung tampil penuh, barisan karakter memakai bentuk yang lebih ringan.
+- Menara Inti bisa dibuka dalam 3D dari halaman Cerita. Modelnya baru dimuat saat tombol ditekan dan berhenti menggambar saat diam.
+- `CLAUDE.md` mencatat pembagian tugas untuk setiap pembaruan.
+- Belum diuji di HP asli.
 
 ### v11.5
 - Halaman Cerita punya bagian Tempat: sepuluh tempat dengan gambar, material, perabot, dan suaranya.
