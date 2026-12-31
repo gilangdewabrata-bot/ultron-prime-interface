@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.5.3: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v11.6.1 (rasa Arah A di atas v11.5.2): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -21,7 +21,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Bzzzt-hihi! Percikan kecil siap nyalain lampu!"', desc: 'Bayi kumbang rusa kuning gemoy berantena petir imut, mata biru LED ramah, dan cangkang mengilap bulat.', tags: ['Kumbang Rusa', 'Antena Petir', 'Ramah Anak'] },
           { title: 'FASE 2 TEEN', voice: '"Colokin semangatnya, ZAP, kita mulai!"', desc: 'Remaja ceria dan berani mencoba duluan dengan reaktor dada bersinar, tanduk muda, dan sayap elytra neon.', tags: ['Dash-Zap', 'Reaktor Dada', 'Elytra Neon'] },
-          { title: 'FASE 3 ADULT • Insinyur Daya Utama', voice: '"Daya inti 100%! Menara Pembangkit menyala!"', desc: 'Opsi A: Stag Beetle Titan ber-rahang tanduk listrik konduktor & koil Tesla bahu. Opsi B: Noble Valkyrie ramping bersayap prisma dan bilah energi.', tags: ['Tanduk Konduktor', 'Koil Tesla', 'Bilah Valkyrie'] },
+          { title: 'FASE 3 ADULT • Insinyur Daya Utama', voice: '"Tunggu, aku tanya dulu. Kamu butuh lampu, atau butuh ditemani?"', desc: 'Opsi A: Stag Beetle Titan ber-rahang tanduk listrik konduktor & koil Tesla bahu. Opsi B: Noble Valkyrie ramping bersayap prisma dan bilah energi.', tags: ['Tanduk Konduktor', 'Koil Tesla', 'Bilah Valkyrie'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Setiap cahaya besar bermula dari satu percikan kecil."', desc: 'Penjaga Cahaya Inti berzirah emas halus bercahaya yang ramah dan tenang, mahkota tanduk petir, reaktor dada emas hangat, tepat 6 sayap bilah emas (Opsi A) atau 6 sayap pelangi prismatik (Opsi B), tongkat sirkuit, dan jubah cahaya.', tags: ['Ketua Dewan', '6 Sayap Kalibrasi', 'Menara Inti'] }
         ]
       },
@@ -41,7 +41,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Sini periksa senyumnya — empuk, lembut sekali!"', desc: 'Bayi belalang medis putih-cyan dengan senyum LED bercahaya, sarung tangan busa pelindung empuk, dan perut belalang bulat.', tags: ['Foam Mitts', 'Glowing Smile', 'Ramah Anak'] },
           { title: 'FASE 2 TEEN', voice: '"Senyum lebar, gigi sehat, hati senang!"', desc: 'Remaja tenang dan teliti dengan visor biru holografik, lambang plus di dada, dan pemindai mungil yang bersahabat.', tags: ['Scan', 'Visor Holografik', 'Lambang Plus'] },
-          { title: 'FASE 3 ADULT • Dokter Bedah Steril', voice: '"Presisi bedah steril aktif — lembut, stabil, dan menenangkan."', desc: 'Opsi A: Tactical Surgeon berzirah putih-teal dengan pilon bahu penyaring HEPA & modul bedah lipat. Opsi B: Seraphic Healer ekstra ramping bertanduk V + salib medis `+` melayang & cincin sanitasi sonik.', tags: ['Salib Medis +', 'Sonic Rings', 'Bedah Steril'] },
+          { title: 'FASE 3 ADULT • Dokter Bedah Steril', voice: '"Aku tutup dulu, ya. Nanti kita buka sama-sama."', desc: 'Opsi A: Tactical Surgeon berzirah putih-teal dengan pilon bahu penyaring HEPA & modul bedah lipat. Opsi B: Seraphic Healer ekstra ramping bertanduk V + salib medis `+` melayang & cincin sanitasi sonik.', tags: ['Salib Medis +', 'Sonic Rings', 'Bedah Steril'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Tarik napas pelan, semuanya akan baik-baik saja."', desc: 'Tabib Agung bervisor biru cyber lembut, membawa buku catatan kesehatan Hub holografik melayang di dekat tangan kiri, 4 sayap pengikat & perisai energi zamrud raksasa (Opsi A), atau sayap kristal halus (Opsi B).', tags: ['Tabib Agung', '4 Sayap Pengikat', 'Taman Penyembuh'] }
         ]
       },
@@ -61,7 +61,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Tumpuk-tumpuk balok! Ayo bangun jembatan mainan!"', desc: 'Bayi semut pekerja kokoh memakai helm proyek mainan, mata bulat cerah, dan perut semut hijau-tembaga.', tags: ['Helm Proyek', 'Semut Pekerja', 'Kokoh Imut'] },
           { title: 'FASE 2 TEEN', voice: '"Satu balok, satu langkah, pasti jadi!"', desc: 'Remaja tekun dan jujur dengan roda gigi di dada, lengan penopang hidrolik muda, dan helm proyek cerah.', tags: ['Hoist', 'Roda Gigi Dada', 'Hidrolik Muda'] },
-          { title: 'FASE 3 ADULT • Kepala Konstruksi Berat', voice: '"Hidrolik terkunci — struktur kokoh untuk semua!"', desc: 'Opsi A: Heavy Forge 4 lengan dengan capit hidrolik kokoh, derek bahu, dan roda gigi dada. Opsi B: Scout Semut-Tawon 4 lengan gesit bersayap presisi.', tags: ['4 Lengan Hidrolik', 'Derek Bahu', 'Forge Workshop'] },
+          { title: 'FASE 3 ADULT • Kepala Konstruksi Berat', voice: '"Kalau retak, kita betulkan bareng. Jangan dirobohkan."', desc: 'Opsi A: Heavy Forge 4 lengan dengan capit hidrolik kokoh, derek bahu, dan roda gigi dada. Opsi B: Scout Semut-Tawon 4 lengan gesit bersayap presisi.', tags: ['4 Lengan Hidrolik', 'Derek Bahu', 'Forge Workshop'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Bangunan yang baik berdiri untuk generasi berikutnya."', desc: 'Kepala Tukang Agung berlengan tembaga mengilap hangat dengan sendi cahaya amber lembut, bor spiral simbolik yang berputar tenang, roda gigi dada bercahaya, dan peta bangunan holografik melayang.', tags: ['Kepala Tukang Agung', 'Tembaga Hangat', 'Benteng Bengkel'] }
         ]
       },
@@ -81,7 +81,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"La-la-la! Dengar gelembung nadanya meletup!"', desc: 'Opsi A: Speaker-Bot bulat menggemaskan bergagang atas. Opsi B: Peri ngengat sutra pink berbulu lembut bersayap gelembung bening.', tags: ['Speaker-Bot', 'Ngengat Sutra', 'Gelembung Nada'] },
           { title: 'FASE 2 TEEN', voice: '"Dengar iramanya? Ayo ikut bernyanyi!"', desc: 'Remaja ekspresif dan ramah dengan sayap tipis berkilau serta empat cakram suara pink yang melayang harmonis.', tags: ['Glide', 'Cakram Suara', 'Peka Irama'] },
-          { title: 'FASE 3 ADULT • Konduktor Gelombang Sonik', voice: '"Harmoni selaras — perisai nada pelindung aktif!"', desc: 'Opsi A: Cicada Resonator bermembran dada tymbal berdenyut & subwoofer lengan. Opsi B: Celestial Silk Moth berantena bulu lembut & cincin gelombang cymatic.', tags: ['Membran Tymbal', 'Cincin Cymatic', 'Echo Stage'] },
+          { title: 'FASE 3 ADULT • Konduktor Gelombang Sonik', voice: '"Sebentar, kita diam dulu. Sunyi juga bagian dari lagu."', desc: 'Opsi A: Cicada Resonator bermembran dada tymbal berdenyut & subwoofer lengan. Opsi B: Celestial Silk Moth berantena bulu lembut & cincin gelombang cymatic.', tags: ['Membran Tymbal', 'Cincin Cymatic', 'Echo Stage'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Tidurlah, Hub, nadanya akan menjagamu."', desc: 'Penyanyi Agung penuh kasih penjaga lagu seluruh Hub, berhias halo cakram suara bercahaya, jubah sutra bio-fiber lembut, sayap cakram suara raksasa (Opsi A) atau mahkota emas & sayap pelangi (Opsi B).', tags: ['Penyanyi Agung', 'Jubah Sutra', 'Panggung Gema'] }
         ]
       },
@@ -101,7 +101,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Bip-bip... CILUKBA! Lampu pantatku ketahuan lagi!"', desc: 'Bayi lebah kristal 60% cyan transparan, 30% ungu, 10% LED putih dengan Bola Cilukba & Lampu Pantat Heksagon (Opsi A) atau Lampu Hati Kristal (Opsi B).', tags: ['Lampu Heksagon', 'Bola Cilukba', 'Rasio 60/30/10'] },
           { title: 'FASE 2 TEEN', voice: '"Cilukba! Ada rahasia di sini!"', desc: 'Remaja usil dan penuh rasa ingin tahu bertubuh kristal heksagonal cyan dengan pelat kristal melayang dan titik cahaya yang bisa berpecah.', tags: ['Shimmer-Split', 'Pelat Heksagon', 'Nano-Swarm'] },
-          { title: 'FASE 3 ADULT • Spesialis Nano-Reparasi 4D', voice: '"Kedip-kedip, cari celah... BZZT-KETEMU!"', desc: 'Opsi A: Cyber-Hornet berkisi heksagonal, perisai nano-binder lengan, & 4 sayap prisma. Opsi B: Crystal Queen bermahkota paku kristal & rok pecahan cahaya.', tags: ['Nano-Binder', 'Tiara Kristal', 'Prism Vault'] },
+          { title: 'FASE 3 ADULT • Spesialis Nano-Reparasi 4D', voice: '"Rahasia boleh kusimpan. Yang bahaya, kuceritakan."', desc: 'Opsi A: Cyber-Hornet berkisi heksagonal, perisai nano-binder lengan, & 4 sayap prisma. Opsi B: Crystal Queen bermahkota paku kristal & rok pecahan cahaya.', tags: ['Nano-Binder', 'Tiara Kristal', 'Prism Vault'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Rahasia terbaik menunggu yang sabar mencari."', desc: 'Penjaga Arsip Rahasia bertangan terbuka bersahabat dengan inti dada cyan-putih bercahaya hangat, 4 sayap kristal besar, kisi kristal arsip melayang, dan titik cahaya cyan mengorbit di kedua opsi.', tags: ['Penjaga Arsip', 'Inti Cyan Hangat', 'Perpustakaan Tersembunyi'] }
         ]
       },
@@ -121,7 +121,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Bintang kecil kelap-kelip... ayo tidur nyenyak!"', desc: 'Bayi kunang-kunang antariksa berbentuk pir lembut dengan perut lentera cahaya bintang hangat yang menenangkan.', tags: ['Lentera Bintang', 'Kunang-Kunang', 'Hangat Lembut'] },
           { title: 'FASE 2 TEEN', voice: '"Lihat bintang itu? Aku tahu jalan ke sana!"', desc: 'Pemimpi lembut penuh rasa ingin tahu pada langit malam, membawa teleskop mini, kacamata optik bintang, dan lentera foton hangat.', tags: ['Hover-Gaze', 'Teleskop Mini', 'Lentera Foton'] },
-          { title: 'FASE 3 ADULT • Astronom & Pengendali Gravitasi', voice: '"Medan gravitasi lembut aktif — orbit bintang stabil!"', desc: 'Opsi A: Graviton Guardian berteleskop orbital kembar di bahu & reaktor foton dada. Opsi B: Aurora Beacon berjubah sayap nebula berbintang & halo konstelasi.', tags: ['Teleskop Orbital', 'Jubah Nebula', 'Space-Lab'] },
+          { title: 'FASE 3 ADULT • Astronom & Pengendali Gravitasi', voice: '"Ini cahaya pinjaman. Besok kukembalikan, dan aku bilang terima kasih."', desc: 'Opsi A: Graviton Guardian berteleskop orbital kembar di bahu & reaktor foton dada. Opsi B: Aurora Beacon berjubah sayap nebula berbintang & halo konstelasi.', tags: ['Teleskop Orbital', 'Jubah Nebula', 'Space-Lab'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Setiap bintang punya cerita, mari kubacakan."', desc: 'Pembaca Bintang anggun pembuat peta bintang Hub, membawa peta bintang holografik melayang, teleskop orbital, lentera foton hangat di sabuk, matahari fusi raksasa (Opsi A) atau 3 galaksi spiral (Opsi B).', tags: ['Pembaca Bintang', 'Peta Bintang', 'Observatorium'] }
         ]
       },
@@ -141,7 +141,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Siram-siram tunasnya, hihi — mekarlah bunga!"', desc: 'Opsi A: Ulat botani hijau gemoy dengan tunas kepala & teko siram daun. Opsi B: Peri kupu-kupu taman bermahkota bunga pastel.', tags: ['Teko Siram Daun', 'Tunas Hijau', 'Peri Taman'] },
           { title: 'FASE 2 TEEN', voice: '"Sabar ya, tunas, kamu pasti mekar!"', desc: 'Remaja sabar, lembut, dan riang merawat apa pun yang tumbuh dengan sayap kelopak, teko siram daun, dan antena kuncup bunga.', tags: ['Bloom', 'Sayap Kelopak', 'Antena Kuncup'] },
-          { title: 'FASE 3 ADULT • Penjaga Ekosistem Bioma', voice: '"Fotosintesis penuh — oksigen segar untuk seluruh taman!"', desc: 'Opsi A: Serangga Daun berpanel surya bahu & 2 perisai daun botani raksasa. Opsi B: Ratu Kupu-Kupu bersayap kelopak kaca patri & antena ujung bunga.', tags: ['Panel Surya', 'Sayap Kaca Patri', 'Eco-Garden'] },
+          { title: 'FASE 3 ADULT • Penjaga Ekosistem Bioma', voice: '"Bilang kalau kamu haus, ya. Aku juga akan bilang."', desc: 'Opsi A: Serangga Daun berpanel surya bahu & 2 perisai daun botani raksasa. Opsi B: Ratu Kupu-Kupu bersayap kelopak kaca patri & antena ujung bunga.', tags: ['Panel Surya', 'Sayap Kaca Patri', 'Eco-Garden'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Akar yang dalam tak takut badai."', desc: 'Pohon Bijak teduh pelindung seluruh kehidupan taman: Titan Pohon Redwood bertubuh batang kayu & kanopi daun raksasa bercahaya (Opsi A), atau Ratu Kanopi bersayap kelopak bio-luminesen & aura flora (Opsi B).', tags: ['Pohon Bijak', 'Kanopi Bercahaya', 'Taman Botani'] }
         ]
       },
@@ -161,7 +161,7 @@
         phases: [
           { title: 'FASE 1 BABY', voice: '"Wuuush! Paket senyum tiba tepat waktu!"', desc: 'Opsi A: Drone capung bersepatu roda dengan bendera `"TURBO"`. Opsi B: Bayi capung jarum toska berkacamata aviator besar.', tags: ['Sepatu Roda', 'Bendera TURBO', 'Aviator Imut'] },
           { title: 'FASE 2 TEEN', voice: '"Siap meluncur, jalur tercepat milikku!"', desc: 'Remaja lincah, setia pada teman, dan suka tantangan dengan kacamata aviator besar serta empat sayap rotor.', tags: ['Dart', 'Kacamata Aviator', '4 Sayap Rotor'] },
-          { title: 'FASE 3 ADULT • Kepala Logistik Udara', voice: '"Koridor udara terbuka — semua jalur aman dan lancar!"', desc: 'Opsi A: Interceptor oranye-abu dengan 2 pod pendorong vektor bahu & 4 sayap serbu. Opsi B: Navigator ramping toska-koral dengan 2 Kompas Rute Hologram melayang.', tags: ['Vector Thrusters', 'Kompas Rute', 'Skyport'] },
+          { title: 'FASE 3 ADULT • Kepala Logistik Udara', voice: '"Rem dulu. Teman di belakang belum sampai."', desc: 'Opsi A: Interceptor oranye-abu dengan 2 pod pendorong vektor bahu & 4 sayap serbu. Opsi B: Navigator ramping toska-koral dengan 2 Kompas Rute Hologram melayang.', tags: ['Vector Thrusters', 'Kompas Rute', 'Skyport'] },
           { title: 'FASE 4 ELDER • Dewan Sesepuh', voice: '"Jalan terbaik bukan yang tercepat, tapi yang membawa semua pulang."', desc: 'Penata Rute Agung dalam postur melayang tenang dan presisi, memakai kacamata aviator emas elder, kompas rute holografik besar, 8 sayap capung giroskopik, dan pita angin cahaya lembut.', tags: ['Penata Rute Agung', 'Pita Angin Tenang', 'Menara Navigasi'] }
         ]
       },
@@ -175,7 +175,7 @@
         phases: [
           { title: 'DUET BABY', voice: '"ZAP + Senyum Sehat! Duet pembuka siap bermain!"', desc: 'Sparky dan Doc-Bot tampil berdampingan dengan jembatan cahaya biru-emas untuk membandingkan siluet kumbang bulat vs belalang ramping.', tags: ['Pintu 9 Duet', 'Energi + Medis', 'Kontras Siluet'] },
           { title: 'DUET TEEN', voice: '"Semangat menyala, hati selalu aman!"', desc: 'Kolaborasi remaja penuh semangat antara penggerak energi dan penjaga kesehatan.', tags: ['Duet Teen', 'Dash-Zap + Scan'] },
-          { title: 'DUET ADULT', voice: '"Daya penuh & presisi steril menyatu!"', desc: 'Perbandingan langsung postur gagah Stag Beetle vs keanggunan presisi Bio-Mantis.', tags: ['Duet Adult', 'Core + Clinic'] },
+          { title: 'DUET ADULT', voice: '"Kamu yang menyalakan, aku yang menjaga."', desc: 'Perbandingan langsung postur gagah Stag Beetle vs keanggunan presisi Bio-Mantis.', tags: ['Duet Adult', 'Core + Clinic'] },
           { title: 'DUET ELDER', voice: '"Cahaya dan ketenangan menjaga seluruh Hub."', desc: 'Raja Cahaya dan Tabib Agung berdiri berdampingan memancarkan keteduhan Dewan Sesepuh.', tags: ['Dewan Sesepuh', 'Raja Cahaya + Tabib'] }
         ]
       },
@@ -189,7 +189,7 @@
         phases: [
           { title: 'DUET BABY', voice: '"Bangun panggung sambil bernyanyi bersama!"', desc: 'Gearbox membangun panggung sementara Melody mengisi udara dengan gelembung nada ceria.', tags: ['Pintu 10 Duet', 'Struktur + Musik'] },
           { title: 'DUET TEEN', voice: '"Satu balok, satu nada, jadi mahakarya!"', desc: 'Harmoni kerja keras dan irama ceria generasi remaja Infinite Hub.', tags: ['Duet Teen', 'Hoist + Glide'] },
-          { title: 'DUET ADULT', voice: '"Konstruksi kokoh beresonansi indah!"', desc: 'Empat lengan hidrolik Gearbox bersanding dengan sayap resonator Melody.', tags: ['Duet Adult', 'Forge + Echo'] },
+          { title: 'DUET ADULT', voice: '"Kamu membangun, aku mengisinya dengan lagu."', desc: 'Empat lengan hidrolik Gearbox bersanding dengan sayap resonator Melody.', tags: ['Duet Adult', 'Forge + Echo'] },
           { title: 'DUET ELDER', voice: '"Karya abadi selalu punya irama yang menjaganya."', desc: 'Kepala Tukang Agung dan Penyanyi Agung dari Dewan Sesepuh.', tags: ['Dewan Sesepuh', 'Tembaga + Sutra'] }
         ]
       },
@@ -203,7 +203,7 @@
         phases: [
           { title: 'DUET BABY', voice: '"Cilukba di ujung lintasan — wuuush!"', desc: 'Pixel mencari celah rahasia sementara Turbo meluncur lincah membawa bendera ceria.', tags: ['Pintu 11 Duet', '4D + Kecepatan'] },
           { title: 'DUET TEEN', voice: '"Temukan jalur rahasia, meluncur bersama!"', desc: 'Duet penjelajah paling gesit yang menguasai ruang dan rute.', tags: ['Duet Teen', 'Shimmer + Dart'] },
-          { title: 'DUET ADULT', voice: '"Portal terbuka, koridor udara siap!"', desc: 'Kolaborasi reparasi nano 4D dengan navigasi udara presisi.', tags: ['Duet Adult', 'Prism + Skyport'] },
+          { title: 'DUET ADULT', voice: '"Aku tahu jalan rahasianya, kamu tahu kapan mengerem."', desc: 'Kolaborasi reparasi nano 4D dengan navigasi udara presisi.', tags: ['Duet Adult', 'Prism + Skyport'] },
           { title: 'DUET ELDER', voice: '"Rahasia terdalam selalu mengantar semua pulang dengan selamat."', desc: 'Penjaga Arsip Rahasia dan Penata Rute Agung dalam harmoni cahaya cyan-emas.', tags: ['Dewan Sesepuh', 'Arsip + Kompas'] }
         ]
       },
@@ -241,9 +241,10 @@
       megababy: { label: 'Cahaya 12 Pintu', chord: ['C4', 'G4', 'C5', 'E5', 'G5'] }
     };
 
-    const EXPRESSIONS = ['Senang', 'Kaget', 'Bintang', 'Cilukba'];
+    const EXPRESSIONS = ['Senang', 'Kaget', 'Bintang', 'Cilukba', 'Ragu', 'Malu', 'Lega'];   // v11.6: Ragu, Malu, Lega (Arah A)
     const CAM_PRESETS = ['Depan', 'Samping', 'Belakang', 'Close-Up'];
-    const LIGHT_MODES = ['Cosmic', 'Studio', 'Green'];
+    const LIGHT_MODES = ['Cosmic', 'Studio', 'Green', 'Senja'];   // v11.6: Senja Hub (Arah A)
+    const LIGHT_CYCLE = [1, 2, 3, 0];   // tombol Cahaya: Otomatis > Studio > Layar hijau > Senja Hub > Kosmik > Otomatis
 
     // --- APP STATE ---
     let currentDoorIdx = 0;       // Default: 1. Sparky (Patch A1 Sculpted Showcase)
@@ -257,6 +258,8 @@
     let exprIdx = 0;
     let camPresetIdx = 0;
     let lightModeIdx = 0;
+    let lightAuto = true;          // v11.6: Senja Hub untuk Baby dan Teen, Kosmik untuk Adult, Elder, evolusi, dan Lineup
+    let baseLights = null;
     let isMusicOn = false;
     let isEvolving = false;
     let isMasterTour = false;
@@ -464,7 +467,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.5.3)`,
+          `Kartu lore Infinite Hub (v11.6.1)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -583,15 +586,16 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (backdropTex && backdropKey === key) return backdropTex;
       const c = backdropTex ? backdropTex.image : document.createElement('canvas');
       c.width = 256; c.height = 512;
-      const ctx = c.getContext('2d'), studio = mode === 'Studio';
+      const ctx = c.getContext('2d'), studio = mode === 'Studio', senja = mode === 'Senja';
       const g = ctx.createLinearGradient(0, 0, 0, 512);
       if (studio) { g.addColorStop(0, '#27364f'); g.addColorStop(0.62, '#5b6f8f'); g.addColorStop(1, '#1b2638'); }
+      else if (senja) { g.addColorStop(0, '#2b1a34'); g.addColorStop(0.42, '#6e3a3a'); g.addColorStop(0.7, '#b0602a'); g.addColorStop(1, '#2a1812'); }
       else { g.addColorStop(0, '#120c20'); g.addColorStop(0.5, '#211838'); g.addColorStop(1, '#120c20'); }
       ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 512);
       ctx.save(); ctx.translate(128, 235); ctx.scale(1, 1.35);
       const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 190);
       glow.addColorStop(0, hex); glow.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = studio ? 0.26 : 0.34; ctx.fillStyle = glow; ctx.fillRect(-128, -235, 256, 512); ctx.restore();
+      ctx.globalAlpha = studio ? 0.26 : senja ? 0.22 : 0.34; ctx.fillStyle = glow; ctx.fillRect(-128, -235, 256, 512); ctx.restore();
       if (!backdropTex) { backdropTex = new THREE.CanvasTexture(c); backdropTex.encoding = THREE.sRGBEncoding; sharedTextures.add(backdropTex); }
       backdropTex.needsUpdate = true; backdropKey = key;
       return backdropTex;
@@ -1430,6 +1434,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         b.add(ihBall(r * 0.12, 6, 5), lite, [s * dx * 0.94 - r * 0.22, 0.022 * sc - r * 0.24, r * 0.40 - 0.018 * sc], [0, 0, 0], [1, 1, 0.4]);
       };
       const wink = (s) => b.add(new THREE.TorusGeometry(0.054 * sc, 0.016 * sc, 8, 14, Math.PI), eyeMat, [s * dx, 0.012 * sc, 0]);
+      let blushMat = null;
+      const blush = () => blushMat || (blushMat = new THREE.MeshStandardMaterial({ color: 0xff9bb8, emissive: 0xff6f9c, emissiveIntensity: 0.3, roughness: 0.6 }));
       const almond = (s) => {
         const q = new THREE.Shape(), a = 0.085 * sc, h = 0.050 * sc;
         q.moveTo(-a, -h * 0.35); q.quadraticCurveTo(-a * 0.55, h * 1.25, a * 0.35, h * 1.20); q.quadraticCurveTo(a * 0.95, h * 0.95, a, h * 0.45);
@@ -1445,10 +1451,24 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           const q = new THREE.Shape(), R = 0.078 * sc;
           for (let i = 0; i < 10; i++) { const r = i % 2 ? R * 0.48 : R, a = Math.PI / 2 + i * Math.PI / 5; if (i) q.lineTo(Math.cos(a) * r, Math.sin(a) * r); else q.moveTo(0, r); }
           b.add(new THREE.ExtrudeGeometry(q, { depth: 0.012 * sc, bevelEnabled: true, bevelSize: 0.005 * sc, bevelThickness: 0.006 * sc, bevelSegments: 1 }), eyeMat, [s * dx, 0.022 * sc, 0]);
+        } else if (expr === 'Ragu') {
+          // v11.6 Ragu: satu mata menyipit dengan alis naik, satu mata biasa
+          if (s > 0) {
+            b.add(ihBall(0.072 * sc, 14, 8), eyeMat, [s * dx, 0.02 * sc, -0.01 * sc], [0, 0, 0.1], [1.12, 0.42, 0.3]);
+            b.add(ihBall(0.05 * sc, 10, 6), eyeMat, [s * dx, 0.115 * sc, -0.01 * sc], [0, 0, 0.28], [1.45, 0.3, 0.3]);
+          } else if (baby) round(s, 0.084 * sc); else almond(s);
+        } else if (expr === 'Malu') {
+          // v11.6 Malu: mata kecil melirik ke bawah dan pipi merona
+          round(s, (baby ? 0.072 : 0.062) * sc);
+          b.add(ihBall(0.046 * sc, 12, 8), blush(), [s * dx * 1.32, -0.05 * sc, 0.004 * sc], [0, 0, 0], [1.45, 0.7, 0.25]);
+        } else if (expr === 'Lega') {
+          // v11.6 Lega: dua mata terpejam lengkung, senyum lebar yang tenang
+          b.add(new THREE.TorusGeometry(0.056 * sc, 0.016 * sc, 8, 14, Math.PI), eyeMat, [s * dx, 0.006 * sc, 0]);
         } else if (s > 0) wink(s); else if (baby) round(s, 0.088 * sc); else almond(s);
       });
-      const mw = expr === 'Kaget' ? [0.55, 1.35, 1] : [1, 1, 1];
-      b.add(new THREE.TorusGeometry((baby ? 0.062 : 0.052) * sc, 0.012 * sc, 8, 16, Math.PI * 0.86), eyeMat, [0, (baby ? -0.066 : -0.062) * sc, 0], [0, 0, Math.PI * 1.07], mw);
+      const mw = expr === 'Kaget' ? [0.55, 1.35, 1] : expr === 'Ragu' ? [0.62, 0.4, 1] : expr === 'Malu' ? [0.55, 0.6, 1] : expr === 'Lega' ? [1.22, 0.85, 1] : [1, 1, 1];
+      const mz = Math.PI * 1.07 + (expr === 'Ragu' ? 0.32 : 0);
+      b.add(new THREE.TorusGeometry((baby ? 0.062 : 0.052) * sc, 0.012 * sc, 8, 16, Math.PI * 0.86), eyeMat, [0, (baby ? -0.066 : -0.062) * sc, 0], [0, 0, mz], mw);
       b.into(face);
       parent.add(face);
     }
@@ -8508,6 +8528,17 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         if (gate) buildPortalFace(f, [0, top + [1.05, 1.2, 1.3, 1.4][p], 0], [0.82, 0.95, 1.05, 1.15][p], targetId);
         if (i < 2 && p > 0) glow.add(habTube([[x, top + 0.42, z + 5.6], [x * 0.7, top + 1.3, (z + 5.6) * 0.7], [Math.sign(x) * R * 1.5, H * 0.5, 0]], 0.035, 12), cyan);
       });
+      // v11.6 Luka Hub: bekas jelaga halus di tepi rel daya dan satu tambalan berbaut
+      [[0.40, 2.08, 1.0], [0.55, 1.96, 0.62]].forEach(([a, r, k]) => {
+        const ang = a * Math.PI;
+        solid.add(new THREE.SphereGeometry(0.5, 16, 6), 0x15100d, [Math.cos(ang) * r * R, 0.2, Math.sin(ang) * r * R], [0, -ang + Math.PI / 2, 0], [0.95 * R * k, 0.1, 0.42 * R * k]);
+      });
+      {
+        const ang = 0.30 * Math.PI, px = Math.cos(ang) * 2.02 * R, pz = Math.sin(ang) * 2.02 * R, ry = -ang + Math.PI / 2;
+        solid.add(new THREE.BoxGeometry(0.42 * R, 0.05, 0.26 * R), 0x7a6545, [px, 0.27, pz], [0, ry, 0]);
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => solid.add(new THREE.SphereGeometry(0.03 + R * 0.01, 8, 6), 0xb89a62,
+          [px + Math.cos(ry) * u * 0.16 * R + Math.sin(ry) * v * 0.09 * R, 0.3, pz - Math.sin(ry) * u * 0.16 * R + Math.cos(ry) * v * 0.09 * R]));
+      }
       g.add(solid.mesh(habMatte(0x3a2408, 0.35)), glow.mesh(ringMat));
       // Lantai: cincin tipis dan bantalan cahaya
       const floor = habBag().add(new THREE.RingGeometry(3.72, 3.8, 72), cyan, [0, -0.05, 0], [-Math.PI / 2, 0, 0]);
@@ -8573,6 +8604,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const pet = habBag(); for (let i = 0; i < 14; i++) { const a = i * 2.399; pet.add(petal, i % 3 ? 0xffd98a : aqua, [Math.cos(a) * (2.3 + (i % 4) * 0.15), 1.2 + (i / 14) * 4, Math.sin(a) * (2.3 + (i % 4) * 0.15)], [a, a, 0.4], [1.5, 0.5, 0.9]); }
         const pm = pet.mesh(glowMat); t.add(pm); workplaceSpinners.push({ mesh: pm, dir: 0.28, zSpin: false });
       }
+      // v11.6 Luka Hub: stiker label lama yang pudar di alas kiri, salah satu sudutnya sedikit terkelupas
+      solid.add(new THREE.BoxGeometry(0.27, 0.13, 0.012), 0xc9cfc3, [-R + 0.02, 0.15, 0.358], [0, 0, 0.05]);
+      solid.add(new THREE.BoxGeometry(0.11, 0.032, 0.006), 0x9cc3b2, [-R + 0.02, 0.15, 0.367], [0, 0, 0.05]).add(new THREE.BoxGeometry(0.032, 0.09, 0.006), 0x9cc3b2, [-R + 0.02, 0.15, 0.367], [0, 0, 0.05]);
+      solid.add(new THREE.BoxGeometry(0.06, 0.045, 0.006), 0xe6e2d6, [-R + 0.13, 0.205, 0.372], [0.5, 0, 0.6]);
       g.add(solid.mesh(matte));
       // Cincin kolam penyembuh di lantai
       const pool = habBag().add(new THREE.RingGeometry(3.6, 4.05, 56), 0x1784a0, [0, -0.055, 0], [-Math.PI / 2, 0, 0]);
@@ -9001,11 +9036,12 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         spawnBurst(cfg.hex, 26);
         buildSignatureActionFX(cfg);
         showToast(`${cfg.name}: ${act.label}!`);
+        if (window.IH) IH.emit('momen', { kind: 'aksi', id: cfg.id });
       } catch (e) {}
     }
 
     // -------------------------------------------------------------------------
-    // KLIP REAKSI, LAPISAN ADITIF, KECEPATAN (v11.5.3)
+    // KLIP REAKSI, LAPISAN ADITIF, KECEPATAN (v11.6.1)
     // Pola yang diadaptasi, ditulis ulang tanpa menyalin kode sumbernya:
     // - daftar klip deklaratif + crossfade: vrm-viewer, https://github.com/tk256ailab/vrm-viewer
     //   (MIT menurut katalog; baris hak cipta belum dicocokkan dengan sumbernya)
@@ -9325,10 +9361,31 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       } catch (e) {}
     }
 
+    // v11.6: Senja Hub otomatis untuk Baby dan Teen sampai pengguna memilih cahaya sendiri
+    function autoLightIdx() {
+      const cfg = DOORS[currentDoorIdx];
+      return !isEvolving && !isMasterTour && !isLineupActive() && cfg.id !== 'megababy' && getShownPhaseIdx() <= 1 ? 3 : 0;
+    }
+    function applySenjaLamps(on) {
+      if (window.IH && IH.directorActive) return;   // Mode Sutradara memegang lampu sendiri
+      const L = [ambLight, dirLight, fillLight, rimLight];
+      if (!L[0]) return;
+      if (!baseLights) baseLights = L.map((l) => [l.color.getHex(), l.intensity, l.groundColor ? l.groundColor.getHex() : null]);
+      if (on) {
+        [[0xffd9b0, 0.72, 0x4a2c3c], [0xffb878, 1.55], [0xc8a6ff, 0.42], [0xff9a52, 1.7]].forEach((v, i) => {
+          L[i].color.setHex(v[0]); L[i].intensity = v[1]; if (L[i].groundColor && v[2] !== undefined) L[i].groundColor.setHex(v[2]);
+        });
+      } else {
+        baseLights.forEach((v, i) => { L[i].color.setHex(v[0]); L[i].intensity = v[1]; if (L[i].groundColor && v[2] !== null) L[i].groundColor.setHex(v[2]); });
+      }
+    }
     function applyLightingMode() {
       try {
+        if (lightAuto) lightModeIdx = autoLightIdx();
         const mode = LIGHT_MODES[lightModeIdx];
-        setTool('btn-light', { Cosmic: 'Kosmik', Studio: 'Studio', Green: 'Layar hijau' }[mode] || mode);
+        const name = { Cosmic: 'Kosmik', Studio: 'Studio', Green: 'Layar hijau', Senja: 'Senja Hub' }[mode] || mode;
+        setTool('btn-light', lightAuto ? 'Otomatis: ' + name : name);
+        applySenjaLamps(mode === 'Senja' && !isSilhouette);
         if (isSilhouette) {
           scene.background = rawColor(0xf8fafc);
           cosmicGroup.visible = false;
@@ -10438,7 +10495,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           lineupHighlightIdx = currentPhaseIdx;
           playTone('G5', '16n');
           rebuildStage();
-          if (isLineupActive()) showToast('Ketuk karakter untuk menyorot, ketuk lagi untuk mendekat.');
+          if (isLineupActive()) { showToast('Ketuk karakter untuk menyorot, ketuk lagi untuk mendekat.'); if (window.IH) IH.emit('momen', { kind: 'lineup', id: DOORS[currentDoorIdx].id }); }
           else if (isLineupMode) showToast('Lineup tampil di Pintu 1–8. Pilih salah satu pintu itu.');
         });
 
@@ -10485,7 +10542,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         });
 
         document.getElementById('btn-light').addEventListener('click', () => {
-          lightModeIdx = (lightModeIdx + 1) % LIGHT_MODES.length;
+          if (lightAuto) { lightAuto = false; lightModeIdx = LIGHT_CYCLE[0]; }
+          else if (lightModeIdx === LIGHT_CYCLE[LIGHT_CYCLE.length - 1]) lightAuto = true;
+          else lightModeIdx = LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(lightModeIdx) + 1) % LIGHT_CYCLE.length];
           applyLightingMode();
           buildWorkplaceBackdrop(DOORS[currentDoorIdx].id);
           updateActiveDoorBeam();
@@ -10918,7 +10977,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
             isEvolving = false;
             vortexMesh.material.opacity = 0;
             updateDossierAndHUD();
+            applyLightingMode();
             showToast('Evolusi selesai.');
+            if (window.IH) IH.emit('momen', { kind: 'evolusi', id: DOORS[currentDoorIdx].id });
           }
         }
       } else if (vortexMesh && vortexMesh.material.opacity > 0.005) {

@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.5.3: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.6.1: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -51,6 +51,18 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v11.6.1
+- Reaksi, sendi leher, kecepatan gerak, dan tautan panggung dari v11.5.3 kini berjalan di atas v11.6.0.
+- Kebiasaan diam karakter menunggu sampai reaksi selesai, supaya dua gerakan tidak bertabrakan.
+- Belum diuji di HP asli.
+
+### v11.6.0
+- Cahaya Senja Hub untuk Baby dan Teen, dengan mode Otomatis di tombol Cahaya.
+- Jeda Napas 3 Detik di menu Alat.
+- Bank Kata: kalimat pendek tiap karakter dan peribahasa beserta sumbernya, di `data/kutipan.json`.
+- Ekspresi baru: Ragu, Malu, dan Lega. Lima karakter punya kebiasaan diam, dan Tik-Tik sesekali mengintip di panggung.
+- Kalimat Fase Adult dan Duet Adult diganti dengan nada yang lebih hangat.
 
 ### v11.5.3
 - Empat reaksi: Sapa, Kaget, Loncat Kecil, dan Bersin Lucu. Tombol Reaksi ada di panggung, pilihannya ada di menu Alat. Elder menyapa dengan menunduk pelan.

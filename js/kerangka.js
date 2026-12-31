@@ -25,7 +25,8 @@
   const TEXT = {
     sutradara: ['Mode Sutradara', 'Film Pintu 1'], bengkel: ['Bengkel kreasi', 'Warna, teman, halo'],
     score: ['Skor asli', 'Suasana dan 10 lagu'], semesta: ['Semesta partikel', 'Bentuk dan kerapatan'],
-    imersif: ['Imersif', 'Layar penuh cerita'], batas: ['Uji Batas', 'Ukur kekuatan HP']
+    imersif: ['Imersif', 'Layar penuh cerita'], batas: ['Uji Batas', 'Ukur kekuatan HP'],
+    jeda: ['Jeda Napas', '3 detik bersama'], kata: ['Kata', 'Bank kata tiap momen']
   };
   const panels = [], tiles = {};
   const alat = $('alat'), store = $('alat-store'), sheet = $('ih-sheet'), body = sheet.querySelector('.ih-sheet-body');
@@ -129,7 +130,7 @@
     readDeepLinkFromURL(); buildDoorButtons(); updateDossierAndHUD();
     step(12, 'Memuat mesin 3D');
     ready = IH.muatThree()
-      .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/kamar.js').then(() => script('js/fitur.js')); })
+      .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/kamar.js').then(() => script('js/fitur.js')).then(() => script('js/rasa.js').catch((e) => console.warn('[IH] rasa', e))); })
       .then(() => { step(78, 'Membangun ' + DOORS[currentDoorIdx].name); return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))); })
       .then(() => { IHStartStage(); step(100, 'Siap'); $('panel').inert = false; })
       .catch((e) => { showBootError('Mesin 3D gagal dimuat. Periksa koneksi lalu muat ulang. Halaman lain tetap bisa dibuka.'); throw e; });

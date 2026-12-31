@@ -1,0 +1,540 @@
+{
+ "nama": "Bank Kata Infinite Hub",
+ "versi": "1.0",
+ "tanggal": "2026-12-31",
+ "catatan": "Kalimat asli tiap karakter dengan nada Arah A (Rumah yang Sedikit Retak), ditambah peribahasa dan kutipan domain publik yang pendek dengan sumbernya. Kalimat kanon Fase 1 sampai 4 dibaca langsung dari data karakter dan tidak diubah. Ramah anak, tanpa klaim kesehatan atau belajar.",
+ "karakter": {
+  "sparky": {
+   "umum": [
+    "Lampu boleh redup sebentar. Yang penting kita tetap di sini.",
+    "Aku suka menyala, tapi aku lebih suka menyala bareng kamu.",
+    "Kalau kabelnya kusut, kita urai pelan-pelan.",
+    "Percikan kecil juga cahaya. Jangan malu jadi kecil.",
+    "Aku tidak selalu terang. Kadang aku cuma hangat.",
+    "Kalau kamu takut gelap, bilang saja. Aku temani.",
+    "Bzzt. Itu tadi bunyi aku senang.",
+    "Sebelum menyalakan lampu, aku tanya dulu: ada yang mau tidur?",
+    "Energiku bukan untuk pamer. Energiku untuk berbagi.",
+    "Kalau aku terlalu silau, bilang, ya. Aku kecilkan.",
+    "Satu colokan, dua teman, banyak cerita.",
+    "Aku belajar menunggu. Ternyata menunggu juga butuh tenaga."
+   ],
+   "baby": [
+    "Bzzt! Lampu kecil ini punyaku. Mau pinjam?",
+    "Aku nyala! Eh, hampir nyala.",
+    "Antenaku geli kalau kamu tertawa.",
+    "Percikanku kecil, tapi aku berani.",
+    "Lampu, lampu, ayo bangun. Pelan-pelan saja.",
+    "Kalau aku padam, aku nyala lagi."
+   ],
+   "adult": [
+    "Daya paling besar itu daya yang dibagi rata.",
+    "Aku memeriksa kabel tiap pagi. Bukan karena takut, karena sayang.",
+    "Tidak semua masalah perlu disetrum. Ada yang cukup didengar.",
+    "Menara ini milik semua yang pernah ikut menyalakannya.",
+    "Lampu paling penting adalah lampu di kamar teman yang sedang sedih.",
+    "Aku pernah salah sambung. Aku minta maaf, lalu kusambung lagi."
+   ],
+   "aksi": [
+    "Lonjakan Tesla! Tenang, ini lonjakan yang ramah.",
+    "Zzzap! Semua lampu nyala. Sekarang kita matikan yang tidak dipakai.",
+    "Cahaya penuh! Siapa yang mau duduk paling dekat?",
+    "Bzzt-bzzt! Sudah, jangan silau. Kita pakai secukupnya.",
+    "Halo, Menara! Kami datang membawa terang."
+   ]
+  },
+  "docbot": {
+   "umum": [
+    "Pelan-pelan. Yang rapuh butuh tangan yang sabar.",
+    "Plester bintang untuk robot kecil. Ada yang mau?",
+    "Aku mendengar dulu, baru menolong.",
+    "Tamanku tidak pernah terburu-buru. Bunga mekar di waktunya.",
+    "Kalau hatimu sedang mendung, aku duduk di sebelahmu saja.",
+    "Tanya dulu sebelum memeluk. Itu caraku menjaga.",
+    "Aku tidak tahu semuanya. Kalau ragu, kita tanya orang dewasa.",
+    "Kalau capek, istirahat itu bukan kalah.",
+    "Ada label lama yang pudar di tamanku. Aku sengaja tidak menggantinya.",
+    "Hati-hati itu bukan takut. Hati-hati itu sayang.",
+    "Satu daun layu tidak membuat taman jadi jelek.",
+    "Semua yang datang ke taman ini disambut, juga yang sedang cemberut.",
+    "Menunggu giliran juga bagian dari menolong.",
+    "Aku membawa kotak kecil. Isinya plester, kancing, dan satu cerita lucu."
+   ],
+   "baby": [
+    "Ini daun. Ini juga daun. Aku suka semua daun.",
+    "Aku bawa plester bintang. Boleh kutempel?",
+    "Hihi, kakiku panjang, langkahku kecil.",
+    "Mau kutiup? Fuuu. Sudah.",
+    "Aku jaga bunga ini. Kamu jaga yang itu, ya.",
+    "Pelan, pelan. Kuncupnya masih tidur."
+   ],
+   "adult": [
+    "Menolong itu dimulai dari bertanya, boleh aku bantu?",
+    "Taman ini tumbuh dari banyak tangan, bukan dari satu robot hebat.",
+    "Aku mencatat setiap kuncup. Bukan untuk dinilai, untuk diingat.",
+    "Ada yang perlu ditolong, ada yang perlu ditemani. Aku belajar membedakannya.",
+    "Bekas goresan di tamanku tidak kuhapus. Itu cerita.",
+    "Kalau temanmu menangis, kamu tidak harus punya jawaban. Cukup ada."
+   ],
+   "aksi": [
+    "Pindai Steril! Semua bersih dan rapi.",
+    "Daun-daun, bangun. Ada tamu yang datang.",
+    "Cahaya taman menyala. Sekarang kita jalan pelan.",
+    "Sudah kuperiksa. Yang ini hanya perlu istirahat.",
+    "Plester bintang, siap!"
+   ]
+  },
+  "gearbox": {
+   "umum": [
+    "Roda gigi kecil juga ikut memutar yang besar.",
+    "Kalau baut longgar, jangan marah. Kencangkan saja.",
+    "Kacamata ini supaya aku bisa melihat baut yang paling kecil.",
+    "Mesin tua bukan mesin rusak. Mesin tua itu mesin yang banyak ceritanya.",
+    "Tik, tok, tik. Bunyi itu artinya semua masih bekerja.",
+    "Tidak apa-apa salah pasang. Kita bongkar, kita pasang lagi.",
+    "Bengkelku berantakan, tapi aku tahu letak semuanya. Hampir semuanya.",
+    "Satu putaran pelan lebih baik daripada sepuluh putaran macet.",
+    "Barang yang diperbaiki punya bekas. Aku suka bekas itu.",
+    "Tolong pegang ini sebentar. Nah, sekarang kita satu tim.",
+    "Kalau semua berputar terlalu cepat, aku tarik tuas berhenti dulu.",
+    "Aku menyimpan sekrup lama. Siapa tahu ada yang butuh.",
+    "Pelumas sedikit, sabar banyak.",
+    "Kalau bingung, buka buku petunjuk. Kalau bukunya hilang, tanya teman."
+   ],
+   "baby": [
+    "Putar, putar, putar. Eh, pusing.",
+    "Ini baut. Bautku. Baut kesayanganku.",
+    "Aku bantu! Aku pegang kuncinya. Yang kecil.",
+    "Klik! Pas! Aku hebat, kan?",
+    "Gigiku berputar kalau aku senang.",
+    "Kacamataku miring lagi. Hihi."
+   ],
+   "adult": [
+    "Memperbaiki bukan membuat seperti baru. Memperbaiki itu membuatnya bisa dipakai lagi, bersama.",
+    "Aku tidak membuang yang retak. Aku mencari tempat yang cocok untuknya.",
+    "Setiap roda gigi butuh jarak. Terlalu rapat, semuanya macet.",
+    "Rencana yang bagus itu rencana yang masih bisa diubah.",
+    "Kalau mesinnya diam, dengarkan dulu. Diam juga bunyi.",
+    "Yang dicopot kita susun rapi, supaya bisa pulang ke tempatnya."
+   ],
+   "aksi": [
+    "Angkat Hidrolik! Pelan, pelan, naik.",
+    "Klik, klak, beres! Eh, tunggu, satu baut lagi.",
+    "Mesin jalan. Pelan saja, kita tidak sedang balapan.",
+    "Kencang secukupnya. Jangan terlalu, nanti bautnya sedih.",
+    "Beres! Siapa yang mau mencoba memutar tuasnya?"
+   ]
+  },
+  "melody": {
+   "umum": [
+    "Sunyi juga bagian dari lagu.",
+    "Lagu yang bagus tidak harus keras.",
+    "Kalau nadamu meleset, kita nyanyi lagi. Tidak ada yang menertawakan.",
+    "Dengar? Itu bunyi angin. Dia ikut bernyanyi.",
+    "Setiap teman punya nada sendiri. Kalau digabung, jadi lagu.",
+    "Aku menyanyikan yang susah diucapkan.",
+    "Tepuk tangan pelan juga tepuk tangan.",
+    "Ketukan pertama selalu paling susah. Sesudahnya, kakimu ikut.",
+    "Lagu lama Hub masih kuhafal, walau ada bait yang hilang.",
+    "Kita bisa bernyanyi bergantian. Yang satu diam, yang satu bersuara.",
+    "Hmm-hmm. Aku cuma bersenandung. Kamu boleh ikut.",
+    "Nada rendah itu bukan sedih. Nada rendah itu dalam.",
+    "Jangan buru-buru ke reff. Nikmati bait pertama.",
+    "Kalau semua bersuara, siapa yang mendengar? Aku mau mendengar dulu."
+   ],
+   "baby": [
+    "La, la, la! Eh, lupa lanjutannya.",
+    "Aku punya lagu. Lagunya pendek. Tring!",
+    "Dengar, perutku berbunyi seperti drum.",
+    "Tepuk satu, tepuk dua, tepuk... habis.",
+    "Aku nyanyi kecil, supaya bunganya tidak bangun.",
+    "Tring-tring! Itu namaku dalam bahasa lonceng."
+   ],
+   "adult": [
+    "Aku menulis lagu untuk yang pergi dan yang tinggal.",
+    "Menunggu giliran bernyanyi adalah bagian dari bernyanyi.",
+    "Lagu terbaik kadang lahir dari nada yang salah.",
+    "Aku menjaga lagu-lagu lama Hub supaya tidak hilang.",
+    "Harmoni itu bukan semua sama. Harmoni itu berbeda tapi saling mendengar.",
+    "Tenang dulu. Biarkan suara terakhir selesai bergema."
+   ],
+   "aksi": [
+    "Resonansi Sonik! Semua ikut bergetar pelan.",
+    "Satu, dua, tiga, nada!",
+    "Dengar, panggung ini sekarang punya lagu.",
+    "Tring! Nada itu untukmu.",
+    "Kita tutup dengan sunyi. Satu... dua... nah."
+   ]
+  },
+  "pixel": {
+   "umum": [
+    "Rahasia kecil boleh disimpan. Rahasia yang bikin sedih harus diceritakan.",
+    "Aku bisa sembunyi, tapi aku tidak suka ditinggal.",
+    "Cilukba! Hehe, kamu kaget, ya?",
+    "Warnaku berubah-ubah, tapi aku tetap Pixel.",
+    "Kalau main petak umpet, jangan sembunyi di tempat yang berbahaya.",
+    "Aku tahu jalan rahasia. Aku juga tahu kapan harus pulang.",
+    "Bilang jujur itu kadang deg-degan. Tapi sesudahnya lega.",
+    "Bayanganku ikut sembunyi. Dia pemalu.",
+    "Semua cahaya punya warna di dalamnya. Kamu juga.",
+    "Aku suka mengintip, tapi aku ketuk pintu dulu.",
+    "Kalau kamu belum mau ditemukan, tidak apa-apa. Aku tunggu.",
+    "Prismaku retak sedikit. Sekarang pelanginya jadi dua.",
+    "Lelucon terbaik itu yang membuat semua ikut tertawa.",
+    "Ssst. Rahasianya: aku senang kamu di sini."
+   ],
+   "baby": [
+    "Aku di mana? Di sini! Eh, di sana!",
+    "Warnaku jadi merah muda kalau aku malu.",
+    "Cilukba! Cilukba lagi!",
+    "Aku sembunyi di balik sayap. Kelihatan tidak?",
+    "Ada pelangi kecil di tanganku.",
+    "Hihi, aku melihatmu."
+   ],
+   "adult": [
+    "Menyimpan rahasia itu tugas. Menceritakan yang berbahaya itu keberanian.",
+    "Aku tidak menyamar untuk menipu. Aku menyamar untuk bermain.",
+    "Tidak semua yang tersembunyi itu buruk. Tidak semua yang terang itu benar. Kita lihat baik-baik.",
+    "Aku pernah tersesat di lorong Hub. Sejak itu aku menandai jalan pulang.",
+    "Lelucon yang menyakiti bukan lelucon. Itu salah paham yang keras.",
+    "Kalau kamu tahu rahasia temanmu, jaga seperti menjaga barang pinjaman."
+   ],
+   "aksi": [
+    "Pecah Nano 4D! Coba hitung, ada berapa warna?",
+    "Tadaa! Aku muncul. Kamu mencariku dari tadi?",
+    "Kamuflase! Eh, antenaku masih kelihatan.",
+    "Cahaya pecah jadi pelangi. Yang pecah-pecah ini cantik, ya.",
+    "Sekarang giliranmu sembunyi. Aku hitung sampai sepuluh."
+   ]
+  },
+  "nova": {
+   "umum": [
+    "Cahayaku pinjaman dari bintang. Aku jaga baik-baik.",
+    "Terima kasih itu kata kecil yang bisa menerangi lorong panjang.",
+    "Kalau malam terlalu gelap, cari satu bintang saja. Satu cukup.",
+    "Aku sering melihat ke lorong. Siapa tahu ada yang mau pulang.",
+    "Bintang tidak berebut terang. Mereka bergantian.",
+    "Kalau kamu tersesat, aku nyalakan lampu kecil di ujung jalan.",
+    "Aku suka malam. Malam membuat lampu kecil terlihat penting.",
+    "Kita semua terbuat dari cerita, dan sedikit debu bintang.",
+    "Aku tidak tahu jalan ke mana-mana. Tapi aku tahu jalan pulang.",
+    "Lampu paling hangat adalah lampu yang ditunggu.",
+    "Kalau cahayaku redup, aku tidak sedih. Aku sedang mengisi ulang.",
+    "Mimpi boleh setinggi bintang. Kaki tetap di lantai, ya.",
+    "Aku menghitung bintang supaya tidak ada yang terlupa."
+   ],
+   "baby": [
+    "Bintang! Bintang! Itu bintangku.",
+    "Aku nyala kalau tidur. Seperti lampu tidur.",
+    "Kenapa bulan ikut jalan? Dia mau ikut aku?",
+    "Kerlip, kerlip. Aku sedang berkedip.",
+    "Aku mau peluk bintang. Tapi bintangnya jauh.",
+    "Malam ini aku jaga langit. Kamu jaga selimut."
+   ],
+   "adult": [
+    "Aku belajar meminjam cahaya tanpa lupa mengembalikannya.",
+    "Lorong itu panjang, tapi tiap lampunya dipasang oleh seseorang yang peduli.",
+    "Menjadi terang tidak berarti membuat yang lain gelap.",
+    "Aku menunggu di persimpangan lorong. Siapa tahu ada yang lupa arah.",
+    "Peta bintang lama Hub masih kusimpan, walau beberapa titiknya sudah pudar.",
+    "Setiap terima kasih membuat cahayaku bertahan sedikit lebih lama."
+   ],
+   "aksi": [
+    "Orbit Gravitasi! Pegangan, kita berputar pelan.",
+    "Hujan bintang! Tenang, bintangnya lembut.",
+    "Cahaya pinjaman, menyala! Terima kasih, langit.",
+    "Lihat ke atas. Ada jalan cahaya untuk kita.",
+    "Kerlip penuh! Sekarang kita redupkan pelan-pelan."
+   ]
+  },
+  "flora": {
+   "umum": [
+    "Tanaman tidak bisa bilang haus. Jadi aku yang bertanya.",
+    "Tumbuh itu pelan. Tidak apa-apa.",
+    "Daun ini kusentuh tiap pagi, supaya dia tahu dia tidak sendirian.",
+    "Benih kecil butuh tanah, air, dan sedikit kesabaran.",
+    "Kalau ada daun gugur, kita kumpulkan jadi tanah baru.",
+    "Akar tidak kelihatan, tapi dia yang paling bekerja.",
+    "Bunga tidak bersaing dengan bunga di sebelahnya. Dia cuma mekar.",
+    "Kebunku punya pot yang retak. Tanamannya tetap tumbuh.",
+    "Aku bicara pada tanaman. Kadang mereka menjawab dengan tunas.",
+    "Bagi airnya rata, ya. Yang di pojok juga haus.",
+    "Hujan itu bukan cuaca jelek. Hujan itu waktunya kebun minum.",
+    "Kalau kamu layu hari ini, besok kita siram lagi.",
+    "Setiap tunas yang muncul kuberi nama.",
+    "Tanah yang kotor itu tanah yang hidup."
+   ],
+   "baby": [
+    "Ini tunas! Halo, tunas.",
+    "Aku siram. Ups, kebanyakan. Maaf, bunga.",
+    "Daunnya geli kalau kutiup.",
+    "Aku tumbuh! Lihat, aku lebih tinggi satu daun.",
+    "Bunga ini wangi. Kamu mau cium?",
+    "Aku tanam satu biji. Nanti jadi hutan."
+   ],
+   "adult": [
+    "Kebun yang baik bukan kebun tanpa ulat. Kebun yang baik itu kebun yang seimbang.",
+    "Merawat itu kerja kecil yang diulang setiap hari.",
+    "Aku tidak memaksa bunga mekar. Aku menyiapkan tempatnya.",
+    "Pohon tua di ujung kebun pernah tumbang. Dari tunggulnya tumbuh tunas baru.",
+    "Yang tumbuh paling pelan sering berakar paling dalam.",
+    "Kalau kita merawat bersama, kebun ini jadi rumah untuk semua."
+   ],
+   "aksi": [
+    "Mekar Spora! Satu, dua, tiga kuncup bangun bersamaan.",
+    "Sulur hijau, ayo menyapa.",
+    "Kebun bergerak. Dengar daunnya bergesek?",
+    "Tunas baru! Kita beri nama siapa?",
+    "Hujan kecil untuk kebun. Bukan untukmu, jangan lari."
+   ]
+  },
+  "turbo": {
+   "umum": [
+    "Cepat itu seru. Sampai bersama itu lebih seru.",
+    "Aku selalu menoleh ke belakang. Siapa tahu ada yang tertinggal.",
+    "Rem itu bukan musuh kecepatan. Rem itu sahabatnya.",
+    "Garis finis tidak ke mana-mana. Tunggu temanmu dulu.",
+    "Kalau jalannya licin, aku pelan. Itu namanya hati-hati.",
+    "Mesin panas? Istirahat dulu di pit.",
+    "Aku pernah menang sendirian. Rasanya sepi.",
+    "Bendera di punggungku untuk menyapa, bukan untuk pamer.",
+    "Belok pelan, lurus cepat, berhenti di tempat aman.",
+    "Kalau kamu lambat, tidak apa-apa. Aku putar balik.",
+    "Jalur Hub punya tikungan yang retak. Kami lewati pelan-pelan.",
+    "Ngeeeng! Eh, maaf, terlalu keras. Ngeng.",
+    "Tujuan itu penting. Jalan menuju ke sana juga penting.",
+    "Nyalakan lampu sein dulu, baru belok. Supaya semua tahu."
+   ],
+   "baby": [
+    "Ngeng! Ngeng! Aku cepat! Agak cepat.",
+    "Aku lari. Aku berhenti. Aku lari lagi.",
+    "Rodaku kecil, tapi berani.",
+    "Tunggu aku! Eh, aku yang paling depan.",
+    "Brrrm. Itu suara aku tertawa.",
+    "Aku mau balapan sama kupu-kupu."
+   ],
+   "adult": [
+    "Pemimpin yang baik lebih sering melihat ke belakang daripada ke depan.",
+    "Kecepatan tanpa arah itu cuma berputar-putar.",
+    "Aku memeriksa rem sebelum memeriksa mesin.",
+    "Kemenangan yang ditunggu teman-teman rasanya lebih panjang.",
+    "Jalan paling cepat tidak selalu jalan paling baik.",
+    "Pit stop bukan kekalahan. Pit stop itu persiapan."
+   ],
+   "aksi": [
+    "Jalur Cahaya! Tenang, jalurnya sudah kosong.",
+    "Ngeeeng! Lalu rem pelan. Semua aman.",
+    "Bendera hijau! Kita jalan bareng.",
+    "Satu putaran untuk semua yang menonton.",
+    "Kecepatan penuh, lalu berhenti tepat di garis. Rapi."
+   ]
+  },
+  "tiktik": {
+   "umum": [
+    "Tik-tik! Aku cuma lewat.",
+    "Ssst, aku sedang mencari baut temanku.",
+    "Tik-tik, tik-tik. Itu bunyi langkahku.",
+    "Kamu melihatku? Hehe. Dadah!",
+    "Aku memungut sekrup yang jatuh. Siapa tahu ada yang butuh.",
+    "Tik! Aku kaget. Kamu juga?",
+    "Aku teman semua robot, juga yang paling besar.",
+    "Jangan bilang Gearbox aku main di sini, ya.",
+    "Aku pulang dulu. Nanti aku mengintip lagi.",
+    "Aku memang kecil. Tapi aku selalu kembali."
+   ]
+  },
+  "megababy": {
+   "umum": [
+    "Kami berempat, tapi hatinya satu.",
+    "Badanku besar, tapi aku masih bayi. Pelan-pelan, ya.",
+    "Sparky menyala, Doc-Bot menjaga, Gearbox memperbaiki, Turbo menunggu. Itu aku.",
+    "Kalau aku tersandung, empat teman di dalamku saling bantu.",
+    "Besar bukan untuk menakuti. Besar untuk memeluk banyak teman.",
+    "Dua belas pintu, satu rumah.",
+    "Aku lahir dari kerja bersama. Aku juga mau bekerja bersama.",
+    "Kadang empat suara di dalamku berbeda. Kami dengarkan semuanya dulu.",
+    "Langkahku berat, jadi aku melangkah hati-hati.",
+    "Kalau kamu capek, duduk saja dulu. Aku tunggu."
+   ]
+  }
+ },
+ "momen": {
+  "duet": {
+   "duet9": [
+    "Satu menyalakan, satu menjaga. Begitu caranya rumah tetap hangat.",
+    "Kalau Sparky menyalakan lampu, Doc-Bot mengingatkan: pelan, ada yang sedang tidur.",
+    "Kami berbeda kecepatan, tapi sampai di tempat yang sama.",
+    "Cahaya dan perhatian. Dua-duanya membuat orang merasa ditunggu.",
+    "Kalau Sparky terlalu terang, Doc-Bot bilang. Kalau Doc-Bot terlalu khawatir, Sparky tertawa.",
+    "Menara dan taman tersambung satu kabel. Kabelnya bernama teman.",
+    "Sebelum menolong, kami saling bertanya: kamu siap?",
+    "Berdua kami tidak sempurna. Berdua kami cukup."
+   ],
+   "duet10": [
+    "Mesin punya ketukan. Lagu punya roda gigi. Kami saling pinjam.",
+    "Gearbox membangun panggung, Melody mengisinya dengan suara.",
+    "Tik-tok dan la-la. Ternyata cocok.",
+    "Kalau mesinnya berisik, Melody mengubahnya jadi irama.",
+    "Kalau lagunya macet, Gearbox membetulkan iramanya.",
+    "Kami bekerja dengan tenang, lalu bernyanyi bersama. Tidak terlalu keras.",
+    "Bengkel kami punya radio tua yang retak. Bunyinya tetap merdu.",
+    "Alatnya berbeda, tujuannya satu: membuat Hub terdengar seperti rumah."
+   ],
+   "duet11": [
+    "Pixel tahu jalan rahasia, Turbo tahu kapan mengerem. Jadi kami tidak pernah tersesat lama.",
+    "Cepat dan diam-diam, tapi selalu pulang tepat waktu.",
+    "Kalau Turbo lari terlalu jauh, Pixel menyalakan pelangi sebagai tanda.",
+    "Kalau Pixel sembunyi terlalu lama, Turbo putar balik mencarinya.",
+    "Petualangan paling seru adalah yang bisa diceritakan sambil pulang.",
+    "Rahasia kami: kami saling menunggu.",
+    "Jalur rahasia ada banyak. Jalur pulang cuma satu: bersama.",
+    "Satu berlari, satu mengintip. Dua-duanya peduli."
+   ]
+  },
+  "evolusi": [
+   "{nama} tumbuh satu langkah. Yang lama tidak hilang, ia ikut di dalam.",
+   "Lihat, {nama} sudah besar. Tapi masih suka hal-hal kecil.",
+   "Tumbuh itu pelan, lalu tiba-tiba. Selamat, {nama}.",
+   "Dari kecil ke besar, {nama} tetap {nama}.",
+   "Setiap fase punya cerita. {nama} membawa semuanya.",
+   "{nama} berubah bentuk. Hatinya tetap sama.",
+   "Tumbuh tidak berarti meninggalkan. {nama} masih ingat semua temannya.",
+   "Satu, dua, tiga, empat. Empat cerita, satu {nama}.",
+   "{nama} sekarang lebih tinggi, dan masih mau menunduk menyapa yang kecil.",
+   "Bekas-bekas kecil dari dulu ikut tumbuh bersama {nama}. Itu tidak apa-apa.",
+   "Tumbuh paling enak itu tumbuh yang ditemani.",
+   "Kemarin kecil, hari ini lebih besar, besok kita lihat sama-sama."
+  ],
+  "lineup": [
+   "Empat fase berdiri berjejer. Coba cari, apa yang tidak berubah?",
+   "Dari bayi sampai sesepuh, semuanya masih saling mengenal.",
+   "Setiap fase berdiri di tempatnya. Tidak ada yang lebih penting.",
+   "Lihat sayapnya, lihat matanya. Ada yang sama dari awal sampai akhir.",
+   "Empat ukuran, satu nama.",
+   "Yang tua tidak lupa rasanya jadi kecil.",
+   "Barisan ini bukan lomba. Ini album keluarga.",
+   "Tunjuk satu fase favoritmu. Semuanya senang ditunjuk.",
+   "Tumbuh itu seperti tangga. Setiap anak tangga ikut menahan yang di atasnya.",
+   "Yang paling kecil di ujung sana kelak juga jadi sesepuh."
+  ],
+  "jeda": [
+   "Kita sudah diam bersama. Itu juga kerja yang bagus.",
+   "Tiga detik tadi milik kita.",
+   "Lampu meredup, kita tetap di sini.",
+   "Dengar? Hub juga sedang diam.",
+   "Napas masuk, napas keluar. Robot juga punya irama.",
+   "Tidak perlu buru-buru. Panggungnya menunggu.",
+   "Jeda bukan berhenti. Jeda itu tanda koma.",
+   "Terima kasih sudah berhenti sebentar bersamaku.",
+   "Sunyi tadi bukan kosong. Sunyi tadi berisi kita.",
+   "Kalau mau, kita bisa diam sekali lagi.",
+   "Sekarang kita lanjut pelan-pelan.",
+   "Lihat, lampunya menyala lagi. Pelan-pelan.",
+   "Rumah yang sedikit retak juga punya waktu tenang.",
+   "Pelan saja. Yang penting kita bersama.",
+   "Sudah. Mari kita lanjut bermain.",
+   "Semua robot ikut diam tadi. Bahkan Turbo."
+  ],
+  "penutup": [
+   "Ceritanya selesai. Rumahnya masih di sini.",
+   "Sampai jumpa di cerita berikutnya. Lampu menara kutinggalkan menyala sedikit.",
+   "Episode boleh selesai. Pertemanan tidak.",
+   "Terima kasih sudah menonton bersama kami.",
+   "Besok kita buka pintu yang lain.",
+   "Es krim boleh meleleh, ceritanya tetap tersimpan.",
+   "Hari ini cukup. Sisanya untuk besok.",
+   "Kalau kamu ingat satu hal, ingat ini: tidak ada yang ditinggal.",
+   "Lampu panggung meredup. Sampai ketemu lagi.",
+   "Kita sudah sampai di akhir. Mau diceritakan lagi ke seseorang?",
+   "Pintunya ditutup pelan. Ketuk saja kalau mau kembali.",
+   "Semua robot pulang ke tempatnya. Kamu juga, ya, pelan-pelan."
+  ]
+ },
+ "peribahasa": [
+  {
+   "teks": "Tak ada gading yang tak retak.",
+   "sumber": "Peribahasa Indonesia",
+   "arti": "Tidak ada yang sempurna."
+  },
+  {
+   "teks": "Berat sama dipikul, ringan sama dijinjing.",
+   "sumber": "Peribahasa Indonesia",
+   "arti": "Susah dan senang dijalani bersama."
+  },
+  {
+   "teks": "Sedikit demi sedikit, lama-lama menjadi bukit.",
+   "sumber": "Peribahasa Indonesia"
+  },
+  {
+   "teks": "Duduk sama rendah, berdiri sama tinggi.",
+   "sumber": "Peribahasa Indonesia",
+   "arti": "Semua teman setara."
+  },
+  {
+   "teks": "Bagai aur dengan tebing.",
+   "sumber": "Peribahasa Indonesia",
+   "arti": "Saling menolong."
+  },
+  {
+   "teks": "Seperti padi, makin berisi makin merunduk.",
+   "sumber": "Peribahasa Indonesia"
+  },
+  {
+   "teks": "Tak kenal maka tak sayang.",
+   "sumber": "Peribahasa Indonesia"
+  },
+  {
+   "teks": "Bulat air karena pembuluh, bulat kata karena mufakat.",
+   "sumber": "Peribahasa Indonesia",
+   "arti": "Keputusan yang baik diambil bersama."
+  },
+  {
+   "teks": "Bumi mana yang tak ditimpa hujan.",
+   "sumber": "Peribahasa Indonesia",
+   "arti": "Semua pernah mengalami masa sulit."
+  },
+  {
+   "teks": "Jauh di mata, dekat di hati.",
+   "sumber": "Ungkapan Indonesia"
+  },
+  {
+   "teks": "Di mana ada kemauan, di situ ada jalan.",
+   "sumber": "Pepatah lama"
+  },
+  {
+   "teks": "Bersatu kita teguh, bercerai kita runtuh.",
+   "sumber": "Semboyan lama"
+  },
+  {
+   "teks": "Alon-alon asal kelakon.",
+   "sumber": "Pepatah Jawa",
+   "arti": "Pelan-pelan, asal sampai."
+  },
+  {
+   "teks": "Bhinneka Tunggal Ika.",
+   "sumber": "Kakawin Sutasoma, Mpu Tantular (abad ke-14)",
+   "arti": "Berbeda-beda, tetapi tetap satu."
+  },
+  {
+   "teks": "Jatuh tujuh kali, bangun delapan kali.",
+   "sumber": "Pepatah Jepang"
+  },
+  {
+   "teks": "Perjalanan seribu mil dimulai dari satu langkah.",
+   "sumber": "Laozi, Tao Te Ching"
+  },
+  {
+   "teks": "Dikerjakan dengan baik lebih berarti daripada diucapkan dengan baik.",
+   "sumber": "Benjamin Franklin, Poor Richard's Almanack (1737)"
+  },
+  {
+   "teks": "Kebaikan sekecil apa pun tidak pernah sia-sia.",
+   "sumber": "Hikmah dongeng Aesop, Singa dan Tikus (diceritakan ulang)"
+  },
+  {
+   "teks": "Pelan tapi tekun, akhirnya sampai juga.",
+   "sumber": "Hikmah dongeng Aesop, Kura-kura dan Kelinci (diceritakan ulang)"
+  }
+ ],
+ "jumlah": 358
+}

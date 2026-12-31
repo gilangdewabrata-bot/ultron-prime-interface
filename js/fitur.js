@@ -515,7 +515,15 @@
     ensure: ensureCtx, buffer: (file) => cueBuffer(file), toggle: () => setEnabled(!S.enabled), setEnabled,
     tone, sfx: SFX, bell, playMotif, stopMotifs, duck, applyMix, beat, levels, cueSheet, playTrack, stopTrack,
     stopAll() { if (ctx) stopVoice(ctx.currentTime, 0.3); S.wanted = null; stopMotifs(); if (S.track) { pauseTracks(); S.track = null; } },
-    resume: sync
+    resume: sync,
+    // v11.6: suasana bisa dipindah dari luar (Jeda Napas memakai Rehat lalu kembali)
+    get mood() { return S.mood; },
+    setMood(id) {
+      if (!MOODS.some((m) => m[0] === id) || S.mood === id) return;
+      S.mood = id; if (S.track) stopTrack();
+      if (S.enabled) sync();
+      setTimeout(() => IH.ui.refresh('score'), 250);
+    }
   };
 })();
 
