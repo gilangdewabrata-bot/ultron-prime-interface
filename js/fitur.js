@@ -1753,7 +1753,7 @@ Permintaan: ${text.slice(0, 400)}`;
       give: share + 0.9, eat: share + 2.15
     };
     BIG = [      // [mulai, selesai, teks, tinggi di layar tegak, x dan y di layar lebar]
-      [find + 5, B.answer, 'TUNJUK DI SINI!', 0.105],
+      [find + 5, B.answer, 'TUNJUK DI SINI!', 0.105, 0.755, 0.15],
       [horn + 0.4, B.charge + 0.2, 'TANDUK SIAP…', 0.17, 0.76, 0.3],
       [B.cling - 0.15, B.cling + 0.9, 'ZZZT-CLING!', 0.17, 0.76, 0.3]
     ];
