@@ -93,6 +93,9 @@
     ukulele: { len: 1.1, make(o, f) { string(o, f, 0.95, 0.4, 0, 0.8, 7); string(o, f * 1.4983, 0.7, 0.4, 0.016, 0.42, 8); string(o, f * 2, 0.6, 0.45, 0.032, 0.42, 9); string(o, f * 2, 0.45, 0.5, 0.15, 0.3, 10); string(o, f, 0.8, 0.5, 0.17, 0.42, 11); } },
     // Tik-Tik: kotak musik kecil, gigi logam yang mungil
     kotak: { len: 1.5, make(o, f) { strike(o, f, [[1, 1, 1.35], [1.003, 0.3, 1.1], [2.0, 0.07, 0.6], [6.27, 0.2, 0.12]], 0, 1, 0.001); knock(o, 0, 0.004, 0.8, 0.25, 53); } },
+    // Konektor robot: "klik" penjepit dan "dok" saat part mendarat di slotnya
+    klik: { len: 0.14, make(o, f) { strike(o, f, [[1, 0.8, 0.05], [2.4, 1, 0.035], [5.3, 0.6, 0.02]], 0, 1, 0.0005); knock(o, 0.028, 0.008, 0.6, 0.9, 71); } },
+    dok: { len: 0.7, make(o, f) { strike(o, f, [[1, 1, 0.42], [1.5, 0.5, 0.3], [2.6, 0.4, 0.16], [4.4, 0.25, 0.07]], 0, 1, 0.002); knock(o, 0, 0.05, 0.12, 1.6, 23); knock(o, 0.09, 0.012, 0.5, 0.5, 24); } },
     // Langkah Tik-Tik: "tik" kayu, tanpa nada
     tik: { len: 0.09, make(o, f) { strike(o, f, [[1, 1, 0.045], [2.7, 0.5, 0.02]], 0, 1, 0.0006); knock(o, 0, 0.004, 0.7, 0.5, 61); } }
   };
@@ -246,6 +249,12 @@
   }
   const siapkan = (list, done) => prepare(list.map(([id, m]) => [KLAN[id].inst, m]), done || (() => {}));
 
+  // ---------- bunyi mekanis untuk Bongkar pasang (js/bongkar.js) ----------
+  function mesin(inst, midi, level) {
+    if (!S.on || !IH.score.ctx || !INST[inst]) return false;
+    note(group(level), inst, midi, now() + 0.01, 1); return true;
+  }
+
   // ---------- Tik-Tik ----------
   function tiktik(what) {
     if (what === 'berhenti') { if (S.tik && IH.score.ctx) hush(S.tik, 0.25); S.tik = null; return true; }
@@ -301,5 +310,5 @@
     box.append(el('p', 'ih-note', 'Tema klan terdengar satu birama saat pintu dibuka, dan alat musiknya dipakai untuk tombol dan aksi. Tik-Tik berbunyi saat muncul di pojok panggung. Metamorfosis tetap memakai bunyi elektronik, karena itu momen sihir. Bila Bunyi klan dimatikan, bunyinya kembali seperti v11.6.0.'));
   }
   IH.ui.register({ id: 'klan', label: 'Bunyi klan', title: 'Bunyi khas tiap klan', build });
-  IH.klan = { ketuk, siapkan, tap, tema, tiktik, stop, setOn, plan, render, KLAN, PULANG, INST, RATE, get on() { return S.on; }, get log() { return S.log; }, get size() { return bufs.size; }, get playing() { return !!(S.group && IH.score.ctx && now() < S.group.end); } };
+  IH.klan = { mesin, ketuk, siapkan, tap, tema, tiktik, stop, setOn, plan, render, KLAN, PULANG, INST, RATE, get on() { return S.on; }, get log() { return S.log; }, get size() { return bufs.size; }, get playing() { return !!(S.group && IH.score.ctx && now() < S.group.end); } };
 })();

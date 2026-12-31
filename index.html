@@ -5,7 +5,7 @@
 <title>Infinite Hub Universe</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v11.8.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
+<meta name="description" content="Infinite Hub Universe v11.9.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -139,13 +139,16 @@ blockquote::before{content:"\201C"}blockquote::after{content:"\201D"}
 body.tanpa-ui :is(#ih-kata,#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih-sheet,#toast-box){display:none!important}
 html:has(body.latar-bening),body.latar-bening,body.latar-bening #stage-canvas{background:transparent}
 body.ih-immersive :is(#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih-sheet,#toast-box){display:none!important}
-body.ih-serempak :is(#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih-sheet){visibility:hidden!important}
-#ih-serempak{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(14px + var(--st)) 16px calc(14px + var(--sb));color:#fff;touch-action:manipulation}
-#ih-serempak>*{max-width:560px}#ih-serempak .atas{text-align:center;pointer-events:none}#ih-serempak h2{font-size:clamp(24px,5vw,34px)}#ih-serempak p{min-height:3em;margin-top:4px;font-size:16px;text-wrap:balance}
-#ih-serempak .bawah{justify-content:center}#ih-serempak .ih-btn:not(.gold){background:#3b3070;color:#fff}#ih-serempak :focus-visible{outline-color:#ffc62e}
-#ih-serempak .pilih{position:absolute;left:50%;bottom:calc(84px + var(--sb));width:min(92vw,560px);transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-#ih-serempak .pilih:not(:focus-within){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ih-serempak .pilih .ih-btn[aria-pressed=true]{background:#fff;color:#21183d}
-@media(max-height:499px) and (orientation:landscape){#ih-serempak{flex-direction:row;align-items:flex-start}#ih-serempak .atas{width:170px;text-align:left}#ih-serempak .bawah{width:146px;flex-direction:column;align-items:stretch;align-self:flex-end}}
+body.ih-adegan-on :is(#ih-kata,#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih-sheet){visibility:hidden!important}
+.ih-adegan{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(14px + var(--st)) 16px calc(14px + var(--sb));color:#fff;touch-action:manipulation}
+.ih-adegan>*{max-width:560px}.ih-adegan .atas{text-align:center;pointer-events:none}.ih-adegan h2{font-size:clamp(24px,5vw,34px)}.ih-adegan p{min-height:3em;margin-top:4px;font-size:16px;text-wrap:balance}
+.ih-adegan .bawah{justify-content:center}.ih-adegan .ih-btn:not(.gold){background:#3b3070;color:#fff}.ih-adegan :focus-visible{outline-color:#ffc62e}
+.ih-adegan.bongkar{touch-action:none;background:linear-gradient(#182b5af2,#182b5ab8 calc(90px + var(--st,0px)),transparent 190px,transparent calc(100% - 210px),#182b5a99)}.ih-adegan .kendali{display:grid;gap:10px;width:100%;justify-items:center}.ih-adegan .kendali input{width:min(100%,420px);height:32px;accent-color:#ffc62e}.ih-adegan .kendali .ih-row{justify-content:center;gap:5px}
+.ih-adegan .kendali .part{padding:6px 9px;font-size:14px}.ih-adegan.bongkar .atas p{min-height:4.4em}
+.ih-adegan .kendali .part[aria-pressed=true]{background:#fff;color:#21183d}
+.ih-adegan .pilih{position:absolute;left:50%;bottom:calc(84px + var(--sb));width:min(92vw,560px);transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ih-adegan .pilih:not(:focus-within){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ih-adegan .pilih .ih-btn[aria-pressed=true]{background:#fff;color:#21183d}
+@media(max-height:499px) and (orientation:landscape){.ih-adegan{flex-direction:row;align-items:flex-start}.ih-adegan .atas{width:170px;text-align:left}.ih-adegan .bawah{width:146px;flex-direction:column;align-items:stretch;align-self:flex-end}}
 #ih-title-card{position:fixed;z-index:14;left:0;right:0;bottom:0;padding:64px 24px calc(7vh + var(--sb));color:#fff;text-align:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s;background:linear-gradient(transparent,rgba(18,12,32,.6))}
 #ih-title-card.show{opacity:1;transform:none}#ih-title-card .k{font-size:16px;font-weight:600}#ih-title-card .t{font-family:var(--disp);font-size:clamp(28px,7vw,52px);font-weight:800;line-height:1.05}#ih-title-card .s{margin-top:6px;font-size:16px}
 #ih-hint{position:fixed;z-index:15;top:calc(16px + var(--st));left:16px;right:16px;margin-inline:auto;width:fit-content;padding:8px 18px;border-radius:14px;background:rgba(33,24,61,.8);color:#fff;font-size:15px;opacity:0;transition:opacity .5s;pointer-events:none}#ih-hint.show{opacity:1}
@@ -301,7 +304,7 @@ body.sheet-on #stage-side{display:none}
 <div id="alat-store" hidden><div id="alat">
 <div class="group"><h3>Reaksi</h3><div class="tools" id="reaksi-grid"></div></div>
 <div class="group"><h3 id="speed-label">Kecepatan gerak</h3><div class="seg" id="speed-seg" role="group" aria-labelledby="speed-label"></div></div>
-<div class="group"><h3>Buat dan rekam</h3><div class="tools" data-panels="sutradara,bengkel"><button class="tool" id="btn-swap" type="button" aria-haspopup="dialog"><span class="tl">Tukar part</span><span class="ts">Pilih part</span></button><button class="tool" id="btn-rec" type="button"><span class="tl">Rekam klip</span><span class="ts">4 detik</span></button></div></div>
+<div class="group"><h3>Buat dan rekam</h3><div class="tools" data-panels="sutradara,bongkar,bengkel"><button class="tool" id="btn-swap" type="button" aria-haspopup="dialog"><span class="tl">Tukar part</span><span class="ts">Pilih part</span></button><button class="tool" id="btn-rec" type="button"><span class="tl">Rekam klip</span><span class="ts">4 detik</span></button></div></div>
 <div class="group"><h3>Suara dan suasana</h3><div class="tools" data-panels="serempak,score,klan,jeda,kata,semesta,imersif"><button class="tool" id="btn-music" type="button" aria-pressed="false"><span class="tl">Musik</span><span class="ts">Mati</span></button></div></div>
 <div class="group"><h3>Tampilan</h3><div class="tools">
 <button class="tool" id="btn-lineup" type="button"><span class="tl">Lineup 4 fase</span><span class="ts"></span></button>
@@ -343,7 +346,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '11.8.0',
+    VERSION: '11.9.0',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {

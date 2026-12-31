@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.8.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.9.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -51,6 +51,12 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v11.9.0
+- **Bongkar pasang** (menu Alat): robot dibuka bertahap lewat engselnya. Empat penjepit leher membuka satu per satu, cincin kunci berputar, colokan menjulur, lalu kepala naik lewat rel pemandu. Lengan, sayap, cangkang, dan kaki menyusul. Saat dipasang, urutannya dibalik dan kepala masuk ke slot paling akhir.
+- Berlaku untuk 64 karakter di Pintu 1 sampai 8. Letak slot diukur dari bentuk tiap robot oleh `js/bongkar.js`, jadi semut dan lalat membuka ke depan. Penggeser mengatur seberapa terbuka, dan tiap part bisa dilihat dari dekat.
+- Satu rancangan konektor untuk semua sendi: slot berongga, tiga rel, pin kontak, cincin kunci, penjepit berporos, dan colokan beralur. Bentuknya tertutup dan berujung tumpul.
+- Cangkang sayap Sparky Baby (Opsi A dan B) serta Nova Baby Opsi A kini part terpisah dengan engsel di pangkalnya.
 
 ### v11.8.0
 - **Belajar serempak** (menu Alat): delapan Baby berdiri bersama, masing-masing dengan iramanya sendiri. Ketuk satu bayi supaya ia dan tetangganya saling mendengarkan. Iramanya perlahan menyatu tanpa pemimpin, memakai model Kuramoto di `js/serempak.js`.

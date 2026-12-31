@@ -239,7 +239,7 @@
   }
   const labelSuara = () => { const on = !!(IH.klan && IH.klan.on); ui.suara.textContent = on ? 'Bunyi: Nyala' : 'Bunyi: Mati'; ui.suara.setAttribute('aria-pressed', String(on)); };
   function buatUI() {
-    const root = el('div'); root.id = 'ih-serempak'; root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Belajar serempak');
+    const root = el('div'); root.id = 'ih-serempak'; root.className = 'ih-adegan'; root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Belajar serempak');
     const atas = el('div', 'atas'), isi = el('p'); isi.setAttribute('aria-live', 'polite');
     atas.append(el('h2', '', 'Belajar serempak'), isi);
     const bawah = el('div', 'bawah ih-row');
@@ -296,7 +296,7 @@
     if (IH.score) { IH.score.ensure(); IH.score.stopAll(); }
     if (!ui) buatUI();
     IH.directorActive = true;                            // panggung, musik, dan kata berhenti sementara
-    S.open = true; document.body.classList.add('ih-serempak');
+    S.open = true; document.body.classList.add('ih-adegan-on');
     ui.root.hidden = false; ui.isi.textContent = 'Memanggil delapan bayi';
     try { siap(); bingkai(); }
     catch (e) { console.warn('[IH] serempak', e); IH.ui.toast('Adegan gagal dibangun di perangkat ini.'); close(); return; }
@@ -309,7 +309,7 @@
     S.open = false; IH.takeover = null; IH.directorActive = false;
     if (IH.klan) IH.klan.stop();
     lepas();
-    ui.root.hidden = true; document.body.classList.remove('ih-serempak');
+    ui.root.hidden = true; document.body.classList.remove('ih-adegan-on');
     camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
     updateAdaptivePixelRatio(); renderer.setSize(window.innerWidth, window.innerHeight);
     try { adjustCameraForMode(); refitStageNow(); } catch (e) {}

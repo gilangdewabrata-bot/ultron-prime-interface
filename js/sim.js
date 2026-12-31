@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.8.0 (Belajar serempak di atas v11.7.0): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v11.9.0 (Bongkar pasang di atas v11.8.0): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -467,7 +467,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.8.0)`,
+          `Kartu lore Infinite Hub (v11.9.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -1898,6 +1898,13 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // =========================================================================
     // PATCH A1: SPARKY OPSI A SCULPTED BUILDERS (BABY / TEEN / ADULT / ELDER)
     // =========================================================================
+    // Cangkang sayap kumbang adalah part sendiri yang duduk di engsel pangkalnya, jadi bisa dibuka seperti serangga aslinya
+    function cangkangBerengsel(rig, body, isi, s, engsel) {
+      const g = new THREE.Group(); isi.into(g);
+      g.children.forEach((c) => c.position.set(-engsel[0], -engsel[1], -engsel[2]));
+      g.position.set(engsel[0], engsel[1], engsel[2]); body.add(g);
+      (rig.engsel = rig.engsel || []).push({ mesh: g, side: s });
+    }
     function buildSparkyBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
@@ -1915,8 +1922,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       // Perisai tengkuk dan dua cangkang sayap, celah punggung lurus dan menyala
       const E = [[0.20, 0.24, 0.22, 0.27], [0.34, 0.42, 0.34, 0.47], [0.58, 0.52, 0.40, 0.58], [0.82, 0.52, 0.40, 0.56], [0.99, 0.42, 0.34, 0.45], [1.07, 0.24, 0.20, 0.26]].map((q) => [...q, 0, 0, 2.3]);
       [1, -1].forEach((s) => {
-        b.add(ihPlate(E, { a: [1.66, 3.075], u: [(c) => 0.12 + 0.70 * Math.pow(1 - c, 1.6), 4.02], t: 0.056, n: 14, k: 10, round: 0.05, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
-        [2.02, 2.42, 2.80].forEach((a) => b.add(ihPlate(E, { a: [a - 0.035, a + 0.035], u: [1.0, 3.75], t: 0.074, n: 2, k: 8, round: 0.3, back: true }), m.gold, [0, 0, 0], [0, 0, 0], [s, 1, 1]));
+        const kc = ihBin();
+        kc.add(ihPlate(E, { a: [1.66, 3.075], u: [(c) => 0.12 + 0.70 * Math.pow(1 - c, 1.6), 4.02], t: 0.056, n: 14, k: 10, round: 0.05, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        [2.02, 2.42, 2.80].forEach((a) => kc.add(ihPlate(E, { a: [a - 0.035, a + 0.035], u: [1.0, 3.75], t: 0.074, n: 2, k: 8, round: 0.3, back: true }), m.gold, [0, 0, 0], [0, 0, 0], [s, 1, 1]));
+        cangkangBerengsel(rig, body, kc, s, [s * 0.30, 0.99, -0.30]);
         mountSculptedWing(body, rig, s, [0.36, 0.92, -0.36], 0.58, 0.24, 0.38, m.wing, null, 8.0, 0.42);
       });
       b.add(ihPlate(E, { a: [PI - 1.50, PI + 1.50], u: [(c) => 4.18 - 0.22 * Math.sin(PI * c), 5.0], t: 0.074, n: 18, k: 3, round: 0.08, back: true }), arm);
@@ -2361,8 +2370,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       // Cangkang kubah lebar di punggung dengan totol merah muda
       const E = [[0.17, 0.26, 0.20, 0.30], [0.28, 0.46, 0.34, 0.56], [0.50, 0.60, 0.42, 0.72], [0.74, 0.60, 0.42, 0.72], [0.94, 0.48, 0.34, 0.56], [1.05, 0.28, 0.20, 0.32]].map((q) => [...q, 0, 0, 2.1]);
       [1, -1].forEach((s) => {
-        b.add(ihPlate(E, { a: [1.66, 3.085], u: [(c) => 0.10 + 0.55 * Math.pow(1 - c, 1.7), 4.10], t: 0.058, n: 16, k: 12, round: 0.05, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
-        [[2.95, 2.72, 0.42, 0.17], [2.55, 2.05, 0.40, 0.17], [1.55, 2.66, 0.38, 0.18], [1.35, 2.02, 0.32, 0.14]].forEach((q) => b.add(ihDot(E, q[0], q[1], q[2], q[3], 0.082), pink, [0, 0, 0], [0, 0, 0], [s, 1, 1]));
+        const kc = ihBin();
+        kc.add(ihPlate(E, { a: [1.66, 3.085], u: [(c) => 0.10 + 0.55 * Math.pow(1 - c, 1.7), 4.10], t: 0.058, n: 16, k: 12, round: 0.05, back: true }), arm, [0, 0, 0], [0, 0, 0], [s, 1, 1]);
+        [[2.95, 2.72, 0.42, 0.17], [2.55, 2.05, 0.40, 0.17], [1.55, 2.66, 0.38, 0.18], [1.35, 2.02, 0.32, 0.14]].forEach((q) => kc.add(ihDot(E, q[0], q[1], q[2], q[3], 0.082), pink, [0, 0, 0], [0, 0, 0], [s, 1, 1]));
+        cangkangBerengsel(rig, body, kc, s, [s * 0.34, 0.98, -0.34]);
         mountSculptedWing(body, rig, s, [0.36, 0.90, -0.40], 0.56, 0.25, 0.42, m.wing, null, 8.0, 0.42);
       });
       b.add(ihPlate(E, { a: [PI - 1.42, PI + 1.42], u: [(c) => 4.22 - 0.20 * Math.sin(PI * c), 5.0], t: 0.070, n: 16, k: 3, round: 0.08, back: true }), m.gold);
@@ -5604,8 +5615,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       const E = [[-0.70, 0.06, 0.06, 0.06], [-0.58, 0.17, 0.12, 0.12], [-0.30, 0.27, 0.16, 0.18], [0.0, 0.30, 0.18, 0.20], [0.14, 0.24, 0.15, 0.16], [0.20, 0.13, 0.09, 0.09]];
       [1, -1].forEach((s) => {
         const o = [s * 0.055, 0.88, -0.27], rt = [0.42, 0, s * 0.17];
-        b.add(ihPlate(E, { a: [PI - 1.75, PI + 0.12], u: [0.15, 4.75], t: 0.040, n: 12, k: 10, round: 0.05, back: true }), arm, o, rt, [s, 1, 1]);
-        b.add(ihPlate(E, { a: [PI - 0.98, PI - 0.72], u: [0.7, 4.3], t: 0.058, n: 3, k: 8, round: 0.2, back: true }), brass, o, rt, [s, 1, 1]);
+        const kc = ihBin();
+        kc.add(ihPlate(E, { a: [PI - 1.75, PI + 0.12], u: [0.15, 4.75], t: 0.040, n: 12, k: 10, round: 0.05, back: true }), arm, o, rt, [s, 1, 1]);
+        kc.add(ihPlate(E, { a: [PI - 0.98, PI - 0.72], u: [0.7, 4.3], t: 0.058, n: 3, k: 8, round: 0.2, back: true }), brass, o, rt, [s, 1, 1]);
+        cangkangBerengsel(rig, body, kc, s, [s * 0.12, 1.02, -0.27]);
         mountIridescentWing(body, rig, s, [0.20, 0.94, -0.24], 0.72, 0.28, 0.40, wingMat, m.gold, 7.6, 0.40);
       });
 
@@ -9212,7 +9225,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       kepala.parent.children.slice().forEach((o) => {
         if (o === kepala || bebas.has(o) || /^IH_/.test(o.name) || (!o.isMesh && !o.children.length)) return;
         kotak.setFromObject(o).getCenter(c);
-        if (c.y > pusat.y + 0.12 && Math.abs(c.x - pusat.x) < 0.36 && kotak.min.y > pusat.y - 0.1) kepala.attach(o);
+        // tanduk lebar: titik tengahnya jauh dari kepala, tetapi pangkalnya menempel di tengkorak
+        const dalam = Math.max(0, kotak.min.x - pusat.x, pusat.x - kotak.max.x);
+        if (c.y > pusat.y + 0.12 && kotak.min.y > pusat.y - 0.1 && (Math.abs(c.x - pusat.x) < 0.36 || (dalam < 0.24 && kotak.min.y > pusat.y + 0.02))) kepala.attach(o);
       });
       rig.kepalaAwal = kepala.rotation.clone();
     }
