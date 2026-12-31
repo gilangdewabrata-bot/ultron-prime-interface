@@ -11,13 +11,20 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 `pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Simulator 3D Infinite Hub
-`index.html` adalah simulator v9.4.0: v9.3.0 ditambah slot bahu dan paket acuan Sparky.
+`index.html` adalah simulator v9.5.0: v9.4.0 ditambah pahatan ulang karakter semua klan.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
 Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
 
 Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
+
+### Pahatan karakter v9.5.0
+- Badan, lengan, kaki, pinggul, dan 15 dari 16 kepala dipahat ulang mengikuti lembar konsep. Zirahnya kini melengkung mengikuti badan. Kepala layar segi enam Baby Pixel Opsi A tetap.
+- Sendi siku, lutut, dan pergelangan terlihat jelas, dan tangan punya empat jari serta jempol. Bahu Opsi A berbeda untuk tiap klan.
+- Organ: Baby Sparky dan Baby Doc-Bot Opsi A berkaki empat, bayi terbang (Nova, Flora, Turbo Opsi B) punya dua pasang kaki kecil, Sparky Teen dan Adult Opsi A bersayap empat.
+- Perbaikan: pelat perut Baby Sparky menghadap depan, wajah Baby Melody tidak tertutup pengeras suara, Melody Opsi B punya pinggul.
+- Beban: segitiga naik sampai sekitar dua kali lipat (tertinggi sekitar 70 ribu di Pintu 10 Elder Opsi B), sedangkan jumlah gambar per bingkai turun sekitar 15%. Belum diuji di HP asli.
 
 ### Acuan Sparky v9.4.0 (Fase 3)
 - Sparky dipecah menjadi enam slot (`HD`, `NK`, `SH`, `WG`, `TR`, `LM`) untuk semua fase dan opsi, tanpa mengubah bentuknya.

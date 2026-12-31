@@ -46,7 +46,7 @@ select{width:100%;min-height:46px;padding:0 12px;border:2px solid var(--line);bo
 </head>
 <body>
 <header class="band hero"><div class="in">
-<h1>12 pintu siap dijelajahi di simulator v9.4.0</h1>
+<h1>12 pintu siap dijelajahi di simulator v9.5.0</h1>
 <p>Dashboard ULTRON-PRIME untuk Semesta Infinite Hub. Ketuk sebuah pintu untuk langsung membukanya di simulator.</p>
 <a class="btn" href="index.html">Buka simulator</a>
 <a class="btn" href="karakter.html">Jelajahi 64 karakter</a>
@@ -135,7 +135,7 @@ $('qa').addEventListener('change', e => { S.qa[e.target.id.slice(3)] = e.target.
 $('phases').addEventListener('change', e => { S.ph[+e.target.id.slice(3)] = +e.target.value; save(); });
 $('reset').addEventListener('click', () => { if (!confirm('Kembalikan semua centang dan status ke data awal?')) return; S = fresh(); save(); draw(); $('msg').textContent = 'Data awal dikembalikan.'; });
 $('copy').addEventListener('click', async () => {
-  const t = ['Status Infinite Hub, ' + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}), 'Simulator: v9.4.0', '', 'Uji HP:', ...QA.map(q => (S.qa[q[0]] ? '[x] ' : '[ ] ') + q[1]), '', 'Fase:', ...PH.map((p, i) => (i + 1) + '. ' + p[0] + ': ' + ST[S.ph[i]]), '', 'Tertahan:', ...HOLD.map(h => '- ' + h[0])].join('\n');
+  const t = ['Status Infinite Hub, ' + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}), 'Simulator: v9.5.0', '', 'Uji HP:', ...QA.map(q => (S.qa[q[0]] ? '[x] ' : '[ ] ') + q[1]), '', 'Fase:', ...PH.map((p, i) => (i + 1) + '. ' + p[0] + ': ' + ST[S.ph[i]]), '', 'Tertahan:', ...HOLD.map(h => '- ' + h[0])].join('\n');
   let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
     const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove();
