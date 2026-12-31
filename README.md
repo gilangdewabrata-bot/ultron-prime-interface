@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.4: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.4.1: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -24,6 +24,7 @@ Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di P
 | `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
+| `alat/` | Pembuat remix musik dan dialog film |
 | `data/` | `semesta.json`: naskah film, tempat, dan ruang. `suara_ep1.json`: daftar berkas suara Episode 1 |
 
 Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
@@ -37,6 +38,14 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v11.4.1
+- Musik film Episode 1 sekarang remix dari tiga lagu asli, dipotong mengikuti suasana tiap adegan: gelap saat bingung, terang saat jawabannya ketemu, hening sebelum hantaman.
+- Tiga potongan lagu diputar terbalik sebagai ancang-ancang.
+- Slot suara bisa memakai berkas siap pakai dengan emosi dan gema per adegan. Musik menepi hanya selama tokoh berbicara.
+- `alat/remix_ep1.py` membuat ulang musik dan berkas dialog dengan satu perintah.
+- Remix mengikuti waktu adegan saat dibuat. Kalau waktu di `data/semesta.json` berubah, sesuaikan daftar potongan di alat itu lalu jalankan lagi.
+- Belum diuji di HP asli.
 
 ### v11.4
 - Film Episode 1 memakai naskah 3.0. Dialog, batas adegan, jeda, dan teks YouTube dibaca dari `data/semesta.json`.

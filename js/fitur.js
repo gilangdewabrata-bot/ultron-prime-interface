@@ -1729,13 +1729,12 @@ Permintaan: ${text.slice(0, 400)}`;
   'use strict';
   const IH = window.IH;
   const DUR = 45, TAIL = 0.7, FOV = 36, THUMB_T = 8.6;
-  const MUSIC_HIT = 33.8, MUSIC_LOW = 6.6;      // detik di dalam lagu: ketukan besar, dan akhir intro yang pelan
 
   // ---------- naskah ----------
   // Teks, waktu dialog, batas shot, jeda, dan judul YouTube datang dari film_ep1 di data/semesta.json.
   let CAPTIONS = [], TALK = [], YT_TITLE = '', YT_DESC = '';
   // B berisi semua ketukan film, dihitung dari batas shot, jeda tunjuk, dan ketukan musik di data itu.
-  let B = {}, BIG = [], SFX_AT = [], MOTIF_AT = [], CUTS = [], SHOTS = [];
+  let B = {}, BIG = [], SFX_AT = [], CUTS = [], SHOTS = [];
   function setScript(F) {
     CAPTIONS = F.dialog.map(([a, b, who, text]) => [a, b, text, who]);
     YT_TITLE = F.youtube.judul; YT_DESC = F.youtube.deskripsi;
@@ -1743,7 +1742,7 @@ Permintaan: ${text.slice(0, 400)}`;
     CAPTIONS.forEach(([a, b]) => { const l = TALK[TALK.length - 1]; if (l && a - l[1] < 0.6) l[1] = Math.max(l[1], b); else TALK.push([a, b]); });
     const [, melt, run, sneeze, find, win, banana, horn, share, wave, end] = F.shot.map((x) => x[0]), cling = F.kena_musik['ZZZT-CLING'];
     B = {
-      melt, run, find, win, banana, horn, share, wave, end, ask: F.jeda_tunjuk[0], answer: F.jeda_tunjuk[1], cling, music: cling - MUSIC_HIT,
+      melt, run, find, win, banana, horn, share, wave, end, ask: F.jeda_tunjuk[0], answer: F.jeda_tunjuk[1], cling,
       pull: 0.32, off: 0.92,
       stop: run + 1.15, go: run + 1.75, hid: sneeze - 0.05,          // Tik-Tik berhenti 0,6 detik di tengah lari
       close: sneeze, ha: sneeze + 1.15, sn: sneeze + 2.65, fix: find - 0.95,
@@ -1766,7 +1765,6 @@ Permintaan: ${text.slice(0, 400)}`;
     ];
     for (let x = run + 0.1; x < B.hid; x += 0.17) if (x < B.stop || x > B.go) SFX_AT.push([x, 'step']);
     for (let x = wave + 0.35; x < end - 0.35; x += 0.24) SFX_AT.push([x, 'step']);
-    MOTIF_AT = [[0, 'SPK', 0.85], [B.ask, 'CD3', 0.95]];
     // pose dihaluskan di batas ini. Batas lain adalah potongan gambar, jadi tidak perlu dihaluskan
     CUTS = [sneeze, win, banana, horn, wave];
     SHOTS = makeShots();
@@ -2787,10 +2785,8 @@ Permintaan: ${text.slice(0, 400)}`;
   // =========================================================================
   async function loadAudio() {
     if (S.buf || !IH.score || !IH.score.ensure()) return !!S.buf;
-    const M = IH.score.manifest;
     try {
-      const [music, SPK, CD3] = await Promise.all([IH.score.buffer('cue/DIRECTOR.mp3'), IH.score.buffer(M.motifs.SPK.file), IH.score.buffer(M.motifs.CD3.file)]);
-      S.buf = { music, SPK, CD3 };
+      S.buf = { music: await IH.score.buffer('cue/REMIX_EP1.mp3') };       // remix lagu asli per adegan, dibuat oleh alat/remix_ep1.py
     } catch (e) { IH.ui.toast('Musik sutradara gagal dimuat. Video tetap jalan dengan efek suara.'); }
     return !!S.buf;
   }
@@ -2811,48 +2807,29 @@ Permintaan: ${text.slice(0, 400)}`;
     comp.threshold.value = -5; comp.knee.value = 4; comp.ratio.value = 10; comp.attack.value = 0.003; comp.release.value = 0.2;
     comp.connect(ctx.destination);
     if (N.rec) comp.connect(N.rec);
-    const out = gain(0.95, comp);
-    const duck = gain(1, out), sfxBus = gain(0.9, out);
+    const out = gain(0.7, comp);
+    const duck = gain(1, out), sfxBus = gain(SFX_LV, out);
     const now = ctx.currentTime + 0.12;
     const at = (t) => now + Math.max(0, t - t0);
     const a = { ctx, now, out, comp, sources: [] };
-    const play = (buf, when, offset, level, shape) => {
-      if (!buf || offset >= buf.duration) return;
-      const src = ctx.createBufferSource(); src.buffer = buf;
-      const gn = gain(level, duck);
-      if (shape) shape(gn.gain);
-      src.connect(gn); src.start(when, offset);
+    // remix sudah berisi perpindahan adegan, hening, dan mereda di akhir, jadi cukup diputar dari detik film yang sama
+    if (S.music && S.buf && t0 < S.buf.music.duration) {
+      const src = ctx.createBufferSource(), off = Math.max(0, t0);
+      src.buffer = S.buf.music; src.connect(gain(db(S.bed ? -2 : 4), duck)); src.start(at(off), off);
       a.sources.push(src);
-    };
-    if (S.music && S.buf) {
-      const level = db(-1.6) * db(S.bed ? -8 : -2);
-      const start = Math.max(t0, B.music), low = B.music + MUSIC_LOW;
-      const lift = (t) => 1 + 1.5 * (1 - seg(t, low, low + 0.55));
-      const env = (t) => Math.max(0.0001, level * lift(t) * clamp01((t - B.music) / 2) * clamp01((DUR + 0.5 - t) / 1.9));
-      if (start < DUR + 0.4) {
-        play(S.buf.music, at(start), start - B.music, env(start), (p) => {
-          p.setValueAtTime(env(start), at(start));
-          [B.music + 2, low, low + 0.55, DUR - 1.4, DUR + 0.45].forEach((k) => { if (k > start) p.linearRampToValueAtTime(env(k), at(k)); });
-        });
-      }
-      const M = IH.score.manifest;
-      MOTIF_AT.forEach(([mt, key, lv]) => {
-        const buf = S.buf[key];
-        if (buf && mt + buf.duration > t0) play(buf, at(mt), Math.max(0, t0 - mt), db(M.motifs[key].gain) * lv * db(S.bed ? -3 : 0));
-      });
     }
     if (S.sfx) SFX_AT.forEach(([st, name, line]) => { if (st >= t0 - 0.02 && !(line && S.voice[line])) IH.score.sfx[name](at(st), sfxBus); });
     // musik dan efek menepi: sedikit saat teks dialog tampil, lebih dalam saat ada rekaman suara
     const dip = (bus, spans, low) => {
       bus.gain.setValueAtTime(bus.gain.value * (spans.some(([x, y]) => t0 >= x && t0 < y) ? low : 1), now);
-      const base = bus === sfxBus ? 0.9 : 1;
+      const base = bus === sfxBus ? SFX_LV : 1;
       spans.forEach(([x, y]) => {
         if (x > t0) bus.gain.setTargetAtTime(base * low, at(x), 0.06);
         if (y > t0) bus.gain.setTargetAtTime(base, at(y), 0.18);
       });
     };
     const said = voiceSpans();
-    if (said.length) { dip(duck, said, db(-8)); dip(sfxBus, said, db(-6)); }
+    if (said.length) { dip(duck, said, db(-9)); dip(sfxBus, said, db(-5)); }
     else if (S.bed) dip(duck, TALK, db(-4));
     playVoices(ctx, out, t0, at, a.sources);
     S.audio = a;
@@ -2863,20 +2840,23 @@ Permintaan: ${text.slice(0, 400)}`;
   // Tiap baris dialog punya satu slot. Isinya rekaman pengguna (disimpan di perangkat) atau berkas yang
   // didaftarkan di data/suara_ep1.json. Slot kosong tidak mengubah apa pun: barisnya tetap tampil sebagai teks.
   const spoken = (n) => CAPTIONS[n - 1][2].replace(/\*/g, '');
+  const SFX_LV = 0.8;
   const vStart = (n) => Math.max(0, CAPTIONS[n - 1][0] + S.voice[n].at);
   const vEnd = (n) => vStart(n) + S.voice[n].to - S.voice[n].from;
   const filled = () => Object.keys(S.voice).map(Number);
   function voiceSpans() {
     const out = [];
-    filled().map((n) => [vStart(n) - 0.05, vEnd(n)]).sort((x, y) => x[0] - y[0]).forEach(([x, y]) => {
+    // berkas bawaan mencatat bagian yang diucapkan, jadi musik naik lagi di jeda dalam satu baris
+    const spans = (n) => (S.voice[n].said || [[S.voice[n].from, S.voice[n].to]]).map(([x, y]) => [vStart(n) + x - S.voice[n].from - 0.05, vStart(n) + y - S.voice[n].from]);
+    filled().flatMap(spans).sort((x, y) => x[0] - y[0]).forEach(([x, y]) => {
       const l = out[out.length - 1];
-      if (l && x - l[1] < 0.5) l[1] = Math.max(l[1], y); else out.push([x, y]);
+      if (l && x - l[1] < 0.1) l[1] = Math.max(l[1], y); else out.push([x, y]);
     });
     return out;
   }
   function playVoices(ctx, dest, t0, at, sources) {
     filled().forEach((n) => {
-      const v = S.voice[n], a = vStart(n), b = Math.min(vEnd(n), DUR + TAIL), skip = Math.max(0, t0 - a), len = b - a - skip;
+      const v = S.voice[n], a = vStart(n), b = Math.min(vEnd(n) + (v.tail || 0), DUR + TAIL), skip = Math.max(0, t0 - a), len = b - a - skip;
       if (len <= 0.03) return;
       const src = ctx.createBufferSource(), gn = ctx.createGain(), w = at(Math.max(a, t0));
       src.buffer = v.buf;
@@ -2932,7 +2912,7 @@ Permintaan: ${text.slice(0, 400)}`;
   async function putVoice(n, bytes, o) {
     const ctx = IH.score && IH.score.ensure();
     if (!ctx) throw new Error('audio');
-    const buf = await toBuf(ctx, bytes.slice(0)), m = measure(buf);
+    const buf = await toBuf(ctx, bytes.slice(0)), m = o.mix ? readyMix(buf, o.mix, n) : measure(buf);
     if (!m) return null;
     const v = Object.assign({ buf, own: !!o.own, at: 0 }, m);
     if (o.at !== undefined) v.at = o.at;                                    // geseran yang tersimpan
@@ -2940,9 +2920,19 @@ Permintaan: ${text.slice(0, 400)}`;
     S.voice[n] = v;
     return v;
   }
-  async function loadVoices() {
-    if (S.voicesAsked) return;
-    S.voicesAsked = true;
+  // berkas bawaan dari alat/remix_ep1.py: volume, gema, dan posisinya sudah jadi. Ekor gemanya boleh menimpa baris berikutnya
+  function readyMix(buf, m, n) {
+    const said = m.bicara.map(([a, b]) => [a - m.mulai, Math.min(buf.duration, b - m.mulai)]), to = said[said.length - 1][1];
+    return { from: 0, to, tail: buf.duration - to, gain: 1, said, at: m.mulai - CAPTIONS[n - 1][0] };
+  }
+  const loadVoices = () => (S.voicesReady = S.voicesReady || readVoices());
+  // Putar dan rekam menunggu semua dialog siap, supaya tidak ada baris yang hilang. Saat memutar, paling lama 8 detik
+  async function voicesFor(limit) {
+    const slow = setTimeout(() => { if (S.open) IH.ui.toast('Menyiapkan suara dialog…'); }, 700);
+    try { await (limit ? Promise.race([loadVoices(), new Promise((res) => setTimeout(res, limit))]) : loadVoices()); }
+    finally { clearTimeout(slow); }
+  }
+  async function readVoices() {
     try {
       const list = (await (await fetch('data/suara_ep1.json')).json()).berkas || {};
       S.siteVoice = list;
@@ -2955,9 +2945,9 @@ Permintaan: ${text.slice(0, 400)}`;
     refresh(); if (ui.vo && !ui.vo.hidden) paintVoices();
   }
   async function siteVoice(n) {
-    const path = S.siteVoice && S.siteVoice[n];
+    const it = S.siteVoice && S.siteVoice[n], mix = it && it.bicara ? it : null, path = mix ? it.file : it;
     if (!path) return;
-    try { const r = await fetch(path); if (r.ok) await putVoice(n, await r.arrayBuffer(), {}); } catch (e) {}
+    try { const r = await fetch(path); if (r.ok) await putVoice(n, await r.arrayBuffer(), { mix }); } catch (e) {}
   }
   async function keepVoice(n, bytes) {
     try { await vault.run('readwrite', (st) => st.put({ n, bytes, at: S.voice[n].at }, n)); S.voice[n].kept = true; }
@@ -3057,9 +3047,9 @@ Permintaan: ${text.slice(0, 400)}`;
   }
   async function play(from) {
     if (!S.open || S.take) return;
-    const start = from !== undefined ? from : (S.t >= DUR - 0.05 ? 0 : S.t);
-    await loadAudio();
-    if (!S.open) return;
+    const start = from !== undefined ? from : (S.t >= DUR - 0.05 ? 0 : S.t), turn = S.turn = (S.turn || 0) + 1;
+    await Promise.all([loadAudio(), voicesFor(8000)]);
+    if (!S.open || S.take || S.turn !== turn) return;
     const a = startAudio(start);
     S.clock = { t0: start, perf: performance.now() + 120, ctx: a ? a.ctx : null, now: a ? a.now : 0 };
     S.t = start; S.playing = true; S.lastCap = -1; S.dirty = true;
@@ -3086,7 +3076,11 @@ Permintaan: ${text.slice(0, 400)}`;
   const MIMES = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   const canRecord = () => !!(window.MediaRecorder && canvas && canvas.captureStream);
   async function record() {
-    if (S.rec || S.take) return;
+    if (S.rec || S.take || S.recWait) return;
+    S.recWait = true;
+    try { await startRecording(); } finally { S.recWait = false; }
+  }
+  async function startRecording() {
     if (!canRecord()) { IH.ui.toast('Browser ini belum bisa merekam video. Coba Chrome terbaru, atau pakai perekam layar.'); return; }
     pause();
     let mic = null;
@@ -3094,8 +3088,8 @@ Permintaan: ${text.slice(0, 400)}`;
       try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
       catch (e) { IH.ui.toast('Mikrofon tidak diizinkan. Merekam tanpa suara narator.'); }
     }
-    await loadAudio();
-    if (!S.open) { if (mic) mic.getTracks().forEach((x) => x.stop()); return; }
+    await Promise.all([loadAudio(), voicesFor(30000)]);
+    if (!S.open || S.take) { if (mic) mic.getTracks().forEach((x) => x.stop()); return; }
     S.t = 0; drawFrame(0);
     const ctx = IH.score && IH.score.ensure();
     const stream = canvas.captureStream(30);

@@ -1,7 +1,8 @@
 """Remix Episode 1: memotong lagu asli, efek, dan dialog menjadi satu jalur suara 45,7 detik.
-Pakai: python alat/remix_ep1.py EFEK.f32 FOLDER_SUARA KELUARAN.wav   (perlu numpy, scipy, ffmpeg)
+Contoh jadi: python alat/remix_ep1.py EFEK.f32 FOLDER_SUARA KELUARAN.wav   (perlu numpy, scipy, ffmpeg)
+Untuk aplikasi: python alat/remix_ep1.py pasang FOLDER_SUARA FOLDER_TUJUAN
 EFEK.f32: stereo float 48 kHz dari aplikasi. FOLDER_SUARA boleh kosong; dialog lalu dilewati."""
-import os, re, subprocess, sys
+import json, os, re, subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 
@@ -147,5 +148,50 @@ def main(efek, folder, keluar):
     os.remove(sf)
 
 
+BARIS = [['S00'], ['T00'], ['S01', 'S02', 'S03'], ['S04'], ['S05'], ['S06'], ['S07'], ['S08', 'S09'], ['S10', 'S11', 'S12'],
+         ['S13'], ['T01'], ['N00'], ['N01']]
+
+
+def mp3(x, path, laju):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', laju, path],
+                   input=x.astype('<f4').tobytes(), check=True)
+
+
+def ucapan(kering, mulai):
+    """Bagian yang benar-benar terdengar, supaya musik naik lagi di jeda antar kata."""
+    e = np.sqrt(np.convolve((kering ** 2).mean(1), np.ones(9600) / 9600, 'same')) > 0.015
+    tepi = np.flatnonzero(np.diff(np.r_[0, e.astype(int), 0])).reshape(-1, 2) / SR
+    return [[round(max(mulai, float(a)), 2), round(float(b), 2)] for a, b in tepi]
+
+
+def pasang(folder, tujuan):
+    """Berkas untuk aplikasi: audio/cue/REMIX_EP1.mp3, dan (kalau ada dialog) audio/suara/ep1/NN.mp3 beserta data/suara_ep1.json."""
+    global DIALOG
+    os.makedirs(os.path.join(tujuan, 'audio/cue'), exist_ok=True)
+    mp3(musik() * db(-6), os.path.join(tujuan, 'audio/cue/REMIX_EP1.mp3'), '192k')      # -6 dB: ruang agar tidak pecah
+    if not os.path.isdir(folder):
+        return
+    os.makedirs(os.path.join(tujuan, 'audio/suara/ep1'), exist_ok=True)
+    semua, berkas = DIALOG, {}
+    for n, klip in enumerate(BARIS, 1):
+        DIALOG = [d for d in semua if d[0] in klip]
+        x, kering, lapor = dialog(folder)
+        if not lapor:
+            continue
+        x = ruang(x) * 1.25                     # 0,12 menjadi 0,15: sama keras dengan rekaman di aplikasi
+        a, b = lapor[0][1], min(DUR, lapor[-1][2] + 1.2)
+        x = x[int(round(a * SR)):int(b * SR)].copy(); x[-9600:] *= np.linspace(1, 0, 9600)[:, None]
+        f = f'audio/suara/ep1/{n:02d}.mp3'
+        mp3(x, os.path.join(tujuan, f), '128k')
+        berkas[str(n)] = {'file': f, 'mulai': a, 'bicara': ucapan(kering, a)}
+    DIALOG = semua
+    os.makedirs(os.path.join(tujuan, 'data'), exist_ok=True)
+    with open(os.path.join(tujuan, 'data/suara_ep1.json'), 'w') as o:
+        json.dump({'berkas': berkas}, o, indent=1); o.write('\n')
+
+
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    if sys.argv[1] == 'pasang':
+        pasang(*sys.argv[2:4])
+    else:
+        main(*sys.argv[1:4])
