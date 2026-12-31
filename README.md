@@ -1,5 +1,5 @@
-# ultron-prime-interface
-Dashboard antarmuka untuk sistem ULTRON-PRIME.
+# Infinite Hub Universe
+Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel produksi.
 
 ## Dashboard
 `dashboard.html` (halaman lama, isinya kini ada di bagian Produksi) menampilkan pintasan 12 pintu, uji HP, antrean lima fase, dan aset. Perubahan status tersimpan di browser masing-masing.
@@ -10,8 +10,8 @@ Dashboard antarmuka untuk sistem ULTRON-PRIME.
 ## Pemeriksa aset 3D
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
-## Infinite Hub Universe
-`index.html` adalah aplikasi v11.1: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+## Aplikasi utama
+`index.html` adalah aplikasi v11.2: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -25,7 +25,19 @@ Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di P
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
 
-Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini. Lagu di `audio/` dan gambar di `img/` tidak termasuk dalam lisensi MIT repo ini.
+Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
+
+## Lisensi
+Mulai v11.2, semua hak dilindungi. Kode, karakter, dunia, cerita, gambar, dan musik tidak boleh dipakai ulang tanpa izin tertulis. Versi 11.1 dan sebelumnya dirilis dengan Lisensi MIT, dan ketentuan itu tetap berlaku untuk salinan versi tersebut. Lihat `LICENSE`.
+
+## Riwayat versi
+
+### v11.2
+- Habitat baru untuk Sparky dan Doc-Bot, lengkap dengan muka portal Dunia D 1/6. Lampu latar hijau dan siluet tetap memakai latar polos.
+- Halaman Cerita punya Peta 12 Pintu. Penempatan pintu di peta ini masih usulan.
+- Halaman Aset menampilkan hasil audit Pintu 5 dan 6 serta data portal, keduanya bisa diunduh sebagai JSON.
+- Lisensi berubah dari MIT menjadi semua hak dilindungi.
+- Belum diuji di HP asli.
 
 ### v11.1
 - Enam slot (`HD`, `NK`, `SH`, `WG`, `TR`, `LM`) terpisah di semua 64 karakter dan bisa diekspor per slot. Slot yang memang tidak ada pada karakternya dicatat kosong di manifest.

@@ -1,21 +1,43 @@
-MIT License
+Infinite Hub Universe
+Hak Cipta (c) 2025-2026 gilangdewabrata-bot. Semua hak dilindungi.
 
-Copyright (c) 2025 gilangdewabrata-bot
+Berlaku mulai versi 11.2 untuk seluruh isi repositori ini, termasuk kode, desain
+dan model karakter, dunia, nama, cerita, teks, gambar, dan musik.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Tanpa izin tertulis dari pemegang hak, Anda tidak boleh menyalin, mengubah,
+menyebarkan, menjual, atau membuat karya turunan dari isi repositori ini.
+Anda boleh membuka dan memakai situs resminya. Hak melihat dan melakukan fork
+di dalam GitHub yang diberikan oleh Ketentuan Layanan GitHub tetap berlaku.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Versi 11.1 dan sebelumnya (sampai commit bd95ddb) dirilis dengan Lisensi MIT.
+Ketentuan itu tetap berlaku untuk salinan versi tersebut. Lagu di audio/ dan
+gambar di img/ sejak awal tidak termasuk dalam Lisensi MIT.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Pustaka pihak ketiga yang dimuat dari CDN, seperti Three.js, serta huruf dari
+Google Fonts tetap mengikuti lisensinya masing-masing.
+
+ISI REPOSITORI INI DISEDIAKAN SEBAGAIMANA ADANYA, TANPA JAMINAN APA PUN.
+
+----------------------------------------------------------------------
+
+Infinite Hub Universe
+Copyright (c) 2025-2026 gilangdewabrata-bot. All rights reserved.
+
+This notice applies from version 11.2 to everything in this repository,
+including code, character designs and models, worlds, names, stories, text,
+images and music.
+
+Without written permission from the copyright holder you may not copy, modify,
+distribute, sell or create derivative works from the contents of this
+repository. You may open and use the official website. The rights to view and
+fork within GitHub that are granted by the GitHub Terms of Service still apply.
+
+Version 11.1 and earlier (up to commit bd95ddb) were released under the MIT
+License. Those terms continue to apply to copies of those versions. The songs
+in audio/ and the images in img/ were never covered by the MIT License.
+
+Third-party libraries loaded from a CDN, such as Three.js, and fonts from
+Google Fonts remain under their own licenses.
+
+THE CONTENTS OF THIS REPOSITORY ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND.

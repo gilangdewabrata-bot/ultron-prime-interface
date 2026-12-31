@@ -5,7 +5,7 @@
 <title>Infinite Hub Universe</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v11.1: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
+<meta name="description" content="Infinite Hub Universe v11.2: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -234,6 +234,9 @@ body.sheet-on #stage-side{display:none}
 @media(min-width:900px) and (max-width:1100px){#panel{width:330px}#boot-overlay{left:330px}#ih-sheet{width:330px}}
 @media(max-height:560px) and (max-width:899px){#dos-title{font-size:26px}#stage-title .uni{display:none}#controls{padding:8px 12px;gap:6px}.acts{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.peta{display:grid;gap:16px;margin-top:18px;align-items:center}.peta svg{width:100%;max-width:420px;height:auto;justify-self:center;touch-action:manipulation}.peta g{cursor:pointer;outline:0}.peta polygon,.peta circle{fill:color-mix(in oklab,var(--clan) 55%,#fff);stroke:var(--bg);stroke-width:4;stroke-linejoin:round}.peta text{fill:#21183d;font-weight:700;font-size:22px;text-anchor:middle;dominant-baseline:central;pointer-events:none}.peta g[aria-pressed=true]>:first-child{fill:var(--clan)}.peta g[aria-pressed=true] text{font-size:30px}.peta g:focus-visible>:first-child{stroke:var(--ink)}.peta h3{font-size:22px}.peta p{margin-top:6px;max-width:52ch}
+@media(min-width:700px){.peta{grid-template-columns:minmax(300px,420px) 1fr;gap:32px}}
 </style>
 </head>
 <body data-view="panggung">
@@ -314,7 +317,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '11.1',
+    VERSION: '11.2',
     get ARTIFACT() { return !!(window.claude && window.claude.use); },   // halaman berjalan sebagai artefak claude.ai
     directorActive: false,    // Mode Sutradara owns the renderer
     immersive: false,         // Mode Imersif hides the UI
@@ -369,6 +372,8 @@ window.IH = (function () {
     try { history.replaceState(null, '', location.pathname + '#' + h.join('-')); } catch (e) {}
   })();
 </script>
+<script src="js/dunia.js"></script>
+<script src="js/audit.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/periksa.js"></script>
 <script src="js/kerangka.js"></script>

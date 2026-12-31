@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.1: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v11.2: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -411,7 +411,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.1)`,
+          `Kartu lore Infinite Hub (v11.2)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -8485,11 +8485,234 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     }
 
     // =========================================================================
+    // DUNIA D 1/6: MENARA INTI (SPARKY), TAMAN PENYEMBUH (DOC-BOT), MUKA PORTAL {5,3,3}
+    // =========================================================================
+    // Anggaran per habitat: 9 ribu segitiga, 40 mesh, 6 mesh transparan, tanpa lampu baru.
+    let habitat = null, lastPortalDoor = null;
+
+    // Gabungkan banyak bentuk kecil menjadi satu geometri berwarna per simpul
+    function habBag() {
+      const pos = [], nor = [], col = [], o = new THREE.Object3D(), c = new THREE.Color(), v = new THREE.Vector3(), nm = new THREE.Matrix3();
+      const bag = {
+        add(geo, hex, p = [0, 0, 0], r = [0, 0, 0], s = 1) {
+          const g = geo.index ? geo.toNonIndexed() : geo, gp = g.attributes.position, gn = g.attributes.normal;
+          o.position.set(...p); o.rotation.set(...r); if (Array.isArray(s)) o.scale.set(...s); else o.scale.setScalar(s);
+          o.updateMatrix(); nm.getNormalMatrix(o.matrix); c.set(hex);
+          for (let i = 0; i < gp.count; i++) {
+            v.fromBufferAttribute(gp, i).applyMatrix4(o.matrix); pos.push(v.x, v.y, v.z);
+            v.fromBufferAttribute(gn, i).applyMatrix3(nm).normalize(); nor.push(v.x, v.y, v.z);
+            col.push(c.r, c.g, c.b);
+          }
+          return bag;
+        },
+        mesh(mat) {
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+          return new THREE.Mesh(g, mat);
+        }
+      };
+      return bag;
+    }
+
+    const habMatte = (emissive = 0x000000, k = 0) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05, envMapIntensity: 0.3, emissive, emissiveIntensity: k });
+    const habGlow = () => new THREE.MeshBasicMaterial({ vertexColors: true });
+    const habGlass = (hex, opacity, side) => new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity, side, depthWrite: false });
+
+    // Satu kelompok benda yang mengecil saat berada di antara kamera dan karakter
+    function habPiece(x, z, y = 0) {
+      const g = new THREE.Group(); g.position.set(x, y, z);
+      workplaceGroup.add(g); habitat.pieces.push({ g, x, z, r: Math.hypot(x, z) });
+      return g;
+    }
+    function habTube(pts, r, seg = 10) { return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), seg, r, 6); }
+    function habMotes(parent, n, r0, r1, h, hex, size) {
+      const pos = new Float32Array(n * 3), seed = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const a = i * 2.399, r = r0 + (r1 - r0) * ((i * 0.618) % 1);
+        pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = (i / n) * h; pos[i * 3 + 2] = Math.sin(a) * r; seed[i] = 0.16 + ((i * 0.37) % 1) * 0.22;
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: hex, size, map: getSoftTexture('dot'), transparent: true, opacity: 0.85, depthWrite: false }));
+      pts.frustumCulled = false; parent.add(pts); habitat.motes.push({ attr: g.attributes.position, seed, h });
+    }
+
+    // Muka portal: sel terdekat {5,3,3} dengan 12 muka = 12 Pintu. Putaran 4D dihitung di vertex shader yang ringan.
+    function buildPortalFace(parent, at, size, targetId) {
+      const cell = IH.dunia.sel(), doors = targetId === 'duet9' ? [9] : [DOORS.find((d) => d.id === targetId).door], world = IH.dunia.worldOf(1).doors;
+      const g = new THREE.Group(); g.position.set(...at); g.scale.setScalar(size); g.rotation.x = 0.18; parent.add(g);
+      const uni = { a: { value: 0 } };
+      const vert = `attribute vec4 p4; attribute vec4 rgba; uniform float a; varying vec4 vc;
+        void main() { float c = cos(a), s = sin(a); vec4 q = vec4(p4.x * c - p4.w * s, p4.y, p4.z, p4.x * s + p4.w * c);
+          vc = rgba; vc.a *= mix(0.16, 1.0, smoothstep(1.2, 2.6, p4.w));
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(q.xyz / (3.0 - q.w) / 2.8, 1.0); }`;
+      const frag = 'varying vec4 vc; void main() { gl_FragColor = vc; }';
+      const put = (list, Type, opt) => {
+        const geo = new THREE.BufferGeometry(), p4 = [], rgba = [], zero = new Float32Array(list.length * 3);
+        list.forEach(([i, c, al]) => { p4.push(...(i.length ? i : cell.vert[i])); rgba.push(c.r, c.g, c.b, al); });
+        geo.setAttribute('position', new THREE.BufferAttribute(zero, 3)); geo.setAttribute('p4', new THREE.Float32BufferAttribute(p4, 4)); geo.setAttribute('rgba', new THREE.Float32BufferAttribute(rgba, 4));
+        const m = new Type(geo, new THREE.ShaderMaterial({ uniforms: uni, vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+        m.frustumCulled = false; m.renderOrder = opt; g.add(m);
+      };
+      const hue = (hex) => new THREE.Color(hex).convertLinearToSRGB(), fill = [], wire = [], pale = hue(0xffedc2);
+      cell.faces.forEach((f) => {
+        const c = hue(DOORS[f.door - 1].hex), al = doors.includes(f.door) ? 0.85 : world.includes(f.door) ? 0.6 : 0.26;
+        for (let k = 1; k < 4; k++) [0, k, k + 1].forEach((q) => fill.push([f.loop[q], c, al]));
+      });
+      const rail = hue(0x22d3ee), onRail = (e) => { const a = cell.rail.indexOf(e[0]), b = cell.rail.indexOf(e[1]); return a >= 0 && b >= 0 && Math.abs(a - b) === 1; };
+      cell.edges.slice(0, 230).forEach((e) => e.forEach((i) => wire.push(onRail(e) ? [i, rail, 1] : [i, pale, 0.8])));
+      cell.hex.forEach((h) => h.ring.forEach((v, k) => wire.push([v, pale, 1], [h.ring[(k + 1) % 6], pale, 1])));
+      put(fill, THREE.Mesh, 3); put(wire, THREE.LineSegments, 4);
+      const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      habitat.portal = { g, uni, size, intro: calm || lastPortalDoor === targetId ? 0 : 1 };
+      workplaceSpinners.push({ mesh: g, dir: 0.22, zSpin: false });
+      lastPortalDoor = targetId;
+    }
+
+    // Menara Inti: mungil di Baby, kolom Cahaya Inti emas di Elder
+    function buildHabitatSparky(targetId) {
+      const p = targetId === 'megababy' ? 3 : currentPhaseIdx, H = [3.1, 4.7, 6.0, 6.6][p], R = [0.5, 0.66, 0.8, 0.9][p], elder = p === 3;
+      const amber = 0xa8560a, honey = 0xc9780f, plum = 0x2a1f5c, cyan = elder ? 0xe8940f : 0x0a9fbe, core = [0xf0a63a, 0xf5b52e, 0xf7bb30, 0xf59a12][p];
+      const g = habPiece(0, -5.6), solid = habBag(), glow = habBag();
+      const lathe = (pts, seg = 22) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * R, y)), seg);
+      solid.add(lathe([[0, 0], [2.25, 0], [2.4, 0.08], [2.3, 0.22], [1.8, 0.28], [1.72, 0.44], [1.3, 0.54], [0, 0.56]]), plum);
+      for (let i = 0; i < 4; i++) {
+        const a = Math.PI / 4 + i * Math.PI / 2, at = (r, y) => [Math.cos(a) * r * R, y, Math.sin(a) * r * R];
+        solid.add(habTube([at(1.35, 0.4), at(1.62, H * 0.3), at(1.35, H * 0.65), at(0.86, H * 0.96)], 0.1 + R * 0.05), amber);
+        glow.add(new THREE.SphereGeometry(0.09 + R * 0.05, 8, 6), core, at(1.62, H * 0.3));
+      }
+      solid.add(lathe([[1.12, 0], [1.2, 0.1], [1.05, 0.26], [0.6, 0.42], [0, 0.48]]), honey, [0, H * 0.94, 0]);
+      glow.add(new THREE.CylinderGeometry(R * 0.36, R * 0.42, H * 0.9, 16, 1, true), core, [0, H * 0.5, 0]);
+      const halo = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.92, R * 1.02, H * 0.88, 24, 1, true), habGlass(core, elder ? 0.34 : 0.2, THREE.DoubleSide));
+      halo.position.y = H * 0.5; g.add(halo);
+      // Cincin koil berputar pelan, dengan manik supaya putarannya terbaca
+      const ringMat = habGlow(), coils = [2, 3, 4, 4][p];
+      for (let i = 0; i < coils; i++) {
+        const b = habBag(), r = R * (1.95 - i * 0.12);
+        b.add(new THREE.TorusGeometry(r, 0.05 + R * 0.03, 5, 32), cyan, [0, 0, 0], [Math.PI / 2, 0, 0]);
+        for (let k = 0; k < 3; k++) b.add(new THREE.SphereGeometry(0.1 + R * 0.06, 8, 6), honey, [Math.cos(k * 2.094) * r, 0, Math.sin(k * 2.094) * r]);
+        const m = b.mesh(ringMat); m.position.y = H * (0.2 + i * 0.62 / Math.max(1, coils - 1)); g.add(m);
+        workplaceSpinners.push({ mesh: m, dir: (i % 2 ? -1 : 1) * 0.45, zSpin: false });
+      }
+      if (elder) {
+        const big = habBag().add(new THREE.TorusGeometry(2.5, 0.06, 6, 48), 0xe8940f).add(new THREE.TorusGeometry(2.15, 0.03, 4, 48), 0xf3b54a);
+        for (let k = 0; k < 12; k++) big.add(new THREE.SphereGeometry(k % 3 ? 0.08 : 0.15, 6, 4), k % 3 ? 0xf3b54a : 0xe8940f, [Math.cos(k * Math.PI / 6) * 2.5, Math.sin(k * Math.PI / 6) * 2.5, 0]);
+        const m = big.mesh(ringMat); m.position.set(0, 4.6, -0.5); g.add(m); workplaceSpinners.push({ mesh: m, dir: 0.12, zSpin: true });
+      }
+      // Empat menara kecil bulat sebagai pagar, tersambung busur cahaya lembut
+      const h = [1.0, 1.5, 1.9, 2.2][p];
+      const duo = targetId === 'duet9';
+      [[p ? -3.6 : -3.1, -4.9], [2.9, -4.9], [-5.6, -2.6], [5.0, -3.3], [-3.2, 4.8], [3.2, 4.8]].forEach(([x, z], i) => {
+        if ((i === 2 || i === 3) && p === 0) return;
+        const f = habPiece(x, z), gate = i === 0 && !duo, k = i > 1 ? 0.8 : gate ? 0.72 : 1, b = habBag(), top = h * k;
+        b.add(new THREE.LatheGeometry([[0, 0], [0.5, 0], [0.54, 0.08], [0.46, 0.2], [0.24, 0.32], [0.2, top * 0.7], [0.3, top * 0.86], [0.3, top * 0.92], [0, top * 0.94]].map((q) => new THREE.Vector2(q[0], q[1])), 12), i > 1 ? plum : amber);
+        f.add(b.mesh(habMatte()));
+        const o = habBag(); if (!gate) o.add(new THREE.SphereGeometry(0.3, 12, 8), cyan, [0, top + 0.18, 0]); o.add(new THREE.TorusGeometry(0.4, 0.035, 4, 22), honey, [0, top + 0.18, 0], [Math.PI / 2, 0, 0]);
+        f.add(o.mesh(ringMat));
+        if (gate) buildPortalFace(f, [0, top + [1.05, 1.2, 1.3, 1.4][p], 0], [0.82, 0.95, 1.05, 1.15][p], targetId);
+        if (i < 2 && p > 0) glow.add(habTube([[x, top + 0.42, z + 5.6], [x * 0.7, top + 1.3, (z + 5.6) * 0.7], [Math.sign(x) * R * 1.5, H * 0.5, 0]], 0.035, 12), cyan);
+      });
+      g.add(solid.mesh(habMatte(0x3a2408, 0.35)), glow.mesh(ringMat));
+      // Lantai: cincin tipis dan bantalan cahaya
+      const floor = habBag().add(new THREE.RingGeometry(3.72, 3.8, 72), cyan, [0, -0.05, 0], [-Math.PI / 2, 0, 0]);
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; floor.add(new THREE.CircleGeometry(0.22, 12), i % 2 ? honey : cyan, [Math.cos(a) * 4.7, -0.05, Math.sin(a) * 4.7], [-Math.PI / 2, 0, 0]); }
+      workplaceGroup.add(floor.mesh(ringMat));
+      habMotes(g, [14, 22, 30, 46][p], R * 1.4, R * 1.4 + 1.5, H + 0.8, elder ? 0xffd98a : 0xfff0b8, elder ? 0.2 : 0.15);
+      if (duo) buildPortalFace(g, [-0.5, H + [1.1, 1.2, 1.25, 1.35][p], 0], [0.85, 0.95, 1.0, 1.05][p], targetId);
+    }
+
+    // Taman Penyembuh: beberapa kuncup di Baby, kubah penuh di Adult, pohon obat di Elder
+    function buildHabitatDocBot(targetId) {
+      const p = currentPhaseIdx, elder = p === 3, mint = 0x2f9f7c, leaf = 0x146048, sky = 0x1191c0, aqua = 0x49b6d2, gold = 0xf0a020, bone = 0x7fa9ae;
+      const R = [2.5, 3.3, 3.7, 3.9][p], g = habPiece(0, -5.7), solid = habBag(), glow = habBag(), glowMat = habGlow(), matte = habMatte(0x0a2a26, 0.3);
+      const petal = new THREE.OctahedronGeometry(0.1), eye = new THREE.OctahedronGeometry(0.075), sprig = new THREE.OctahedronGeometry(0.13), stem = new THREE.CylinderGeometry(0.02, 0.028, 1, 4, 1, true), blade = new THREE.OctahedronGeometry(0.13, 1), bud = new THREE.SphereGeometry(0.1, 6, 4);
+      // Lengkung taman dengan sulur daun
+      solid.add(new THREE.TorusGeometry(R, 0.15, 6, 28, Math.PI), bone);
+      [-1, 1].forEach((s) => solid.add(new THREE.CylinderGeometry(0.3, 0.36, 0.26, 16), sky, [s * R, 0.13, 0]));
+      for (let i = 1; i < 14; i++) { const a = i * Math.PI / 14, q = i % 2 ? 0.16 : -0.16; solid.add(blade, i % 3 ? leaf : mint, [Math.cos(a) * (R + q), Math.sin(a) * (R + q), 0.1], [0, 0, a + (i % 2 ? 0.5 : -0.5)], [1.5, 0.6, 0.5]); }
+      const plus = (b, hex, x, y, z, k) => { b.add(new THREE.BoxGeometry(0.62, 0.22, 0.2), hex, [x, y, z], [0, 0, 0], k).add(new THREE.BoxGeometry(0.22, 0.62, 0.2), hex, [x, y, z], [0, 0, 0], k); [[0.31, 0], [-0.31, 0], [0, 0.31], [0, -0.31]].forEach(([u, v]) => b.add(new THREE.CylinderGeometry(0.11, 0.11, 0.2, 8), hex, [x + u * k, y + v * k, z], [Math.PI / 2, 0, 0], k)); };
+      // Petak bunga
+      const bed = (deg, r, k, n) => {
+        const a = deg * Math.PI / 180, f = habPiece(Math.sin(a) * r, -Math.cos(a) * r), b = habBag(), fl = habBag();
+        b.add(new THREE.SphereGeometry(0.95, 14, 3, 0, Math.PI * 2, 0, Math.PI / 2), leaf, [0, 0, 0], [0, 0, 0], [k, 0.3 * k, k]).add(new THREE.TorusGeometry(0.98 * k, 0.09, 4, 14), bone, [0, 0.03, 0], [Math.PI / 2, 0, 0]);
+        for (let i = 0; i < n; i++) {
+          const t = i * 2.399, d = 0.68 * k * Math.sqrt((i + 0.4) / n), x = Math.cos(t) * d, z = Math.sin(t) * d, h = (0.42 + ((i * 0.41) % 1) * 0.42) * (0.75 + p * 0.12), y = 0.2 * k, hue = [sky, aqua, mint, elder ? gold : 0x4a86d8][(i + Math.round(Math.abs(deg))) % 4];
+          b.add(stem, leaf, [x, y + h / 2, z], [0, 0, 0], [1, h, 1]).add(sprig, mint, [x + 0.1, y + h * 0.4, z], [0, 0, 0.6], [1.1, 0.35, 0.6]);
+          if (p === 0) fl.add(bud, hue, [x, y + h + 0.05, z], [0, 0, 0], [1, 1.35, 1]);
+          else { for (let q = 0; q < 5; q++) { const w = q * 1.2566 + i; fl.add(petal, hue, [x + Math.cos(w) * 0.12, y + h, z + Math.sin(w) * 0.12], [0, -w, 0.25], [1.15, 0.5, 0.8]); } fl.add(eye, elder ? 0xffe0a0 : 0xffe9a6, [x, y + h + 0.05, z]); }
+        }
+        f.add(b.mesh(matte), fl.mesh(glowMat));
+      };
+      const wide = !isLineupActive() && targetId !== 'duet9';
+      [[-32, 5.0, 0.95, 4], [32, 5.0, 0.95, 4], [0, 4.5, 0.6, 3], [-60, 5.6, 1.05, 4], [60, 5.6, 1.05, 4], [150, 5.6, 0.95, 4], [-150, 5.6, 0.95, 4], [-92, 5.7, 0.95, 3], [92, 5.7, 0.95, 3]].slice(0, [3, 5, 9, 7][p]).forEach((q) => { if (wide || Math.abs(q[0]) < 45) bed(...q); });
+      // Lentera plus yang melayang
+      [[-3.2, 2.5, -4.7], [0.3, 3.9, -5.4], [-4.6, 3.6, -4.0], [4.8, 3.4, -3.6]].slice(0, [2, 3, 4, 4][p]).forEach(([x, y, z], i) => {
+        const f = habPiece(x, z, y - (p ? 0 : 0.7)), b = habBag(); plus(b, elder ? gold : i % 2 ? sky : mint, 0, 0, 0, 0.8); b.add(new THREE.TorusGeometry(0.42, 0.025, 3, 20), aqua);
+        f.add(b.mesh(glowMat)); habitat.bob.push({ g: f, y: f.position.y, a: i * 1.7 });
+      });
+      // Kubah rumah kaca: hanya sisi jauh yang digambar, jadi tidak pernah menutupi karakter
+      if (p > 1) {
+        const ribs = habBag(), rad = 8.3;
+        for (let i = 0; i < 14; i++) ribs.add(new THREE.SphereGeometry(rad, 1, 12, i * Math.PI / 7, 0.02, 0, Math.PI / 2), bone);
+        [0.42, 0.86, 1.28].forEach((t) => ribs.add(new THREE.SphereGeometry(rad, 42, 1, 0, Math.PI * 2, t, 0.016), bone));
+        const rm = ribs.mesh(new THREE.MeshBasicMaterial({ color: 0x4f8f8c, side: THREE.BackSide })), glass = new THREE.Mesh(new THREE.SphereGeometry(rad + 0.03, 20, 6, 0, Math.PI * 2, 0, Math.PI / 2), habGlass(0x6fd8c8, 0.1, THREE.BackSide));
+        rm.scale.y = glass.scale.y = 0.86; workplaceGroup.add(glass, rm);
+      }
+      // Portal di sisi kanan taman, dikelilingi daun hologram
+      const gate = habPiece([1.4, 1.65, 1.95, 2.0][p], -5.0), gy = [1.8, 2.3, 2.75, 2.95][p], gs = [0.7, 0.86, 0.98, 1.05][p];
+      const vine = habBag().add(habTube([[0, 0.1, -0.1], [0.35, gy * 0.35, -0.15], [-0.1, gy - gs * 1.25, 0]], 0.07, 8), leaf).add(new THREE.TorusGeometry(gs * 0.62, 0.05, 5, 24), elder ? gold : aqua, [0, gy - gs * 1.2, 0], [Math.PI / 2, 0, 0]);
+      gate.add(vine.mesh(matte)); buildPortalFace(gate, [0, gy, 0], gs, targetId);
+      if (p > 0) {
+        const b = habBag(), n = 5 + p; for (let i = 0; i < n; i++) { const a = i * Math.PI * 2 / n; b.add(blade, mint, [Math.cos(a) * 1.5 * gs, Math.sin(a * 2) * 0.12, Math.sin(a) * 1.5 * gs], [0, -a, 0.5], [1.5, 0.25, 0.8]); }
+        const m = b.mesh(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false })); m.position.y = gy; gate.add(m); workplaceSpinners.push({ mesh: m, dir: -0.3, zSpin: false });
+      }
+      // Pohon obat dengan lentera lotus
+      if (elder) {
+        const t = habPiece(0, -6.6), wood = habBag(), lotus = habBag();
+        wood.add(new THREE.CylinderGeometry(0.24, 0.62, 3.6, 10), 0x6a4428, [0, 1.8, 0]);
+        [[-1, 0.2], [1, 0.1], [-0.4, -0.6], [0.5, -0.5]].forEach(([x, z]) => wood.add(habTube([[0, 2.7, 0], [x * 0.7, 3.5, z * 0.6], [x * 1.6, 4.2, z]], 0.12, 5), 0x6a4428));
+        const crown = habBag(); [[0, 5.3, 0, 1.25], [-1.55, 4.6, 0, 0.98], [1.55, 4.7, 0, 1.02], [-0.8, 5.0, 0.7, 0.85], [0.85, 4.95, 0.7, 0.85], [0, 4.5, -0.8, 1.0]].forEach(([x, y, z, r], i) => crown.add(new THREE.SphereGeometry(r, 9, 6), i % 2 ? 0x2b8f6e : 0x1d7558, [x, y, z], [0, i, 0], [1.1, 0.78, 1]));
+        [[-2.0, 3.55, 0.5], [-0.95, 3.75, 1.1], [1.0, 3.7, 1.1], [2.05, 3.6, 0.5]].forEach(([x, y, z]) => { for (let q = 0; q < 6; q++) { const w = q * 1.047; lotus.add(petal, q % 2 ? gold : 0xffd98a, [x + Math.cos(w) * 0.17, y, z + Math.sin(w) * 0.17], [0, -w, 0.7], [1.9, 0.8, 1.2]); } lotus.add(eye, 0xfff0c4, [x, y + 0.06, z], [0, 0, 0], 1.6).add(stem, 0xb9d8cf, [x, y + 0.5, z], [0, 0, 0], [0.7, 0.8, 0.7]); });
+        t.add(wood.mesh(matte), crown.mesh(habMatte(0x0f4a38, 0.5)), lotus.mesh(glowMat));
+        const pet = habBag(); for (let i = 0; i < 14; i++) { const a = i * 2.399; pet.add(petal, i % 3 ? 0xffd98a : aqua, [Math.cos(a) * (2.3 + (i % 4) * 0.15), 1.2 + (i / 14) * 4, Math.sin(a) * (2.3 + (i % 4) * 0.15)], [a, a, 0.4], [1.5, 0.5, 0.9]); }
+        const pm = pet.mesh(glowMat); t.add(pm); workplaceSpinners.push({ mesh: pm, dir: 0.28, zSpin: false });
+      }
+      g.add(solid.mesh(matte));
+      // Cincin kolam penyembuh di lantai
+      const pool = habBag().add(new THREE.RingGeometry(3.6, 4.05, 56), 0x1784a0, [0, -0.055, 0], [-Math.PI / 2, 0, 0]);
+      [[3.56, 3.62, elder ? gold : aqua], [4.03, 4.09, elder ? gold : aqua], [3.8, 3.83, sky]].forEach(([a, b, c]) => pool.add(new THREE.RingGeometry(a, b, 56), c, [0, -0.045, 0], [-Math.PI / 2, 0, 0]));
+      workplaceGroup.add(pool.mesh(glowMat));
+      habMotes(g, [10, 14, 20, 26][p], 0.8, 2.4, R + 1.2, elder ? 0xffd98a : 0xc6f6ea, 0.13);
+    }
+
+    // Gerak habitat: tanpa alokasi, dipanggil sekali per bingkai
+    function habitatTick(dt, t) {
+      if (!habitat) return;
+      const cx = camera.position.x, cz = camera.position.z, cr = Math.hypot(cx, cz) || 1;
+      for (let i = 0; i < habitat.pieces.length; i++) {
+        const h = habitat.pieces[i], d = (h.x * cx + h.z * cz) / (h.r * cr), k = Math.min(1, Math.max(0, (0.4 - d) / 0.35));
+        h.g.visible = k > 0.02; h.g.scale.setScalar(Math.max(0.02, k * k * (3 - 2 * k)));
+      }
+      for (let i = 0; i < habitat.bob.length; i++) { const b = habitat.bob[i]; b.g.position.y = b.y + Math.sin(t * 0.9 + b.a) * 0.12; b.g.rotation.y = Math.sin(t * 0.5 + b.a) * 0.5; }
+      for (let i = 0; i < habitat.motes.length; i++) {
+        const m = habitat.motes[i], a = m.attr.array;
+        for (let k = 0; k < m.seed.length; k++) { a[k * 3 + 1] += dt * m.seed[k]; if (a[k * 3 + 1] > m.h) a[k * 3 + 1] = 0.1; }
+        m.attr.needsUpdate = true;
+      }
+      const o = habitat.portal;
+      if (o) {
+        o.intro = Math.max(0, o.intro - dt / 1.3); const e = o.intro * o.intro * (3 - 2 * o.intro);
+        o.uni.a.value = Math.sin(t * 0.35) * 0.09 + e * 0.2; o.g.scale.setScalar(o.size * (1 + e * 1.4));
+      }
+    }
+
+    // =========================================================================
     // ALL 8 3D WORKPLACE BACKDROPS
     // =========================================================================
     function buildWorkplaceBackdrop(targetId) {
       disposeHierarchy(workplaceGroup);
       workplaceSpinners = [];
+      habitat = null;
+      if (!['sparky', 'docbot', 'duet9'].includes(targetId)) lastPortalDoor = null;
       if (!isWorkplaceOn || isSilhouette || lightModeIdx === 2) return;
 
       if (targetId === 'flora') {
@@ -8519,25 +8742,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         radar.position.set(0, 4.2, -6.2);
         workplaceGroup.add(radar); workplaceSpinners.push({ mesh: radar, dir: 0.7, zSpin: true });
       } else if (targetId === 'sparky' || targetId === 'duet9') {
-        const tMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.75, roughness: 0.28 });
-        const arcMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.15 });
-        [-4.8, -2.4, 2.4, 4.8].forEach((x, i) => {
-          const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.34, 4.8 + (i % 2) * 0.8, 10), tMat);
-          tw.position.set(x, 2.4, -5.0);
-          const coil = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.08, 8, 18), arcMat);
-          coil.rotation.x = Math.PI / 2; coil.position.set(x, 4.6, -5.0);
-          workplaceGroup.add(tw, coil);
-          workplaceSpinners.push({ mesh: coil, dir: (i % 2 ? 1 : -1) * 1.2 });
-        });
+        habitat = { pieces: [], motes: [], bob: [], portal: null }; buildHabitatSparky(targetId);
       } else if (targetId === 'docbot') {
-        const wMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.2, roughness: 0.16 });
-        const cGlow = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.95 });
-        const arch = new THREE.Mesh(new THREE.TorusGeometry(5.6, 0.18, 10, 36, Math.PI), wMat);
-        arch.position.set(0, 0, -5.2);
-        const lamp = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.07, 8, 32), cGlow);
-        lamp.rotation.x = Math.PI / 2; lamp.position.set(0, 5.6, -1.2);
-        workplaceGroup.add(arch, lamp);
-        workplaceSpinners.push({ mesh: lamp, dir: 0.4 });
+        habitat = { pieces: [], motes: [], bob: [], portal: null }; buildHabitatDocBot(targetId);
       } else if (targetId === 'gearbox' || targetId === 'duet10') {
         const sMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.78, roughness: 0.26 });
         const oMat = new THREE.MeshStandardMaterial({ color: 0xd98a3c, emissive: 0xb45309, emissiveIntensity: 0.35 });
@@ -10761,6 +10968,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         if (s.zSpin) s.mesh.rotation.z += dt * s.dir;
         else s.mesh.rotation.y += dt * s.dir;
       });
+      habitatTick(dt, t);
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.life -= dt * 1.15;

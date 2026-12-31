@@ -95,6 +95,22 @@
   const cer = $('v-cerita');
   let story = 0;
   const phaseName = (d, p) => { const m = /•\s*(.+)$/.exec(d.phases[p].title); return p === 2 && m ? `Adult, ${m[1]}` : PH[p]; };
+  // Peta datar sel {5,3,3}: Pintu 1 di tengah, Pintu 2 menjadi bidang luar
+  let face = 1;
+  function peta() {
+    const c = IH.dunia.sel(), k = 150 / Math.max(...c.flat[1].map((p) => Math.hypot(...p))), at = (p) => `${(p[0] * k).toFixed(1)},${(p[1] * k).toFixed(1)}`;
+    const mid = (l) => l.reduce((m, p) => [m[0] + p[0] * k / 5, m[1] + p[1] * k / 5], [0, 0]);
+    const one = (f, shape, xy) => `<g role="button" tabindex="0" data-face="${f.door}" aria-pressed="${f.door === face}" aria-label="Pintu ${f.door}, ${esc(DOORS[f.door - 1].name)}" style="--clan:${DOORS[f.door - 1].hex}">${shape}<text x="${xy[0].toFixed(1)}" y="${xy[1].toFixed(1)}">${f.door}</text></g>`;
+    const out = c.faces[1], low = Math.max(...c.flat[1].map((p) => p[1])) * k;
+    return `<svg viewBox="-190 -190 380 380" role="group" aria-label="Peta 12 Pintu">${one(out, '<circle r="184"/>', [0, (low + 184) / 2])}${c.faces.filter((f) => f.door !== 2).map((f) => one(f, `<polygon points="${c.flat[f.door - 1].map(at).join(' ')}"/>`, mid(c.flat[f.door - 1]))).join('')}</svg>`;
+  }
+  function petaInfo(n) {
+    const f = IH.dunia.sel().faces[n - 1], w = IH.dunia.worldOf(n), d = DOORS[n - 1], and = (l) => l.slice(0, -1).join(', ') + ' dan ' + l[l.length - 1];
+    return `<h3>Pintu ${n}, ${esc(d.name)}</h3><p>Dunia ${w.id}, ${esc(w.name)}. ${w.done ? 'Latar barunya sudah tampil di panggung.' : 'Latar barunya belum dibangun.'}</p><p>Berhadapan dengan Pintu ${f.opposite}. Bersebelahan dengan Pintu ${and(f.neighbors)}.</p><div class="row"><button class="btn" type="button" data-door="${n - 1}">Buka di panggung</button></div>`;
+  }
+  function pickFace(n) {
+    face = n; cer.querySelectorAll('[data-face]').forEach((g) => g.setAttribute('aria-pressed', String(+g.dataset.face === n))); $('peta-info').innerHTML = petaInfo(n);
+  }
   function buildCerita(i) {
     story = i;
     const d = DOORS[i], c = CLAN[i], keep = cer.scrollTop;
@@ -104,6 +120,7 @@
       <div class="row">${seg('Opsi desain', [['A', 'Opsi A'], ['B', 'Opsi B']], variant).replace('class="seg"', 'class="seg" style="flex:0 1 220px;color:var(--ink)"')}</div>
       <div style="margin-top:22px">${PH.map((n, p) => `<section class="fase"><img src="${pic(c.k, p, variant)}" alt="${nameOf(i, p, variant)}" loading="${p < 2 ? 'eager' : 'lazy'}"><div><h2>${esc(phaseName(d, p))}</h2><blockquote>${esc(quote(d, p))}</blockquote><p>${esc(d.phases[p].desc.replace(/`/g, ''))}</p>${extra(p)}<div class="row"><button class="btn" type="button" data-open="${p}">Buka di panggung</button></div></div></section>`).join('')}</div></div></article>
       <section class="sec in"><h2>Dewan Sesepuh</h2><p class="sub">Gelar dan wilayah delapan Elder. Keduanya masih berstatus usulan di dokumen struktur dunia.</p><ul class="sesepuh cols">${CLAN.map((x, k) => `<li style="--clan:${DOORS[k].hex}"><span class="ic"><img src="img/i-${x.k}.webp" alt=""></span><div><h3>${esc(DOORS[k].elder.title)}</h3><p class="sub">${DOORS[k].name}, ${esc(DOORS[k].elder.location)}</p></div></li>`).join('')}</ul></section>
+      <section class="sec in"><h2>Peta 12 Pintu</h2><p class="sub">Dua belas Pintu menempati dua belas muka satu sel {5,3,3}. Ketuk satu muka untuk melihat letaknya. Penempatan ini usulan dan belum menjadi kanon.</p><div class="peta">${peta()}<div id="peta-info" aria-live="polite">${petaInfo(face)}</div></div></section>
       <section class="sec in"><h2>Pintu gabungan</h2><p class="sub">Tiga duet, lalu Pintu 12 tempat empat robot menjadi satu.</p><div class="duet">${[8, 9, 10, 11].map((k) => { const x = DOORS[k], code = IH.ART[k], p = 3; return `<article class="band" style="--clan:${x.hex}"><div class="pic"><img src="${pic(code, p, variant)}" alt="${esc(x.name)}" loading="lazy"></div><div class="txt"><h3>Pintu ${x.door}, ${esc(x.name)}</h3><p style="margin:8px 0 14px">${esc(quote(x, 3))}</p><button class="btn" type="button" data-door="${k}">Buka di panggung</button></div></article>`; }).join('')}</div></section>
       <section class="sec in foot"><h2>Aturan kanon</h2><ul class="list">
       <li><h3>Teen cerah dan ramah</h3><p>Aksennya neon. Siluet dan warnanya tetap sama dengan fase Baby.</p></li>
@@ -113,7 +130,9 @@
       <li><h3>Gelar itu fiksi</h3><p>Gelar Dewan Sesepuh tidak merujuk tokoh politik nyata.</p></li></ul></section>`;
     cer.scrollTop = keep;
   }
+  cer.addEventListener('keydown', (e) => { const g = e.target.closest('[data-face]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickFace(+g.dataset.face); } });
   cer.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-face]'); if (g) { pickFace(+g.dataset.face); return; }
     const s = e.target.closest('[data-s]'), o = e.target.closest('[data-open]'), d = e.target.closest('[data-door]'), v = e.target.closest('[data-seg]');
     if (s) { buildCerita(+s.dataset.s); cer.scrollTop = 0; const b = cer.querySelector(`[data-s="${s.dataset.s}"]`); b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.clientWidth / 2 + 26; b.focus({ preventScroll: true }); }
     else if (o) IH.openStage(story, +o.dataset.open, variant);
@@ -180,9 +199,10 @@
     ['qa-rekam', 'Rekam klip dan film 45 detik tersimpan dengan suara'], ['qa-semesta', 'Semesta partikel tetap mulus', 'Kalau tersendat, jalankan Uji Batas dari menu Alat'], ['qa-warna', 'Warna Turbo Elder A dan Pintu 12 terbaca di layar sempit', 'Coba juga saat HP dalam mode gelap'], ['qa-png', 'Gambar PNG latar bening tersimpan'], ['qa-glb', 'Ekspor sayap lalu buka lagi berhasil', 'Alat, Ekspor .GLB, lalu Buka .GLB']];
   const HOLD = [['Skrip validator di Drive masih salah', 'Skrip lama mencari A.sidecar.glb, bukan A.glb. Pakai halaman Aset sebagai gantinya.'],
     ['Where Old Worlds Meet mengandung vokal', 'Jangan dipakai di konten anak sebelum vokalnya dipisahkan.'],
+    ['64 soket Pixel dan Nova belum punya bentuk', 'Dari anggaran 192 soket, 128 sudah terpetakan. Sisanya soket lanjutan mulai fase Teen, seperti pod lengan bawah, rel punggung, titik paha dan lutut, serta halo 4D.'],
     ['Waktu di cue sheet masih perkiraan', 'BPM dan nada dasar 10 lagu perlu dicek dengan telinga.']];
   const FASE = [['Jembatan .GLB', 'Impor dan ekspor .GLB beserta data soketnya.', 'Satu part bolak-balik tanpa kehilangan pivot atau soket.', 1], ['Integrasi Katalog V2', 'Menyatukan registri 768 soket dan anggaran per generasi.', 'Pencegah tabrakan part antar-klan aktif.', 1], ['Pintu 1, Sparky', 'Enam slot inti Sparky dan satu uji tukar silang.', 'Satu clay, satu hero, dan satu manifest JSON valid.', 1],
-    ['Dunia D 1/6 dan Pintu 5/6', 'Pemetaan muka portal dan audit aset Pintu 5 dan 6.', 'Daftar selisih dan cadangan siap digabung ke 12 Pintu.', 0], ['Desain suara dan serah-terima', 'Leitmotif delapan klan dan cue konektor.', 'Paket serah-terima siap dipakai.', 0]];
+    ['Dunia D 1/6 dan Pintu 5/6', 'Pemetaan muka portal dan audit aset Pintu 5 dan 6.', 'Daftar selisih dan cadangan siap digabung ke 12 Pintu.', 1], ['Desain suara dan serah-terima', 'Leitmotif delapan klan dan cue konektor.', 'Paket serah-terima siap dipakai.', 0]];
   const STAT = ['Belum mulai', 'Berjalan', 'Selesai'];
   const STYLE = `Character concept sheet panel, "Elder" life phase of a bio-mecha insect robot for a family-friendly animated universe. Keep the species silhouette, main color palette and the one signature trait from the reference sheet. The Elder is the most evolved phase: the most advanced and cyber, calm, wise, dignified, glowing with warm light. Age is shown through wisdom and light, never through damage. Warm gold, soft cyan or emerald glow with gentle emissive panels, clean polished armor, open friendly hands, serene upright posture, gently floating. Soft holographic accessories. Clean blueprint-style presentation like the reference sheet, panel labeled "4. Elder". Child-safe design.
 
@@ -197,9 +217,9 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
     ['Pixel A, Penjaga Arsip Rahasia', 'Pola heksagonal, empat sayap kristal cyan, siluet lebah-tawon.', 'Armor gelap bersenjata menjadi tubuh dengan inti dada yang terang dan hangat, tangan terbuka.', 'Kisi kristal arsip melayang, titik cahaya cyan yang mengorbit.', 'Rail-gauntlet dan meriam balok ganda.',
       'Pixel Elder, "Penjaga Arsip Rahasia" (Keeper of the Secret Archive), crystal bee bio-mecha, option A male. Hexagon-patterned armor in cyan and soft white with a bright warm glowing chest core, four large translucent cyan crystal wings, open friendly hands, a floating crystalline archive lattice of hexagonal cubes beside it, tiny cyan light dots orbiting slowly, gentle smile on a pixel-style face, calm wise posture. Soft glow of a hidden library in the background.']];
   const PCHK = [['pr-siluet', 'Siluet dan warna utama sama dengan lembar asli'], ['pr-bersih', 'Tidak ada karat, retakan, lava, api, atau duri tajam'], ['pr-senjata', 'Tidak ada senjata besar'], ['pr-aksesori', 'Aksesori kunci terlihat jelas dan tidak tertutup'], ['pr-wajah', 'Wajah tenang dan tangan terbuka'], ['pr-label', 'Label panel "4. Elder" terbaca']];
-  const VERS = [['v11.1', 'Enam slot inti (kepala, leher, bahu, sayap, torso, lengan) terpisah di semua 64 karakter dan bisa diekspor per slot.'], ['v11.0', 'Semua halaman Infinite Hub menyatu dalam satu aplikasi dengan tampilan baru.'], ['v10.0', 'Skor asli, semesta partikel, mode imersif, Bengkel, Mode Sutradara, dan Uji Batas.'], ['v9.5.0', 'Bentuk karakter baru untuk semua klan: kepala, sendi, dan jumlah organ disesuaikan dengan gambar konsep.'], ['v9.4.0', 'Sparky dipecah menjadi enam slot acuan.'], ['v9.3.0', 'Tukar part antar-klan.'], ['v9.2.0', 'Ekspor .GLB beserta data soket.'], ['v9.1.0', 'Cahaya, bahan, dan panggung dipoles.'],
+  const VERS = [['v11.2', 'Dunia D 1/6: Menara Inti Sparky dan Taman Penyembuh Doc-Bot yang tumbuh di tiap fase, portal {5,3,3}, peta 12 Pintu, serta audit Pintu 5 dan 6.'], ['v11.1', 'Enam slot inti (kepala, leher, bahu, sayap, torso, lengan) terpisah di semua 64 karakter dan bisa diekspor per slot.'], ['v11.0', 'Semua halaman Infinite Hub menyatu dalam satu aplikasi dengan tampilan baru.'], ['v10.0', 'Skor asli, semesta partikel, mode imersif, Bengkel, Mode Sutradara, dan Uji Batas.'], ['v9.5.0', 'Bentuk karakter baru untuk semua klan: kepala, sendi, dan jumlah organ disesuaikan dengan gambar konsep.'], ['v9.4.0', 'Sparky dipecah menjadi enam slot acuan.'], ['v9.3.0', 'Tukar part antar-klan.'], ['v9.2.0', 'Ekspor .GLB beserta data soket.'], ['v9.1.0', 'Cahaya, bahan, dan panggung dipoles.'],
     ['v9.0.1 sampai v9.0.4', 'Kanon final, impor .GLB, warna Turbo A dan Pintu 12, serta perbaikan stabilitas.'], ['v9.0', 'Turbo dan Pintu 12.'], ['v8.3 sampai v8.9', 'Sparky B, Doc-Bot, Gearbox, Melody, Pixel, Nova, dan Flora.'], ['v8.2.2', 'Penyatuan versi terpisah.'], ['v7.0', 'Tampilan HP, aura Cahaya Inti, dan stabilitas.']];
-  const LINKS = []; // dokumen pribadi hanya ada di versi artefak
+  const LINKS = [];
 
   const VIEW = {
     episode: () => `<div class="prog"><b id="ep-pct">0%</b><div><p id="ep-sum"></p><div class="meter" style="margin-top:8px"><i id="ep-bar"></i></div></div></div>
@@ -261,6 +281,19 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
 
   // ================= Aset =================
   const ast = $('v-aset');
+  function auditView() {
+    const A = IH.dunia.audit, sum = (f) => A.reduce((n, c) => n + f(c), 0), num = (x) => String(x).replace('.', ','), ORG = { HD: 'kepala', NK: 'leher', SH: 'bahu', WG: 'sayap', TR: 'torso', lengan: 'lengan', kaki: 'kaki' };
+    const parts = sum((c) => c.parts.length), mapped = sum((c) => c.sock.length), budget = sum((c) => c.budget);
+    const row = (c) => {
+      const far = {}; c.parts.forEach((p) => { if (p[4] !== null) far[p[1]] = Math.max(far[p[1]] || 0, p[4]); });
+      const top = Object.entries(far).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${ORG[k]} ${num(v.toFixed(2))}`).join(', '), empty = c.sock.filter((s) => !s[1]).map((s) => s[0]), fresh = c.ph ? c.parts.filter((p) => !p[6]) : [], extra = c.parts.filter((p) => p[4] === null).length;
+      return `<li><h3>${esc(nameOf(c.door - 1, c.ph, c.v))}</h3><p>${c.parts.length} part, ${c.sock.length} dari ${c.budget} soket terpetakan. Selisih pivot terbesar: ${top}.${empty.length ? ` Soket tanpa bentuk: ${empty.join(', ')}.` : ''}${fresh.length ? ` Tidak ada di fase Baby: ${fresh.map((p) => p[0].split('-')[4]).join(', ')}.` : ''}${extra ? ` ${extra} part tidak punya pasangan di Sparky.` : ''}</p></li>`;
+    };
+    return `<p class="sub">Enam belas karakter Pixel dan Nova, diperiksa dari hasil ekspor simulator dan dibandingkan dengan Sparky.</p>
+      <ul class="res"><li><span>Nama part sesuai pola</span><b>${parts} dari ${parts}</b></li><li><span>Pasangan LOD0_CLAY dan LOD1_HERO</span><b>${parts} dari ${parts}</b></li><li><span>Soket terpetakan</span><b>${mapped} dari ${budget}</b></li><li><span>Status aset</span><b>Semua masih draf</b></li></ul>
+      <details><summary>Rincian per karakter</summary><div><p class="sub">Selisih pivot memakai satuan model. Tinggi karakter antara ${num(Math.min(...A.map((c) => c.h)))} dan ${num(Math.max(...A.map((c) => c.h)))} satuan.</p><ul class="list">${A.map(row).join('')}</ul></div></details>
+      <div class="row"><button class="btn" id="as-audit" type="button">Unduh daftar selisih dan cadangan</button></div>`;
+  }
   function buildAset() {
     const N = Object.fromEntries(CLAN.map((c, i) => [c.k, DOORS[i].name])), S = { HD: 'Kepala', NK: 'Leher', SH: 'Bahu', WG: 'Sayap', TR: 'Torso', LM: 'Lengan atau kaki' };
     const opt = (a, f) => a.map((v) => `<option value="${v}">${f ? f(v) : v}</option>`).join('');
@@ -268,6 +301,10 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
     ast.innerHTML = `<div class="in head"><h1>Aset 3D</h1><p class="sub">Periksa berkas .glb dan pasangan .sidecar.json sebelum masuk ke pipeline. Semua diperiksa di perangkat Anda, tidak ada yang diunggah.</p></div>
       <div class="in"><input class="sr" type="file" id="as-files" multiple><label class="drop" for="as-files" id="as-drop"><b>Pilih berkas</b><span>Satu .zip dari menu Ekspor, atau semua .glb dan .sidecar.json sekaligus</span></label>
       <div class="row"><button class="btn" id="as-demo" type="button">Coba dengan contoh</button><button class="btn pri" id="as-dl" type="button" hidden>Unduh manifest_sync.json</button></div><p id="as-sum" role="status" style="margin:16px 0;font-weight:700"></p><div id="as-out"></div></div>
+      <section class="sec in"><h2>Audit Pintu 5 dan 6</h2>${auditView()}</section>
+      <section class="sec in"><h2>Portal Dunia D 1/6</h2><p class="sub">Klan lain masuk lewat Sparky. Angka menunjukkan berapa dari 8 kombinasi fase dan opsi yang lolos tukar part.</p>
+      <ul class="res">${CLAN.map((c, k) => (DOORS[k].id === 'sparky' ? '' : `<li><b>${DOORS[k].name}</b><span class="un">${Object.entries(IH.dunia.entry(0, k)).map(([s, t]) => `${{ SH: 'bahu', WG: 'sayap', LM: 'lengan' }[s]} ${[...t].filter((x) => x === '1').length}`).join(', ')}</span></li>`)).join('')}</ul>
+      <p class="sub" style="margin-top:12px">Sisanya hampir selalu karena fase itu belum punya part yang terpisah. Hanya satu yang ditolak karena menembus tubuh: sayap Flora di Adult Opsi A.</p><div class="row"><button class="btn" id="as-portal" type="button">Unduh manifest portal</button></div></section>
       <section class="sec in"><h2>Buat sidecar</h2><p class="sub">Simpan di folder yang sama dengan berkas .glb yang namanya sama.</p><div class="form" id="as-form">${F.map((f) => `<label>${f[1]}<select id="s-${f[0]}">${f[2]}</select></label>`).join('')}</div><code id="as-name"></code><div class="row"><button class="btn pri" id="as-save" type="button">Unduh sidecar</button></div></section>
       <section class="sec in foot"><h2>Yang diperiksa</h2><p class="sub">Pasangan nama berkas, kolom wajib, kecocokan kode dengan katalog, konektor per slot, segel D-DORM, pasangan LOD0_CLAY dan LOD1_HERO, serta keutuhan berkas .glb. Bentuk, posisi pivot, dan tabrakan part tetap perlu dilihat langsung di panggung.</p></section>`;
     let last = null, turn = 0;
@@ -284,6 +321,8 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
     };
     $('as-files').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) check(f); });
     ['dragover', 'dragleave', 'drop'].forEach((t) => $('as-drop').addEventListener(t, (e) => { e.preventDefault(); $('as-drop').classList.toggle('on', t === 'dragover'); if (t === 'drop' && e.dataTransfer.files.length) check([...e.dataTransfer.files]); }));
+    $('as-audit').addEventListener('click', () => save('IH-AUDIT_P05-P06.json', IH.dunia.auditManifest()));
+    $('as-portal').addEventListener('click', () => save('IH-D1_portal_manifest.json', IH.dunia.portalManifest(CLAN.map((c) => c.k))));
     $('as-dl').addEventListener('click', () => last && save('manifest_sync.json', last));
     $('as-demo').addEventListener('click', () => {
       const f = (n, d) => new File([d], n), o = { clan: 'SPK', gen: 'G3', sex: 'M', slot: 'WG', no: '01', conn: 'X-AXLE' }, fs = [];
