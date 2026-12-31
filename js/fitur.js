@@ -1816,69 +1816,16 @@ Permintaan: ${text.slice(0, 400)}`;
     };
     const s = { root, pools: {} };
 
-    // floor planks
-    const planks = texOf(256, 256, (x, w, h) => {
-      x.fillStyle = '#bb7a34'; x.fillRect(0, 0, w, h);
-      for (let i = 0; i < 8; i++) {
-        x.fillStyle = `rgba(${i % 2 ? '255,230,200' : '90,50,20'},0.10)`; x.fillRect(0, i * 32, w, 32);
-        x.fillStyle = 'rgba(70,35,12,0.45)'; x.fillRect(0, i * 32, w, 2);
-        x.fillRect((i * 97) % w, i * 32, 2, 32);
-      }
-    }, 5, 4);
-    const floor = add(root, new T.PlaneGeometry(20, 14), new T.MeshStandardMaterial({ map: planks, roughness: 0.55 }), 0, -0.002, 3.6);
-    floor.rotation.x = -Math.PI / 2;
-    // dinding polos, ubin, dan lis kayu. Warna acuan ada di set_ruang_makan (data/semesta.json);
-    // bahannya dibuat lebih pekat karena lampu dan tone mapping memucatkannya di layar
-    add(root, new T.PlaneGeometry(20, 10), std('#f6cb78', { roughness: 0.92 }), 0, 5, -2.3);
-    const tiles = texOf(128, 64, (x, w, h) => {
-      x.fillStyle = '#e9f3f7'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#2b7dac';
-      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) x.fillRect(i * 64 + 3 + (j ? 32 : 0), j * 32 + 3, 58, 26);
-      x.fillRect(-29, 35, 58, 26);
-    }, 22, 1.5);
-    add(root, new T.PlaneGeometry(20, 1.25), new T.MeshStandardMaterial({ map: tiles, roughness: 0.3 }), 0, 0.62, -2.28);
-    add(root, box(20, 0.09, 0.07), std('#c98f4e'), 0, 1.28, -2.27);
-    // rug under Sparky
-    const rug = add(root, new T.CircleGeometry(1.05, 40), std('#2f9e97', { roughness: 0.95 }), -0.15, 0.004, 0.18);
-    rug.rotation.x = -Math.PI / 2;
-    const rugRing = add(root, new T.RingGeometry(0.82, 0.9, 40), std('#ffd166', { roughness: 0.95 }), -0.15, 0.007, 0.18);
-    rugRing.rotation.x = -Math.PI / 2;
-
-    // jendela bundar
-    const sky = texOf(256, 256, (x, w, h) => {
-      const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6cc4ff'); gr.addColorStop(1, '#d9f2ff');
-      x.fillStyle = gr; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#ffffff';
-      [[86, 168], [176, 112]].forEach(([a, b]) => { [[0, 0, 22], [22, 5, 17], [-22, 7, 15], [7, -10, 17]].forEach(([dx, dy, r]) => { x.beginPath(); x.arc(a + dx, b + dy, r, 0, 7); x.fill(); }); });
-    });
-    add(root, new T.CircleGeometry(0.5, 56), new T.MeshBasicMaterial({ map: sky }), 0.95, 2.8, -2.255);
-    add(root, new T.TorusGeometry(0.52, 0.06, 14, 64), std('#c98f4e', { roughness: 0.5 }), 0.95, 2.8, -2.24);
-    // lubang bundar kecil bertepi tembaga
-    const dark = texOf(64, 64, (x) => { const gr = x.createRadialGradient(32, 30, 4, 32, 32, 32); gr.addColorStop(0, '#120d0b'); gr.addColorStop(1, '#33231a'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
-    add(root, new T.CircleGeometry(0.19, 40), new T.MeshBasicMaterial({ map: dark }), 1.72, 0.4, -2.262);
-    add(root, new T.TorusGeometry(0.19, 0.024, 12, 48), std('#c8743c', { metalness: 0.55, roughness: 0.38 }), 1.72, 0.4, -2.255);
-    // shelf with jars (left)
-    add(root, box(1.5, 0.08, 0.34), std('#c98f4e'), -2.75, 2.5, -2.13);
-    [['#f472b6', -3.2], ['#60a5fa', -2.75], ['#4ade80', -2.3]].forEach(([c, x]) => {
-      add(root, cyl(0.16, 0.16, 0.36, 18), std(c, { transparent: true, opacity: 0.85, roughness: 0.2 }), x, 2.72, -2.13);
-      add(root, cyl(0.175, 0.175, 0.06, 18), std('#f59e0b'), x, 2.93, -2.13);
-    });
-    // plant (right)
-    add(root, cyl(0.24, 0.18, 0.4, 16), std('#d9772f'), 2.75, 0.2, -1.55);
-    for (let i = 0; i < 9; i++) {
-      const leaf = add(root, sph(0.2, 10, 8), std(i % 2 ? '#2e9e57' : '#3fbf6a'), 2.75 + (rnd(i) - 0.5) * 0.5, 0.56 + rnd(i + 20) * 0.45, -1.55 + (rnd(i + 40) - 0.5) * 0.3);
-      leaf.scale.set(0.55, 1.15, 0.35); leaf.rotation.z = (rnd(i + 60) - 0.5) * 1.4;
-    }
+    // ruang, dinding, dan perabot klan ada di js/kamar.js
+    const { papan, dahan } = IH.kamar.sparky({ root, std, basic, texOf, add });
 
     // ---------- mini glass fridge ----------
     const fr = new T.Group(); fr.position.set(-0.98, 0, -1.0); root.add(fr);
-    const W = 1.06, H = 2.2, D = 0.7, shell = std('#57cdbd', { roughness: 0.28, metalness: 0.18 });
-    add(fr, box(W, H - 0.12, 0.06), shell, 0, H / 2 + 0.06, -D / 2);
-    add(fr, box(0.09, H - 0.12, D), shell, -W / 2 + 0.045, H / 2 + 0.06, 0);
-    add(fr, box(0.09, H - 0.12, D), shell, W / 2 - 0.045, H / 2 + 0.06, 0);
-    add(fr, box(W + 0.02, 0.16, D + 0.02), shell, 0, H - 0.02, 0);
-    add(fr, box(W + 0.02, 0.2, D + 0.02), shell, 0, 0.14, 0);
-    [-0.4, 0.4].forEach((x) => add(fr, cyl(0.05, 0.05, 0.08, 10), std('#1f2937'), x, 0.02, 0.22));
+    const W = 1.06, H = 2.2, D = 0.7, shell = std('#e4604a', { roughness: 0.3, metalness: 0.08 });
+    // satu cangkang bersudut bulat, seperti punggung kumbang
+    add(fr, papan(W, H - 0.06, D, 0.17, [W - 0.17, H - 0.36, 0.09]), shell, 0, H / 2 + 0.03, 0);
+    add(fr, papan(W - 0.1, H - 0.2, 0.05, 0.12), shell, 0, H / 2 + 0.03, -D / 2 + 0.03);
+    [-0.36, 0.36].forEach((x) => add(fr, cyl(0.055, 0.045, 0.09, 16), std('#22304a'), x, 0.035, 0.2));
     s.inner = add(fr, new T.PlaneGeometry(W - 0.18, H - 0.4), basic('#f4fbff'), 0, H / 2 + 0.04, -D / 2 + 0.035);
     s.panel = add(fr, box(W - 0.3, 0.05, 0.3), glow('#dff6ff', 1.0), 0, H - 0.13, 0);
     [0.86, 1.46].forEach((y) => add(fr, box(W - 0.18, 0.035, D - 0.12), std('#cfeefc', { transparent: true, opacity: 0.55, roughness: 0.1 }), 0, y, -0.02));
@@ -1886,15 +1833,12 @@ Permintaan: ${text.slice(0, 400)}`;
     add(fr, cyl(0.045, 0.05, 0.08, 12), std('#3b82f6'), -0.27, 1.22, -0.05);
     add(fr, sph(0.11), std('#ef4444', { roughness: 0.35 }), 0.02, 0.99, -0.02);
     add(fr, sph(0.1), std('#fb923c', { roughness: 0.4 }), 0.24, 0.98, -0.08);
-    add(fr, box(0.17, 0.26, 0.16), std('#facc15'), 0.24, 1.61, -0.06);
+    add(fr, box(0.17, 0.26, 0.16), std('#38a3a5'), 0.24, 1.61, -0.06);
     add(fr, cyl(0.1, 0.08, 0.19, 14), std('#f9a8d4'), -0.2, 1.57, -0.04);
     add(fr, sph(0.12), std('#a3e635', { roughness: 0.45 }), -0.18, 0.4, -0.05);
     add(fr, sph(0.12), std('#c084fc', { roughness: 0.45 }), 0.12, 0.4, -0.05);
     const frame = std('#e9fffb', { roughness: 0.2, metalness: 0.35 });
-    add(fr, box(W - 0.06, 0.07, 0.05), frame, 0, H - 0.16, D / 2 + 0.02);
-    add(fr, box(W - 0.06, 0.07, 0.05), frame, 0, 0.28, D / 2 + 0.02);
-    add(fr, box(0.07, H - 0.38, 0.05), frame, -W / 2 + 0.065, H / 2 + 0.06, D / 2 + 0.02);
-    add(fr, box(0.07, H - 0.38, 0.05), frame, W / 2 - 0.065, H / 2 + 0.06, D / 2 + 0.02);
+    add(fr, papan(W - 0.10, H - 0.26, 0.05, 0.12, [W - 0.23, H - 0.40, 0.07]), frame, 0, H / 2 + 0.03, D / 2 + 0.02);
     add(fr, box(W - 0.16, H - 0.44, 0.015), new T.MeshStandardMaterial({ color: lin('#bfe9ff'), transparent: true, opacity: 0.14, roughness: 0.05, metalness: 0.3, depthWrite: false }), 0, H / 2 + 0.06, D / 2 + 0.02);
     add(fr, cyl(0.022, 0.022, 0.6, 10), std('#f8fafc', { metalness: 0.7, roughness: 0.2 }), W / 2 - 0.15, 1.25, D / 2 + 0.08);
     s.fridgeLight = new T.PointLight(0xcdefff, 1.2, 3.2, 2); s.fridgeLight.position.set(0, 1.75, 0.08); fr.add(s.fridgeLight);
@@ -1906,16 +1850,15 @@ Permintaan: ${text.slice(0, 400)}`;
 
     // ---------- table with the melon ice cream (one group, so the thumbnail can move it) ----------
     const table = new T.Group(); root.add(table); s.table = table;
-    add(table, cyl(0.56, 0.56, 0.07, 64), std('#c98f4e'), 0, 0.69, 0);
-    add(table, cyl(0.07, 0.09, 0.66, 20), std('#a8743c'), 0, 0.34, 0);
-    add(table, cyl(0.3, 0.34, 0.05, 36), std('#a8743c'), 0, 0.025, 0);
-    const cloth = texOf(128, 128, (x, w) => {
-      x.fillStyle = '#fff4ea'; x.fillRect(0, 0, w, w);
-      x.fillStyle = 'rgba(239,120,104,0.55)';
-      for (let i = 0; i < 8; i += 2) { x.fillRect(i * 16, 0, 16, w); x.fillRect(0, i * 16, w, 16); }
+    // meja dari irisan batang pohon, tiga kaki lengkung
+    add(table, new T.LatheGeometry([[0.001, 0.655], [0.50, 0.655], [0.55, 0.668], [0.565, 0.69], [0.55, 0.716], [0.535, 0.725], [0.001, 0.725]].map(([a, b]) => new T.Vector2(a, b)), 64), std('#7a4a2a', { roughness: 0.6 }), 0, 0, 0);
+    const ringTex = texOf(256, 256, (x) => {
+      x.fillStyle = '#ecd2a4'; x.fillRect(0, 0, 256, 256);
+      for (let i = 1; i < 11; i++) { x.strokeStyle = `rgba(150,96,48,${0.20 + 0.18 * (i % 3 === 0)})`; x.lineWidth = i % 3 ? 2 : 3.5; x.beginPath(); x.ellipse(124 - i * 0.4, 130 + i * 0.3, i * 12, i * 11.6, 0.4, 0, 7); x.stroke(); }
     });
-    const top = add(table, new T.CircleGeometry(0.55, 64), new T.MeshStandardMaterial({ map: cloth, roughness: 0.85 }), 0, 0.727, 0);
+    const top = add(table, new T.CircleGeometry(0.535, 64), new T.MeshStandardMaterial({ map: ringTex, roughness: 0.7 }), 0, 0.727, 0);
     top.rotation.x = -Math.PI / 2;
+    [0.5, 2.6, 4.7].forEach((r) => { const kaki = add(table, dahan([[0.08, 0.66, 0], [0.20, 0.42, 0], [0.16, 0.20, 0], [0.34, 0.025, 0]], 0.055, 0.036, 22, 12), std('#7a4a2a', { roughness: 0.55 }), 0, 0, 0); kaki.rotation.y = r; });
 
     const bowlGeo = () => new T.LatheGeometry([[0.001, 0], [0.13, 0.01], [0.21, 0.06], [0.255, 0.165]].map(([a, b]) => new T.Vector2(a, b)), 48);
     const makeBowl = (scoopHex, rimHex) => {

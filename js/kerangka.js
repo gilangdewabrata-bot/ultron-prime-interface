@@ -129,7 +129,7 @@
     readDeepLinkFromURL(); buildDoorButtons(); updateDossierAndHUD();
     step(12, 'Memuat mesin 3D');
     ready = IH.muatThree()
-      .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/fitur.js'); })
+      .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/kamar.js').then(() => script('js/fitur.js')); })
       .then(() => { step(78, 'Membangun ' + DOORS[currentDoorIdx].name); return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))); })
       .then(() => { IHStartStage(); step(100, 'Siap'); $('panel').inert = false; })
       .catch((e) => { showBootError('Mesin 3D gagal dimuat. Periksa koneksi lalu muat ulang. Halaman lain tetap bisa dibuka.'); throw e; });

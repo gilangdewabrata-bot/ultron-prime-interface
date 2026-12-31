@@ -8,7 +8,7 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
 | Pemahat | bentuk karakter dan part | `js/sim.js` |
-| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `js/balai.js`, `js/menara.js` |
+| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `js/balai.js`, `js/menara.js`, `js/kamar.js` |
 | Pencerita | film, teks, data semesta | `js/fitur.js`, `js/halaman.js`, `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
 | Penguji | uji headless, anggaran segitiga, lebar 360 px | semua |
@@ -19,6 +19,11 @@ Urutan: Pemahat dan Arsitek atau Pencerita bekerja terpisah, lalu Penjaga Kanon 
 - Setiap part adalah bentuk tertutup dengan sambungan yang masuk akal. Pakai `ihLoft`, `ihBone`, dan `ihPlate` dengan `back: true`.
 - Siluet mengikuti serangganya. Tidak semua badan bulat.
 - Bayi sekitar 20 ribu segitiga. Ramah anak: ujung tumpul, tanpa senjata atau duri tajam.
+
+## Kamar film
+- Setiap klan punya kamar sendiri di `js/kamar.js`. Ruangnya dibangun orang dewasa sesuai balai klannya, isinya dibuat untuk bayi spesies itu.
+- Jangan menaruh benda kuning lain di dekat baterai dan pisang.
+- Tanpa lampu baru. Benda diam digabung per bahan.
 
 ## Beban komputasi
 - `ihFokus` memberi detail penuh pada satu karakter dan meringankan barisan karakter.
