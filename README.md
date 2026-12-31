@@ -55,6 +55,7 @@ Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lal
 ### v11.7.0
 - Bunyi klan: tiap klan punya satu alat musik akustik untuk tema, tombol, aksi, dan reaksi. Bonang (Sparky), lonceng kaca (Doc-Bot), marimba (Gearbox), suling (Melody), petikan (Pixel), kalimba (Nova), angklung (Flora), dan ukulele (Turbo).
 - Tik-Tik punya motif empat nada sendiri. Semua bunyi dihitung di perangkat oleh `js/klan.js`, tanpa unduhan. Film Episode 1 tidak berubah.
+- Cangkang Sparky Teen, Adult, dan Elder kini berkilau seperti kumbang asli: warnanya bergeser saat robot diputar. Tanpa segitiga atau lampu baru. Baby tetap seperti semula.
 - Bisa didengarkan dan dimatikan lewat menu Alat, Bunyi klan.
 - Belum diuji di HP asli.
 

@@ -798,6 +798,29 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // =========================================================================
     // PALETTE MATERIAL FACTORY (CANON 6 NOV + MOBILE 30FPS OPTIMIZED)
     // =========================================================================
+    // KILAU CANGKANG v11.7 (Sparky): warna struktural seperti kumbang asli. Rona berasal dari tebal lapisan tipis
+    // dan arah pandang, bukan dari cat, jadi berubah saat robot diputar. Tanpa segitiga dan lampu baru.
+    // Kumbang yang baru menetas belum mengilap, maka Baby = 0 dan kilaunya tumbuh di tiap fase.
+    const KILAU_CANGKANG = [0, 0.6, 1, 0.55], TEBAL_LAPIS = [0, 330, 370, 320];   // kuat, dan tebal dalam nanometer
+    function kilauCangkang(mat, phaseIdx) {
+      const kuat = KILAU_CANGKANG[phaseIdx] || 0;
+      if (!kuat) return mat;
+      const u = { uKilau: { value: kuat }, uTebal: { value: TEBAL_LAPIS[phaseIdx] } };
+      mat.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, u);
+        sh.fragmentShader = 'uniform float uKilau;\nuniform float uTebal;\n' + sh.fragmentShader.replace(
+          'gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
+          `float nvK = clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 );
+          float dalamK = sqrt( 1.0 - ( 1.0 - nvK * nvK ) / 2.4336 );   // indeks bias kitin 1,56; lapisan menebal ke tepi cangkang
+          vec3 filmK = sin( 9.8018 * uTebal * ( 1.0 + 0.55 * ( 1.0 - nvK ) ) * dalamK / vec3( 650.0, 532.0, 450.0 ) );
+          filmK *= filmK;
+          float tepiK = uKilau * smoothstep( 0.02, 0.45, 1.0 - nvK );
+          outgoingLight = mix( outgoingLight, outgoingLight * ( 0.25 + filmK ) + filmK * 0.34, tepiK );
+          gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
+      };
+      return mat;
+    }
+
     function createPaletteMaterials(cfg, phaseIdx) {
       if (isSilhouette) {
         const b = new THREE.MeshBasicMaterial({ color: 0x050507 });
@@ -841,6 +864,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
             emissiveIntensity: isElder ? (isPixelA ? 0.42 : 0.22) : 0.03
           });
 
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.40, metalness: 0.86, roughness: 0.18 });
+      if (cfg.id === 'sparky') kilauCangkang(isElder ? goldMat : armorMat, phaseIdx);   // zirah Elder memakai bahan emas
       return {
         armor: armorMat,
         secondary: new THREE.MeshStandardMaterial({
@@ -871,7 +896,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         frame: new THREE.MeshStandardMaterial({ color: 0x343d52, metalness: 0.72, roughness: 0.40 }),
         trim: new THREE.MeshStandardMaterial({ color: new THREE.Color(armorColor).multiplyScalar(isBaby ? 0.72 : 0.42).lerp(new THREE.Color(0x2a3246), 0.22), metalness: isBaby ? 0.2 : 0.66, roughness: 0.34 }),
         holo: new THREE.MeshBasicMaterial({ color: pal.core, wireframe: true, transparent: true, opacity: 0.82 }),
-        gold: new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.40, metalness: 0.86, roughness: 0.18 }),
+        gold: goldMat,
         warmWhite: new THREE.MeshStandardMaterial({
           color: 0xfefce8, emissive: 0xfef08a, emissiveIntensity: isElder ? 0.18 : 0.05,
           metalness: 0.35, roughness: 0.22
