@@ -227,6 +227,7 @@
     if (IH.directorActive) { IH.ui.toast('Tutup Mode Sutradara dulu, lalu coba Jeda Napas lagi.'); return; }
     if (IH.view !== 'panggung') return;
     J.active = true; hideKata();
+    if (IH.klan) IH.klan.stop();   // v11.7: jeda dimulai dari sunyi
     const ov = overlay();
     J.ring.textContent = '';
     ov.hidden = false;
@@ -316,6 +317,7 @@
   }
   const T = { st: 'off', next: rand(28, 42), idle: 0, k: 0, obj: null, hole: null, from: null, to: null, a: null, b: null, scale: 1.55 };
   const FLOOR_Y = -0.075;
+  const bunyi = (w) => { try { return !!(IH.klan && IH.klan.tiktik(w)); } catch (e) { return false; } };   // v11.7: motif pulang
   function stageQuiet() {
     try {
       return IH.view === 'panggung' && !IH.paused && !IH.directorActive && !IH.testing && !J.active && !document.hidden &&
@@ -328,6 +330,7 @@
     o.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) n.material.dispose(); });
   }
   function tikOff() {
+    if (T.st !== 'lubang' && T.st !== 'pergi') bunyi('berhenti');   // pergi biasa: biarkan motifnya selesai
     disposeObj(T.obj && T.obj.g); disposeObj(T.hole);
     T.obj = null; T.hole = null; T.st = 'off'; T.k = 0; T.next = rand(60, 110);
   }
@@ -342,7 +345,7 @@
     T.obj.g.scale.setScalar(T.scale * 0.01);
     T.obj.g.position.copy(T.from);
     floorGroup.add(T.obj.g);
-    T.st = 'masuk'; T.k = 0;
+    T.st = 'masuk'; T.k = 0; bunyi('datang');
     return true;
   }
   function faceTo(g, target, k) {
@@ -361,7 +364,7 @@
     if (T.st !== 'intip') return;
     T.st = 'lari'; T.k = 0;
     T.hole = makeHole(); T.hole.position.set(T.b.x, FLOOR_Y + 0.002, T.b.z); T.hole.scale.setScalar(0.01); floorGroup.add(T.hole);
-    try { if (IH.score && IH.score.enabled && IH.score.tone) IH.score.tone('E6', '32n'); } catch (e) {}
+    if (!bunyi('lari')) try { if (IH.score && IH.score.enabled && IH.score.tone) IH.score.tone('E6', '32n'); } catch (e) {}
     say('tiktik', 200);
   }
   function tikFrame(f) {
@@ -381,7 +384,7 @@
       g.scale.setScalar(T.scale * Math.max(0.01, Math.min(1, k * 1.6)));
       faceTo(g, T.a.clone().add(new THREE.Vector3(1, 0, 0.3)), 0.2);
       walkPose(o, t, 13);
-      if (k >= 1) { T.st = 'intip'; T.k = 0; }
+      if (k >= 1) { T.st = 'intip'; T.k = 0; bunyi('intip'); }
     } else if (T.st === 'intip') {
       stillPose(o);
       faceTo(g, cam, dt * 3);
@@ -404,7 +407,7 @@
       faceTo(g, cam, dt * 8);
       const w = o.arms.find((a) => a.userData.side > 0);
       if (w) { w.rotation.z = -1.9; w.rotation.x = Math.sin(T.k * 18) * 0.3; }
-      if (T.k >= 0.6) { T.st = 'lubang'; T.k = 0; }
+      if (T.k >= 0.6) { T.st = 'lubang'; T.k = 0; bunyi('lubang'); }
     } else if (T.st === 'lubang') {
       const k = Math.min(1, T.k / 0.55);
       g.position.y = FLOOR_Y - k * 0.55 * T.scale;

@@ -234,7 +234,9 @@
     const len = { '16n': 0.1, '8n': 0.2, '4n': 0.4, '2n': 0.8 }[dur] || 0.14;
     const key = S.voice ? S.voice.c.key : (S.track ? S.track.key : null);
     const t = ctx.currentTime + 0.005;
-    notes.forEach((n, i) => bell(quantize(midiOf(n), key), t + i * 0.035, len, 0.1 / Math.sqrt(notes.length)));
+    const midis = notes.map((n) => quantize(midiOf(n), key));
+    if (IH.klan && IH.klan.tap(midis, t, len)) return;   // v11.7: alat musik klan
+    midis.forEach((m, i) => bell(m, t + i * 0.035, len, 0.1 / Math.sqrt(notes.length)));
   }
   function noiseBuf() {
     if (!S.noise) {
@@ -487,7 +489,7 @@
   IH.on('hud', () => {
     const changed = S.lastDoor !== null && S.lastDoor !== currentDoorIdx;
     S.lastDoor = currentDoorIdx;
-    if (changed && S.enabled && !S.track && !IH.directorActive) playMotif(motifKeys());
+    if (changed && S.enabled && !S.track && !IH.directorActive && !(IH.klan && IH.klan.on)) playMotif(motifKeys());   // v11.7: tema akustik ada di klan.js
     requestSync();
   });
   IH.on('cue', () => IH.ui.refresh('score'));
@@ -514,7 +516,7 @@
     manifest: M, cue: (id) => CUE[id],
     ensure: ensureCtx, buffer: (file) => cueBuffer(file), toggle: () => setEnabled(!S.enabled), setEnabled,
     tone, sfx: SFX, bell, playMotif, stopMotifs, duck, applyMix, beat, levels, cueSheet, playTrack, stopTrack,
-    stopAll() { if (ctx) stopVoice(ctx.currentTime, 0.3); S.wanted = null; stopMotifs(); if (S.track) { pauseTracks(); S.track = null; } },
+    stopAll() { if (IH.klan) IH.klan.stop(); if (ctx) stopVoice(ctx.currentTime, 0.3); S.wanted = null; stopMotifs(); if (S.track) { pauseTracks(); S.track = null; } },
     resume: sync,
     // v11.6: suasana bisa dipindah dari luar (Jeda Napas memakai Rehat lalu kembali)
     get mood() { return S.mood; },
