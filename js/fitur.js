@@ -2380,23 +2380,25 @@ Permintaan: ${text.slice(0, 400)}`;
   // CAMERA
   // =========================================================================
   // hw/hh = half width / half height (world units) that must fit, so both 9:16 and 16:9 frame well
+  // P = tegak 9:16, L = lebar 16:9. Kotak teks jatuh di kaki Sparky, dan kristal selalu di luar kotak teks.
   const SHOTS = [
-    { t: 0, at: [-0.5, 0.98, -0.3], hw: 1.14, hh: 1.8, yaw: 0.12, pitch: 0.1, push: 0.07, blend: 0 },
-    { t: 4.8, at: [-0.15, 1.02, 0.1], hw: 0.82, hh: 1.22, yaw: -0.02, pitch: 0.05, push: 0.08, blend: 0.45 },
-    { t: 7.2, at: [0.82, 0.74, -0.15], hw: 0.64, hh: 0.96, yaw: -0.16, pitch: 0.3, push: 0.08, blend: 0.5 },
-    { t: 9.4, follow: true, hw: 1.12, hh: 1.7, yaw: 0.14, pitch: 0.27, push: 0.02, blend: 0.45 },
-    { t: 12, at: [0.0, 1.0, 0.15], hw: 1.36, hh: 2.3, yaw: 0.03, pitch: 0.15, push: 0.05, blend: 0.75 },
-    { t: 21.6, at: [0.34, 0.92, 0.7], hw: 1.0, hh: 1.66, yaw: 0.1, pitch: 0.2, push: 0.07, blend: 0.9 },
-    { t: 26.2, at: [0.14, 0.98, 0.5], hw: 1.26, hh: 2.0, yaw: -0.12, pitch: 0.12, orbit: 0.24, blend: 0.55 },
-    { t: 32, at: [-0.5, 1.0, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07, blend: 0.65 },
-    { t: 38, at: [0.02, 0.86, -0.35], hw: 1.38, hh: 1.9, yaw: -0.08, pitch: 0.13, push: 0.05, blend: 0.65 },
-    { t: 41, at: [0.22, 0.84, 0.0], hw: 1.32, hh: 1.82, yaw: 0.03, pitch: 0.14, push: 0.04, blend: 0.6 }
+    { t: 0, blend: 0, P: { at: [-0.5, 1.0, -0.3], hw: 1.27, hh: 1.8, yaw: 0.12, pitch: 0.1, push: 0.02 }, L: { at: [-0.4, 1.22, -0.3], hw: 1.14, hh: 1.98, yaw: 0.12, pitch: 0.08, push: 0.02 } },
+    { t: 1.15, blend: 0.8, P: { at: [-0.72, 0.5, -0.2], hw: 1.28, hh: 1.8, yaw: 0.1, pitch: 0.1, push: 0.06 }, L: { at: [-0.45, 0.92, -0.2], hw: 1.2, hh: 1.6, yaw: 0.1, pitch: 0.09, push: 0.07 } },
+    { t: 4.8, blend: 0.45, P: { at: [-0.15, 0.88, 0.1], hw: 0.84, hh: 1.22, yaw: -0.02, pitch: 0.05, push: 0.07 }, L: { at: [-0.15, 1.02, 0.1], hw: 0.82, hh: 1.26, yaw: -0.02, pitch: 0.05, push: 0.07 } },
+    { t: 7.2, blend: 0.5, P: { at: [0.46, 0.7, 0], hw: 1.02, hh: 1.2, yaw: -0.22, pitch: 0.16, push: 0.07 }, L: { at: [0.42, 0.92, 0], hw: 0.9, hh: 1.2, yaw: -0.2, pitch: 0.16, push: 0.07 } },
+    { t: 9.4, blend: 0.45, follow: true, P: { fx: 0.55, y: 0.2, hw: 1.24, hh: 1.7, yaw: 0.1, pitch: 0.18, push: 0.02 }, L: { fx: 0.45, y: 0.82, hw: 1.12, hh: 1.52, yaw: 0.1, pitch: 0.16, push: 0.02 } },
+    { t: 12, blend: 0.75, P: { at: [0.2, 0.62, 0.15], hw: 1.04, hh: 1.7, yaw: 0.03, pitch: 0.15, push: 0.04 }, L: { at: [0.05, 0.86, 0.15], hw: 1.2, hh: 1.86, yaw: 0.03, pitch: 0.06, push: 0.04 } },
+    { t: 21.6, blend: 0.9, P: { at: [0.3, 0.72, 0.7], hw: 0.98, hh: 1.66, yaw: 0.1, pitch: 0.2, push: 0.06 }, L: { at: [0.2, 0.86, 0.7], hw: 1.0, hh: 1.56, yaw: 0.1, pitch: 0.12, push: 0.06 } },
+    { t: 26.2, blend: 0.55, P: { at: [0.34, 0.76, 0.5], hw: 1.32, hh: 2.0, yaw: -0.12, pitch: 0.12, orbit: 0.24 }, L: { at: [0.3, 0.95, 0.5], hw: 1.26, hh: 1.72, yaw: -0.12, pitch: 0.1, orbit: 0.24 } },
+    { t: 32, blend: 0.65, P: { at: [-0.5, 0.86, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07 }, L: { at: [-0.4, 1.0, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07 } },
+    { t: 38, blend: 0.65, P: { at: [0.18, 0.72, -0.35], hw: 1.48, hh: 1.9, yaw: -0.08, pitch: 0.13, push: 0.04 }, L: { at: [0.1, 1.04, -0.35], hw: 1.38, hh: 1.82, yaw: -0.08, pitch: 0.1, push: 0.04 } },
+    { t: 41, blend: 0.6, P: { at: [0.22, 0.7, 0], hw: 1.32, hh: 1.82, yaw: 0.03, pitch: 0.14, push: 0.04 }, L: { at: [0.2, 0.92, 0], hw: 1.32, hh: 1.86, yaw: 0.03, pitch: 0.07, push: 0.04 } }
   ];
   function shotState(i, t) {
-    const a = SHOTS[i], end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR;
-    const k = seg(t, a.t, end);
+    const shot = SHOTS[i], a = S.ratio === '9:16' ? shot.P : shot.L, end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR + TAIL;
+    const k = seg(t, shot.t, end);
     let at = a.at;
-    if (a.follow) { const p = tikAt(Math.max(9.4, Math.min(11.9, t))); at = [p.x * 0.8, 0.12, p.z * 0.8]; }
+    if (shot.follow) { const p = tikAt(Math.max(9.4, Math.min(11.9, t))); at = [p.x * a.fx, a.y, p.z * 0.6]; }
     const z = 1 - (a.push || 0) * k;
     return { x: at[0], y: at[1], z: at[2], hw: a.hw * z, hh: a.hh * z, yaw: a.yaw + (a.orbit || 0) * k, pitch: a.pitch };
   }
@@ -2417,8 +2419,8 @@ Permintaan: ${text.slice(0, 400)}`;
     const tanV = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const dist = Math.max(c.hw / (tanV * aspect), c.hh / tanV);
     let sx = 0, sy = 0;
-    const shake = (from, amp) => { const a = t - from; if (!S.thumb && a > 0 && a < 0.45) { const d = amp * (1 - a / 0.45); sx += Math.sin(a * 71) * d; sy += Math.cos(a * 57) * d; } };
-    shake(5.42, 0.04); shake(37.1, 0.028);
+    const shake = (from, amp) => { const a = t - from; if (!S.thumb && a > 0 && a < 0.45) { const d = amp * (1 - a / 0.45); sx += Math.sin(a * 24) * d; sy += Math.sin(a * 19) * d * 0.8; } };
+    shake(5.42, 0.032); shake(37.1, 0.024);
     camera.fov = FOV; camera.aspect = aspect;
     camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(c.pitch) * dist + sx, c.y + Math.sin(c.pitch) * dist + sy, c.z + Math.cos(c.yaw) * Math.cos(c.pitch) * dist);
     camera.lookAt(c.x + sx, c.y + sy, c.z);
@@ -2456,6 +2458,7 @@ Permintaan: ${text.slice(0, 400)}`;
     return { lines, space };
   }
   function drawCaption(t, W, H) {
+    t = Math.min(t, DUR - 0.001);
     const c = CAPTIONS.find(([a, b]) => t >= a && t < b);
     if (!c) return;
     const [a, b, text] = c, portrait = H > W;
@@ -2515,7 +2518,7 @@ Permintaan: ${text.slice(0, 400)}`;
   function drawCountdown(t, W, H) {
     if (t < 23.2 || t >= 26.2) return;
     const n = 3 - Math.floor(t - 23.2), f = (t - 23.2) % 1, portrait = H > W;
-    const r = portrait ? W * 0.14 : H * 0.13, x = portrait ? W / 2 : W * 0.2, y = H * (portrait ? 0.2 : 0.3);
+    const r = portrait ? W * 0.14 : H * 0.13, x = portrait ? W / 2 : W * 0.2, y = H * (portrait ? 0.125 : 0.3);
     g.save();
     g.translate(x, y);
     const s = 0.7 + 0.3 * outBack(seg(f, 0, 0.35));
@@ -2553,12 +2556,12 @@ Permintaan: ${text.slice(0, 400)}`;
       g.restore();
       return;
     }
+    const flash = bell(t, 37.05, 37.4);
+    if (flash > 0) { g.fillStyle = `rgba(255,244,200,${(flash * 0.32).toFixed(3)})`; g.fillRect(0, 0, W, H); }
     drawFindRing(t, W, H);
     drawBig(t, W, H);
     drawCountdown(t, W, H);
     if (S.text) drawCaption(t, W, H);
-    const flash = bell(t, 37.05, 37.4);
-    if (flash > 0) { g.fillStyle = `rgba(255,244,200,${(flash * 0.32).toFixed(3)})`; g.fillRect(0, 0, W, H); }
   }
 
   // ---------- rendering ----------
@@ -2625,11 +2628,12 @@ Permintaan: ${text.slice(0, 400)}`;
     if (S.music && S.buf) {
       const level = db(-1.6) * db(S.bed ? -8 : -2);
       const start = Math.max(t0, MUSIC_AT);
-      const env = (t) => Math.max(0.0001, level * clamp01((t - MUSIC_AT) / 2) * clamp01((45.5 - t) / 1.9));
+      const lift = (t) => 1 + 1.5 * (1 - seg(t, 9.9, 10.45));
+      const env = (t) => Math.max(0.0001, level * lift(t) * clamp01((t - MUSIC_AT) / 2) * clamp01((45.5 - t) / 1.9));
       if (start < 45.4) {
         play(S.buf.music, at(start), start - MUSIC_AT, env(start), (p) => {
           p.setValueAtTime(env(start), at(start));
-          [5.3, 43.6, 45.45].forEach((k) => { if (k > start) p.linearRampToValueAtTime(env(k), at(k)); });
+          [5.3, 9.9, 10.45, 43.6, 45.45].forEach((k) => { if (k > start) p.linearRampToValueAtTime(env(k), at(k)); });
         });
       }
       const M = IH.score.manifest;
@@ -2796,7 +2800,7 @@ Permintaan: ${text.slice(0, 400)}`;
     if (S.playing) {
       const t = now();
       if (t >= DUR + (S.rec ? TAIL : 0)) {
-        S.t = DUR; S.playing = false; stopAudio(); stopSpeech();
+        S.t = S.rec ? DUR + TAIL : DUR; S.playing = false; stopAudio(); stopSpeech();
         if (S.rec) stopRecording(true);
         refresh();
       } else S.t = t;
@@ -2804,7 +2808,7 @@ Permintaan: ${text.slice(0, 400)}`;
     }
     if (S.dirty) {
       S.dirty = false;
-      try { drawFrame(Math.min(S.t, DUR - 0.001)); if (S.rec) S.rec.frames++; }
+      try { drawFrame(Math.max(0, Math.min(S.t, DUR + TAIL - 0.001))); if (S.rec) S.rec.frames++; }
       catch (e) { console.warn('[IH] sutradara frame', e); }
       clockLabel();
       narrate(S.t);
@@ -2993,7 +2997,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
   IH.ui.register({ id: 'sutradara', label: 'Sutradara', title: 'Mode Sutradara: video Pintu 1', action: () => open() });
 
-  IH.sutradara = { open, close, play, pause, seek, record, thumbnail, DUR, CAPTIONS, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio }; }, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.min(t, DUR - 0.001)); clockLabel(); S.dirty = false; } };
+  IH.sutradara = { open, close, play, pause, seek, record, thumbnail, DUR, CAPTIONS, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio }; }, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
 })();
 
 // ---- 6

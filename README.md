@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.2: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.3: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -31,6 +31,12 @@ Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
 Mulai v11.2, semua hak dilindungi. Kode, karakter, dunia, cerita, gambar, dan musik tidak boleh dipakai ulang tanpa izin tertulis. Versi 11.1 dan sebelumnya dirilis dengan Lisensi MIT, dan ketentuan itu tetap berlaku untuk salinan versi tersebut. Lihat `LICENSE`.
 
 ## Riwayat versi
+
+### v11.3
+- Mode Sutradara punya kamera terpisah untuk layar tegak dan lebar. Teks tidak lagi menutupi wajah tokoh.
+- Musik di bagian awal film tidak lagi terlalu pelan, dan getaran kamera lebih lembut.
+- Akhir rekaman tetap bergerak sampai frame terakhir.
+- Belum diuji di HP asli.
 
 ### v11.2
 - Habitat baru untuk Sparky dan Doc-Bot, lengkap dengan muka portal Dunia D 1/6. Lampu latar hijau dan siluet tetap memakai latar polos.
