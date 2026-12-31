@@ -40,7 +40,7 @@ Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lal
 ## Riwayat versi
 
 ### v11.5.1
-- Bayi Opsi A delapan klan dipahat ulang: kumbang rusa, belalang sembah, semut, tonggeret, lebah, kunang-kunang, ulat daun, dan capung. Tiap part tertutup dan punya engsel sendiri.
+- Bayi Opsi A delapan klan dipahat ulang: kumbang rusa, belalang sembah, semut, tonggeret, lebah, kunang-kunang, ulat daun, dan capung. Badan, kepala, lengan, dan kaki berbentuk tertutup dengan engsel sendiri. Sebagian aksesori belum tertutup.
 - Film Episode 1 memakai Sparky yang baru. Tunas tanduknya tumbuh menjadi tanduk kumbang rusa saat adegan mengisi daya.
 - Mesin fokus: satu karakter di panggung tampil penuh, barisan karakter memakai bentuk yang lebih ringan.
 - Menara Inti bisa dibuka dalam 3D dari halaman Cerita. Modelnya baru dimuat saat tombol ditekan dan berhenti menggambar saat diam.
