@@ -186,17 +186,26 @@
   let tab = 'episode';
   const chk = (list) => `<ul class="chk">${list.map(([k, t, s]) => `<li><label><input type="checkbox" data-k="${k}"${Store.get(k) ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label></li>`).join('')}</ul>`;
 
+  // Naskah, waktu, dan teks YouTube Episode 1 dibaca dari data/semesta.json (film_ep1)
   const P1 = {
-    siap: [['p1-buka', 'Buka naskah dan video kompilasi'], ['p1-rasa', 'Pilih versi cerita', 'Bawaan: es krim melon yang meleleh'], ['p1-ajakan', 'Ganti ajakan "tulis di komentar"', 'Menjadi "Bisikkan ke Ayah atau Ibu ya!"'], ['p1-alat', 'Siapkan Canva 16:9 1080p, CapCut, dan ruangan sunyi']],
-    menit: [['p1-m0', 'Menit 0 sampai 10: kanvas, folder, dan aset', 'Hasil: proyek kosong siap diisi'], ['p1-m1', 'Menit 10 sampai 45: latar, pose Sparky, Tik-Tik, mangkuk, kristal, zoom halus', 'Hasil: tiga adegan tersusun'], ['p1-m2', 'Menit 45 sampai 75: rekam 4 dialog, bersin, dan tawa, 2 sampai 3 kali', 'Hasil: satu berkas suara'], ['p1-m3', 'Menit 75 sampai 90: tempel vokal, cek 45 detik, simpan, catat sisa', 'Hasil: potongan kasar 45 detik']],
-    aset: [['p1-a0', 'Periksa kit_1_lembar_karakter_dan_poster.zip'], ['p1-a1', 'Latar dapur Central Hub dengan kulkas kaca mini, 16:9'], ['p1-a2', 'Sparky empat pose', 'Kaget, bersin, tanduk siap, jempol sambil memegang es krim beku'], ['p1-a3', 'Tik-Tik, mangkuk es krim, dan baterai kristal kuning', 'Mangkuk meleleh dan beku, kristal redup dan menyala'], ['p1-a4', 'Layar akhir cokelat atau stroberi']],
-    malam2: [['p1-n0', 'Efek suara', 'Bersin boing, pop-pop, ting-tong-cling, ZZZT-CLING'], ['p1-n1', 'Vokal di -6 dB, musik di -18 dB'], ['p1-n2', 'Teks pop-up'], ['p1-n3', 'Ekspor 1080p, 30 gambar per detik'], ['p1-n4', 'Centang "Yes, it\'s made for kids"', 'Tanpa logo dan iklan']]
+    siap: [['p1-tonton', 'Tonton filmnya sekali sampai habis', 'Di Mode Sutradara, dengan musik dan teks'], ['p1-sunyi', 'Siapkan ruangan sunyi dan HP atau mikrofon'], ['p1-latih', 'Baca semua baris dua kali sebelum merekam']],
+    pasca: [['p1-pas', 'Putar ulang dan cek suara pas dengan gerakannya', 'Geser 0,1 detik kalau perlu'], ['p1-tegak', 'Rekam film 9:16'], ['p1-lebar', 'Rekam film 16:9'], ['p1-mini', 'Simpan dua thumbnail']],
+    unggah: [['p1-judul', 'Tempel judul dan deskripsi'], ['p1-n4', 'Centang "Yes, it\'s made for kids"', 'Tanpa logo dan iklan'], ['p1-cek', 'Tonton sekali lagi di HP sebelum tayang']]
   };
-  const SCENE = [['0:00 sampai 0:12', 'Aduh gawat! Lampu kulkas mati dan es krim melon Sparky mulai meleleh!', 'Lampu kulkas padam, es krim meleleh, Sparky bersin kembang api, dan Tik-Tik kabur membawa baterai kristal.'],
-    ['0:12 sampai 0:32', 'Di mana kristal kuningnya sembunyi? Ayo tunjuk dan sentuh layarmu sekarang!', 'Teka-teki. Kristal berkedip di pojok kanan bawah, lalu jeda 3 detik supaya anak sempat menjawab.'],
-    ['0:32 sampai 0:45', 'Tanduk siap... Cas tenaga... ZZZT-CLING!', 'Ritual tanduk, es krim beku lagi, lalu ajakan memilih cokelat atau stroberi.']];
+  const dtk = (x) => x.toFixed(1).replace('.', ',');
+  function fillScript() {
+    IH.dataSemesta().then(({ film_ep1: F }) => {
+      const box = $('p1-isi'); if (!box) return;
+      const [a, b] = F.jeda_tunjuk;
+      box.innerHTML = `<h3>Naskah ${esc(F.versi_naskah)} dan daftar rekam</h3><p class="sub">Centang baris yang suaranya sudah direkam. Detik ${a} sampai ${b} sengaja kosong supaya anak sempat menunjuk.</p>
+        ${chk(F.dialog.map(([x, y, who, t], n) => [`p1-v${n + 1}`, `${n + 1}. ${esc(t.replace(/\*/g, ''))}`, `${esc(who)}, detik ${dtk(x)} sampai ${dtk(y)}`]))}
+        <h3 style="margin-top:28px">Teks YouTube</h3><p><b>${esc(F.youtube.judul)}</b></p><p class="sub">${esc(F.youtube.deskripsi)}</p><div class="row"><button class="btn" type="button" data-yt>Salin judul dan deskripsi</button></div>`;
+      box.querySelector('[data-yt]').addEventListener('click', () => copyTextSafe(`${F.youtube.judul}\n\n${F.youtube.deskripsi}`, 'Judul dan deskripsi disalin.'));
+      sync();
+    }).catch(() => { const box = $('p1-isi'); if (box) box.innerHTML = '<p class="sub">Naskah gagal dimuat. Periksa koneksi, lalu muat ulang halaman.</p>'; });
+  }
   const QA = [['qa-lineup', 'Lineup empat fase terlihat utuh', 'Termasuk sayap Elder'], ['qa-lancar', 'Pintu 12 Opsi B dan Pintu 10 Elder Opsi B lancar'], ['qa-audio', 'Musik dan nada tombol terdengar', 'Setelah ketukan pertama'], ['qa-gestur', 'Cubit untuk mendekat terasa responsif'],
-    ['qa-rekam', 'Rekam klip dan film 45 detik tersimpan dengan suara'], ['qa-semesta', 'Semesta partikel tetap mulus', 'Kalau tersendat, jalankan Uji Batas dari menu Alat'], ['qa-warna', 'Warna Turbo Elder A dan Pintu 12 terbaca di layar sempit', 'Coba juga saat HP dalam mode gelap'], ['qa-png', 'Gambar PNG latar bening tersimpan'], ['qa-glb', 'Ekspor sayap lalu buka lagi berhasil', 'Alat, Ekspor .GLB, lalu Buka .GLB']];
+    ['qa-rekam', 'Rekam klip dan film 45 detik tersimpan dengan suara'], ['qa-suara', 'Satu baris suara bisa direkam dan terdengar di film', 'Mode Sutradara, tombol Suara'], ['qa-semesta', 'Semesta partikel tetap mulus', 'Kalau tersendat, jalankan Uji Batas dari menu Alat'], ['qa-warna', 'Warna Turbo Elder A dan Pintu 12 terbaca di layar sempit', 'Coba juga saat HP dalam mode gelap'], ['qa-png', 'Gambar PNG latar bening tersimpan'], ['qa-glb', 'Ekspor sayap lalu buka lagi berhasil', 'Alat, Ekspor .GLB, lalu Buka .GLB']];
   const HOLD = [['Skrip validator di Drive masih salah', 'Skrip lama mencari A.sidecar.glb, bukan A.glb. Pakai halaman Aset sebagai gantinya.'],
     ['Where Old Worlds Meet mengandung vokal', 'Jangan dipakai di konten anak sebelum vokalnya dipisahkan.'],
     ['64 soket Pixel dan Nova belum punya bentuk', 'Dari anggaran 192 soket, 128 sudah terpetakan. Sisanya soket lanjutan mulai fase Teen, seperti pod lengan bawah, rel punggung, titik paha dan lutut, serta halo 4D.'],
@@ -217,7 +226,7 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
     ['Pixel A, Penjaga Arsip Rahasia', 'Pola heksagonal, empat sayap kristal cyan, siluet lebah-tawon.', 'Armor gelap bersenjata menjadi tubuh dengan inti dada yang terang dan hangat, tangan terbuka.', 'Kisi kristal arsip melayang, titik cahaya cyan yang mengorbit.', 'Rail-gauntlet dan meriam balok ganda.',
       'Pixel Elder, "Penjaga Arsip Rahasia" (Keeper of the Secret Archive), crystal bee bio-mecha, option A male. Hexagon-patterned armor in cyan and soft white with a bright warm glowing chest core, four large translucent cyan crystal wings, open friendly hands, a floating crystalline archive lattice of hexagonal cubes beside it, tiny cyan light dots orbiting slowly, gentle smile on a pixel-style face, calm wise posture. Soft glow of a hidden library in the background.']];
   const PCHK = [['pr-siluet', 'Siluet dan warna utama sama dengan lembar asli'], ['pr-bersih', 'Tidak ada karat, retakan, lava, api, atau duri tajam'], ['pr-senjata', 'Tidak ada senjata besar'], ['pr-aksesori', 'Aksesori kunci terlihat jelas dan tidak tertutup'], ['pr-wajah', 'Wajah tenang dan tangan terbuka'], ['pr-label', 'Label panel "4. Elder" terbaca']];
-  const VERS = [['v11.3', 'Film Sparky: kamera terpisah untuk layar tegak dan lebar, teks tidak lagi menutupi wajah atau Tik-Tik, dan musik adegan es krim meleleh tidak lagi senyap.'], ['v11.2', 'Dunia D 1/6: Menara Inti Sparky dan Taman Penyembuh Doc-Bot yang tumbuh di tiap fase, portal {5,3,3}, peta 12 Pintu, serta audit Pintu 5 dan 6.'], ['v11.1', 'Enam slot inti (kepala, leher, bahu, sayap, torso, lengan) terpisah di semua 64 karakter dan bisa diekspor per slot.'], ['v11.0', 'Semua halaman Infinite Hub menyatu dalam satu aplikasi dengan tampilan baru.'], ['v10.0', 'Skor asli, semesta partikel, mode imersif, Bengkel, Mode Sutradara, dan Uji Batas.'], ['v9.5.0', 'Bentuk karakter baru untuk semua klan: kepala, sendi, dan jumlah organ disesuaikan dengan gambar konsep.'], ['v9.4.0', 'Sparky dipecah menjadi enam slot acuan.'], ['v9.3.0', 'Tukar part antar-klan.'], ['v9.2.0', 'Ekspor .GLB beserta data soket.'], ['v9.1.0', 'Cahaya, bahan, dan panggung dipoles.'],
+  const VERS = [['v11.4', 'Film Episode 1 memakai naskah 3.0: teka-teki baterai dan pisang, ruang makan baru, sendok es krim untuk Tik-Tik, tokoh yang lebih halus, dan 13 slot suara.'], ['v11.3', 'Film Sparky: kamera terpisah untuk layar tegak dan lebar, teks tidak lagi menutupi wajah atau Tik-Tik, dan musik adegan es krim meleleh tidak lagi senyap.'], ['v11.2', 'Dunia D 1/6: Menara Inti Sparky dan Taman Penyembuh Doc-Bot yang tumbuh di tiap fase, portal {5,3,3}, peta 12 Pintu, serta audit Pintu 5 dan 6.'], ['v11.1', 'Enam slot inti (kepala, leher, bahu, sayap, torso, lengan) terpisah di semua 64 karakter dan bisa diekspor per slot.'], ['v11.0', 'Semua halaman Infinite Hub menyatu dalam satu aplikasi dengan tampilan baru.'], ['v10.0', 'Skor asli, semesta partikel, mode imersif, Bengkel, Mode Sutradara, dan Uji Batas.'], ['v9.5.0', 'Bentuk karakter baru untuk semua klan: kepala, sendi, dan jumlah organ disesuaikan dengan gambar konsep.'], ['v9.4.0', 'Sparky dipecah menjadi enam slot acuan.'], ['v9.3.0', 'Tukar part antar-klan.'], ['v9.2.0', 'Ekspor .GLB beserta data soket.'], ['v9.1.0', 'Cahaya, bahan, dan panggung dipoles.'],
     ['v9.0.1 sampai v9.0.4', 'Kanon final, impor .GLB, warna Turbo A dan Pintu 12, serta perbaikan stabilitas.'], ['v9.0', 'Turbo dan Pintu 12.'], ['v8.3 sampai v8.9', 'Sparky B, Doc-Bot, Gearbox, Melody, Pixel, Nova, dan Flora.'], ['v8.2.2', 'Penyatuan versi terpisah.'], ['v7.0', 'Tampilan HP, aura Cahaya Inti, dan stabilitas.']];
   const LINKS = [];
 
@@ -225,11 +234,10 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
     episode: () => `<div class="prog"><b id="ep-pct">0%</b><div><p id="ep-sum"></p><div class="meter" style="margin-top:8px"><i id="ep-bar"></i></div></div></div>
       <ul class="ep" style="margin-top:18px">${DOORS.map((d, i) => `<li style="--clan:${d.hex}"><span class="ic"><img src="img/i-${IH.ART[i]}.webp" alt=""></span><div class="who"><h3>Pintu ${d.door}, ${esc(d.name)}</h3><p>${SUBT[i]}</p></div><div class="steps" role="group" aria-label="Pintu ${d.door}">${STEPS.map(([k, t]) => `<button type="button" data-t="ep-${d.door}-${k}" aria-pressed="false">${t}</button>`).join('')}</div></li>`).join('')}</ul>
       <p class="sub">Centang Tayang setelah pemeriksaan ramah anak selesai. Keputusan menayangkan selalu di tangan Anda.</p>`,
-    pintu1: () => `<h2>Sparky dan Es Krim yang Meleleh</h2><p class="sub">Film pertama, 45 detik. Mode Sutradara sudah punya versi animasinya, lengkap dengan musik dan teks.</p><div class="row" style="margin-bottom:20px"><button class="btn pri" type="button" data-film>Buka Mode Sutradara</button></div>
-      <h3>Naskah</h3>${SCENE.map((s) => `<div class="scene"><b>${s[0]}</b><q>${s[1]}</q><p>${s[2]}</p></div>`).join('')}
-      <p class="sub">Di Mode Sutradara, "sentuh layarmu" sudah diganti "tunjuk dengan jarimu". Ini masih usulan sampai Anda menyetujuinya.</p>
-      <div class="cols" style="margin-top:28px"><div><h3>Sebelum mulai</h3>${chk(P1.siap)}</div><div><h3>Rencana 90 menit</h3>${chk(P1.menit)}</div><div style="margin-top:20px"><h3>Aset</h3>${chk(P1.aset)}</div><div style="margin-top:20px"><h3>Malam kedua</h3>${chk(P1.malam2)}</div></div>
-      <p class="sub" style="margin-top:18px">Malam pertama selesai kalau potongan kasar 45 detik sudah utuh, proyek CapCut tersimpan, dan sisa kerja tertulis. Berhenti pukul 22.30.</p>`,
+    pintu1: () => `<h2>Sparky dan Es Krim yang Meleleh</h2><p class="sub">Episode 1, 45 detik. Filmnya sudah jadi di Mode Sutradara. Tinggal suara tokohnya.</p><div class="row" style="margin-bottom:24px"><button class="btn pri" type="button" data-film>Buka Mode Sutradara</button></div>
+      <h3>Sebelum merekam</h3>${chk(P1.siap)}
+      <div id="p1-isi" style="margin-top:28px"><p class="sub">Memuat naskah</p></div>
+      <div class="cols" style="margin-top:28px"><div><h3>Setelah suara terpasang</h3>${chk(P1.pasca)}</div><div><h3>Saat mengunggah</h3>${chk(P1.unggah)}</div></div>`,
     uji: () => `<h2>Uji di HP</h2><p id="qa-sum" class="sub"></p>${chk(QA)}<div class="row"><button class="btn pri" type="button" data-report>Salin laporan</button></div>
       <h2 style="margin-top:36px">Masih tertahan</h2><ul class="list">${HOLD.map((h) => `<li><h3>${h[0]}</h3><p>${h[1]}</p></li>`).join('')}</ul>
       <h2 style="margin-top:28px">Rencana lima fase</h2><ul class="plan">${FASE.map((f, i) => `<li><div><h3>${i + 1}. ${f[0]}</h3><p class="sub">${f[1]} Selesai jika: ${f[2].charAt(0).toLowerCase() + f[2].slice(1)}</p></div><select data-s="fase-${i + 1}" aria-label="Status ${f[0]}">${STAT.map((s, j) => `<option value="${j}"${Store.get('fase-' + (i + 1), f[3]) === j ? ' selected' : ''}>${s}</option>`).join('')}</select></li>`).join('')}</ul>`,
@@ -259,7 +267,7 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
   }
   function setTab(k) {
     tab = TABS.some((t) => t[0] === k) ? k : 'episode';
-    $('pro-body').innerHTML = VIEW[tab](); $('pro-body').setAttribute('aria-labelledby', 'tab-' + tab);
+    $('pro-body').innerHTML = VIEW[tab](); if (tab === 'pintu1') fillScript(); $('pro-body').setAttribute('aria-labelledby', 'tab-' + tab);
     TABS.forEach(([x]) => { const b = $('tab-' + x); b.setAttribute('aria-selected', String(x === tab)); b.tabIndex = x === tab ? 0 : -1; });
     const b = $('tab-' + tab); b.parentNode.scrollTo({ left: b.offsetLeft - 24, behavior: reduce() ? 'auto' : 'smooth' });
     const top = pro.querySelector('.head').offsetHeight; if (pro.scrollTop > top) pro.scrollTop = top;

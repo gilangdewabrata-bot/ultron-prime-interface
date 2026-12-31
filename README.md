@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.3: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.4: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -24,13 +24,28 @@ Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di P
 | `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
+| `data/` | `semesta.json`: naskah film, tempat, dan ruang. `suara_ep1.json`: daftar berkas suara Episode 1 |
 
 Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
 
 ## Lisensi
 Mulai v11.2, semua hak dilindungi. Kode, karakter, dunia, cerita, gambar, dan musik tidak boleh dipakai ulang tanpa izin tertulis. Versi 11.1 dan sebelumnya dirilis dengan Lisensi MIT, dan ketentuan itu tetap berlaku untuk salinan versi tersebut. Lihat `LICENSE`.
 
+## Suara film Episode 1
+Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung atau pilih file lewat tombol Suara. Rekaman disimpan di perangkat itu saja, dan baris tanpa rekaman tetap tampil sebagai teks.
+
+Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
+
 ## Riwayat versi
+
+### v11.4
+- Film Episode 1 memakai naskah 3.0. Dialog, batas adegan, jeda, dan teks YouTube dibaca dari `data/semesta.json`.
+- Teka-teki sekarang memakai dua benda kuning, baterai di kiri dan pisang mainan di kanan, dengan ukuran dan kedip yang sama.
+- Ruang makan digambar ulang: dinding polos, ubin biru laut, dan jendela bundar.
+- Badan Sparky dan Tik-Tik lebih halus di film. Model di panggung tidak berubah.
+- 13 slot suara dengan perataan volume otomatis. Musik menepi saat tokoh berbicara.
+- Tab Pintu 1 di Produksi berisi naskah baru dan daftar rekam.
+- Belum diuji di HP asli.
 
 ### v11.3
 - Mode Sutradara punya kamera terpisah untuk layar tegak dan lebar. Teks tidak lagi menutupi wajah tokoh.

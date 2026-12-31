@@ -1723,45 +1723,55 @@ Permintaan: ${text.slice(0, 400)}`;
 })();
 
 // ---- 5
-// SUTRADARA: Pintu 1 "Sparky dan Es Krim yang Meleleh" as a 45 s film made inside the simulator.
-// Every frame is a pure function of t, so the scrubber, replay, thumbnail and recording always match.
+// SUTRADARA: Episode 1 "Sparky dan Es Krim yang Meleleh", film 45 detik yang dibuat di dalam simulator.
+// Setiap bingkai adalah fungsi murni dari t, jadi geseran waktu, putar ulang, thumbnail, dan rekaman selalu sama.
 (function () {
   'use strict';
   const IH = window.IH;
-  const DUR = 45, TAIL = 0.7, FOV = 36, MUSIC_AT = 3.3;
+  const DUR = 45, TAIL = 0.7, FOV = 36, THUMB_T = 8.6;
+  const MUSIC_HIT = 33.8, MUSIC_LOW = 6.6;      // detik di dalam lagu: ketukan besar, dan akhir intro yang pelan
 
-  // ---------- script (Naskah Pilot v2.0, adapted to the channel rules) ----------
-  // [start, end, text]  *word* = highlighted keyword
-  const CAPTIONS = [
-    [0.6, 4.8, 'Aduh, gawat! *Lampu kulkas* mati…'],
-    [4.8, 7.2, 'Ha… *hatsyi!*'],
-    [7.2, 9.4, '*Es krim melon* Sparky meleleh!'],
-    [9.4, 12.0, 'Si Tik-Tik membawa kabur *kristalnya!*'],
-    [12.2, 15.2, 'Kita harus selamatkan *es krimnya!*'],
-    [15.2, 18.6, 'Hmm… kamu dengar suara *ting-tong?*'],
-    [18.6, 21.6, 'Di mana *kristal kuningnya* sembunyi?'],
-    [21.6, 23.2, 'Ayo *tunjuk* dengan jarimu!'],
-    [26.2, 28.8, 'Yeeay! Tepat di *pojok bawah!*'],
-    [28.8, 31.8, 'Kamu *pahlawan es krim!*'],
-    [32.2, 34.0, 'Ayo pasang *tandukmu!*'],
-    [34.0, 38.0, 'Tanduk siap… Cas tenaga… *ZZZT-CLING!*'],
-    [38.0, 41.0, 'Horeee! Es krimnya *dingin lagi!*'],
-    [41.0, 43.0, 'Besok mau *cokelat* atau *stroberi?*'],
-    [43.0, 45.0, 'Bisikkan ke *Ayah atau Ibu* ya! Dadah!']
-  ];
-  const BIG = [
-    [7.35, 9.3, 'ES KRIM MELELEH!', 0.2],
-    [34.3, 36.7, 'TANDUK SIAP…', 0.17],
-    [36.95, 38.15, 'ZZZT-CLING!', 0.17]
-  ];
-  const SFX_AT = [[4.8, 'sneeze'], [5.55, 'pop'], [5.78, 'pop'], [9.45, 'giggle'], [13.0, 'ding'], [19.5, 'ding'], [26.2, 'fanfare'], [32.2, 'whoosh'], [33.6, 'tick'], [36.4, 'zzzt'], [37.1, 'cling'], [38.1, 'shimmer'], [41.25, 'pop'], [41.55, 'pop'], [44.2, 'cling']];
-  for (let i = 0; i < 14; i++) SFX_AT.push([9.55 + i * 0.17, 'step']);
-  const MOTIF_AT = [[0, 'SPK', 0.85], [23.2, 'CD3', 0.95]];
-  const TALK = [];
-  CAPTIONS.forEach(([a, b]) => { const l = TALK[TALK.length - 1]; if (l && a - l[1] < 0.6) l[1] = Math.max(l[1], b); else TALK.push([a, b]); });
-
-  const YT_TITLE = 'Sparky dan Es Krim yang Meleleh! Cari Baterai Kuning | Robot Anak Pintar';
-  const YT_DESC = 'Aduh, lampu kulkas Sparky mati dan es krim melonnya meleleh! Bantu Sparky mencari kristal kuning yang dibawa kabur Tik-Tik. Tunjuk dengan jarimu, hitung 3, 2, 1, lalu pasang tandukmu bersama Sparky.\n\nInfinite Hub Universe, Pintu 1: Sparky.\nUntuk ditonton bersama Ayah dan Ibu.\n\n#InfiniteHubUniverse #Sparky #VideoAnak';
+  // ---------- naskah ----------
+  // Teks, waktu dialog, batas shot, jeda, dan judul YouTube datang dari film_ep1 di data/semesta.json.
+  let CAPTIONS = [], TALK = [], YT_TITLE = '', YT_DESC = '';
+  // B berisi semua ketukan film, dihitung dari batas shot, jeda tunjuk, dan ketukan musik di data itu.
+  let B = {}, BIG = [], SFX_AT = [], MOTIF_AT = [], CUTS = [], SHOTS = [];
+  function setScript(F) {
+    CAPTIONS = F.dialog.map(([a, b, who, text]) => [a, b, text, who]);
+    YT_TITLE = F.youtube.judul; YT_DESC = F.youtube.deskripsi;
+    TALK = [];
+    CAPTIONS.forEach(([a, b]) => { const l = TALK[TALK.length - 1]; if (l && a - l[1] < 0.6) l[1] = Math.max(l[1], b); else TALK.push([a, b]); });
+    const [, melt, run, sneeze, find, win, banana, horn, share, wave, end] = F.shot.map((x) => x[0]), cling = F.kena_musik['ZZZT-CLING'];
+    B = {
+      melt, run, find, win, banana, horn, share, wave, end, ask: F.jeda_tunjuk[0], answer: F.jeda_tunjuk[1], cling, music: cling - MUSIC_HIT,
+      pull: 0.32, off: 0.92,
+      stop: run + 1.15, go: run + 1.75, hid: sneeze - 0.05,          // Tik-Tik berhenti 0,6 detik di tengah lari
+      close: sneeze, ha: sneeze + 1.15, sn: sneeze + 2.65, fix: find - 0.95,
+      dings: [find + 1.2, find + 6.1],
+      stick: banana + 1.35, slip: banana + 2.95, land: banana + 3.95,
+      fly: horn + 0.25, seat: horn + 1.5, horns: horn + 0.7, charge: horn + 2.4,
+      give: share + 0.9, eat: share + 2.15
+    };
+    BIG = [      // [mulai, selesai, teks, tinggi di layar tegak, x dan y di layar lebar]
+      [find + 5, B.answer, 'TUNJUK DI SINI!', 0.105],
+      [horn + 0.4, B.charge + 0.2, 'TANDUK SIAP…', 0.17, 0.76, 0.3],
+      [B.cling - 0.15, B.cling + 0.9, 'ZZZT-CLING!', 0.17, 0.76, 0.3]
+    ];
+    // [waktu, efek, nomor baris]. Efek yang meniru suara tokoh dilewati kalau baris itu sudah punya rekaman
+    SFX_AT = [
+      [B.pull + 0.12, 'pop'], [B.off, 'tick'], [melt + 0.35, 'pop'], [melt + 1.35, 'pop'], [melt + 2.3, 'pop'], [B.go - 0.05, 'giggle', 2],
+      [B.sn - 0.62, 'sneeze', 3], [B.sn + 0.13, 'pop'], [B.sn + 0.36, 'pop'], [B.fix + 0.42, 'tick'], [B.dings[0], 'ding'], [B.dings[1], 'ding'],
+      [win + 0.2, 'fanfare'], [win + 1.3, 'shimmer'], [B.stick, 'pop'], [B.slip, 'whoosh'], [B.land, 'pop'], [B.land + 0.35, 'giggle', 8],
+      [B.fly, 'whoosh'], [B.seat, 'tick'], [B.cling - 0.7, 'zzzt'], [B.cling, 'cling'], [B.cling + 0.6, 'shimmer'], [B.eat, 'pop'], [B.eat + 0.05, 'giggle', 11]
+    ];
+    for (let x = run + 0.1; x < B.hid; x += 0.17) if (x < B.stop || x > B.go) SFX_AT.push([x, 'step']);
+    for (let x = wave + 0.35; x < end - 0.35; x += 0.24) SFX_AT.push([x, 'step']);
+    MOTIF_AT = [[0, 'SPK', 0.85], [B.ask, 'CD3', 0.95]];
+    // pose dihaluskan di batas ini. Batas lain adalah potongan gambar, jadi tidak perlu dihaluskan
+    CUTS = [sneeze, win, banana, horn, wave];
+    SHOTS = makeShots();
+  }
+  const loadScript = () => IH.dataSemesta().then((d) => setScript(d.film_ep1));
 
   // ---------- helpers ----------
   const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -1777,7 +1787,8 @@ Permintaan: ${text.slice(0, 400)}`;
   const S = {
     open: false, t: 0, playing: false, dirty: true, ratio: '9:16', hi: false,
     music: true, sfx: true, text: true, bed: true, narr: false, mic: false,
-    thumb: false, clock: null, audio: null, buf: null, rec: null, lastCap: -1
+    thumb: false, clock: null, audio: null, buf: null, rec: null, lastCap: -1,
+    voice: {}, take: null, peek: null
   };
   let ov = null, canvas = null, g = null, ui = {};
   let set = null, saved = null;
@@ -1809,7 +1820,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
     // floor planks
     const planks = texOf(256, 256, (x, w, h) => {
-      x.fillStyle = '#b97e4c'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#bb7a34'; x.fillRect(0, 0, w, h);
       for (let i = 0; i < 8; i++) {
         x.fillStyle = `rgba(${i % 2 ? '255,230,200' : '90,50,20'},0.10)`; x.fillRect(0, i * 32, w, 32);
         x.fillStyle = 'rgba(70,35,12,0.45)'; x.fillRect(0, i * 32, w, 2);
@@ -1818,57 +1829,46 @@ Permintaan: ${text.slice(0, 400)}`;
     }, 5, 4);
     const floor = add(root, new T.PlaneGeometry(20, 14), new T.MeshStandardMaterial({ map: planks, roughness: 0.55 }), 0, -0.002, 3.6);
     floor.rotation.x = -Math.PI / 2;
-    // wallpaper, tiles, chair rail
-    const paper = texOf(128, 128, (x, w, h) => {
-      x.fillStyle = '#f2cf9f'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#eabd83';
-      [[20, 24], [84, 88]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 7, 0, 7); x.fill(); });
-      x.fillStyle = '#fbe3bd'; x.beginPath(); x.arc(88, 30, 3, 0, 7); x.fill(); x.beginPath(); x.arc(30, 92, 3, 0, 7); x.fill();
-    }, 16, 8);
-    add(root, new T.PlaneGeometry(20, 10), new T.MeshStandardMaterial({ map: paper, roughness: 0.9 }), 0, 5, -2.3);
+    // dinding polos, ubin, dan lis kayu. Warna acuan ada di set_ruang_makan (data/semesta.json);
+    // bahannya dibuat lebih pekat karena lampu dan tone mapping memucatkannya di layar
+    add(root, new T.PlaneGeometry(20, 10), std('#f6cb78', { roughness: 0.92 }), 0, 5, -2.3);
     const tiles = texOf(128, 64, (x, w, h) => {
-      x.fillStyle = '#e8fbf7'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#3fb3a6';
+      x.fillStyle = '#e9f3f7'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#2b7dac';
       for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) x.fillRect(i * 64 + 3 + (j ? 32 : 0), j * 32 + 3, 58, 26);
       x.fillRect(-29, 35, 58, 26);
     }, 22, 1.5);
     add(root, new T.PlaneGeometry(20, 1.25), new T.MeshStandardMaterial({ map: tiles, roughness: 0.3 }), 0, 0.62, -2.28);
-    add(root, box(20, 0.09, 0.07), std('#8a5a33'), 0, 1.28, -2.27);
+    add(root, box(20, 0.09, 0.07), std('#c98f4e'), 0, 1.28, -2.27);
     // rug under Sparky
     const rug = add(root, new T.CircleGeometry(1.05, 40), std('#2f9e97', { roughness: 0.95 }), -0.15, 0.004, 0.18);
     rug.rotation.x = -Math.PI / 2;
     const rugRing = add(root, new T.RingGeometry(0.82, 0.9, 40), std('#ffd166', { roughness: 0.95 }), -0.15, 0.007, 0.18);
     rugRing.rotation.x = -Math.PI / 2;
 
-    // window with sky (fills the right side in 16:9)
+    // jendela bundar
     const sky = texOf(256, 256, (x, w, h) => {
       const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6cc4ff'); gr.addColorStop(1, '#d9f2ff');
       x.fillStyle = gr; x.fillRect(0, 0, w, h);
       x.fillStyle = '#ffffff';
-      [[70, 90], [170, 150]].forEach(([a, b]) => { [[0, 0, 26], [26, 6, 20], [-26, 8, 18], [8, -12, 20]].forEach(([dx, dy, r]) => { x.beginPath(); x.arc(a + dx, b + dy, r, 0, 7); x.fill(); }); });
-      x.fillStyle = '#ffe07a'; x.beginPath(); x.arc(200, 52, 28, 0, 7); x.fill();
+      [[86, 168], [176, 112]].forEach(([a, b]) => { [[0, 0, 22], [22, 5, 17], [-22, 7, 15], [7, -10, 17]].forEach(([dx, dy, r]) => { x.beginPath(); x.arc(a + dx, b + dy, r, 0, 7); x.fill(); }); });
     });
-    add(root, new T.PlaneGeometry(1.7, 1.55), new T.MeshBasicMaterial({ map: sky }), 2.55, 2.75, -2.26);
-    [[2.55, 3.56, 1.86, 0.1], [2.55, 1.94, 1.86, 0.1], [1.66, 2.75, 0.1, 1.72], [3.44, 2.75, 0.1, 1.72], [2.55, 2.75, 0.06, 1.6], [2.55, 2.75, 1.72, 0.06]]
-      .forEach(([x, y, w, h]) => add(root, box(w, h, 0.09), std('#fff6e8'), x, y, -2.23));
-    [1.52, 3.58].forEach((x, i) => { const c = add(root, cyl(0.17, 0.24, 1.85, 10), std('#ef8a7a', { roughness: 0.9 }), x, 2.72, -2.14); c.scale.z = 0.45; c.rotation.z = i ? -0.04 : 0.04; });
+    add(root, new T.CircleGeometry(0.5, 56), new T.MeshBasicMaterial({ map: sky }), 0.95, 2.8, -2.255);
+    add(root, new T.TorusGeometry(0.52, 0.06, 14, 64), std('#c98f4e', { roughness: 0.5 }), 0.95, 2.8, -2.24);
+    // lubang bundar kecil bertepi tembaga
+    const dark = texOf(64, 64, (x) => { const gr = x.createRadialGradient(32, 30, 4, 32, 32, 32); gr.addColorStop(0, '#120d0b'); gr.addColorStop(1, '#33231a'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
+    add(root, new T.CircleGeometry(0.19, 40), new T.MeshBasicMaterial({ map: dark }), 1.72, 0.4, -2.262);
+    add(root, new T.TorusGeometry(0.19, 0.024, 12, 48), std('#c8743c', { metalness: 0.55, roughness: 0.38 }), 1.72, 0.4, -2.255);
     // shelf with jars (left)
-    add(root, box(1.5, 0.08, 0.34), std('#8a5a33'), -2.75, 2.5, -2.13);
+    add(root, box(1.5, 0.08, 0.34), std('#c98f4e'), -2.75, 2.5, -2.13);
     [['#f472b6', -3.2], ['#60a5fa', -2.75], ['#4ade80', -2.3]].forEach(([c, x]) => {
       add(root, cyl(0.16, 0.16, 0.36, 18), std(c, { transparent: true, opacity: 0.85, roughness: 0.2 }), x, 2.72, -2.13);
       add(root, cyl(0.175, 0.175, 0.06, 18), std('#f59e0b'), x, 2.93, -2.13);
     });
-    // wall clock
-    add(root, new T.CircleGeometry(0.3, 32), basic('#fffaf0'), 0.72, 3.42, -2.27);
-    add(root, new T.TorusGeometry(0.3, 0.045, 10, 36), std('#ef476f'), 0.72, 3.42, -2.25);
-    s.hand = add(root, box(0.028, 0.2, 0.01), basic('#22223b'), 0.72, 3.42, -2.23);
-    s.hand.geometry.translate(0, 0.09, 0);
-    s.hand2 = add(root, box(0.036, 0.13, 0.01), basic('#22223b'), 0.72, 3.42, -2.235);
-    s.hand2.geometry.translate(0, 0.055, 0);
     // plant (right)
-    add(root, cyl(0.24, 0.18, 0.4, 16), std('#d9772f'), 2.25, 0.2, -1.55);
+    add(root, cyl(0.24, 0.18, 0.4, 16), std('#d9772f'), 2.75, 0.2, -1.55);
     for (let i = 0; i < 9; i++) {
-      const leaf = add(root, sph(0.2, 10, 8), std(i % 2 ? '#2e9e57' : '#3fbf6a'), 2.25 + (rnd(i) - 0.5) * 0.5, 0.56 + rnd(i + 20) * 0.45, -1.55 + (rnd(i + 40) - 0.5) * 0.3);
+      const leaf = add(root, sph(0.2, 10, 8), std(i % 2 ? '#2e9e57' : '#3fbf6a'), 2.75 + (rnd(i) - 0.5) * 0.5, 0.56 + rnd(i + 20) * 0.45, -1.55 + (rnd(i + 40) - 0.5) * 0.3);
       leaf.scale.set(0.55, 1.15, 0.35); leaf.rotation.z = (rnd(i + 60) - 0.5) * 1.4;
     }
 
@@ -1900,7 +1900,7 @@ Permintaan: ${text.slice(0, 400)}`;
     add(fr, box(W - 0.16, H - 0.44, 0.015), new T.MeshStandardMaterial({ color: lin('#bfe9ff'), transparent: true, opacity: 0.14, roughness: 0.05, metalness: 0.3, depthWrite: false }), 0, H / 2 + 0.06, D / 2 + 0.02);
     add(fr, cyl(0.022, 0.022, 0.6, 10), std('#f8fafc', { metalness: 0.7, roughness: 0.2 }), W / 2 - 0.15, 1.25, D / 2 + 0.08);
     s.fridgeLight = new T.PointLight(0xcdefff, 1.2, 3.2, 2); s.fridgeLight.position.set(0, 1.75, 0.08); fr.add(s.fridgeLight);
-    // crystal socket on top
+    // dudukan baterai di atas kulkas
     add(fr, cyl(0.21, 0.25, 0.08, 24), std('#1f2a44', { metalness: 0.6, roughness: 0.3 }), 0, H + 0.1, D / 2 - 0.12);
     s.socketRing = add(fr, new T.TorusGeometry(0.17, 0.028, 10, 32), glow('#ffd23f', 0.2), 0, H + 0.145, D / 2 - 0.12);
     s.socketRing.rotation.x = Math.PI / 2;
@@ -1908,25 +1908,25 @@ Permintaan: ${text.slice(0, 400)}`;
 
     // ---------- table with the melon ice cream (one group, so the thumbnail can move it) ----------
     const table = new T.Group(); root.add(table); s.table = table;
-    add(table, cyl(0.56, 0.56, 0.07, 40), std('#c98d55'), 0, 0.69, 0);
-    add(table, cyl(0.07, 0.09, 0.66, 14), std('#8a5a33'), 0, 0.34, 0);
-    add(table, cyl(0.3, 0.34, 0.05, 24), std('#8a5a33'), 0, 0.025, 0);
+    add(table, cyl(0.56, 0.56, 0.07, 64), std('#c98f4e'), 0, 0.69, 0);
+    add(table, cyl(0.07, 0.09, 0.66, 20), std('#a8743c'), 0, 0.34, 0);
+    add(table, cyl(0.3, 0.34, 0.05, 36), std('#a8743c'), 0, 0.025, 0);
     const cloth = texOf(128, 128, (x, w) => {
       x.fillStyle = '#fff4ea'; x.fillRect(0, 0, w, w);
       x.fillStyle = 'rgba(239,120,104,0.55)';
       for (let i = 0; i < 8; i += 2) { x.fillRect(i * 16, 0, 16, w); x.fillRect(0, i * 16, w, 16); }
     });
-    const top = add(table, new T.CircleGeometry(0.55, 40), new T.MeshStandardMaterial({ map: cloth, roughness: 0.85 }), 0, 0.727, 0);
+    const top = add(table, new T.CircleGeometry(0.55, 64), new T.MeshStandardMaterial({ map: cloth, roughness: 0.85 }), 0, 0.727, 0);
     top.rotation.x = -Math.PI / 2;
 
-    const bowlGeo = () => new T.LatheGeometry([[0.001, 0], [0.13, 0.01], [0.21, 0.06], [0.255, 0.165]].map(([a, b]) => new T.Vector2(a, b)), 30);
+    const bowlGeo = () => new T.LatheGeometry([[0.001, 0], [0.13, 0.01], [0.21, 0.06], [0.255, 0.165]].map(([a, b]) => new T.Vector2(a, b)), 48);
     const makeBowl = (scoopHex, rimHex) => {
       const b = new T.Group();
       add(b, bowlGeo(), std('#f8fbff', { side: T.DoubleSide, roughness: 0.22 }), 0, 0, 0);
       const rim = add(b, new T.TorusGeometry(0.255, 0.016, 8, 36), std(rimHex), 0, 0.165, 0);
       rim.rotation.x = Math.PI / 2;
       b.userData.scoops = [[-0.09, 0.16, 0.03], [0.095, 0.165, 0.0], [0.0, 0.275, -0.03]].map(([x, y, z]) => {
-        const sc = add(b, sph(0.125, 22, 18), std(scoopHex, { roughness: 0.55 }), x, y, z);
+        const sc = add(b, sph(0.125, 34, 26), std(scoopHex, { roughness: 0.55 }), x, y, z);
         sc.userData.y = y;
         return sc;
       });
@@ -1942,11 +1942,10 @@ Permintaan: ${text.slice(0, 400)}`;
       s.drips.push(d);
     }
     s.puddle = add(table, cyl(1, 1, 0.008, 36), std('#a9dd5f', { roughness: 0.15, transparent: true, opacity: 0.9 }), 0.03, 0.732, 0.08);
-    s.choco = makeBowl('#7b4a2b', '#a16207'); s.choco.position.set(-0.36, 0.73, 0.14); table.add(s.choco);
-    s.berry = makeBowl('#f48fb1', '#db2777'); s.berry.position.set(0.36, 0.73, 0.14); table.add(s.berry);
+    s.drops = [0, 1, 2, 3].map(() => add(table, sph(0.024, 14, 12), std('#9fd455', { roughness: 0.2 }), 0, 0, 0));
     table.position.set(0.82, 0, -0.2);
 
-    // ---------- toy blocks (bottom-right corner: where the crystal hides) ----------
+    // ---------- balok mainan ----------
     const face = (bg, shape) => texOf(128, 128, (x, w) => {
       x.fillStyle = bg; x.fillRect(0, 0, w, w);
       x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineWidth = 10; x.strokeRect(10, 10, w - 20, w - 20);
@@ -1964,66 +1963,165 @@ Permintaan: ${text.slice(0, 400)}`;
       const b = add(s.blocks, box(0.255, 0.255, 0.255), new T.MeshStandardMaterial({ map: face(c, sh), roughness: 0.42 }), x, y, 0);
       b.rotation.y = ry;
     });
-    s.hide = new T.Vector3(0.66, 0.2, 1.4);   // below the caption band, so a child can really find it
+    s.batSpot = new T.Vector3(-0.08, 0.2, 1.42);   // kiri
+    s.banSpot = new T.Vector3(0.98, 0.2, 1.4);     // kanan, sama tinggi dan sama jauh dari kamera
 
-    // ---------- Tik-Tik, the little bolt ----------
+    // ---------- Tik-Tik, si baut kecil ----------
     const tik = new T.Group(); root.add(tik); s.tik = tik;
-    const steel = std('#b9c6da', { metalness: 0.75, roughness: 0.28 });
-    add(tik, cyl(0.095, 0.095, 0.2, 18), steel, 0, 0.22, 0);
-    [0.16, 0.21, 0.26].forEach((y) => { const r = add(tik, new T.TorusGeometry(0.097, 0.011, 6, 24), steel, 0, y, 0); r.rotation.x = Math.PI / 2; });
-    add(tik, cyl(0.17, 0.17, 0.13, 6), std('#ff9a3c', { metalness: 0.3, roughness: 0.35 }), 0, 0.385, 0);
-    [-0.065, 0.065].forEach((x) => {
-      add(tik, sph(0.05, 14, 12), basic('#ffffff'), x, 0.4, 0.14);
-      add(tik, sph(0.025, 10, 8), basic('#14213d'), x, 0.4, 0.186);
+    const steel = std('#b9c6da', { metalness: 0.7, roughness: 0.3 }), nut = std('#ff9a3c', { metalness: 0.25, roughness: 0.36 });
+    // badan pegas: satu putaran halus dengan tiga gelang
+    const ribs = [];
+    for (let i = 0; i <= 44; i++) { const k = i / 44, e = Math.min(1, Math.sin(Math.PI * k) * 5); ribs.push(new T.Vector2(Math.max(0.001, (0.09 + 0.017 * Math.pow(Math.sin(k * Math.PI * 4), 2)) * Math.sqrt(e)), 0.115 + 0.21 * k)); }
+    add(tik, new T.LatheGeometry(ribs, 48), steel, 0, 0, 0);
+    // kepala mur segi enam bersudut bulat
+    const hd = new T.Group(); hd.position.set(0, 0.385, 0); tik.add(hd); s.tikHead = hd;
+    const hex = new T.Shape(), cr6 = 0.045, R6 = 0.158;
+    for (let i = 0; i < 6; i++) {
+      const at = (k) => { const a = k * Math.PI / 3; return [Math.cos(a) * R6, Math.sin(a) * R6]; };
+      const [px, py] = at(i - 1), [x, y] = at(i), [nx, ny] = at(i + 1), u = cr6 / R6;
+      const ax = x + (px - x) * u, ay = y + (py - y) * u, bx = x + (nx - x) * u, by = y + (ny - y) * u;
+      if (i) hex.lineTo(ax, ay); else hex.moveTo(ax, ay);
+      hex.quadraticCurveTo(x, y, bx, by);
+    }
+    const hg = new T.ExtrudeGeometry(hex, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.032, bevelSize: 0.022, bevelSegments: 7, curveSegments: 9 });
+    hg.translate(0, 0, -0.035); hg.rotateX(-Math.PI / 2);
+    add(hd, hg, nut, 0, 0, 0);
+    s.pupils = [-0.065, 0.065].map((x) => {
+      const w = add(hd, sph(0.05, 24, 20), basic('#ffffff'), x, 0.012, 0.135);
+      return add(w, sph(0.026, 16, 14), basic('#14213d'), 0, 0, 0.034);
     });
-    const grin = add(tik, new T.TorusGeometry(0.035, 0.008, 6, 14, Math.PI), basic('#14213d'), 0, 0.352, 0.165);
+    const grin = add(hd, new T.TorusGeometry(0.034, 0.008, 10, 28, Math.PI), basic('#14213d'), 0, -0.032, 0.158);
     grin.rotation.z = Math.PI;
-    add(tik, cyl(0.008, 0.008, 0.12, 6), steel, 0, 0.5, 0);
-    add(tik, sph(0.028, 10, 8), glow('#38bdf8', 0.9), 0, 0.57, 0);
+    add(hd, cyl(0.008, 0.008, 0.12, 12), steel, 0, 0.115, 0);
+    add(hd, sph(0.028, 18, 14), glow('#38bdf8', 0.9), 0, 0.185, 0);
     s.legs = [[-0.065, 0.05], [0.065, 0.05], [-0.065, -0.05], [0.065, -0.05]].map(([x, z]) => {
       const leg = new T.Group(); leg.position.set(x, 0.13, z); tik.add(leg);
-      add(leg, cyl(0.02, 0.02, 0.11, 8), steel, 0, -0.05, 0);
-      add(leg, sph(0.033, 10, 8), std('#334155'), 0, -0.1, 0.012);
+      add(leg, cyl(0.02, 0.02, 0.11, 14), steel, 0, -0.05, 0);
+      add(leg, sph(0.034, 18, 14), std('#334155'), 0, -0.1, 0.012).scale.set(1, 0.85, 1.25);
       return leg;
     });
     s.tikArms = [-1, 1].map((side) => {
       const a = new T.Group(); a.position.set(side * 0.1, 0.27, 0.02); tik.add(a);
-      add(a, cyl(0.016, 0.016, 0.16, 8), steel, 0, -0.07, 0);
-      add(a, sph(0.028, 8, 8), std('#ff9a3c'), 0, -0.15, 0);
+      add(a, cyl(0.016, 0.016, 0.16, 14), steel, 0, -0.07, 0);
+      add(a, sph(0.03, 18, 14), nut, 0, -0.15, 0);
       a.userData.side = side;
       return a;
     });
-    s.path = new T.CatmullRomCurve3([[-1.66, 0, -0.42], [-1.1, 0, 0.45], [-0.45, 0, 1.2], [0.25, 0, 1.6], [1.08, 0, 1.42], [1.08, 0, 0.8], [0.62, 0, 0.72]].map(([x, y, z]) => new T.Vector3(x, y, z)));
+    const curve = (pts) => new T.CatmullRomCurve3(pts.map(([x, y, z]) => new T.Vector3(x, y, z)));
+    s.pathRun = curve([[-1.0, 0, 1.0], [-0.45, 0, 1.45], [0.3, 0, 1.68], [1.0, 0, 1.45], [1.16, 0, 1.08], [1.08, 0, 0.8]]);
+    s.pathHide = curve([[1.08, 0, 0.8], [0.9, 0, 0.68], [0.62, 0, 0.72]]);
+    s.pathOff = curve([[1.18, 0, 0.62], [1.5, 0, 0.4], [1.68, 0, -0.3], [1.55, 0, -1.2], [1.3, 0, -1.72]]);
 
-    // ---------- the yellow crystal ----------
+    // ---------- dua benda kuning: baterai dan pisang mainan, bahan dan kedipnya sama ----------
+    const yellow = () => glow('#ffc928', 0.3, { metalness: 0.05, roughness: 0.34 });
+    const cr = new T.Group(); root.add(cr); s.bat = cr; cr.name = 'baterai';
+    s.batMat = yellow();
+    const cell = [[0.001, -0.15], [0.07, -0.15], [0.084, -0.138], [0.086, -0.12], [0.086, 0.09], [0.084, 0.096]].map(([a, b]) => new T.Vector2(a, b));
+    add(cr, new T.LatheGeometry(cell, 44), s.batMat, 0, 0, 0);
+    const copper = std('#c8743c', { metalness: 0.6, roughness: 0.3 });
+    add(cr, new T.LatheGeometry([[0.088, 0.088], [0.09, 0.094], [0.09, 0.122], [0.08, 0.134], [0.04, 0.136], [0.038, 0.16], [0.032, 0.167], [0.001, 0.168]].map(([a, b]) => new T.Vector2(a, b)), 44), copper, 0, 0, 0);
+    [0, Math.PI].forEach((r) => {
+      const pl = new T.Group(); pl.rotation.y = r; cr.add(pl);
+      const ink = std('#1f2a44', { roughness: 0.5 });
+      add(pl, box(0.074, 0.024, 0.02), ink, 0, -0.03, 0.078); add(pl, box(0.024, 0.074, 0.02), ink, 0, -0.03, 0.078);
+    });
+    const ban = new T.Group(); root.add(ban); s.ban = ban; ban.name = 'pisang'; ban.scale.setScalar(0.94);
+    s.banMat = yellow();
+    const arc = new T.CatmullRomCurve3([-1, -0.6, -0.2, 0.2, 0.6, 1].map((k) => new T.Vector3(k * 0.155, 0.105 * k * k - 0.045, 0)));
+    const bg = new T.TubeGeometry(arc, 40, 0.06, 18, false), bp = bg.attributes.position, mid = new T.Vector3();
+    for (let i = 0; i <= 40; i++) {
+      arc.getPointAt(i / 40, mid);
+      const e = Math.abs(i / 40 - 0.5) * 2, r = 0.3 + 0.7 * Math.sqrt(Math.max(0, 1 - Math.pow(e, 3.2)));
+      for (let j = 0; j <= 18; j++) { const q = i * 19 + j; bp.setXYZ(q, mid.x + (bp.getX(q) - mid.x) * r, mid.y + (bp.getY(q) - mid.y) * r, mid.z + (bp.getZ(q) - mid.z) * r); }
+    }
+    bg.computeVertexNormals();
+    add(ban, bg, s.banMat, 0, 0, 0);
+    const tip = std('#7a4a21', { roughness: 0.7 });
+    add(ban, sph(0.021, 16, 12), tip, -0.156, 0.061, 0);
+    const stem = add(ban, cyl(0.014, 0.02, 0.05, 14), tip, 0.17, 0.078, 0); stem.rotation.z = -0.85;
+
+    // sendok kecil
+    const sp = new T.Group(); root.add(sp); s.spoon = sp;
+    const cut6 = std('#dfe7f1', { metalness: 0.6, roughness: 0.25 });
+    const hnd = add(sp, cyl(0.017, 0.022, 0.34, 16), cut6, 0, 0, 0.11); hnd.rotation.x = Math.PI / 2;
+    add(sp, sph(0.082, 24, 16), cut6, 0, 0, 0.3).scale.set(0.85, 0.34, 1.1);
+    s.bite = add(sp, sph(0.06, 24, 18), std('#a9dd5f', { roughness: 0.5 }), 0, 0.04, 0.3);
+
     const glowTex = texOf(128, 128, (x) => {
       const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
       gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
     });
     const sprite = (hex, o) => new T.Sprite(new T.SpriteMaterial(Object.assign({ map: glowTex, color: new T.Color(hex), transparent: true, depthWrite: false, blending: T.AdditiveBlending }, o || {})));
-    const cr = new T.Group(); root.add(cr); s.crystal = cr;
-    s.gem = add(cr, new T.OctahedronGeometry(0.12, 0), glow('#ffd23f', 0.85, { metalness: 0.2, roughness: 0.15, flatShading: true }), 0, 0, 0);
-    s.gem.scale.y = 1.45;
-    add(cr, new T.OctahedronGeometry(0.05, 0), basic('#fff7cf'), 0, 0, 0).scale.y = 1.4;
-    s.halo = sprite('#ffd23f', { opacity: 0.8 }); s.halo.scale.set(0.75, 0.75, 1); cr.add(s.halo);
+    const halo = () => { const h = sprite('#ffd23f', { opacity: 0.3 }); root.add(h); return h; };
+    s.batHalo = halo(); s.banHalo = halo();
 
     // ---------- particle pools ----------
     const pool = (name, n, make) => { s.pools[name] = []; for (let i = 0; i < n; i++) { const o = make(i); o.visible = false; root.add(o); s.pools[name].push(o); } };
     pool('spark', 30, () => sprite('#ffe680'));
+    const starTex = texOf(64, 64, (x) => { x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 13 : 30, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(32 + r * Math.cos(a), 32 + r * Math.sin(a)); } x.fill(); });
+    const burstHex = ['#ff7a3d', '#ffc81f', '#1fa8ff', '#37c768', '#ff5fa8'];
+    pool('burst', 34, (i) => new T.Sprite(new T.SpriteMaterial({ map: i % 3 ? glowTex : starTex, color: lin(burstHex[i % 5]), toneMapped: false, transparent: true, depthWrite: false })));
     pool('puff', 8, () => new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, depthWrite: false })));
     pool('steam', 9, () => new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xeaf8ff, transparent: true, depthWrite: false })));
     const confettiHex = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#fde047'];
     const confettiGeo = new T.PlaneGeometry(0.055, 0.085);
     pool('confetti', 80, (i) => new T.Mesh(confettiGeo, basic(confettiHex[i % confettiHex.length], { side: T.DoubleSide })));
     const ringGeo = new T.TorusGeometry(0.3, 0.012, 6, 40);
-    pool('ring', 4, () => new T.Mesh(ringGeo, basic('#ffe066', { transparent: true, opacity: 0.8, depthWrite: false })));
+    pool('ring', 8, () => new T.Mesh(ringGeo, basic('#ffe066', { transparent: true, opacity: 0.8, depthWrite: false })));
 
     buildSparky(s);
     return s;
   }
 
-  // Baby Sparky from the simulator's own sculpt, with three faces, a head pivot, horns and a thumb
+  // Penghalus khusus film: tiap segitiga dibagi n x n mengikuti lengkung normalnya (segitiga PN).
+  // Model di panggung tidak ikut berubah. Tepi yang memang tajam tetap lurus supaya tidak retak.
+  function smoothGeo(src) {
+    const P = src.attributes.position, N = src.attributes.normal, U = src.attributes.uv, I = src.index;
+    if (!P || !N) return src;
+    const count = I ? I.count : P.count, id = (k) => (I ? I.getX(k) : k);
+    const seen = new Map(), hard = new Set(), keys = [];
+    for (let i = 0; i < P.count; i++) {
+      const key = `${Math.round(P.getX(i) * 2e4)},${Math.round(P.getY(i) * 2e4)},${Math.round(P.getZ(i) * 2e4)}`; keys.push(key);
+      const q = seen.get(key);
+      if (!q) seen.set(key, [N.getX(i), N.getY(i), N.getZ(i)]);
+      else if (q[0] * N.getX(i) + q[1] * N.getY(i) + q[2] * N.getZ(i) < 0.96) hard.add(key);
+    }
+    let len = 0;
+    const V = (a, i) => [a.getX(i), a.getY(i), a.getZ(i)];
+    for (let k = 0; k < count; k += 3) { const a = V(P, id(k)), b = V(P, id(k + 1)); len += Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); }
+    const n = Math.max(1, Math.min(5, Math.ceil(len / (count / 3) / 0.036)));
+    if (n === 1) return src;
+    const pos = [], nor = [], uv = [], idx = [];
+    for (let k = 0; k < count; k += 3) {
+      const v = [id(k), id(k + 1), id(k + 2)], p = v.map((i) => V(P, i)), m = v.map((i) => V(N, i)), h = v.map((i) => hard.has(keys[i]));
+      const w = (i, j) => (h[i] ? 0 : (p[j][0] - p[i][0]) * m[i][0] + (p[j][1] - p[i][1]) * m[i][1] + (p[j][2] - p[i][2]) * m[i][2]);
+      const b = (i, j) => { const q = w(i, j); return [0, 1, 2].map((c) => (2 * p[i][c] + p[j][c] - q * m[i][c]) / 3); };
+      const b01 = b(0, 1), b10 = b(1, 0), b12 = b(1, 2), b21 = b(2, 1), b20 = b(2, 0), b02 = b(0, 2);
+      const mid = [0, 1, 2].map((c) => { const e = (b01[c] + b10[c] + b12[c] + b21[c] + b20[c] + b02[c]) / 6, f = (p[0][c] + p[1][c] + p[2][c]) / 3; return e + (e - f) / 2; });
+      const base = pos.length / 3;
+      for (let r = 0; r <= n; r++) for (let q = 0; q <= n - r; q++) {
+        const y = q / n, z = r / n, x = 1 - y - z;
+        for (let c = 0; c < 3; c++) pos.push(p[0][c] * x * x * x + p[1][c] * y * y * y + p[2][c] * z * z * z + 3 * (b01[c] * x * x * y + b10[c] * x * y * y + b12[c] * y * y * z + b21[c] * y * z * z + b20[c] * z * z * x + b02[c] * z * x * x) + 6 * mid[c] * x * y * z);
+        const g3 = [0, 1, 2].map((c) => m[0][c] * x + m[1][c] * y + m[2][c] * z), l = Math.hypot(...g3) || 1;
+        nor.push(g3[0] / l, g3[1] / l, g3[2] / l);
+        if (U) uv.push(U.getX(v[0]) * x + U.getX(v[1]) * y + U.getX(v[2]) * z, U.getY(v[0]) * x + U.getY(v[1]) * y + U.getY(v[2]) * z);
+      }
+      const row = (r) => base + r * (n + 1) - r * (r - 1) / 2;
+      for (let r = 0; r < n; r++) for (let q = 0; q < n - r; q++) {
+        idx.push(row(r) + q, row(r) + q + 1, row(r + 1) + q);
+        if (q < n - r - 1) idx.push(row(r) + q + 1, row(r + 1) + q + 1, row(r + 1) + q);
+      }
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    if (U) out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    out.setIndex(idx);
+    return out;
+  }
+
+  // Baby Sparky from the simulator's own sculpt, with three faces, a head pivot and horns
   function buildSparky(s) {
     const keep = { isSilhouette, isLineupMode, isSuperGear, currentVariant, exprIdx };
     let rig;
@@ -2051,12 +2149,6 @@ Permintaan: ${text.slice(0, 400)}`;
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.34, 16), hornMat); cone.position.y = 0.14; h.add(cone);
         const tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), hornMat); tip.position.y = 0.33; h.add(tip);
       });
-      const armR = rig.arms.find((a) => a.side > 0);
-      const thumb = new THREE.Group(); thumb.position.set(0, -0.38, 0.04);
-      const tm = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.45, roughness: 0.5 });
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.045, 0.14, 12), tm); stem.rotation.x = Math.PI / 2; stem.position.z = 0.15; thumb.add(stem);
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.043, 12, 10), tm); cap.position.z = 0.22; thumb.add(cap);
-      if (armR) armR.mesh.add(thumb);
       // simulator materials use raw sRGB values; decode the bright ones so ACES does not wash them to cream
       const done = new Map();
       rig.root.traverse((o) => {
@@ -2069,7 +2161,14 @@ Permintaan: ${text.slice(0, 400)}`;
         }
         o.material = m;
       });
-      s.sparky = { rig, body, pivot, faces, horns, hornMat, thumb };
+      const inFace = (o) => { for (; o; o = o.parent) if (faces.includes(o)) return true; return false; };
+      rig.root.traverse((o) => {
+        if (!o.isMesh || o.geometry.type === 'ExtrudeGeometry' || o.material.isMeshBasicMaterial || inFace(o)) return;
+        const g2 = smoothGeo(o.geometry);
+        if (g2 !== o.geometry) { o.geometry.dispose(); o.geometry = g2; }
+      });
+      const bolt = bolts.reduce((a, b) => (b.position.x > a.position.x ? b : a));   // antena di sisi kanan layar
+      s.sparky = { rig, body, pivot, faces, horns, hornMat, bolt };
       s.root.add(rig.root);
     } finally {
       ({ isSilhouette, isLineupMode, isSuperGear, currentVariant, exprIdx } = keep);
@@ -2080,122 +2179,145 @@ Permintaan: ${text.slice(0, 400)}`;
   // POSE: everything on stage as a function of t
   // =========================================================================
   const lightAt = (t) => {
-    if (t < 1.1) return 1;
-    if (t < 2.4) return Math.sin(t * 41) + Math.sin(t * 23) > 0.35 ? 0.8 : 0.08;
-    if (t < 37.1) return 0;
-    if (t < 37.8) return Math.sin(t * 38) > -0.2 ? 1 : 0.15;
-    return 1;
+    if (t < B.off) return t > 0.5 && (t < 0.58 || (t > 0.7 && t < 0.8)) ? 0.12 : 1;
+    if (t < B.cling) return 0;
+    return t < B.cling + 0.12 || t > B.cling + 0.24 ? 1 : 0.3;
   };
   const meltAt = (t) => {
-    if (t < 2.4) return 0;
-    if (t < 7.2) return 0.3 * seg(t, 2.4, 7.2);
-    if (t < 9.4) return 0.3 + 0.5 * smooth(seg(t, 7.2, 9.4));
-    if (t < 37.6) return Math.min(1, 0.8 + 0.2 * seg(t, 9.4, 12));
-    return 1 - smooth(seg(t, 37.6, 40.0));
+    if (t < B.melt) return 0.12;
+    if (t < B.run) return 0.25 + 0.35 * seg(t, B.melt, B.run);
+    if (t < B.cling + 0.15) return Math.min(1, 0.6 + 0.4 * seg(t, B.run, B.find));
+    return 1 - smooth(seg(t, B.cling + 0.15, B.cling + 0.85));
   };
-  const chargeAt = (t) => smooth(seg(t, 34.6, 36.9)) * (1 - seg(t, 37.6, 38.6));
+  const chargeAt = (t) => smooth(seg(t, B.charge, B.cling - 0.2)) * (1 - seg(t, B.cling + 0.35, B.cling + 0.88));
+  // satu kedip untuk kedua benda, supaya tidak ada yang lebih menonjol
+  const blinkAt = (t) => (t > B.find && t < B.answer ? 0.5 + 0.5 * Math.pow(Math.max(0, Math.sin((t - B.find) * 3.1)), 4) + 0.35 * (bell(t, B.dings[0], B.dings[0] + 1) + bell(t, B.dings[1], B.dings[1] + 1)) : 0);
 
+  const TABLE_Y = 0.727;
+  // run: langkah kaki, hug: memeluk baterai, look: kepala menoleh, wave: melambai
   function tikAt(t) {
-    const p = { x: -1.66, y: 0, z: -0.42, yaw: 0.6, run: 0, carry: false, wave: 0, squash: 1 };
-    if (t < 1.1) { p.x = -0.6; p.y = 2.29; p.z = -0.78; p.yaw = -1.25; p.carry = t > 0.55; p.x += Math.sin(t * 26) * 0.012 * (t < 0.6 ? 1 : 0); }
-    else if (t < 1.8) {
-      const k = smooth(seg(t, 1.1, 1.8));
-      p.x = lerp(-0.6, -1.66, k); p.y = lerp(2.29, 0, k) + Math.sin(Math.PI * k) * 0.35; p.z = lerp(-0.78, -0.42, k); p.yaw = lerp(-1.25, 0.6, k); p.carry = true;
-    } else if (t < 9.4) { p.x += Math.max(0, Math.sin(t * 1.7)) * 0.12; p.yaw = 0.55 + Math.sin(t * 2.3) * 0.25; p.carry = true; }
-    else if (t < 12) {
-      const u = seg(t, 9.45, 11.85);
-      const at = set.path.getPointAt(u), dir = set.path.getTangentAt(Math.min(0.999, u));
-      p.x = at.x; p.z = at.z; p.y = Math.abs(Math.sin(t * 17)) * 0.055 * (u < 1 ? 1 : 0); p.yaw = Math.atan2(dir.x, dir.z); p.run = u < 1 ? 1 : 0; p.carry = t < 11.85;
-    } else if (t < 26.2) { p.x = 0.62; p.z = 0.72; p.yaw = 0.15; p.squash = 0.82; }
-    else if (t < 32) {
-      const k = smooth(seg(t, 26.3, 27.1));
-      p.x = lerp(0.62, 1.12, k); p.z = lerp(0.72, 1.02, k); p.y = Math.sin(Math.PI * k) * 0.3 + (k >= 1 ? Math.abs(Math.sin(t * 7)) * 0.07 : 0); p.yaw = lerp(0.15, -0.3, k); p.wave = k;
-    } else if (t < 40.4) {
-      const k = smooth(seg(t, 32.0, 33.4));
-      p.x = lerp(1.12, 1.36, k); p.z = lerp(1.02, 0.42, k); p.yaw = lerp(-0.3, -0.85, k); p.run = k > 0 && k < 1 ? 1 : 0;
-      if (t >= 38) { p.y = Math.abs(Math.sin(t * 6)) * 0.08; p.wave = 1; }
-    } else {
-      const k = smooth(seg(t, 40.4, 41.1));
-      p.x = lerp(1.36, 1.16, k); p.z = lerp(0.42, 0.92, k); p.y = Math.abs(Math.sin(t * 6)) * 0.08; p.yaw = lerp(-0.85, -0.35, k); p.wave = 1;
-    }
+    const p = { x: -1.9, y: 0, z: 0.3, yaw: 0.6, run: 0, hug: 0, up: 0, look: 0, wave: 0, squash: 1, lean: 0 };
+    const along = (path, u) => {
+      const at = path.getPointAt(u), dir = path.getTangentAt(Math.min(0.999, Math.max(0.001, u)));
+      p.x = at.x; p.z = at.z; p.yaw = Math.atan2(dir.x, dir.z);
+    };
+    if (t < B.melt) {
+      const k = smooth(seg(t, B.pull, B.pull + 0.38));
+      p.x = -0.56 + 0.04 * k; p.y = 2.29 + bell(t, B.pull + 0.3, B.pull + 0.6) * 0.1; p.z = -0.78; p.yaw = lerp(-1.25, 0.35, k); p.hug = 1; p.lean = -0.16 * bell(t, 0, B.pull + 0.2);
+    } else if (t < B.run) { p.hug = 1; }
+    else if (t < B.close) {
+      p.hug = 1;
+      if (t < B.stop) { along(set.pathRun, smooth(seg(t, B.run - 0.35, B.stop)) ); p.run = 1; }
+      else if (t < B.go) {
+        const k = smooth(seg(t, B.stop, B.stop + 0.16));
+        along(set.pathRun, 1); p.yaw = lerp(Math.PI, 2.35, k); p.look = -0.62 * smooth(seg(t, B.stop - 0.05, B.stop + 0.14));
+      } else { along(set.pathHide, smooth(seg(t, B.go, B.hid))); p.run = t < B.hid ? 1 : 0; if (t < B.go + 0.14) p.yaw = lerp(2.35 - Math.PI * 2, p.yaw, seg(t, B.go, B.go + 0.14)); }
+      p.y = p.run * Math.abs(Math.sin(t * 17)) * 0.05;
+    } else if (t < B.win + 0.15) { p.x = 0.62; p.z = 0.72; p.yaw = 0.15; p.squash = 0.82; }
+    else if (t < B.horn) {
+      const k = smooth(seg(t, B.win + 0.15, B.win + 0.95)), laugh = smooth(seg(t, B.slip + 0.2, B.slip + 0.6)) * (1 - seg(t, B.horn - 0.5, B.horn));
+      p.x = lerp(0.62, 1.08, k); p.z = lerp(0.72, 0.8, k); p.yaw = lerp(0.15, -0.55, k);
+      p.y = Math.sin(Math.PI * k) * 0.3 + laugh * Math.abs(Math.sin(t * 8)) * 0.07; p.wave = laugh * 0.6;
+    } else if (t < B.share) {
+      const k = smooth(seg(t, B.horn, B.horn + 1.3));
+      p.x = lerp(1.08, 1.3, k); p.z = lerp(0.8, 0.42, k); p.yaw = lerp(-0.55, -0.85, k); p.run = k > 0 && k < 1 ? 1 : 0;
+    } else if (t < B.wave) {
+      const near = smooth(seg(t, B.give + 0.1, B.give + 0.6)), yum = seg(t, B.eat, B.eat + 0.12);   // di atas meja, di samping mangkuk
+      p.x = lerp(0.68, 0.6, near); p.y = TABLE_Y; p.z = lerp(0.2, 0.24, near); p.yaw = lerp(-0.5, -0.85, near); p.run = near > 0 && near < 1 ? 0.6 : 0;
+      p.y += yum * Math.abs(Math.sin((t - B.eat) * 9)) * 0.1; p.wave = yum; p.lean = 0.1 * near * (1 - yum);
+    } else if (t < B.end) {                                  // turun dari meja lalu berjalan pergi
+      const hop = seg(t, B.wave + 0.3, B.wave + 0.75), u = smooth(seg(t, B.wave + 0.7, B.end - 0.1));
+      along(set.pathOff, u);
+      if (u <= 0) { p.x = lerp(0.6, p.x, hop); p.z = lerp(0.24, p.z, hop); }
+      p.y = TABLE_Y * (1 - hop * hop) + 0.24 * Math.sin(Math.PI * hop) + (u > 0 ? Math.abs(Math.sin(t * 13)) * 0.035 : 0);
+      p.yaw = u > 0 ? p.yaw : lerp(-0.85, 1.1, smooth(seg(t, B.wave + 0.05, B.wave + 0.5)));
+      p.run = u > 0 && u < 1 ? 0.8 : 0; p.up = hop > 0 && hop < 1 ? 1 : 0;
+    } else { p.x = 1.3; p.z = -1.72; p.yaw = 1.95; p.look = -0.32; }
     return p;
-  }
-
-  function crystalAt(t, tik, out) {
-    const top = out.set(tik.x, tik.y + 0.7, tik.z);
-    if (t < 0.55) return top.copy(set.socket);
-    if (t < 1.1) return top.copy(set.socket).lerp(new THREE.Vector3(tik.x, tik.y + 0.7, tik.z), smooth(seg(t, 0.55, 1.1)));
-    if (t < 11.85) return top;
-    if (t < 26.2) return top.set(tik.x, tik.y + 0.7, tik.z).lerp(set.hide, smooth(seg(t, 11.85, 12.25)));
-    const rise = new THREE.Vector3(0.52, 1.42, 1.05);
-    if (t < 32.2) { top.copy(set.hide).lerp(rise, smooth(seg(t, 27.1, 28.3))); top.y += Math.sin((t - 28.3) * 3) * 0.05 * seg(t, 28.3, 28.9); return top; }
-    if (t < 33.6) {
-      const k = smooth(seg(t, 32.2, 33.6)), mid = new THREE.Vector3(-0.15, 3.05, 0.25);
-      return top.set(0, 0, 0).addScaledVector(rise, (1 - k) * (1 - k)).addScaledVector(mid, 2 * (1 - k) * k).addScaledVector(set.socket, k * k);
-    }
-    return top.copy(set.socket);
   }
 
   // Sparky's performance. face: 0 senang, 1 kaget, 2 bintang
   function sparkyRaw(t) {
     const p = {
       x: -0.15, y: Math.sin(t * 2.2) * 0.022, z: 0.12, ry: 0, rx: 0, tilt: 0, hy: 0, hx: 0, face: 1,
-      lx: -Math.sin(t * 1.8) * 0.08, lz: -0.1, rxa: -Math.sin(t * 1.8) * 0.08, rz: 0.1, horn: 0, thumb: 0
+      lx: -Math.sin(t * 1.8) * 0.08, lz: -0.1, rxa: -Math.sin(t * 1.8) * 0.08, rz: 0.1, horn: 0
     };
-    if (t < 4.8) {
-      const k = smooth(seg(t, 1.1, 1.6));
-      p.lx = p.rxa = -0.35 * k; p.lz = -0.1 - 0.55 * k; p.rz = 0.1 + 0.55 * k;
-      p.y += bell(t, 1.15, 1.55) * 0.12;
-      p.hy = -0.55 * smooth(seg(t, 1.6, 2.2)) * (1 - smooth(seg(t, 3.4, 4.0))); p.ry = p.hy * 0.45;
-    } else if (t < 6.4) {
-      const back = smooth(seg(t, 4.85, 5.38)) * (1 - seg(t, 5.38, 5.48));
-      const snap = t > 5.42 ? Math.exp(-(t - 5.42) * 5.5) * Math.sin(Math.min(1, (t - 5.42) * 7) * Math.PI / 2) : 0;
-      p.rx = -0.24 * back + 0.34 * snap; p.hx = -0.18 * back + 0.16 * snap; p.y += 0.09 * back;
-      p.lx = p.rxa = -1.1 * back + 0.5 * snap; p.lz = -0.3 - 0.9 * snap; p.rz = 0.3 + 0.9 * snap;
-      p.tilt = 0.3 * smooth(seg(t, 5.55, 5.95));
-    } else if (t < 12) {
-      p.tilt = 0.3 * (1 - outBack(seg(t, 7.9, 8.5)));
-      p.hy = 0.6 * smooth(seg(t, 7.2, 7.7)) * (1 - smooth(seg(t, 9.3, 9.7))) - 0.55 * smooth(seg(t, 9.5, 10)) * (1 - smooth(seg(t, 10.6, 11.6))) + 0.45 * smooth(seg(t, 11.0, 11.8));
-      p.ry = p.hy * 0.5;
-      p.lx = p.rxa = -0.55; p.lz = -0.6; p.rz = 0.6;
-    } else if (t < 26.2) {
+    if (t < B.melt) { p.face = 0; p.x = 0.78; p.z = -1.0; p.ry = 0.1; p.hy = 0.3; }
+    else if (t < B.run) {                                   // di balik meja, kaget melihat es krimnya
+      const k = smooth(seg(t, B.melt, B.melt + 0.45));
+      p.x = 0.2; p.z = -1.0; p.ry = 0.42; p.hy = 0.22; p.hx = 0.1 + 0.12 * k + Math.sin(t * 3) * 0.02;
+      p.y += bell(t, B.melt + 0.05, B.melt + 0.5) * 0.08;
+      p.lx = p.rxa = -1.5 * k; p.lz = 0.1 * k; p.rz = -0.1 * k;
+    } else if (t < B.close) {
+      const k = seg(t, B.run, B.stop);
+      p.hy = lerp(-0.5, 0.62, smooth(k)); p.ry = p.hy * 0.4;
+      p.y += bell(t, B.run, B.run + 0.4) * 0.1;
+      p.lx = p.rxa = -0.4; p.lz = -0.75; p.rz = 0.75;
+    } else if (t < B.find) {
+      const say = 1 - smooth(seg(t, B.ha - 0.25, B.ha));    // "Baterai kulkasnya!"
+      const h1 = smooth(seg(t, B.ha, B.ha + 0.3)) * (1 - 0.35 * smooth(seg(t, B.ha + 0.42, B.ha + 0.62)));
+      const h2 = smooth(seg(t, B.ha + 0.7, B.sn - 0.12));
+      const back = Math.max(h1 * 0.6, h2) * (1 - seg(t, B.sn - 0.04, B.sn + 0.06));
+      const snap = t > B.sn ? Math.exp(-(t - B.sn) * 5.5) * Math.sin(Math.min(1, (t - B.sn) * 7) * Math.PI / 2) : 0;
+      const fix = smooth(seg(t, B.fix, B.fix + 0.35)), done = smooth(seg(t, B.fix + 0.62, B.fix + 0.92));
+      p.hy = -0.5 * say * smooth(seg(t, B.close, B.close + 0.25)); p.ry = p.hy * 0.5;
+      p.rx = -0.24 * back + 0.34 * snap; p.hx = -0.2 * back + 0.16 * snap; p.y += 0.09 * back;
+      p.lx = p.rxa = -0.35 * say - 1.1 * back + 0.5 * snap; p.lz = -0.3 - 0.9 * snap - 0.9 * say; p.rz = 0.3 + 0.9 * snap + 0.25 * say;
+      p.tilt = 0.36 * smooth(seg(t, B.sn + 0.1, B.sn + 0.45)) * (1 - outBack(seg(t, B.fix + 0.36, B.fix + 0.62)));
+      p.tilt += 0.03 * Math.sin(t * 5) * seg(t, B.sn + 0.5, B.sn + 0.8) * (1 - fix);
+      const hold = fix * (1 - done);
+      p.lx = lerp(p.lx, -2.15, hold); p.rxa = lerp(p.rxa, -2.15, hold); p.lz = lerp(p.lz, 0.35, hold); p.rz = lerp(p.rz, -0.35, hold);
+      if (t > B.fix + 0.5) p.face = 0;
+    } else if (t < B.win) {
       p.face = 0;
-      p.hy = Math.sin(t * 1.25) * 0.22 + 0.34 * smooth(seg(t, 18.6, 19.4)); p.ry = p.hy * 0.35;
-      const think = smooth(seg(t, 15.4, 15.9)) * (1 - smooth(seg(t, 21.3, 21.7)));
+      const ask = smooth(seg(t, B.find + 4.8, B.find + 5.3)), wait = smooth(seg(t, B.ask, B.ask + 0.4));
+      p.hy = Math.sin((t - B.find) * 1.5) * 0.4 * (1 - 0.55 * ask); p.ry = p.hy * 0.3; p.hx = 0.1 * (1 - ask);
+      const think = smooth(seg(t, B.find + 1.4, B.find + 1.9)) * (1 - ask);
       p.rxa = lerp(p.rxa, -2.15, think); p.rz = lerp(p.rz, -0.6, think); p.tilt = -0.13 * think;
-      const point = smooth(seg(t, 21.7, 22.1)) * (1 - smooth(seg(t, 23.0, 23.4)));
-      p.rxa = lerp(p.rxa, -1.45 + Math.sin(t * 9) * 0.12, point); p.rz = lerp(p.rz, 0.18, point);
-      if (t >= 23.2) { p.y += Math.abs(Math.sin((t - 23.2) * Math.PI)) * 0.07; p.lx = p.rxa = -0.5; p.lz = -0.7; p.rz = 0.7; p.ry = 0.2; p.hy = 0.3; }
-    } else if (t < 32) {
+      const point = ask * (1 - wait);                       // menunjuk lurus ke penonton, bukan ke salah satu benda
+      p.rxa = lerp(p.rxa, -1.5 + Math.sin(t * 9) * 0.12, point); p.rz = lerp(p.rz, -0.1, point);
+      p.y += wait * Math.abs(Math.sin((t - B.ask) * Math.PI)) * 0.07;
+      p.lx = lerp(p.lx, -0.5, wait); p.rxa = lerp(p.rxa, -0.5, wait); p.lz = lerp(p.lz, -0.7, wait); p.rz = lerp(p.rz, 0.7, wait);
+    } else if (t < B.banana) {
       p.face = 2;
-      const k = seg(t, 26.2, 26.7);
-      p.y += Math.abs(Math.sin((t - 26.2) * 5.4)) * 0.3 * (1 - 0.55 * seg(t, 28.5, 31.5));
-      p.lx = p.rxa = -0.25; p.lz = -(2.25 + 0.25 * Math.sin(t * 10)) * k - 0.1; p.rz = (2.25 + 0.25 * Math.sin(t * 10 + 1.2)) * k + 0.1;
-      p.ry = Math.sin((t - 26.2) * 2.4) * 0.22;
-    } else if (t < 34.2) {
-      p.face = 0; p.ry = -0.42; p.hy = -0.3; p.hx = -0.2;
-      p.lx = p.rxa = -0.7; p.lz = -0.5; p.rz = 0.5;
-    } else if (t < 38) {
-      p.face = 0; p.ry = -0.16;
-      const up = smooth(seg(t, 34.2, 34.7));
-      p.lx = p.rxa = -0.5 * up; p.lz = -0.1 - 2.5 * up; p.rz = 0.1 + 2.5 * up;
-      p.horn = outBack(seg(t, 34.35, 34.95));
+      const k = smooth(seg(t, B.win, B.win + 0.4));
+      p.y += Math.abs(Math.sin((t - B.win) * 5.4)) * 0.22 * (1 - 0.6 * seg(t, B.win + 1.4, B.banana));
+      p.lx = -0.35; p.lz = -0.1 - 1.75 * k; p.rxa = -0.25; p.rz = 0.1 + (2.1 + 0.25 * Math.sin(t * 10)) * k;
+      p.ry = -0.16 * k; p.hy = -0.32 * k;
+    } else if (t < B.horn) {
+      p.face = 0;
+      const reach = smooth(seg(t, B.banana + 0.1, B.stick - 0.15)) * (1 - smooth(seg(t, B.stick + 0.2, B.stick + 0.65)));
+      const up = smooth(seg(t, B.stick + 0.4, B.stick + 0.9)) * (1 - smooth(seg(t, B.slip + 0.4, B.slip + 0.9)));
+      const giggle = smooth(seg(t, B.land - 0.1, B.land + 0.25));
+      p.lx = -1.25; p.lz = -0.7; p.ry = 0.1;
+      p.rxa = lerp(-0.4, -0.25, reach); p.rz = lerp(0.35, 2.62, reach);
+      p.tilt = -0.42 * reach + 0.07 * giggle * Math.sin(t * 13); p.hx = -0.2 * up + 0.2 * giggle; p.hy = 0.25 * up + 0.12 * giggle;
+      if (t > B.slip && t < B.land) p.face = 1;
+      if (giggle > 0) { p.face = 2; p.y += Math.abs(Math.sin(t * 13)) * 0.03 * giggle; p.rxa = lerp(p.rxa, -1.6, giggle * 0.8); p.rz = lerp(p.rz, -0.25, giggle * 0.8); }
+    } else if (t < B.share) {
+      p.face = 0;
+      const up = smooth(seg(t, B.horns - 0.15, B.horns + 0.35)), look = 1 - smooth(seg(t, B.seat - 0.1, B.seat + 0.3));
+      p.ry = -0.16 - 0.24 * look; p.hy = -0.28 * look; p.hx = -0.18 * look;
+      p.lx = lerp(-0.75, -0.5, up); p.rxa = -0.5 * up; p.lz = -0.6 - 2.0 * up; p.rz = 0.1 + 2.5 * up;
+      p.horn = outBack(seg(t, B.horns, B.horns + 0.6));
       const c = chargeAt(t);
-      p.x += Math.sin(t * 55) * 0.008 * c; p.y -= 0.05 * c; p.hx = 0.08 * c;
-    } else if (t < 41) {
-      p.face = 2; p.x = -0.46;
-      p.y += Math.abs(Math.sin((t - 38) * 4.6)) * 0.16;
-      p.lx = p.rxa = -0.3; p.lz = -1.9; p.rz = 1.9;
-      p.horn = 1 - smooth(seg(t, 38.4, 39.2));
+      p.x += Math.sin(t * 55) * 0.008 * c; p.y -= 0.05 * c; p.hx += 0.08 * c;
+      if (t > B.cling) { p.face = 2; p.y += Math.abs(Math.sin((t - B.cling) * 5)) * 0.1; }
+    } else if (t < B.wave) {                                // sesendok es krim untuk Tik-Tik
+      const give = smooth(seg(t, B.give, B.give + 0.6)), yum = seg(t, B.eat, B.eat + 0.2);
+      p.x = -0.42; p.z = 0.36; p.ry = 0.5 + 0.14 * give; p.hy = 0.14 * give; p.hx = 0.1 * give;
+      p.face = give > 0.2 ? 0 : 2;
+      p.y += (1 - give) * Math.abs(Math.sin((t - B.share) * 5)) * 0.1 + yum * Math.abs(Math.sin((t - B.eat) * 9)) * 0.03;
+      p.lx = -0.3; p.lz = lerp(-1.9, -0.45, give);
+      p.rxa = lerp(-1.75, -1.45, give); p.rz = lerp(0.35, 0.05, give);
     } else {
-      p.face = 0; p.thumb = 1; p.x = -0.36;
-      p.lx = -0.2; p.lz = -(2.15 + 0.36 * Math.sin(t * 9));
-      p.rxa = -1.32; p.rz = 0.42;
-      p.tilt = Math.sin(t * 2.6) * 0.07;
+      p.face = 0; p.x = -0.42; p.z = 0.36;
+      const k = smooth(seg(t, B.wave, B.wave + 0.35));
+      p.ry = 0.64 * (1 - k); p.lx = -0.3; p.lz = -(0.45 + (2.12 + 0.34 * Math.sin(t * 9)) * k);
+      p.rxa = lerp(-1.45, -0.7, k); p.rz = 0.3; p.tilt = Math.sin(t * 2.6) * 0.07 * k;
     }
     return p;
   }
-  const CUTS = [4.8, 6.4, 12, 26.2, 32, 34.2, 38, 41];
   function sparkyAt(t) {
     const p = sparkyRaw(t);
     let c = null;
@@ -2207,22 +2329,66 @@ Permintaan: ${text.slice(0, 400)}`;
     return p;
   }
 
+  // Titik di dunia untuk tangan dan antena, dibaca setelah pose Sparky dipasang
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const hand = (side, drop) => { const a = set.sparky.rig.arms.find((q) => q.side === side); a.mesh.updateWorldMatrix(true, false); return a.mesh.localToWorld(V3(0, drop, 0.06)); };
+  const onBolt = (y) => { const b = set.sparky.bolt; b.updateWorldMatrix(true, false); return b.localToWorld(V3(0, y, 0.03)); };
+  const inHug = (tk) => V3(tk.x + Math.sin(tk.yaw) * 0.19, tk.y + 0.23, tk.z + Math.cos(tk.yaw) * 0.19);
+  const bend = (a, m, b, k) => a.multiplyScalar((1 - k) * (1 - k)).addScaledVector(m, 2 * (1 - k) * k).addScaledVector(b, k * k);
+
+  // Baterai: kulkas, pelukan Tik-Tik, teka-teki, tangan Sparky, lalu kembali ke kulkas
+  function batteryAt(t, tk) {
+    const o = { p: set.socket.clone(), ry: 0.25, rz: 0, show: true, halo: 0.25 };
+    if (t < B.close) {
+      const k = smooth(seg(t, B.pull, B.pull + 0.38));
+      if (k > 0) { o.p.y += 0.16 * Math.sin(Math.PI * k); o.p.lerp(inHug(tk), k); o.ry = lerp(0.25, tk.yaw, k); o.rz = 0.14 * k; }
+      o.halo = t < B.melt ? 0.4 : 0.3;
+    } else if (t < B.find) o.show = false;
+    else if (t < B.win) { o.p.copy(set.batSpot); o.ry = 0.12; o.rz = 0.1; }
+    else if (t < B.fly) {
+      const k = smooth(seg(t, B.win + 0.1, B.win + 1.05)), held = hand(-1, -0.42); held.y += 0.2; held.z += 0.06;
+      const show = V3(-0.86, 1.62, 0.8), up = smooth(seg(t, B.win + 1.9, B.banana + 0.3));
+      o.p.copy(bend(set.batSpot.clone(), V3(-0.72, 0.8, 1.35), show, k)).lerp(held, up);
+      o.p.y += Math.sin((t - B.win) * 3) * 0.03 * k * (1 - up);
+      o.ry = 0.12 + (1 - up) * smooth(seg(t, B.win + 0.1, B.win + 1.6)) * Math.PI * 2; o.rz = 0.1 * (1 - k); o.halo = 0.25 + 0.75 * bell(t, B.win, B.win + 3);
+    } else if (t < B.seat) {
+      const k = smooth(seg(t, B.fly, B.seat)), held = hand(-1, -0.42); held.y += 0.2; held.z += 0.06;
+      o.p.copy(bend(held, V3(-0.55, 3.0, 0.3), set.socket, k)); o.ry = k * Math.PI * 2 + 0.25; o.halo = 0.4;
+    } else o.halo = 0.28 + 0.35 * chargeAt(t) + 0.4 * bell(t, B.cling, B.cling + 1.1);
+    return o;
+  }
+  // Pisang mainan: teka-teki, menempel di antena, melorot, lalu mendarat di karpet
+  function bananaAt(t) {
+    const rest = V3(0.02, 0.07, 1.28);
+    if (t < B.find) return { p: set.banSpot.clone(), rz: 1.15, ry: 0, show: false, halo: 0 };
+    if (t < B.banana) return { p: set.banSpot.clone(), rz: 1.15, ry: -0.12, show: true, halo: t < B.win ? 0.25 : 0 };
+    const held = hand(1, -0.5), top = onBolt(0.27);
+    if (t < B.slip) {
+      const k = smooth(seg(t, B.banana, B.banana + 0.5)), j = smooth(seg(t, B.stick - 0.25, B.stick + 0.05));
+      const p = bend(set.banSpot.clone(), V3(1.1, 1.0, 1.1), held, k).lerp(top, j);
+      return { p, rz: lerp(lerp(1.15, 1.9, k), Math.PI, j) + 0.12 * Math.sin((t - B.stick) * 11) * Math.exp(-Math.max(0, t - B.stick) * 3) * j, ry: 0, show: true, halo: 0 };
+    }
+    const a = smooth(seg(t, B.slip, B.slip + 0.55)), f = seg(t, B.slip + 0.55, B.land), low = onBolt(-0.16); low.x += 0.16; low.z += 0.2;
+    const p = top.lerp(low, a);
+    if (f > 0) { p.lerp(rest, f); p.z += 0.5 * f * (1 - f); p.y += 1.1 * f * (1 - f); }
+    if (t > B.land) { const q = t - B.land; p.copy(rest); p.y += 0.14 * Math.abs(Math.sin(q * 9)) * Math.exp(-q * 5); }
+    return { p, rz: lerp(Math.PI, Math.PI + 0.9, a) + 2.2 * f + (t > B.land ? 0.02 : 0), ry: 0, show: true, halo: 0 };
+  }
+
   function thumbPose(portrait) {
-    const sparky = { x: portrait ? -0.04 : -0.98, y: 0, z: portrait ? 0.2 : 0.4, ry: portrait ? 0.05 : 0.22, rx: 0.06, tilt: 0.3, hy: 0, hx: 0, face: 1, lx: -2.1, lz: 0.55, rxa: -2.1, rz: -0.55, horn: 0, thumb: 0 };
-    const tik = portrait ? { x: 0.76, y: 0.82, z: 0.35, yaw: -0.3, run: 1, carry: true, wave: 0, squash: 1 }
-      : { x: 1.24, y: 0.02, z: 0.85, yaw: -0.35, run: 1, carry: true, wave: 0, squash: 1 };
+    const sparky = { x: portrait ? -0.04 : -0.98, y: 0, z: portrait ? 0.2 : 0.4, ry: portrait ? 0.05 : 0.22, rx: 0.06, tilt: 0.3, hy: 0, hx: 0, face: 1, lx: -2.1, lz: 0.55, rxa: -2.1, rz: -0.55, horn: 0 };
+    const tik = Object.assign({ yaw: -0.3, run: 1, hug: 0, up: 1, look: 0, wave: 0, squash: 1, lean: 0 }, portrait ? { x: 0.76, y: 0.82, z: 0.35 } : { x: 1.24, y: 0.02, z: 0.85 });
     return { sparky, tik, table: portrait ? [0.04, -0.26, 1.15] : [0.1, -0.2, 0.95], tableScale: portrait ? 0.95 : 1.05 };
   }
 
   function pose(t) {
     const s = set, portrait = S.ratio === '9:16';
     const th = S.thumb ? thumbPose(portrait) : null;
-    if (th) t = 8.6;
+    if (th) t = THUMB_T;
     const L = th ? 0 : lightAt(t);
     s.fridgeLight.intensity = 1.25 * L;
     s.panel.material.emissiveIntensity = 0.04 + 1.15 * L;
     s.inner.material.color.setRGB(lerp(0.13, 0.86, L), lerp(0.19, 0.93, L), lerp(0.3, 1, L));
-    s.hand.rotation.z = -t * 0.55; s.hand2.rotation.z = -t * 0.046 - 2.1;
 
     // table, ice cream
     s.table.position.set(...(th ? th.table : [0.82, 0, -0.2]));
@@ -2236,44 +2402,38 @@ Permintaan: ${text.slice(0, 400)}`;
     s.drips.forEach((d, i) => {
       const k = clamp01(m * 1.7 - i * 0.12);
       d.visible = k > 0.02;
-      const fall = S.thumb ? 0.4 : ((t * 0.7 + i * 0.37) % 1) * (t < 12 || t > 37.6 ? 1 : 0.35);
+      const fall = S.thumb ? 0.4 : ((t * 0.7 + i * 0.37) % 1) * (t < B.find || t > B.cling ? 1 : 0.35);
       d.scale.set(k, k * (1.3 + fall), k);
       d.position.y = 0.158 - 0.085 * k * fall;
     });
     const pr = 0.02 + 0.38 * smooth(m);
     s.puddle.visible = m > 0.05;
     s.puddle.scale.set(pr * 1.15, 1, pr * 0.9);
-    const bowls = th ? 0 : outBack(seg(t, 41.2, 41.75));
-    [s.choco, s.berry].forEach((b, i) => {
-      const k = i ? (th ? 0 : outBack(seg(t, 41.5, 42.05))) : bowls;
-      b.visible = k > 0.01; b.scale.setScalar(0.8 * k);
+    // tetes es krim yang jatuh dari bibir mangkuk
+    s.drops.forEach((d, i) => {
+      const ph = (t * 0.95 + i * 0.27) % 1, on = !th && m > 0.2 && t < B.cling, a = -0.1 + i * 0.95;
+      d.visible = on && ph > 0.15;
+      const f = seg(ph, 0.15, 0.62);
+      d.position.set(Math.cos(a) * 0.285, 0.885 - 0.15 * f * f, 0.02 + Math.sin(a) * 0.285);
+      const flat = smooth(seg(ph, 0.62, 0.74));
+      d.scale.set(1 + 0.7 * flat, 1.25 - 1.05 * flat, 1 + 0.7 * flat);
+      if (ph > 0.9) d.scale.multiplyScalar(1 - seg(ph, 0.9, 1));
     });
 
     // Tik-Tik
     const tk = th ? th.tik : tikAt(t);
     s.tik.position.set(tk.x, tk.y, tk.z);
-    s.tik.rotation.set(tk.run * 0.12, tk.yaw, tk.run * Math.sin(t * 17) * 0.09);
+    s.tik.rotation.set(tk.run * 0.12 + tk.lean, tk.yaw, tk.run * Math.sin(t * 17) * 0.09);
     s.tik.scale.set(1, tk.squash, 1);
     s.tik.scale.multiplyScalar(th ? 1.35 : 1.12);
+    s.tikHead.rotation.y = tk.look;
+    s.pupils.forEach((q) => { q.position.x = tk.look * 0.045; });
     s.legs.forEach((leg, i) => { leg.rotation.x = tk.run * Math.sin(t * 17 + (i === 1 || i === 2 ? Math.PI : 0)) * 0.9; });
     s.tikArms.forEach((a) => {
       const side = a.userData.side;
-      a.rotation.z = tk.carry ? side * 2.75 : (tk.wave && side > 0 ? side * (2.3 + Math.sin(t * 9) * 0.4) * tk.wave : side * 0.35);
+      a.rotation.x = -1.3 * tk.hug;
+      a.rotation.z = tk.up ? side * 2.75 : tk.hug ? side * -0.12 : (tk.wave && side > 0 ? side * (0.35 + (1.95 + Math.sin(t * 9) * 0.4) * tk.wave) : side * 0.35);
     });
-
-    // crystal
-    const cp = new THREE.Vector3();
-    if (th) cp.set(tk.x, tk.y + 0.93, tk.z); else crystalAt(t, tk, cp);
-    s.crystal.position.copy(cp);
-    s.crystal.rotation.y = t * 2.2;
-    const hidden = t >= 12.25 && t < 26.2;
-    const tw = hidden ? 0.5 + 0.5 * Math.pow(Math.max(0, Math.sin(t * 3.1)), 6) : 1;
-    const ding = bell(t, 13.0, 14.0) + bell(t, 19.5, 20.5);
-    const big = th ? 1.35 : 1 + 0.25 * bell(t, 26.2, 27.8) + 0.3 * ding;
-    s.crystal.scale.setScalar(big);
-    s.halo.material.opacity = 0.35 + 0.5 * tw + 0.3 * ding;
-    s.halo.scale.setScalar(0.55 + 0.3 * tw + 0.35 * ding + 0.5 * bell(t, 33.5, 34.3) + 0.45 * bell(t, 37.0, 38.2));
-    s.socketRing.material.emissiveIntensity = t > 33.6 ? 0.8 + 1.2 * chargeAt(t) : (t < 0.55 ? 1 : 0.18);
 
     // Sparky
     const sp = th ? th.sparky : sparkyAt(t);
@@ -2288,13 +2448,40 @@ Permintaan: ${text.slice(0, 400)}`;
     k.horns.visible = sp.horn > 0.02;
     k.horns.scale.setScalar(Math.max(0.001, sp.horn));
     k.hornMat.emissiveIntensity = 0.45 + 2.1 * chargeAt(t);
-    k.thumb.visible = sp.thumb > 0.5;
     k.rig.arms.forEach((a) => {
       a.mesh.rotation.x = a.side > 0 ? sp.rxa : sp.lx;
       a.mesh.rotation.z = a.side > 0 ? sp.rz : sp.lz;
     });
-    k.rig.wings.forEach((w) => { w.mesh.rotation.y = w.baseRot + Math.sin(t * w.speed * (t > 26.2 && t < 32 ? 2.1 : 1)) * w.amp; });
+    k.rig.wings.forEach((w) => { w.mesh.rotation.y = w.baseRot + Math.sin(t * w.speed) * w.amp; });
     k.rig.corePulseMeshes.forEach((c) => c.scale.setScalar(1 + Math.sin(t * 3.8) * 0.08 + 0.18 * chargeAt(t)));
+
+    // dua benda kuning
+    const glowK = th ? 0 : blinkAt(t);
+    const bt = th ? { p: V3(tk.x, tk.y + 0.99, tk.z), ry: 0.25, rz: -0.16, show: true, halo: 0.5 } : batteryAt(t, tk);
+    const bn = th ? { p: V3(0, 0, 0), rz: 0, ry: 0, show: false, halo: 0 } : bananaAt(t);
+    s.bat.visible = bt.show; s.bat.position.copy(bt.p); s.bat.rotation.set(0, bt.ry, bt.rz); s.bat.scale.setScalar(th ? 1.45 : 1.04);   // disamakan dengan pisang (0.94) di layar
+    s.ban.visible = bn.show; s.ban.position.copy(bn.p); s.ban.rotation.set(0, bn.ry, bn.rz);
+    [[s.batHalo, s.batMat, bt], [s.banHalo, s.banMat, bn]].forEach(([h, mat, o]) => {
+      const a = glowK + o.halo;
+      mat.emissiveIntensity = 0.24 + 0.34 * glowK + 0.2 * o.halo;
+      h.visible = o.show && a > 0.02;
+      h.position.set(o.p.x, o.p.y, o.p.z - 0.12);
+      h.scale.setScalar((th ? 1.1 : 0.46) + 0.2 * a); h.material.opacity = Math.min(0.62, 0.42 * a);
+    });
+    s.socketRing.material.emissiveIntensity = t > B.seat ? 0.8 + 1.2 * chargeAt(t) : (t < B.pull ? 1 : 0.18);
+
+    // sendok es krim
+    const spoonOn = !th && t >= B.share && t < B.end;
+    s.spoon.visible = spoonOn;
+    if (spoonOn) {
+      const h = hand(1, -0.4), give = smooth(seg(t, B.give, B.give + 0.6)) * (1 - smooth(seg(t, B.wave, B.wave + 0.3)));
+      const mouth = V3(tk.x + Math.sin(tk.yaw) * 0.23, TABLE_Y + 0.4, tk.z + Math.cos(tk.yaw) * 0.23);
+      const tip = h.clone().add(V3(0.1, 0.28, 0.12)).lerp(mouth, give);
+      s.spoon.position.copy(h);
+      s.spoon.lookAt(tip);
+      s.spoon.position.lerp(tip.clone().sub(tip.clone().sub(h).normalize().multiplyScalar(0.3)), give);
+      s.bite.visible = t < B.eat;
+    }
 
     effects(th ? -1 : t, sp);
   }
@@ -2309,22 +2496,32 @@ Permintaan: ${text.slice(0, 400)}`;
       if (o.isSprite) o.scale.set(size, size, 1);
       if (alpha !== undefined) { o.material.opacity = clamp01(alpha); }
     };
-    // sneeze puffs
-    if (t > 5.42 && t < 6.5) {
-      const k = seg(t, 5.42, 6.5);
+    // bersin kembang api kecil: bintang dan titik warna yang mekar lalu pudar
+    if (t > B.sn && t < B.sn + 1.25) {
+      const k = seg(t, B.sn, B.sn + 1.08);
       P.puff.forEach((o, i) => {
         const a = (i / P.puff.length) * Math.PI * 2;
-        show(o, sp.x + Math.cos(a) * 0.55 * k + (rnd(i) - 0.5) * 0.15, 1.05 + Math.sin(a) * 0.22 * k, sp.z + 0.65 + k * 0.5 + rnd(i + 7) * 0.15, 0.14 + 0.36 * k, 0.55 * (1 - k));
+        show(o, sp.x + Math.cos(a) * 0.5 * k, 1.08 + Math.sin(a) * 0.2 * k, sp.z + 0.65 + k * 0.4 + rnd(i + 7) * 0.15, 0.12 + 0.3 * k, 0.4 * (1 - k));
+      });
+      P.burst.forEach((o, i) => {
+        const late = i < 20 ? 0 : 0.16, q = t - B.sn - late;
+        if (q <= 0) return;
+        const cx = sp.x + (i < 20 ? -0.1 : 0.34), cy = i < 20 ? 1.2 : 1.42, a = (i * 2.399) % (Math.PI * 2), v = (i < 20 ? 0.95 : 0.62) * (0.55 + 0.45 * rnd(i));
+        const e = 1 - Math.exp(-q * 4.2), life = 1 - seg(q, 0.45, 1.05);
+        show(o, cx + Math.cos(a) * v * e, cy + Math.sin(a) * v * e - 0.32 * q * q, sp.z + 0.85 + 0.2 * rnd(i + 4), (i % 3 ? 0.13 : 0.17) * (0.55 + 0.45 * life), Math.min(1, life * 1.4));
+        o.material.rotation = a + q * 2;
       });
     }
     let n = 0;
     const spark = (x, y, z, size, alpha) => { const o = P.spark[n++]; if (o) show(o, x, y, z, size, alpha); };
-    // twinkles where the crystal hides
-    if (t > 12.25 && t < 26.2) {
-      for (let i = 0; i < 5; i++) {
-        const ph = (t * 0.8 + rnd(i)) % 1;
-        spark(set.hide.x + (rnd(i + 3) - 0.5) * 0.6, set.hide.y + (rnd(i + 9) - 0.3) * 0.45, set.hide.z + 0.3, 0.1 + 0.08 * Math.sin(Math.PI * ph), Math.pow(Math.sin(Math.PI * ph), 4));
-      }
+    // kilau yang sama persis di kedua benda kuning
+    if (t > B.find + 0.2 && t < B.answer) {
+      [set.batSpot, set.banSpot].forEach((q) => {
+        for (let i = 0; i < 4; i++) {
+          const ph = (t * 0.8 + rnd(i)) % 1;
+          spark(q.x + (rnd(i + 3) - 0.5) * 0.26, q.y + (rnd(i + 9) - 0.4) * 0.34, q.z + 0.14, 0.08 + 0.05 * Math.sin(Math.PI * ph), Math.pow(Math.sin(Math.PI * ph), 4) * 0.8);
+        }
+      });
     }
     // charge stream from the horns to the socket
     const c = chargeAt(t);
@@ -2342,19 +2539,19 @@ Permintaan: ${text.slice(0, 400)}`;
       }
     }
     // frost sparkles on the refrozen ice cream
-    if (t > 38.1) {
+    if (t > B.cling + 0.5 && t < B.end) {
       for (let i = 0; i < 9; i++) {
         const ph = (t * 0.9 + rnd(i + 11)) % 1;
         spark(0.82 + (rnd(i) - 0.5) * 0.75, 0.86 + rnd(i + 5) * 0.5, -0.02 + (rnd(i + 8) - 0.5) * 0.3, 0.13 * Math.sin(Math.PI * ph), Math.sin(Math.PI * ph));
       }
       P.steam.forEach((o, i) => {
         const ph = (t * 0.42 + i / P.steam.length) % 1;
-        show(o, 0.82 + Math.sin(i * 2.1 + t) * 0.12, 0.98 + ph * 0.62, -0.18 + (rnd(i) - 0.5) * 0.14, 0.16 + ph * 0.3, 0.4 * Math.sin(Math.PI * ph) * seg(t, 38.1, 39));
+        show(o, 0.82 + Math.sin(i * 2.1 + t) * 0.12, 0.98 + ph * 0.62, -0.18 + (rnd(i) - 0.5) * 0.14, 0.16 + ph * 0.3, 0.4 * Math.sin(Math.PI * ph) * seg(t, B.cling + 0.5, B.cling + 1.3));
       });
     }
     // gentle confetti
-    if (t > 26.25 && t < 31.6) {
-      const age = t - 26.25;
+    if (t > B.win + 0.2 && t < B.win + 4.6) {
+      const age = t - B.win - 0.2;
       P.confetti.forEach((o, i) => {
         const delay = rnd(i + 2) * 0.5, a = age - delay;
         if (a < 0) return;
@@ -2365,42 +2562,44 @@ Permintaan: ${text.slice(0, 400)}`;
         o.rotation.set(a * (3 + rnd(i) * 5), a * (2 + rnd(i + 3) * 4), rnd(i) * 6);
       });
     }
-    // ting-tong rings
+    // cincin bunyi, muncul bersamaan di kedua benda
     let r = 0;
-    [13.0, 19.5].forEach((at) => [0, 0.28].forEach((lag) => {
-      const a = (t - at - lag) / 1.0;
-      const o = P.ring[r++];
+    B.dings.forEach((from) => [0, 0.28].forEach((lag) => [set.batSpot, set.banSpot].forEach((q) => {
+      const a = (t - from - lag) / 1.0, o = P.ring[r++];
       if (!o || a <= 0 || a >= 1) return;
-      show(o, set.hide.x, set.hide.y, set.hide.z + 0.34);
-      o.scale.setScalar(0.35 + a * 1.5); o.material.opacity = 0.85 * (1 - a);
-    }));
+      show(o, q.x, q.y, q.z + 0.12);
+      o.scale.setScalar(0.35 + a * 1.1); o.material.opacity = 0.8 * (1 - a);
+    })));
   }
 
   // =========================================================================
   // CAMERA
   // =========================================================================
   // hw/hh = half width / half height (world units) that must fit, so both 9:16 and 16:9 frame well
-  // P = tegak 9:16, L = lebar 16:9. Kotak teks jatuh di kaki Sparky, dan kristal selalu di luar kotak teks.
-  const SHOTS = [
-    { t: 0, blend: 0, P: { at: [-0.5, 1.0, -0.3], hw: 1.27, hh: 1.8, yaw: 0.12, pitch: 0.1, push: 0.02 }, L: { at: [-0.4, 1.22, -0.3], hw: 1.14, hh: 1.98, yaw: 0.12, pitch: 0.08, push: 0.02 } },
-    { t: 1.15, blend: 0.8, P: { at: [-0.72, 0.5, -0.2], hw: 1.28, hh: 1.8, yaw: 0.1, pitch: 0.1, push: 0.06 }, L: { at: [-0.45, 0.92, -0.2], hw: 1.2, hh: 1.6, yaw: 0.1, pitch: 0.09, push: 0.07 } },
-    { t: 4.8, blend: 0.45, P: { at: [-0.15, 0.88, 0.1], hw: 0.84, hh: 1.22, yaw: -0.02, pitch: 0.05, push: 0.07 }, L: { at: [-0.15, 1.02, 0.1], hw: 0.82, hh: 1.26, yaw: -0.02, pitch: 0.05, push: 0.07 } },
-    { t: 7.2, blend: 0.5, P: { at: [0.46, 0.7, 0], hw: 1.02, hh: 1.2, yaw: -0.22, pitch: 0.16, push: 0.07 }, L: { at: [0.42, 0.92, 0], hw: 0.9, hh: 1.2, yaw: -0.2, pitch: 0.16, push: 0.07 } },
-    { t: 9.4, blend: 0.45, follow: true, P: { fx: 0.55, y: 0.2, hw: 1.24, hh: 1.7, yaw: 0.1, pitch: 0.18, push: 0.02 }, L: { fx: 0.45, y: 0.82, hw: 1.12, hh: 1.52, yaw: 0.1, pitch: 0.16, push: 0.02 } },
-    { t: 12, blend: 0.75, P: { at: [0.2, 0.62, 0.15], hw: 1.04, hh: 1.7, yaw: 0.03, pitch: 0.15, push: 0.04 }, L: { at: [0.05, 0.86, 0.15], hw: 1.2, hh: 1.86, yaw: 0.03, pitch: 0.06, push: 0.04 } },
-    { t: 21.6, blend: 0.9, P: { at: [0.3, 0.72, 0.7], hw: 0.98, hh: 1.66, yaw: 0.1, pitch: 0.2, push: 0.06 }, L: { at: [0.2, 0.86, 0.7], hw: 1.0, hh: 1.56, yaw: 0.1, pitch: 0.12, push: 0.06 } },
-    { t: 26.2, blend: 0.55, P: { at: [0.34, 0.76, 0.5], hw: 1.32, hh: 2.0, yaw: -0.12, pitch: 0.12, orbit: 0.24 }, L: { at: [0.3, 0.95, 0.5], hw: 1.26, hh: 1.72, yaw: -0.12, pitch: 0.1, orbit: 0.24 } },
-    { t: 32, blend: 0.65, P: { at: [-0.5, 0.86, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07 }, L: { at: [-0.4, 1.0, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07 } },
-    { t: 38, blend: 0.65, P: { at: [0.18, 0.72, -0.35], hw: 1.48, hh: 1.9, yaw: -0.08, pitch: 0.13, push: 0.04 }, L: { at: [0.1, 1.04, -0.35], hw: 1.38, hh: 1.82, yaw: -0.08, pitch: 0.1, push: 0.04 } },
-    { t: 41, blend: 0.6, P: { at: [0.22, 0.7, 0], hw: 1.32, hh: 1.82, yaw: 0.03, pitch: 0.14, push: 0.04 }, L: { at: [0.2, 0.92, 0], hw: 1.32, hh: 1.86, yaw: 0.03, pitch: 0.07, push: 0.04 } }
-  ];
+  // P = tegak 9:16, L = lebar 16:9. blend 0 = potongan gambar, selain itu kamera bergeser dari shot sebelumnya.
+  // Kotak teks berada di 60% (tegak) atau 85% (lebar) tinggi layar, jadi wajah dan benda penting diletakkan di luarnya.
+  function makeShots() {
+    return [
+      { t: 0, blend: 0, P: { at: [-0.72, 2.08, -0.6], hw: 0.7, hh: 1.2, yaw: 0.14, pitch: 0.06, push: 0.04 }, L: { at: [-0.3, 1.78, -0.6], hw: 1.1, hh: 1.24, yaw: 0.12, pitch: 0.06, push: 0.04 } },
+      { t: B.melt, blend: 0, P: { at: [0.62, 0.8, -0.2], hw: 0.64, hh: 0.9, yaw: -0.1, pitch: 0.2, push: 0.08 }, L: { at: [0.62, 0.98, -0.2], hw: 0.8, hh: 0.66, yaw: -0.1, pitch: 0.18, push: 0.08 } },
+      { t: B.run, blend: 0, follow: true, P: { fx: 0.82, x0: 0.4, y: 0.04, hw: 0.84, hh: 1.4, yaw: 0.02, pitch: 0.12 }, L: { fx: 0.3, x0: 0.62, y: 0.4, hw: 1.2, hh: 1.2, yaw: 0.02, pitch: 0.11 } },
+      { t: B.close, blend: 0, P: { at: [-0.15, 0.88, 0.1], hw: 0.86, hh: 1.24, yaw: -0.02, pitch: 0.05, push: 0.06 }, L: { at: [-0.15, 1.02, 0.1], hw: 0.82, hh: 1.26, yaw: -0.02, pitch: 0.05, push: 0.06 } },
+      { t: B.find, blend: 0, P: { at: [0.4, 0.9, 0.7], hw: 1.12, hh: 1.74, yaw: 0.02, pitch: 0.13, push: 0.05 }, L: { at: [0.4, 0.5, 0.7], hw: 1.12, hh: 1.4, yaw: 0.02, pitch: 0.1, push: 0.05 } },
+      { t: B.win, blend: 0.55, P: { at: [0, 0.92, 0.5], hw: 1.16, hh: 1.7, yaw: 0.02, pitch: 0.1, push: 0.04 }, L: { at: [0, 0.86, 0.5], hw: 1.1, hh: 1.4, yaw: 0.02, pitch: 0.08, push: 0.05 } },
+      { t: B.banana, blend: 0.6, P: { at: [0.12, 0.9, 0.3], hw: 1.14, hh: 1.62, yaw: 0.04, pitch: 0.1, push: 0.03 }, L: { at: [0.2, 0.6, 0.3], hw: 1.1, hh: 1.4, yaw: 0.04, pitch: 0.08, push: 0.05 } },
+      { t: B.horn, blend: 0.65, P: { at: [-0.5, 0.86, -0.25], hw: 1.16, hh: 1.82, yaw: 0.2, pitch: 0.08, push: 0.07 }, L: { at: [0.1, 1.2, -0.25], hw: 1.16, hh: 1.74, yaw: 0.2, pitch: 0.08, push: 0.07 } },
+      { t: B.share, blend: 0, P: { at: [0.04, 0.94, 0.3], hw: 0.86, hh: 1.4, yaw: 0.02, pitch: 0.12, push: 0.05 }, L: { at: [0.2, 1.06, 0.3], hw: 0.9, hh: 1.06, yaw: 0.02, pitch: 0.1, push: 0.05 } },
+      { t: B.wave, blend: 0.6, P: { at: [-0.36, 0.84, 0.2], hw: 1.16, hh: 1.8, yaw: 0.02, pitch: 0.11, push: 0.03 }, L: { at: [0.4, 0.84, 0.2], hw: 1.2, hh: 1.4, yaw: 0.02, pitch: 0.1, push: 0.03 } },
+      { t: B.end, blend: 0, P: { at: [1.52, 0.03, -1.7], hw: 0.62, hh: 1.0, yaw: 0.16, pitch: 0.1, push: 0.05 }, L: { at: [1.6, 0.26, -1.7], hw: 0.7, hh: 0.66, yaw: 0.24, pitch: 0.08, push: 0.05 } }
+    ];
+  }
   function shotState(i, t) {
     const shot = SHOTS[i], a = S.ratio === '9:16' ? shot.P : shot.L, end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR + TAIL;
     const k = seg(t, shot.t, end);
     let at = a.at;
-    if (shot.follow) { const p = tikAt(Math.max(9.4, Math.min(11.9, t))); at = [p.x * a.fx, a.y, p.z * 0.6]; }
+    if (shot.follow) at = [a.x0 + a.fx * tikAt(Math.max(shot.t, Math.min(end - 0.001, t))).x, a.y, 0];
     const z = 1 - (a.push || 0) * k;
-    return { x: at[0], y: at[1], z: at[2], hw: a.hw * z, hh: a.hh * z, yaw: a.yaw + (a.orbit || 0) * k, pitch: a.pitch };
+    return { x: at[0], y: at[1], z: at[2], hw: a.hw * z, hh: a.hh * z, yaw: a.yaw, pitch: a.pitch };
   }
   function placeCamera(t, aspect) {
     let c;
@@ -2420,7 +2619,7 @@ Permintaan: ${text.slice(0, 400)}`;
     const dist = Math.max(c.hw / (tanV * aspect), c.hh / tanV);
     let sx = 0, sy = 0;
     const shake = (from, amp) => { const a = t - from; if (!S.thumb && a > 0 && a < 0.45) { const d = amp * (1 - a / 0.45); sx += Math.sin(a * 24) * d; sy += Math.sin(a * 19) * d * 0.8; } };
-    shake(5.42, 0.032); shake(37.1, 0.024);
+    shake(B.sn, 0.032); shake(B.cling, 0.024);
     camera.fov = FOV; camera.aspect = aspect;
     camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(c.pitch) * dist + sx, c.y + Math.sin(c.pitch) * dist + sy, c.z + Math.cos(c.yaw) * Math.cos(c.pitch) * dist);
     camera.lookAt(c.x + sx, c.y + sy, c.z);
@@ -2463,7 +2662,7 @@ Permintaan: ${text.slice(0, 400)}`;
     if (!c) return;
     const [a, b, text] = c, portrait = H > W;
     let size = Math.round(portrait ? W * 0.068 : H * 0.066);
-    const maxW = W * (portrait ? 0.8 : 0.68);
+    const maxW = W * (portrait ? 0.8 : 0.84);
     let L = layout(text, size, maxW);
     while (L.lines.length > 2 && size > 20) { size = Math.round(size * 0.93); L = layout(text, size, maxW); }
     // balance two lines so a single word never dangles
@@ -2502,23 +2701,23 @@ Permintaan: ${text.slice(0, 400)}`;
     g.fillStyle = fill; g.fillText(text, x, y);
   }
   function drawBig(t, W, H) {
-    BIG.forEach(([a, b, text, fy]) => {
+    BIG.forEach(([a, b, text, fy, lx = 0.5, ly = fy * 0.82]) => {
       if (t < a || t >= b) return;
       const portrait = H > W, k = seg(t, a, a + 0.32);
       g.save();
       g.globalAlpha = Math.min(1, k * 2, (b - t) / 0.14);
-      g.translate(W / 2, H * (portrait ? fy : fy * 0.82));
+      g.translate(W * (portrait ? 0.5 : lx), H * (portrait ? fy : ly));
       g.rotate(Math.sin((t - a) * 11) * 0.035 * Math.exp(-(t - a) * 1.4) - 0.025);
       const s = 0.5 + 0.5 * outBack(k);
       g.scale(s, s);
-      outlined(text, 0, 0, Math.round(portrait ? W * 0.12 : H * 0.14), '#ffd23f', W * 0.88);
+      outlined(text, 0, 0, Math.round(portrait ? W * 0.12 : H * 0.14), '#ffd23f', W * (portrait || lx === 0.5 ? 0.88 : 0.44));
       g.restore();
     });
   }
   function drawCountdown(t, W, H) {
-    if (t < 23.2 || t >= 26.2) return;
-    const n = 3 - Math.floor(t - 23.2), f = (t - 23.2) % 1, portrait = H > W;
-    const r = portrait ? W * 0.14 : H * 0.13, x = portrait ? W / 2 : W * 0.2, y = H * (portrait ? 0.125 : 0.3);
+    if (t < B.ask || t >= B.answer) return;
+    const one = (B.answer - B.ask) / 3, u = (t - B.ask) / one, n = 3 - Math.floor(u), f = u % 1, portrait = H > W;
+    const r = portrait ? W * 0.14 : H * 0.13, x = portrait ? W / 2 : W * 0.2, y = H * (portrait ? 0.215 : 0.36);
     g.save();
     g.translate(x, y);
     const s = 0.7 + 0.3 * outBack(seg(f, 0, 0.35));
@@ -2531,14 +2730,14 @@ Permintaan: ${text.slice(0, 400)}`;
     g.restore();
   }
   function drawFindRing(t, W, H) {
-    if (t < 26.2 || t >= 28.6) return;
-    const v = set.crystal.position.clone().project(camera);
+    if (t < B.win || t >= B.win + 2.4) return;
+    const v = set.bat.position.clone().project(camera);
     const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, base = Math.min(W, H) * 0.11;
     g.save();
     g.lineWidth = base * 0.12; g.strokeStyle = '#ffd640';
     for (let i = 0; i < 2; i++) {
-      const k = ((t - 26.2) * 1.1 + i * 0.5) % 1;
-      g.globalAlpha = (1 - k) * (1 - seg(t, 28.0, 28.6));
+      const k = ((t - B.win) * 1.1 + i * 0.5) % 1;
+      g.globalAlpha = (1 - k) * (1 - seg(t, B.win + 1.8, B.win + 2.4));
       g.beginPath(); g.arc(x, y, base * (0.7 + k * 1.1), 0, Math.PI * 2); g.stroke();
     }
     g.restore();
@@ -2556,7 +2755,7 @@ Permintaan: ${text.slice(0, 400)}`;
       g.restore();
       return;
     }
-    const flash = bell(t, 37.05, 37.4);
+    const flash = bell(t, B.cling - 0.05, B.cling + 0.3);
     if (flash > 0) { g.fillStyle = `rgba(255,244,200,${(flash * 0.32).toFixed(3)})`; g.fillRect(0, 0, W, H); }
     drawFindRing(t, W, H);
     drawBig(t, W, H);
@@ -2577,7 +2776,7 @@ Permintaan: ${text.slice(0, 400)}`;
   function drawFrame(t) {
     const [W, H] = size();
     pose(t);
-    placeCamera(S.thumb ? 8.6 : t, W / H);
+    placeCamera(S.thumb ? THUMB_T : t, W / H);
     renderer.render(scene, camera);
     g.drawImage(renderer.domElement, 0, 0, W, H);
     drawFrameOverlays(t, W, H);
@@ -2627,13 +2826,13 @@ Permintaan: ${text.slice(0, 400)}`;
     };
     if (S.music && S.buf) {
       const level = db(-1.6) * db(S.bed ? -8 : -2);
-      const start = Math.max(t0, MUSIC_AT);
-      const lift = (t) => 1 + 1.5 * (1 - seg(t, 9.9, 10.45));
-      const env = (t) => Math.max(0.0001, level * lift(t) * clamp01((t - MUSIC_AT) / 2) * clamp01((45.5 - t) / 1.9));
-      if (start < 45.4) {
-        play(S.buf.music, at(start), start - MUSIC_AT, env(start), (p) => {
+      const start = Math.max(t0, B.music), low = B.music + MUSIC_LOW;
+      const lift = (t) => 1 + 1.5 * (1 - seg(t, low, low + 0.55));
+      const env = (t) => Math.max(0.0001, level * lift(t) * clamp01((t - B.music) / 2) * clamp01((DUR + 0.5 - t) / 1.9));
+      if (start < DUR + 0.4) {
+        play(S.buf.music, at(start), start - B.music, env(start), (p) => {
           p.setValueAtTime(env(start), at(start));
-          [5.3, 9.9, 10.45, 43.6, 45.45].forEach((k) => { if (k > start) p.linearRampToValueAtTime(env(k), at(k)); });
+          [B.music + 2, low, low + 0.55, DUR - 1.4, DUR + 0.45].forEach((k) => { if (k > start) p.linearRampToValueAtTime(env(k), at(k)); });
         });
       }
       const M = IH.score.manifest;
@@ -2642,17 +2841,212 @@ Permintaan: ${text.slice(0, 400)}`;
         if (buf && mt + buf.duration > t0) play(buf, at(mt), Math.max(0, t0 - mt), db(M.motifs[key].gain) * lv * db(S.bed ? -3 : 0));
       });
     }
-    if (S.sfx) SFX_AT.forEach(([st, name]) => { if (st >= t0 - 0.02) IH.score.sfx[name](at(st), sfxBus); });
-    if (S.bed) {
-      const low = db(-4);
-      duck.gain.setValueAtTime(TALK.some(([x, y]) => t0 >= x && t0 < y) ? low : 1, now);
-      TALK.forEach(([x, y]) => {
-        if (x > t0) duck.gain.setTargetAtTime(low, at(x), 0.06);
-        if (y > t0) duck.gain.setTargetAtTime(1, at(y), 0.18);
+    if (S.sfx) SFX_AT.forEach(([st, name, line]) => { if (st >= t0 - 0.02 && !(line && S.voice[line])) IH.score.sfx[name](at(st), sfxBus); });
+    // musik dan efek menepi: sedikit saat teks dialog tampil, lebih dalam saat ada rekaman suara
+    const dip = (bus, spans, low) => {
+      bus.gain.setValueAtTime(bus.gain.value * (spans.some(([x, y]) => t0 >= x && t0 < y) ? low : 1), now);
+      const base = bus === sfxBus ? 0.9 : 1;
+      spans.forEach(([x, y]) => {
+        if (x > t0) bus.gain.setTargetAtTime(base * low, at(x), 0.06);
+        if (y > t0) bus.gain.setTargetAtTime(base, at(y), 0.18);
       });
-    }
+    };
+    const said = voiceSpans();
+    if (said.length) { dip(duck, said, db(-8)); dip(sfxBus, said, db(-6)); }
+    else if (S.bed) dip(duck, TALK, db(-4));
+    playVoices(ctx, out, t0, at, a.sources);
     S.audio = a;
     return a;
+  }
+
+  // ---------- suara per baris ----------
+  // Tiap baris dialog punya satu slot. Isinya rekaman pengguna (disimpan di perangkat) atau berkas yang
+  // didaftarkan di data/suara_ep1.json. Slot kosong tidak mengubah apa pun: barisnya tetap tampil sebagai teks.
+  const spoken = (n) => CAPTIONS[n - 1][2].replace(/\*/g, '');
+  const vStart = (n) => Math.max(0, CAPTIONS[n - 1][0] + S.voice[n].at);
+  const vEnd = (n) => vStart(n) + S.voice[n].to - S.voice[n].from;
+  const filled = () => Object.keys(S.voice).map(Number);
+  function voiceSpans() {
+    const out = [];
+    filled().map((n) => [vStart(n) - 0.05, vEnd(n)]).sort((x, y) => x[0] - y[0]).forEach(([x, y]) => {
+      const l = out[out.length - 1];
+      if (l && x - l[1] < 0.5) l[1] = Math.max(l[1], y); else out.push([x, y]);
+    });
+    return out;
+  }
+  function playVoices(ctx, dest, t0, at, sources) {
+    filled().forEach((n) => {
+      const v = S.voice[n], a = vStart(n), b = Math.min(vEnd(n), DUR + TAIL), skip = Math.max(0, t0 - a), len = b - a - skip;
+      if (len <= 0.03) return;
+      const src = ctx.createBufferSource(), gn = ctx.createGain(), w = at(Math.max(a, t0));
+      src.buffer = v.buf;
+      gn.gain.setValueAtTime(0.0001, w);
+      gn.gain.linearRampToValueAtTime(v.gain, w + 0.012);
+      gn.gain.setValueAtTime(v.gain, w + Math.max(0.012, len - 0.04));
+      gn.gain.linearRampToValueAtTime(0.0001, w + len);
+      src.connect(gn); gn.connect(dest); src.start(w, v.from + skip, len);
+      if (sources) sources.push(src);
+    });
+  }
+  // cari awal dan akhir ucapan, lalu samakan kerasnya dengan baris lain
+  function measure(buf) {
+    const hop = Math.round(buf.sampleRate * 0.01), n = Math.floor(buf.length / hop), rms = new Float32Array(n);
+    let top = 0, peak = 0;
+    for (let c = 0; c < buf.numberOfChannels; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < n; i++) {
+        let q = 0;
+        for (let j = i * hop; j < (i + 1) * hop; j++) { q += d[j] * d[j]; if (d[j] > peak) peak = d[j]; else if (-d[j] > peak) peak = -d[j]; }
+        rms[i] = Math.max(rms[i], Math.sqrt(q / hop));
+        if (rms[i] > top) top = rms[i];
+      }
+    }
+    if (top < 0.003) return null;
+    const gate = Math.max(top * 0.07, 0.002);
+    let a = 0, b = n - 1, sum = 0, cnt = 0;
+    while (a < b && rms[a] < gate) a++;
+    while (b > a && rms[b] < gate) b--;
+    for (let i = a; i <= b; i++) if (rms[i] >= gate) { sum += rms[i] * rms[i]; cnt++; }
+    const level = Math.sqrt(sum / cnt);
+    return { from: Math.max(0, a * 0.01 - 0.03), to: Math.min(buf.duration, (b + 1) * 0.01 + 0.1), gain: Math.min(12, 0.15 / level, 0.9 / peak) };
+  }
+  const vault = {
+    db: null,
+    open() {
+      if (!vault.db) {
+        vault.db = new Promise((res, rej) => {
+          const q = window.indexedDB.open('ih-suara', 1);
+          q.onupgradeneeded = () => q.result.createObjectStore('ep1');
+          q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); q.onblocked = () => rej(new Error('blocked'));
+        });
+        vault.db.catch(() => { vault.db = null; });
+      }
+      return vault.db;
+    },
+    async run(mode, fn) {
+      const d = await vault.open();
+      return new Promise((res, rej) => { const tx = d.transaction('ep1', mode), q = fn(tx.objectStore('ep1')); tx.oncomplete = () => res(q && q.result); tx.onerror = tx.onabort = () => rej(tx.error); });
+    }
+  };
+  const toBuf = (ctx, bytes) => new Promise((res, rej) => { const p = ctx.decodeAudioData(bytes, res, rej); if (p && p.catch) p.catch(rej); });
+  async function putVoice(n, bytes, o) {
+    const ctx = IH.score && IH.score.ensure();
+    if (!ctx) throw new Error('audio');
+    const buf = await toBuf(ctx, bytes.slice(0)), m = measure(buf);
+    if (!m) return null;
+    const v = Object.assign({ buf, own: !!o.own, at: 0 }, m);
+    if (o.at !== undefined) v.at = o.at;                                    // geseran yang tersimpan
+    else if (o.began !== undefined) v.at = Math.max(-0.5, Math.min(2, o.began + m.from - CAPTIONS[n - 1][0]));   // direkam sambil melihat film
+    S.voice[n] = v;
+    return v;
+  }
+  async function loadVoices() {
+    if (S.voicesAsked) return;
+    S.voicesAsked = true;
+    try {
+      const list = (await (await fetch('data/suara_ep1.json')).json()).berkas || {};
+      S.siteVoice = list;
+      await Promise.all(Object.keys(list).map((n) => (CAPTIONS[n - 1] ? siteVoice(+n) : null)));
+    } catch (e) { S.siteVoice = S.siteVoice || {}; }
+    try {
+      const all = await vault.run('readonly', (st) => st.getAll());
+      for (const r of all) if (r && CAPTIONS[r.n - 1]) await putVoice(r.n, r.bytes, { own: true, at: r.at }).catch(() => {});
+    } catch (e) {}
+    refresh(); if (ui.vo && !ui.vo.hidden) paintVoices();
+  }
+  async function siteVoice(n) {
+    const path = S.siteVoice && S.siteVoice[n];
+    if (!path) return;
+    try { const r = await fetch(path); if (r.ok) await putVoice(n, await r.arrayBuffer(), {}); } catch (e) {}
+  }
+  async function keepVoice(n, bytes) {
+    try { await vault.run('readwrite', (st) => st.put({ n, bytes, at: S.voice[n].at }, n)); S.voice[n].kept = true; }
+    catch (e) { S.voice[n].kept = false; IH.ui.toast('Suara terpasang, tapi browser ini tidak mau menyimpannya. Simpan jalur suaranya sebelum menutup halaman.'); }
+  }
+  async function addVoice(n, blob, began) {
+    let v = null;
+    try {
+      const bytes = await blob.arrayBuffer();
+      v = await putVoice(n, bytes, { own: true, began });
+      if (!v) { IH.ui.toast('Tidak ada suara yang terdengar. Coba lagi lebih dekat ke mikrofon.'); return; }
+      v.bytes = bytes;
+      await keepVoice(n, bytes);
+    } catch (e) { IH.ui.toast('File ini tidak bisa dibaca sebagai suara. Coba MP3, M4A, atau WAV.'); }
+    finally { S.dirty = true; refresh(); paintVoices(n); }
+  }
+  async function dropVoice(n) {
+    stopPeek();
+    delete S.voice[n];
+    try { await vault.run('readwrite', (st) => st.delete(n)); } catch (e) {}
+    await siteVoice(n);
+    refresh(); paintVoices(n);
+  }
+  async function shiftVoice(n, d) {
+    const v = S.voice[n]; if (!v) return;
+    v.at = Math.round(Math.max(-0.5, Math.min(2, v.at + d)) * 100) / 100;
+    paintVoices(n);
+    if (v.own) try { await vault.run('readwrite', (st) => { const q = st.get(n); q.onsuccess = () => { if (q.result) st.put(Object.assign(q.result, { at: v.at }), n); }; return q; }); } catch (e) {}
+  }
+  function stopPeek() { if (S.peek) { const p = S.peek; S.peek = null; try { p.stop(); } catch (e) {} } }
+  function peekVoice(n) {
+    const v = S.voice[n], ctx = IH.score && IH.score.ensure();
+    stopPeek();
+    if (!v || !ctx) return;
+    const src = ctx.createBufferSource(), gn = ctx.createGain();
+    src.buffer = v.buf; gn.gain.value = v.gain; src.connect(gn); gn.connect(ctx.destination);
+    src.start(0, v.from, v.to - v.from); S.peek = src;
+  }
+  // Rekam satu baris sambil melihat adegannya. Film diputar tanpa suara supaya tidak ikut terekam.
+  const canTake = () => !IH.ARTIFACT && !!window.MediaRecorder && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  async function takeVoice(n) {
+    if (S.rec || S.take) return;
+    pause(); stopPeek();
+    let mic;
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { IH.ui.toast('Mikrofon belum diizinkan. Izinkan di pengaturan browser, atau pilih file suara.'); return; }
+    if (!S.open) { mic.getTracks().forEach((x) => x.stop()); return; }
+    let mr;
+    try { mr = new MediaRecorder(mic); } catch (e) { mic.getTracks().forEach((x) => x.stop()); IH.ui.toast('Browser ini belum bisa merekam suara. Pilih file suara saja.'); return; }
+    const chunks = [], tk = { n, mr, mic, keep: true, began: null, until: Math.min(DUR + TAIL, CAPTIONS[n - 1][1] + 0.6) };
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstart = () => { tk.began = now(); };
+    mr.onstop = () => {
+      mic.getTracks().forEach((x) => x.stop());
+      if (tk.keep && chunks.length) addVoice(n, new Blob(chunks, { type: mr.mimeType || 'audio/webm' }), tk.began === null ? undefined : tk.began);
+    };
+    S.take = tk;
+    showVoices(false);
+    const from = CAPTIONS[n - 1][0] - 2.2;
+    S.clock = { t0: from, perf: performance.now(), ctx: null, now: 0 };
+    S.t = from; S.playing = true; S.dirty = true;
+    mr.start();
+    refresh();
+  }
+  function endTake(keep) {
+    const tk = S.take;
+    if (!tk) return;
+    S.take = null; tk.keep = keep;
+    S.playing = false; S.t = Math.max(0, CAPTIONS[tk.n - 1][0]); S.dirty = true;
+    try { if (tk.mr.state !== 'inactive') tk.mr.stop(); } catch (e) {}
+    note(NOTE);
+    refresh();
+    if (S.open) showVoices(true, tk.n);
+  }
+  function takeLabel() {
+    const n = S.take.n, left = CAPTIONS[n - 1][0] - S.t;
+    note(left > 0.05 ? `Baris ${n}: bersiap, ${Math.ceil(left)}` : `Baris ${n}, bicara sekarang: ${spoken(n)}`);
+  }
+  // Semua suara di posisinya masing-masing, satu file WAV sepanjang film
+  async function saveVoices() {
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, rate = 48000;
+    const oc = new OC(1, Math.round((DUR + TAIL) * rate), rate);
+    playVoices(oc, oc.destination, 0, (t) => t);
+    const d = (await oc.startRendering()).getChannelData(0), b = new DataView(new ArrayBuffer(44 + d.length * 2));
+    const w = (o, x) => { for (let i = 0; i < x.length; i++) b.setUint8(o + i, x.charCodeAt(i)); };
+    w(0, 'RIFF'); b.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, d.length * 2, true);
+    for (let i = 0; i < d.length; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i])) * 32767, true);
+    IH.save('suara-sparky-ep1.wav', new Blob([b.buffer], { type: 'audio/wav' }), 'audio/wav');
   }
 
   // ---------- transport ----------
@@ -2662,7 +3056,7 @@ Permintaan: ${text.slice(0, 400)}`;
     return c.t0 + (performance.now() - c.perf) / 1000;
   }
   async function play(from) {
-    if (!S.open) return;
+    if (!S.open || S.take) return;
     const start = from !== undefined ? from : (S.t >= DUR - 0.05 ? 0 : S.t);
     await loadAudio();
     if (!S.open) return;
@@ -2672,6 +3066,7 @@ Permintaan: ${text.slice(0, 400)}`;
     refresh();
   }
   function pause() {
+    if (S.take) { endTake(false); return; }
     if (!S.playing) return;
     S.t = Math.min(DUR, now());
     S.playing = false;
@@ -2680,7 +3075,7 @@ Permintaan: ${text.slice(0, 400)}`;
     refresh();
   }
   function seek(t) {
-    if (S.rec) return;
+    if (S.rec || S.take) return;
     const was = S.playing;
     pause();
     S.t = Math.max(0, Math.min(DUR, t)); S.dirty = true;
@@ -2691,7 +3086,7 @@ Permintaan: ${text.slice(0, 400)}`;
   const MIMES = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   const canRecord = () => !!(window.MediaRecorder && canvas && canvas.captureStream);
   async function record() {
-    if (S.rec) return;
+    if (S.rec || S.take) return;
     if (!canRecord()) { IH.ui.toast('Browser ini belum bisa merekam video. Coba Chrome terbaru, atau pakai perekam layar.'); return; }
     pause();
     let mic = null;
@@ -2749,6 +3144,7 @@ Permintaan: ${text.slice(0, 400)}`;
     refresh();
   }
   function stopAll() {
+    stopPeek();
     if (S.rec) stopRecording(false);
     pause();
   }
@@ -2773,21 +3169,22 @@ Permintaan: ${text.slice(0, 400)}`;
     if (IH.ARTIFACT && S.narr) IH.cap('tts').then((t) => { if (t) t.stop(); });
   }
   function narrate(t) {
-    if (!S.narr || !S.playing || S.rec) return;
+    if (!S.narr || !S.playing || S.rec || S.take) return;
     const i = CAPTIONS.findIndex(([a, b]) => t >= a && t < b);
     if (i < 0 || i === S.lastCap) return;
     S.lastCap = i;
+    if (S.voice[i + 1]) return;                    // baris ini sudah punya suara asli
     speak(CAPTIONS[i][2].replace(/\*/g, ''));
   }
 
   async function thumbnail(ratio) {
-    if (S.rec) return;
+    if (S.rec || S.take) return;
     pause();
     const prev = S.ratio;
     try { await document.fonts.load(`800 80px ${FONT}`); } catch (e) {}
     if (!S.open) return;
     S.ratio = ratio; S.thumb = true; applySize();
-    drawFrame(8.6);
+    drawFrame(THUMB_T);
     const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
     S.thumb = false; S.ratio = prev; applySize();
     if (blob) IH.save(`thumbnail-sparky-${ratio.replace(':', 'x')}.png`, blob, 'image/png');
@@ -2799,7 +3196,8 @@ Permintaan: ${text.slice(0, 400)}`;
     if (!set) return false;
     if (S.playing) {
       const t = now();
-      if (t >= DUR + (S.rec ? TAIL : 0)) {
+      if (S.take && t >= S.take.until) endTake(true);
+      else if (!S.take && t >= DUR + (S.rec ? TAIL : 0)) {
         S.t = S.rec ? DUR + TAIL : DUR; S.playing = false; stopAudio(); stopSpeech();
         if (S.rec) stopRecording(true);
         refresh();
@@ -2811,6 +3209,7 @@ Permintaan: ${text.slice(0, 400)}`;
       try { drawFrame(Math.max(0, Math.min(S.t, DUR + TAIL - 0.001))); if (S.rec) S.rec.frames++; }
       catch (e) { console.warn('[IH] sutradara frame', e); }
       clockLabel();
+      if (S.take) takeLabel();
       narrate(S.t);
     }
     return true;
@@ -2821,23 +3220,29 @@ Permintaan: ${text.slice(0, 400)}`;
   // =========================================================================
   const fmt = (t) => `0:${String(Math.floor(t)).padStart(2, '0')}.${Math.floor((t % 1) * 10)}`;
   function clockLabel() {
-    const t = Math.min(DUR, S.t);
+    const t = Math.max(0, Math.min(DUR, S.t));
     ui.time.textContent = `${fmt(t)} / 0:45`;
     if (document.activeElement !== ui.scrub || S.playing) ui.scrub.value = String(Math.round(t * 100));
   }
+  const NOTE = 'Episode 1, naskah 3.0. Saat merekam, biarkan layar tetap menyala dan jangan pindah aplikasi.';
   function note(msg) { if (ui.note) ui.note.textContent = msg; }
   function refresh() {
     if (!ov) return;
+    const busy = !!(S.rec || S.take);
     ui.play.textContent = S.playing ? 'Jeda' : 'Putar';
-    ui.play.disabled = !!S.rec;
+    ui.play.disabled = busy;
     ui.rec.textContent = '';
     if (S.rec) { const d = IH.ui.el('span', 'ih-rec-dot'); ui.rec.append(d, document.createTextNode('Batalkan rekaman')); }
+    else if (S.take) { const d = IH.ui.el('span', 'ih-rec-dot'); ui.rec.append(d, document.createTextNode('Batalkan suara')); }
     else ui.rec.textContent = 'Rekam 45 dtk';
-    ui.scrub.disabled = !!S.rec;
-    ui.toggles.forEach(([b, key]) => { b.setAttribute('aria-pressed', String(!!S[key])); b.disabled = !!S.rec; });
-    ui.ratios.forEach(([b, r]) => { b.setAttribute('aria-pressed', String(S.ratio === r)); b.disabled = !!S.rec; });
+    ui.scrub.disabled = busy;
+    ui.toggles.forEach(([b, key]) => { b.setAttribute('aria-pressed', String(!!S[key])); b.disabled = busy; });
+    ui.ratios.forEach(([b, r]) => { b.setAttribute('aria-pressed', String(S.ratio === r)); b.disabled = busy; });
     ui.res.textContent = S.hi ? '1080p' : '720p';
-    ui.res.disabled = !!S.rec;
+    ui.res.disabled = busy;
+    ui.voices.textContent = `Suara ${filled().length}/${CAPTIONS.length}`;
+    ui.voices.disabled = busy;
+    ui.stills.forEach((b) => { b.disabled = busy; });
     ui.share.hidden = !(S.lastFile && !IH.ARTIFACT && navigator.canShare);
     clockLabel();
   }
@@ -2847,7 +3252,7 @@ Permintaan: ${text.slice(0, 400)}`;
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Mode Sutradara');
     const stage = el('div'); stage.id = 'ih-dir-stage';
     canvas = el('canvas'); canvas.id = 'ih-dir-canvas';
-    canvas.addEventListener('click', () => { if (!S.rec) (S.playing ? pause() : play()); });
+    canvas.addEventListener('click', () => { if (!S.rec && !S.take) (S.playing ? pause() : play()); });
     stage.append(canvas);
     g = canvas.getContext('2d');
     const bar = el('div'); bar.id = 'ih-dir-bar';
@@ -2855,7 +3260,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
     const r1 = row();
     ui.play = btn('Putar', 'big gold', () => (S.playing ? pause() : play()));
-    ui.rec = btn('Rekam 45 dtk', 'big rose', () => { if (S.rec) { stopRecording(false); pause(); note('Rekaman dibatalkan.'); } else record(); });
+    ui.rec = btn('Rekam 45 dtk', 'big rose', () => { if (S.take) endTake(false); else if (S.rec) { stopRecording(false); pause(); note('Rekaman dibatalkan.'); } else record(); });
     const back = btn('Keluar', 'big', () => close());
     r1.append(ui.play, ui.rec, back);
 
@@ -2885,6 +3290,8 @@ Permintaan: ${text.slice(0, 400)}`;
     const r4 = row();
     const extra = [toggle('Ruang narator', 'bed', 'Musik dipelankan supaya suaramu jelas'), toggle('Contoh narasi', 'narr', 'Dibacakan saat pratinjau, tidak ikut direkam')];
     if (!IH.ARTIFACT && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) extra.push(toggle('Rekam suaraku', 'mic', 'Suara dari mikrofon ikut masuk ke video'));
+    ui.voices = btn('Suara', '', () => { pause(); showVoices(true); }, 'Rekam atau pilih suara untuk tiap baris dialog');
+    r4.append(ui.voices);
     extra.forEach((x) => { ui.toggles.push(x); r4.append(x[0]); });
 
     const r5 = row();
@@ -2894,27 +3301,103 @@ Permintaan: ${text.slice(0, 400)}`;
       try { await navigator.share({ files: [new File([f.blob], f.name, { type: f.type })], title: YT_TITLE }); }
       catch (e) { if (e && e.name !== 'AbortError') IH.ui.toast('Bagikan belum didukung; file sudah diunduh.'); }
     });
+    ui.stills = ['16:9', '9:16'].map((r) => btn(`Thumbnail ${r}`, '', () => thumbnail(r)));
     r5.append(
-      btn('Thumbnail 16:9', '', () => thumbnail('16:9')),
-      btn('Thumbnail 9:16', '', () => thumbnail('9:16')),
+      ...ui.stills,
       btn('Judul & deskripsi', '', () => copyTextSafe(`${YT_TITLE}\n\n${YT_DESC}`, 'Judul dan deskripsi disalin.')),
       ui.share
     );
-    ui.note = el('p', 'ih-note', 'Pintu 1 dari naskah pilot. Saat merekam, biarkan layar tetap menyala dan jangan pindah aplikasi.');
+    ui.note = el('p', 'ih-note', NOTE);
     ui.note.style.textAlign = 'center';
     bar.append(ui.note);
-    ov.append(stage, bar);
+    ov.append(stage, bar, buildVoices());
     ['pointerdown', 'wheel', 'touchstart'].forEach((n) => ov.addEventListener(n, (e) => e.stopPropagation(), { passive: true }));
     document.body.appendChild(ov);
   }
 
+  // ---------- panel suara: 13 baris bernomor ----------
+  function buildVoices() {
+    const { el, btn } = IH.ui;
+    const vo = el('div'); vo.id = 'ih-vo'; vo.hidden = true;
+    vo.setAttribute('role', 'dialog'); vo.setAttribute('aria-modal', 'true'); vo.setAttribute('aria-labelledby', 'ih-vo-t');
+    const head = el('div', 'hd'), h = el('h2', '', 'Suara per baris'); h.id = 'ih-vo-t';
+    ui.voDone = btn('Selesai', 'gold', () => showVoices(false));
+    head.append(h, ui.voDone);
+    const how = canTake()
+      ? 'Ketuk Rekam, lihat adegannya, lalu bicara saat teksnya muncul. Bisa juga memilih file dari HP. Baris tanpa suara tetap tampil sebagai teks.'
+      : 'Pilih file suara untuk tiap baris. Baris tanpa suara tetap tampil sebagai teks.';
+    ui.voList = el('ol'); ui.voRows = [];
+    ui.voSave = btn('Simpan jalur suara (WAV)', '', () => saveVoices().catch(() => IH.ui.toast('Jalur suara gagal dibuat di perangkat ini.')));
+    ui.voFile = el('input'); ui.voFile.type = 'file'; ui.voFile.accept = 'audio/*,.mp3,.m4a,.wav,.ogg,.webm'; ui.voFile.hidden = true;
+    ui.voFile.addEventListener('change', () => { const f = ui.voFile.files[0], n = ui.voFor; ui.voFile.value = ''; if (f && n) addVoice(n, f); });
+    vo.append(head, el('p', 'ih-note', how + ' Rekaman hanya disimpan di perangkat ini.'), ui.voList, ui.voSave, ui.voFile);
+    ui.vo = vo;
+    return vo;
+  }
+  function voiceState(n) {
+    const v = S.voice[n];
+    if (!v) return ['Belum ada suara', ''];
+    const len = v.to - v.from, next = filled().filter((k) => k > n && k !== n).sort((x, y) => x - y)[0];
+    const room = Math.min(next ? vStart(next) : DUR + TAIL, CAPTIONS[n - 1][1] + 0.4), over = vEnd(n) - room;
+    const sec = (x) => x.toFixed(1).replace('.', ',');
+    const shift = Math.abs(v.at) >= 0.05 ? `, mulai ${sec(Math.abs(v.at))} dtk ${v.at < 0 ? 'lebih awal' : 'setelah teks'}` : '';
+    return [`${v.own ? 'Rekaman Anda' : 'Suara bawaan'}, ${sec(len)} dtk${shift}`, over > 0.05 ? `Kepanjangan ${sec(over)} dtk. Ucapkan lebih cepat atau geser lebih awal.` : ''];
+  }
+  function paintVoices(only) {
+    if (!ui.vo) return;
+    const { el, btn } = IH.ui;
+    if (ui.voRows.length !== CAPTIONS.length) {
+      ui.voList.textContent = '';
+      ui.voRows = CAPTIONS.map(([a, b, , who], i) => {
+        const n = i + 1, li = el('li'), sec = (x) => x.toFixed(1).replace('.', ',');
+        const st = el('p', 'st'), warn = el('p', 'warn'), row = el('div', 'ih-row');
+        li.append(el('p', 'mt', `${n}. ${who}, detik ${sec(a)} sampai ${sec(b)}`), el('p', 'say', spoken(n)), st, warn, row);
+        ui.voList.append(li);
+        return { li, st, warn, row };
+      });
+      only = 0;
+    }
+    ui.voRows.forEach((r, i) => {
+      const n = i + 1;
+      if (only && only !== n && !S.voice[n]) return;
+      const [state, warn] = voiceState(n), v = S.voice[n];
+      r.st.textContent = state; r.warn.textContent = warn; r.warn.hidden = !warn;
+      if (only && only !== n) return;
+      const had = r.row.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+      const b = (k, label, fn, aria) => { const x = btn(label, '', fn); x.dataset.k = k; x.setAttribute('aria-label', `${aria || label}, baris ${n}`); return x; };
+      r.row.textContent = '';
+      if (canTake()) r.row.append(b('rekam', v && v.own ? 'Rekam ulang' : 'Rekam', () => takeVoice(n)));
+      r.row.append(b('file', 'Pilih file', () => { ui.voFor = n; ui.voFile.click(); }));
+      if (v) r.row.append(b('putar', 'Putar', () => peekVoice(n)), b('awal', '−0,1 dtk', () => shiftVoice(n, -0.1), 'Geser lebih awal 0,1 detik'), b('akhir', '+0,1 dtk', () => shiftVoice(n, 0.1), 'Geser lebih akhir 0,1 detik'));
+      if (v && v.own) r.row.append(b('hapus', 'Hapus', () => dropVoice(n)));
+      if (had) { const f = r.row.querySelector(`[data-k="${had}"]`) || r.row.firstChild; if (f) f.focus({ preventScroll: true }); }
+    });
+    ui.voSave.hidden = !filled().length;
+  }
+  function showVoices(on, n) {
+    if (!ui.vo) return;
+    if (!on) stopPeek();
+    const was = !ui.vo.hidden;
+    if (on) paintVoices();
+    ui.vo.hidden = !on;
+    if (on) {
+      const r = n && ui.voRows[n - 1];
+      if (r) r.li.scrollIntoView({ block: 'center' });
+      try { (r ? r.row.firstChild : ui.voDone).focus({ preventScroll: true }); } catch (e) {}
+    } else if (was && !S.take) try { ui.voices.focus({ preventScroll: true }); } catch (e) {}
+  }
+
   // ---------- enter / leave ----------
-  function open() {
-    if (S.open) return;
+  async function open() {
+    if (S.open || S.opening) return;
     if (typeof THREE === 'undefined' || !renderer || !scene) { IH.ui.toast('Panggung 3D belum siap.'); return; }
     IH.ui.close();
     if (IH.imersif) IH.imersif.exit();
     if (IH.score) { IH.score.ensure(); IH.score.stopAll(); }
+    S.opening = true;
+    try { await loadScript(); }
+    catch (e) { console.warn('[IH] naskah film', e); IH.ui.toast('Naskah film gagal dimuat. Periksa koneksi, lalu coba lagi.'); if (IH.score) IH.score.resume(); return; }
+    finally { S.opening = false; }
     if (!ov) build();
     IH.directorActive = true;
     const lights = [ambLight, dirLight, fillLight, rimLight];
@@ -2945,13 +3428,15 @@ Permintaan: ${text.slice(0, 400)}`;
     IH.ui.setDockState('sutradara', true);
     refresh();
     loadAudio();
+    loadVoices();
     if (document.fonts && document.fonts.load) document.fonts.load(`800 48px ${FONT}`).then(() => { S.dirty = true; }).catch(() => {});
     setTimeout(() => { try { ui.play.focus({ preventScroll: true }); } catch (e) {} }, 50);
   }
   function close() {
     if (!S.open) return;
-    stopAll();
     S.open = false;
+    stopAll();
+    showVoices(false);
     IH.takeover = null;
     IH.directorActive = false;
     ov.hidden = true;
@@ -2984,7 +3469,8 @@ Permintaan: ${text.slice(0, 400)}`;
     if (!S.open) return false;
     if (e.ctrlKey || e.metaKey || e.altKey) return true;
     const tag = e.target && e.target.tagName;
-    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Escape') { e.preventDefault(); if (S.take) endTake(false); else if (ui.vo && !ui.vo.hidden) showVoices(false); else close(); }
+    else if (ui.vo && !ui.vo.hidden) return true;
     else if (e.key === ' ' && tag !== 'BUTTON' && !S.rec) { e.preventDefault(); if (S.playing) pause(); else play(); }
     else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && tag !== 'INPUT') { e.preventDefault(); seek(S.t + (e.key === 'ArrowLeft' ? -2 : 2)); }
     return true;
@@ -2992,12 +3478,12 @@ Permintaan: ${text.slice(0, 400)}`;
   document.addEventListener('visibilitychange', () => {
     if (!S.open || !document.hidden) return;
     if (S.rec) { stopRecording(false); note('Rekaman dibatalkan karena layar disembunyikan. Rekam ulang dengan layar tetap terbuka.'); }
-    pause();
+    pause(); stopPeek();
   });
 
   IH.ui.register({ id: 'sutradara', label: 'Sutradara', title: 'Mode Sutradara: video Pintu 1', action: () => open() });
 
-  IH.sutradara = { open, close, play, pause, seek, record, thumbnail, DUR, CAPTIONS, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio }; }, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
+  IH.sutradara = { open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
 })();
 
 // ---- 6

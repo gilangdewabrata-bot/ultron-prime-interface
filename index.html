@@ -5,7 +5,7 @@
 <title>Infinite Hub Universe</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v11.3: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
+<meta name="description" content="Infinite Hub Universe v11.4: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -144,6 +144,9 @@ body.ih-immersive :is(#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih
 /* sutradara */
 #ih-dir{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(10px + var(--st)) 12px calc(12px + var(--sb));background:var(--bg)}
 #ih-dir[hidden]{display:none}#ih-dir-stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#ih-vo{position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;padding:calc(12px + var(--st)) 16px calc(24px + var(--sb));background:var(--bg)}#ih-vo[hidden]{display:none}#ih-vo>*{max-width:680px;margin-inline:auto}
+#ih-vo .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}#ih-vo h2{margin:0;font-size:22px}#ih-vo ol{list-style:none;padding:0;margin-block:14px 20px}
+#ih-vo li{padding:14px 0;border-top:1px solid var(--line)}#ih-vo li p{margin:0}#ih-vo .mt,#ih-vo .st{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}#ih-vo .say{font-size:17px;font-weight:700;margin:2px 0 4px}#ih-vo .warn{font-size:14px;font-weight:600;color:light-dark(#a3240c,#ffb4a2)}#ih-vo .ih-row{margin-top:10px}
 #ih-dir-canvas{max-width:100%;max-height:100%;border-radius:14px;background:#2a1b12}
 #ih-dir-bar{width:100%;max-width:680px;display:grid;gap:8px}#ih-dir-bar .ih-row{justify-content:center;gap:6px}
 #ih-dir-time{min-width:96px;font-size:14px;font-variant-numeric:tabular-nums;text-align:center}#ih-dir-scrub{flex:1;min-width:120px;height:32px;accent-color:var(--act)}
@@ -317,7 +320,15 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '11.3',
+    VERSION: '11.4',
+    // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
+    dataSemesta() {
+      if (!this._data) {
+        this._data = fetch('data/semesta.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+        this._data.catch(() => { this._data = null; });
+      }
+      return this._data;
+    },
     get ARTIFACT() { return !!(window.claude && window.claude.use); },   // halaman berjalan sebagai artefak claude.ai
     directorActive: false,    // Mode Sutradara owns the renderer
     immersive: false,         // Mode Imersif hides the UI
