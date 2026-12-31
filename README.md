@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.4.1: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.5: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -38,6 +38,12 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v11.5
+- Halaman Cerita punya bagian Tempat: sepuluh tempat dengan gambar, material, perabot, dan suaranya.
+- Peta 120 Ruang: pilih satu ruang untuk melihat 12 tetangga, Pintu Kuning, dan Pintu Hijau. Tombol "Kirim gema" menunjukkan gema menyebar sampai ke semua ruang.
+- Peta 12 Pintu menjadi denah Central Hub. Gelar dan wilayah Elder sudah dikunci.
+- Belum diuji di HP asli.
 
 ### v11.4.1
 - Musik film Episode 1 sekarang remix dari tiga lagu asli, dipotong mengikuti suasana tiap adegan: gelap saat bingung, terang saat jawabannya ketemu, hening sebelum hantaman.

@@ -5,7 +5,7 @@
 <title>Infinite Hub Universe</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v11.4.1: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
+<meta name="description" content="Infinite Hub Universe v11.5: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -240,6 +240,14 @@ body.sheet-on #stage-side{display:none}
 
 .peta{display:grid;gap:16px;margin-top:18px;align-items:center}.peta svg{width:100%;max-width:420px;height:auto;justify-self:center;touch-action:manipulation}.peta g{cursor:pointer;outline:0}.peta polygon,.peta circle{fill:color-mix(in oklab,var(--clan) 55%,#fff);stroke:var(--bg);stroke-width:4;stroke-linejoin:round}.peta text{fill:#21183d;font-weight:700;font-size:22px;text-anchor:middle;dominant-baseline:central;pointer-events:none}.peta g[aria-pressed=true]>:first-child{fill:var(--clan)}.peta g[aria-pressed=true] text{font-size:30px}.peta g:focus-visible>:first-child{stroke:var(--ink)}.peta h3{font-size:22px}.peta p{margin-top:6px;max-width:52ch}
 @media(min-width:700px){.peta{grid-template-columns:minmax(300px,420px) 1fr;gap:32px}}
+.tempat{margin-top:18px;display:grid;gap:18px}.t-pick{display:flex;gap:10px;overflow-x:auto;padding:4px;margin:0 -4px;scroll-snap-type:x proximity}.t-pick button{flex:0 0 136px;display:flex;flex-direction:column;justify-content:flex-start;padding:4px 4px 8px;border:0;border-radius:14px;background:var(--soft);color:inherit;font:600 14px/1.25 inherit;font-family:inherit;text-align:left;cursor:pointer;scroll-snap-align:start}.t-pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px}.t-pick span{display:block;padding:6px 6px 0}.t-pick button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
+.t-isi{display:grid;gap:16px}.t-isi>img{width:100%;height:auto;border-radius:18px}.t-isi h3{font-size:26px}.t-isi .gagasan{margin:10px 0 14px;font-size:18px;max-width:52ch}.t-isi dt{font-weight:700;margin-top:10px}.t-isi dd{margin:2px 0 0;max-width:58ch}
+.bahan,.legenda{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px}.bahan li,.legenda li{display:flex;align-items:center;gap:8px}.bahan i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.legenda i{width:14px;height:14px;border-radius:50%}
+.p120{margin-top:18px;display:grid;gap:16px}.bola canvas{display:block;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab}.gema-teks{min-height:1.5em;text-align:center;font-weight:700}
+.cari{display:flex;align-items:center;gap:10px;margin-bottom:16px}.cari label{font-weight:600}.cari input{width:84px;height:44px;padding:0 10px;font:600 16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.info h3{font-size:26px;outline:0}.info .judul{font-weight:700;margin:2px 0 8px}.info p{max-width:52ch}.info .sub{margin-top:14px}.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tet{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 18px}
+.info button{min-height:44px;border:0;border-radius:12px;font:700 17px inherit;font-family:inherit;color:#21183d;background:color-mix(in oklab,var(--clan) 45%,#fff);cursor:pointer}.info .dua button{padding:8px 12px;text-align:left;font-size:22px;background:#fff}.info .dua small{display:block;font-size:14px;font-weight:600}.info .kuning{border:4px solid #d99a00}.info .hijau{border:4px dashed #2f8f4e}
+@media(min-width:760px){.t-isi{grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}.p120{grid-template-columns:minmax(320px,520px) 1fr;gap:12px 32px;align-items:center}.legenda{grid-column:1/-1}}
 </style>
 </head>
 <body data-view="panggung">
@@ -320,7 +328,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '11.4',
+    VERSION: '11.5',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {
@@ -388,6 +396,7 @@ window.IH = (function () {
 <script src="js/sim.js"></script>
 <script src="js/periksa.js"></script>
 <script src="js/kerangka.js"></script>
+<script src="js/ruang.js"></script>
 <script src="js/halaman.js"></script>
 </body>
 </html>
