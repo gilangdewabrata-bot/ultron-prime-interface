@@ -172,6 +172,7 @@
     };
     const L = ukurLeher(rig.kepala, badan, H); A.leher = L;
     A.kepala = pasang('kepala', rig.kepala, L.di, L.arah, L.R, (L.arah.z > 0.3 ? 0.42 : 0.30) * H, 0.45, 4);
+    if (fase) A.kepala.asalColok.addScaledVector(A.kepala.arahColok, (A.kepala.maju = 0.45 * L.R) / A.kepala.skala); // slot dewasa lebih rendah, colokannya tetap menempel di dagu
     lubangi(badan, A.kepala);
     // Letak slot diukur di permukaan badan, letak ujung colokan di permukaan partnya, supaya keduanya terlihat saat terbuka
     const sinar = new THREE.Raycaster(), kena = (list, dari, arah) => { sinar.set(dari, arah); const h = sinar.intersectObjects(list, true).find((x) => x.object.isMesh); return h ? h.point : null; };
@@ -180,7 +181,7 @@
       const batas = (p, lain) => { const t = p ? p.clone().sub(pusat).dot(n) : lain; return Math.abs(t) < 3.5 * R ? t : lain; }, tb = batas(b, -0.35 * R), ta = batas(a, -1.0 * R);
       const di = Math.min(tb - 0.50 * R, ta + 0.4 * R), K = pasang(jenis, mesh, pusat.clone().addScaledVector(n, di), n, R, jarak, mulai, 3);
       const maju = Math.max(0, ta - di - 0.75 * R);
-      K.asalColok.addScaledVector(K.arahColok, maju / K.skala);
+      K.maju = maju; K.asalColok.addScaledVector(K.arahColok, maju / K.skala);
       K.julur = Math.max(0.3 * R, Math.min(2.6 * R, di + maju + 0.1 * R - (ta - 0.62 * R)));
     };
     const v = new THREE.Vector3();
@@ -222,7 +223,7 @@
       K.mesh.position.copy(K.asal).addScaledVector(K.arahInduk, K.jarak * geser);
       // colokan menjulur dari dalam part: diam di slot dulu, baru ikut terangkat
       K.colok.position.copy(K.asalColok).addScaledVector(K.arahColok, -Math.min(K.julur || 0.60 * K.R, K.jarak * geser) / K.skala);
-      K.garis.scale.y = Math.max(0.001, K.jarak * geser - 0.55 * K.R); K.garis.visible = K.jarak * geser > 0.7 * K.R; K.garisM.opacity = 0.55 * klem(geser * 4);
+      K.garis.scale.y = Math.max(0.001, K.jarak * geser + (K.maju || 0) - (K.julur || 0.60 * K.R) + 0.05 * K.R); K.garis.visible = K.jarak * geser > 0.7 * K.R; K.garisM.opacity = 0.55 * klem(geser * 4);
       K.geser = geser; K.buka = kep ? S01(m, m + 0.8, T) : buka;
     });
     rig.body.position.y = 0.16 * A.H * naik;
