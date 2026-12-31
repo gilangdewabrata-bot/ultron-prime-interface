@@ -237,6 +237,15 @@
     return true;
   }
 
+  // ---------- satu ketukan untuk Belajar serempak (js/serempak.js) ----------
+  function ketuk(id, midi, level) {
+    if (!S.on || !IH.score.ctx || !KLAN[id] || !bufs.has(KLAN[id].inst + anchor(midi))) return false;   // belum dihitung: lewati, jangan tersendat
+    const G = group(level), t = now() + 0.02;
+    note(G, KLAN[id].inst, midi, t, 1, 0.5);
+    return true;
+  }
+  const siapkan = (list, done) => prepare(list.map(([id, m]) => [KLAN[id].inst, m]), done || (() => {}));
+
   // ---------- Tik-Tik ----------
   function tiktik(what) {
     if (what === 'berhenti') { if (S.tik && IH.score.ctx) hush(S.tik, 0.25); S.tik = null; return true; }
@@ -292,5 +301,5 @@
     box.append(el('p', 'ih-note', 'Tema klan terdengar satu birama saat pintu dibuka, dan alat musiknya dipakai untuk tombol dan aksi. Tik-Tik berbunyi saat muncul di pojok panggung. Metamorfosis tetap memakai bunyi elektronik, karena itu momen sihir. Bila Bunyi klan dimatikan, bunyinya kembali seperti v11.6.0.'));
   }
   IH.ui.register({ id: 'klan', label: 'Bunyi klan', title: 'Bunyi khas tiap klan', build });
-  IH.klan = { tap, tema, tiktik, stop, setOn, plan, render, KLAN, PULANG, INST, RATE, get on() { return S.on; }, get log() { return S.log; }, get size() { return bufs.size; }, get playing() { return !!(S.group && IH.score.ctx && now() < S.group.end); } };
+  IH.klan = { ketuk, siapkan, tap, tema, tiktik, stop, setOn, plan, render, KLAN, PULANG, INST, RATE, get on() { return S.on; }, get log() { return S.log; }, get size() { return bufs.size; }, get playing() { return !!(S.group && IH.score.ctx && now() < S.group.end); } };
 })();

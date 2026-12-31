@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.7.0 (bunyi klan di atas v11.6.1): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v11.8.0 (Belajar serempak di atas v11.7.0): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -467,7 +467,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.7.0)`,
+          `Kartu lore Infinite Hub (v11.8.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -837,7 +837,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       const isBaby = phaseIdx === 0;
       const isElder = phaseIdx === 3;
       // Preserve full clearcoat metallic polish on single-view flagship phones; use lightweight material only in 4-rig mobile Lineup
-      const isLite = isLineupActive() && (window.innerWidth < 768);
+      const isLite = (ihRingan || isLineupActive()) && (window.innerWidth < 768);
 
       const armorColor = ov ? pal.primary : (isPixelA && isElder)
         ? 0x0e7490
@@ -1119,7 +1119,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       return geo;
     }
     // Mesin fokus: satu karakter = detail penuh, barisan karakter = lebih ringan
-    const ihFokus = (n, min) => (n > min && isLineupActive() ? Math.max(min, Math.round(n * 0.66)) : n);
+    let ihRingan = false;   // Belajar serempak: delapan Baby sekaligus, jadi detailnya ikut ringan
+    const ihFokus = (n, min) => (n > min && (ihRingan || isLineupActive()) ? Math.max(min, Math.round(n * 0.66)) : n);
     function ihLoft(S, seg = 14, rows = 8, capped = true) {
       seg = ihFokus(seg, 8); rows = ihFokus(rows, 3);
       const pos = [], uv = [], idx = [], W = seg + 1, n = S.length - 1;
@@ -5561,6 +5562,31 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // =========================================================================
     // NOVA OPSI A: STELLAR GRAVITON GUARDIAN (BABY -> ELDER)
     // =========================================================================
+    // Perut kunang-kunang: tiap ruas punya jendela cahaya yang melingkar, punggung zirah, dan bingkai logam tipis.
+    // Cahayanya mengalir dari pangkal ke ujung (lihat nyalakanLentera), jadi ruasnya tidak lagi membesar dan mengecil.
+    function perutLentera(m, rig, tail, G, ruas, punggung, bingkai, t) {
+      const PI = Math.PI, b = ihBin();
+      rig.lentera = [];
+      ruas.forEach(([a, z], i) => {
+        const kaca = m.core.clone();
+        if (kaca.emissive) { kaca.color.setHex(0xe08a12); kaca.emissive.setHex(0xff8a0a); kaca.roughness = 0.22; rig.lentera.push({ mat: kaca, urut: i }); }
+        const d = z - a, isi = ihBin();
+        [0, 1, 2].forEach((k) => isi.add(ihPlate(G, { a: [-PI, PI], u: [a + d * (0.02 + k * 0.29), a + d * (0.31 + k * 0.29)], t: t * 0.86, n: 16, k: 1, back: true, sink: 0.1 }), kaca));   // tiga rusuk kaca
+        isi.into(tail);
+        b.add(ihPlate(G, { a: [-0.62, 0.62], u: [(c) => a + d * (0.02 + 0.10 * Math.pow(Math.abs(c * 2 - 1), 2)), (c) => z - d * (0.05 + 0.28 * Math.pow(Math.abs(c * 2 - 1), 2))], t: t * 1.45, n: 10, k: 3, round: 0.08, back: true }), punggung);
+        b.add(ihPlate(G, { a: [-PI, PI], u: [z - d * 0.10, z + 0.06], t: t * 1.25, n: 20, k: 1, back: true, sink: 0.6 }), bingkai);
+      });
+      b.into(tail);
+      nyalakanLentera(rig, 0);
+    }
+    function nyalakanLentera(rig, t, kuat) {
+      if (!rig.lentera) return;
+      rig.lentera.forEach((l) => {
+        const g = kuat === undefined ? Math.pow(0.5 + 0.5 * Math.sin(t * 2.1 - l.urut * 0.85), 1.6) : kuat;
+        l.mat.emissiveIntensity = (isSuperGear ? 1.5 : 1) * (0.10 + 0.72 * g);
+      });
+    }
+
     function buildNovaBabyA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
@@ -5586,7 +5612,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       // Perut dengan tiga ruas lentera yang menyala
       const G = [[0, 0.09, 0.09, 0.09], [0.07, 0.17, 0.15, 0.16], [0.24, 0.225, 0.19, 0.20], [0.44, 0.22, 0.18, 0.19], [0.62, 0.165, 0.14, 0.15], [0.74, 0.085, 0.075, 0.08], [0.77, 0.035, 0.03, 0.03]];
       const tail = ihTail(G, [[0.55, 1.50, arm], [1.62, 2.40, brass]], fr, null, { t: 0.036 });
-      [[2.55, 3.30], [3.42, 4.08], [4.20, 5.30]].forEach((u) => { const g = new THREE.Mesh(ihPlate(G, { a: [-PI, PI], u, t: 0.040, n: 20, k: 3, back: true }), m.core); tail.add(g); rig.corePulseMeshes.push(g); });
+      perutLentera(m, rig, tail, G, [[2.50, 3.36], [3.46, 4.20], [4.30, 4.98]], arm, brass, 0.040);
       tail.position.set(0, 0.50, -0.14); tail.rotation.x = -1.72; body.add(tail);
 
       b.add(ihBone([[0, 0.135], [0.5, 0.115], [1, 0.14]], [0, 1.02, 0], [0, 1.13, 0.04], 14, 3), fr);
@@ -5634,7 +5660,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       // Ekor cahaya: tiga ruas menyala yang mengecil
       const G = [[0, 0.080, 0.080, 0.080], [0.07, 0.145, 0.135, 0.140], [0.22, 0.175, 0.160, 0.165], [0.40, 0.145, 0.130, 0.135], [0.56, 0.090, 0.082, 0.085], [0.66, 0.040, 0.036, 0.036]];
       const tail = ihTail(G, [[0.55, 1.35, arm]], fr, null, { t: 0.032 });
-      [[1.50, 2.35], [2.50, 3.30], [3.45, 4.75]].forEach((u) => { const g = new THREE.Mesh(ihPlate(G, { a: [-PI, PI], u, t: 0.034, n: 18, k: 3, back: true }), m.core); tail.add(g); rig.corePulseMeshes.push(g); });
+      perutLentera(m, rig, tail, G, [[1.46, 2.34], [2.46, 3.28], [3.40, 4.16]], arm, sec, 0.034);
       tail.position.set(0, 0.60, -0.10); tail.rotation.x = -2.05; body.add(tail);
       b.add(ihBone([[0, 0.125], [0.5, 0.105], [1, 0.130]], [0, 1.10, 0], [0, 1.23, 0.04], 14, 3), fr);
 
@@ -11130,6 +11156,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           o.mesh.position.z = Math.sin(o.angle) * o.radius * 0.78 * rBoost;
           o.mesh.position.y = o.baseY + Math.sin(tG * 2.5 + o.angle) * 0.12;
         });
+        nyalakanLentera(rig, tG);
         rig.corePulseMeshes.forEach((c) => {
           const s = 1 + Math.sin(tG * 3.8 * gearMul) * (isActing ? 0.14 : 0.08);
           c.scale.setScalar(s);
