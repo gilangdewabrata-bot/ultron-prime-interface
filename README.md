@@ -2,22 +2,39 @@
 Dashboard antarmuka untuk sistem ULTRON-PRIME.
 
 ## Dashboard
-`dashboard.html` menampilkan pintasan 12 pintu, uji HP, antrean lima fase, dan aset. Perubahan status tersimpan di browser masing-masing.
+`dashboard.html` (halaman lama, isinya kini ada di bagian Produksi) menampilkan pintasan 12 pintu, uji HP, antrean lima fase, dan aset. Perubahan status tersimpan di browser masing-masing.
 
 ## Penjelajah 64 karakter
-`karakter.html` menyaring 64 karakter menurut generasi, gender, dan konektor. Tautan langsung: `karakter.html#IH-SPK-G3-M`.
+`karakter.html` (halaman lama, isinya kini ada di bagian Karakter) menyaring 64 karakter menurut generasi, gender, dan konektor. Tautan langsung: `karakter.html#IH-SPK-G3-M`.
 
 ## Pemeriksa aset 3D
-`pemeriksa.html` memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
+`pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
-## Simulator 3D Infinite Hub
-`index.html` adalah simulator v9.5.0: v9.4.0 ditambah pahatan ulang karakter semua klan.
+## Infinite Hub Universe
+`index.html` adalah aplikasi v11.1: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
-Atau buka `index.html` langsung di browser. Koneksi internet diperlukan karena Three.js, Tone.js, dan Tailwind dimuat dari CDN.
+Untuk membuka salinan lokal, jalankan server sederhana, misalnya `python3 -m http.server`, supaya lagu dan gambar termuat. Koneksi internet diperlukan karena Three.js dan huruf dimuat dari CDN.
 
-Tautan langsung: `?pintu=1..12&fase=1..4&opsi=A|B`, tambahkan `&lineup=1` untuk Lineup di Pintu 1–8.
+Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di Pintu 1 sampai 8. Tautan lama `?pintu=7&fase=4&opsi=A` tetap berfungsi.
+
+| Folder | Isi |
+| --- | --- |
+| `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
+| `img/` | Gambar karakter dan ikon pintu hasil render simulator |
+| `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
+
+Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini. Lagu di `audio/` dan gambar di `img/` tidak termasuk dalam lisensi MIT repo ini.
+
+### v11.1
+- Enam slot (`HD`, `NK`, `SH`, `WG`, `TR`, `LM`) terpisah di semua 64 karakter dan bisa diekspor per slot. Slot yang memang tidak ada pada karakternya dicatat kosong di manifest.
+- "Paket lengkap" berisi part, sidecar, manifest, dan gambar putar, untuk kedelapan klan.
+
+### v11.0
+- Semua halaman Infinite Hub menyatu dalam satu aplikasi dengan lima bagian: Panggung, Karakter, Cerita, Produksi, dan Aset.
+- Skor asli, semesta partikel, mode imersif, Mode Sutradara, dan Uji Batas.
+- Tanda di halaman Produksi tersimpan di browser masing-masing.
 
 ### Pahatan karakter v9.5.0
 - Badan, lengan, kaki, pinggul, dan 15 dari 16 kepala dipahat ulang mengikuti lembar konsep. Zirahnya kini melengkung mengikuti badan. Kepala layar segi enam Baby Pixel Opsi A tetap.
