@@ -11,13 +11,24 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.5.2: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v11.5.3: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
 Untuk membuka salinan lokal, jalankan server sederhana, misalnya `python3 -m http.server`, supaya lagu dan gambar termuat. Koneksi internet diperlukan karena Three.js dan huruf dimuat dari CDN.
 
 Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di Pintu 1 sampai 8. Tautan lama `?pintu=7&fase=4&opsi=A` tetap berfungsi.
+
+Tautan panggung untuk rekam layar dan tangkapan gambar: `?door=sparky&phase=baby&variant=B&noUI=1&bg=transparent&yaw=30&pitch=8&dist=9`.
+
+| Tambahan | Fungsi |
+| --- | --- |
+| `noUI=1` | Sembunyikan semua tombol |
+| `bg=transparent` | Latar bening, hanya karakter |
+| `yaw`, `pitch` | Sudut kamera dalam derajat, `yaw=0` dari depan |
+| `dist` | Jarak kamera, 2,6 sampai 40 |
+
+Reaksi karakter ada di daftar `KLIP_REAKSI` di `js/sim.js`. Satu objek baru di daftar itu langsung menjadi tombol baru di menu Alat.
 
 | Folder | Isi |
 | --- | --- |
@@ -32,12 +43,21 @@ Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
 ## Lisensi
 Mulai v11.2, semua hak dilindungi. Kode, karakter, dunia, cerita, gambar, dan musik tidak boleh dipakai ulang tanpa izin tertulis. Versi 11.1 dan sebelumnya dirilis dengan Lisensi MIT, dan ketentuan itu tetap berlaku untuk salinan versi tersebut. Lihat `LICENSE`.
 
+Pola yang diadaptasi dan ditulis ulang di `js/sim.js`: parameter tautan dari glTF-Sample-Viewer (Apache-2.0), lapisan gerak aditif dari three.js (MIT), pilihan kecepatan dari motion-viewer (MIT), dan daftar klip dari vrm-viewer (tercatat MIT, belum dicocokkan).
+
 ## Suara film Episode 1
 Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung atau pilih file lewat tombol Suara. Rekaman disimpan di perangkat itu saja, dan baris tanpa rekaman tetap tampil sebagai teks.
 
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v11.5.3
+- Empat reaksi: Sapa, Kaget, Loncat Kecil, dan Bersin Lucu. Tombol Reaksi ada di panggung, pilihannya ada di menu Alat. Elder menyapa dengan menunduk pelan.
+- Kecepatan gerak karakter 0,25x, 0,5x, 1x, dan 2x. Rekam klip ikut merekam satu reaksi setelah aksi profesi.
+- Sendi leher hidup di 64 karakter: kepala bisa menunduk, menoleh, dan miring, bersama tanduk dan antenanya.
+- Tautan panggung dengan `noUI`, `bg`, `yaw`, `pitch`, dan `dist`.
+- Belum diuji di HP asli.
 
 ### v11.5.2
 - Film Episode 1 punya latar baru: kamar Sparky di dalam Menara Inti. Dinding beton biru, tiang kayu bercabang seperti tanduk, dan perabot untuk kumbang kecil: sarang tidur, terowongan batang, lempar gelang tanduk, dan kumbang mainan. Adegan, kamera, dan dialog tidak berubah.

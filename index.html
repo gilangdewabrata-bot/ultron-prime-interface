@@ -5,7 +5,7 @@
 <title>Infinite Hub Universe</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v11.5.2: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
+<meta name="description" content="Infinite Hub Universe v11.5.3: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -136,6 +136,8 @@ blockquote::before{content:"\201C"}blockquote::after{content:"\201D"}
 #boot-text{font-size:15px;font-weight:600}#boot-spinner{display:none}
 
 /* imersif */
+body.tanpa-ui :is(#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih-sheet,#toast-box){display:none!important}
+html:has(body.latar-bening),body.latar-bening,body.latar-bening #stage-canvas{background:transparent}
 body.ih-immersive :is(#nav,#stage-title,#stage-side,#controls,#panel,#profil,#ih-sheet,#toast-box){display:none!important}
 #ih-title-card{position:fixed;z-index:14;left:0;right:0;bottom:0;padding:64px 24px calc(7vh + var(--sb));color:#fff;text-align:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s;background:linear-gradient(transparent,rgba(18,12,32,.6))}
 #ih-title-card.show{opacity:1;transform:none}#ih-title-card .k{font-size:16px;font-weight:600}#ih-title-card .t{font-family:var(--disp);font-size:clamp(28px,7vw,52px);font-weight:800;line-height:1.05}#ih-title-card .s{margin-top:6px;font-size:16px}
@@ -287,9 +289,11 @@ body.sheet-on #stage-side{display:none}
 <div class="row"><button class="btn" id="btn-copy-lore" type="button">Salin kartu lore</button><button class="btn" id="btn-copy-link" type="button">Salin tautan</button></div>
 </aside>
 </div>
-<div id="stage-side"><button class="on-stage" id="btn-profil" type="button" aria-haspopup="dialog">Profil</button><button class="on-stage" id="btn-film" type="button">Film 45 detik</button></div>
+<div id="stage-side"><button class="on-stage" id="btn-profil" type="button" aria-haspopup="dialog">Profil</button><button class="on-stage" id="btn-film" type="button">Film 45 detik</button><button class="on-stage" id="btn-reaksi" type="button">Reaksi</button></div>
 
 <div id="alat-store" hidden><div id="alat">
+<div class="group"><h3>Reaksi</h3><div class="tools" id="reaksi-grid"></div></div>
+<div class="group"><h3 id="speed-label">Kecepatan gerak</h3><div class="seg" id="speed-seg" role="group" aria-labelledby="speed-label"></div></div>
 <div class="group"><h3>Buat dan rekam</h3><div class="tools" data-panels="sutradara,bengkel"><button class="tool" id="btn-swap" type="button" aria-haspopup="dialog"><span class="tl">Tukar part</span><span class="ts">Pilih part</span></button><button class="tool" id="btn-rec" type="button"><span class="tl">Rekam klip</span><span class="ts">4 detik</span></button></div></div>
 <div class="group"><h3>Suara dan suasana</h3><div class="tools" data-panels="score,semesta,imersif"><button class="tool" id="btn-music" type="button" aria-pressed="false"><span class="tl">Musik</span><span class="ts">Mati</span></button></div></div>
 <div class="group"><h3>Tampilan</h3><div class="tools">
@@ -332,7 +336,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '11.5.2',
+    VERSION: '11.5.3',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {
@@ -385,14 +389,24 @@ window.IH = (function () {
 
 </script>
 <script>
-  // Tautan lama (?pintu=7&fase=4&opsi=A) diteruskan ke bentuk hash
+  // Tautan lama (?pintu=7&fase=4&opsi=A) dan tautan panggung (?door=turbo&phase=elder&noUI=1) diteruskan ke bentuk hash
   (() => {
-    const q = new URLSearchParams(location.search); if (!q.get('pintu') || location.hash) return;
-    const h = ['pintu-' + q.get('pintu')];
-    ['fase', 'opsi'].forEach((k) => { if (q.get(k)) h.push(k + '-' + q.get(k)); });
+    if (location.hash) return;
+    const q = new URLSearchParams(location.search), low = (k) => (q.get(k) || '').toLowerCase();
+    const ID = ['sparky', 'docbot', 'gearbox', 'melody', 'pixel', 'nova', 'flora', 'turbo', 'duet9', 'duet10', 'duet11', 'megababy'];
+    const FASE = ['baby', 'teen', 'adult', 'elder'];
+    const door = low('door'), phase = low('phase'), extra = ['noUI', 'bg', 'yaw', 'pitch', 'dist'].filter((k) => q.has(k));
+    const pintu = q.get('pintu') || (/^\d+$/.test(door) ? door : String(ID.indexOf(door) + 1)).replace(/^0$/, '');
+    const fase = q.get('fase') || (/^\d$/.test(phase) ? phase : String(FASE.indexOf(phase) + 1)).replace(/^0$/, '');
+    const opsi = q.get('opsi') || q.get('variant');
+    if (!pintu && !fase && !opsi && !extra.length) return;
+    const h = ['pintu-' + (pintu || 1)];
+    if (fase) h.push('fase-' + fase);
+    if (opsi) h.push('opsi-' + opsi);
     if (/^(1|true)$/.test(q.get('lineup') || '')) h.push('lineup');
     ['sayap', 'bahu', 'lengan'].forEach((k) => { if (q.get(k)) h.push(k + '-' + q.get(k)); });
-    try { history.replaceState(null, '', location.pathname + '#' + h.join('-')); } catch (e) {}
+    const tail = extra.map((k) => '&' + k + '=' + encodeURIComponent(q.get(k))).join('');
+    try { history.replaceState(null, '', location.pathname + '#' + h.join('-') + tail); } catch (e) {}
   })();
 </script>
 <script src="js/dunia.js"></script>

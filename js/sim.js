@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.5.2: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v11.5.3: gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -314,9 +314,61 @@
     }
 
     // Halaman artefak: penanda lokasi lewat hash (#pintu-7-fase-4-opsi-A-lineup), bukan query string.
+    // -------------------------------------------------------------------------
+    // TAUTAN PANGGUNG: #pintu-1-fase-1-opsi-B&noUI=1&bg=transparent&yaw=30&pitch=8&dist=9
+    // Bentuk ?door=sparky&phase=baby&variant=B&noUI=1 diteruskan ke sini oleh index.html.
+    // Pola parameter URL (noUI, yaw, pitch, distance) diadaptasi dari glTF-Sample-Viewer,
+    // https://github.com/KhronosGroup/glTF-Sample-Viewer
+    // The Khronos Group Inc. dan kontributor, Apache License 2.0
+    // (http://www.apache.org/licenses/LICENSE-2.0). Ditulis ulang untuk simulator ini.
+    // -------------------------------------------------------------------------
+    const PANGGUNG = { noUI: false, bening: false, yaw: null, pitch: null, dist: null };
+
+    function bacaTautanPanggung() {
+      const h = window.location.hash || '', i = h.indexOf('&'), q = new URLSearchParams(i < 0 ? '' : h.slice(i + 1));
+      const angka = (k, min, max) => { const v = parseFloat(q.get(k)); return isFinite(v) ? Math.max(min, Math.min(max, v)) : null; };
+      PANGGUNG.noUI = q.has('noUI') && !/^(0|false)$/i.test(q.get('noUI'));
+      PANGGUNG.bening = /^transparent$/i.test(q.get('bg') || '');
+      PANGGUNG.yaw = angka('yaw', -360, 360);     // derajat, 0 = depan
+      PANGGUNG.pitch = angka('pitch', -10, 60);
+      PANGGUNG.dist = angka('dist', 2.6, 40);
+      document.body.classList.toggle('tanpa-ui', PANGGUNG.noUI);
+      document.body.classList.toggle('latar-bening', PANGGUNG.bening);
+    }
+
+    function kueriPanggung() {
+      let q = '';
+      if (PANGGUNG.noUI) q += '&noUI=1';
+      if (PANGGUNG.bening) q += '&bg=transparent';
+      ['yaw', 'pitch', 'dist'].forEach((k) => { if (PANGGUNG[k] !== null) q += `&${k}=${PANGGUNG[k]}`; });
+      return q;
+    }
+
+    // Dipanggil setelah framing otomatis; hanya menimpa nilai yang ada di tautan
+    function terapkanKameraTautan() {
+      if (window.IH && IH.directorActive) return;
+      if (PANGGUNG.yaw !== null) orb.goalYaw = PANGGUNG.yaw * Math.PI / 180;
+      if (PANGGUNG.pitch !== null) orb.goalPitch = PANGGUNG.pitch * Math.PI / 180;
+      if (PANGGUNG.dist !== null) orb.goalDist = PANGGUNG.dist;
+    }
+
+    // Tangkapan layar: kamera langsung di posisi akhir, tanpa meluncur
+    function langsungKePosisi() {
+      if (!PANGGUNG.noUI && PANGGUNG.yaw === null && PANGGUNG.pitch === null && PANGGUNG.dist === null) return;
+      orb.yaw = orb.goalYaw; orb.pitch = orb.goalPitch; orb.dist = orb.goalDist; orb.targetY = orb.goalY;
+    }
+
+    function terapkanLatarBening() {
+      if (!PANGGUNG.bening) return;
+      scene.background = null;
+      cosmicGroup.visible = doorsRingGroup.visible = floorGroup.visible = workplaceGroup.visible = false;
+      // sama seperti ekspor PNG: aura dan bayangan lantai tidak ikut
+      characterGroup.traverse((o) => { if (o.userData && o.userData.isAura) o.visible = false; });
+    }
+
     function hashToParams() {
       const p = new URLSearchParams();
-      const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      const h = (window.location.hash || '').replace(/^#/, '').split('&')[0].toLowerCase();
       ['sayap', 'bahu', 'lengan'].forEach((k) => { const r2 = new RegExp(k + '-([a-z]{3})').exec(h); if (r2) p.set(k, r2[1]); });
       let r;
       if ((r = /pintu-(\d+)/.exec(h))) p.set('pintu', r[1]);
@@ -329,6 +381,7 @@
     function readDeepLinkFromURL() {
       try {
         const params = hashToParams();
+        bacaTautanPanggung();
         const p = parseInt(params.get('pintu'), 10);
         if (!isNaN(p) && p >= 1 && p <= DOORS.length) currentDoorIdx = p - 1;
 
@@ -364,7 +417,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     }
 
     function syncURLWithState() {
-      try { window.history.replaceState(null, '', buildDeepLinkQuery()); } catch (e) {}
+      try { window.history.replaceState(null, '', buildDeepLinkQuery() + kueriPanggung()); } catch (e) {}
     }
 
     function getShareableLink() {
@@ -411,7 +464,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.5.2)`,
+          `Kartu lore Infinite Hub (v11.5.3)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -8951,6 +9004,182 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       } catch (e) {}
     }
 
+    // -------------------------------------------------------------------------
+    // KLIP REAKSI, LAPISAN ADITIF, KECEPATAN (v11.5.3)
+    // Pola yang diadaptasi, ditulis ulang tanpa menyalin kode sumbernya:
+    // - daftar klip deklaratif + crossfade: vrm-viewer, https://github.com/tk256ailab/vrm-viewer
+    //   (MIT menurut katalog; baris hak cipta belum dicocokkan dengan sumbernya)
+    // - lapisan aditif di atas idle: three.js, https://github.com/mrdoob/three.js
+    //   Copyright (c) 2010-2021 three.js authors (MIT)
+    // - kecepatan 0.25x sampai 2x: motion-viewer, https://github.com/Zelin-Tao/motion-viewer
+    //   Copyright (c) 2026 Nathan (MIT)
+    //
+    // Menambah klip = menambah satu objek. gerak(p, L): p 0..1, isi hanya kanal yang dipakai,
+    // dan semua kanal harus kembali 0 di p = 1. elder = pengali agar Elder tetap tenang
+    // (atau gerakElder untuk pose Elder tersendiri).
+    // Kanal: y (naik), pitch, yaw, roll (radian), lentur (tinggi badan, + memanjang),
+    //        kX kY kZ (kepala: menunduk, menoleh, miring),
+    //        kaX kaZ kiX kiZ (lengan kanan/kiri: X- ke depan, Z+ ke luar), sayap (radian).
+    // -------------------------------------------------------------------------
+    const bukit = (p) => Math.sin(Math.PI * Math.max(0, Math.min(1, p)));
+    const tahan = (p, a = 0.2, b = 0.75) => {   // naik halus, bertahan, turun halus
+      const h = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      return h(p / a) * (1 - h((p - b) / (1 - b)));
+    };
+    const KLIP_REAKSI = [
+      { id: 'sapa', label: 'Sapa', durasi: 2.0, elder: 1, nada: ['E5', 'G5'],
+        gerak: (p, L) => {
+          const e = tahan(p);
+          L.kaZ = e * (2.35 + Math.sin(p * Math.PI * 7) * 0.34);
+          L.kZ = -e * 0.20; L.kY = e * 0.16; L.roll = -e * 0.07; L.yaw = e * 0.08; L.y = e * 0.04;
+        },
+        // Elder memberi salam dengan menunduk; tangan yang memegang tongkat atau buku tetap tenang
+        gerakElder: (p, L) => { const e = tahan(p, 0.3, 0.65); L.pitch = e * 0.10; L.kX = e * 0.24; L.kaZ = L.kiZ = e * 0.22; } },
+      { id: 'kaget', label: 'Kaget', durasi: 1.5, elder: 0.35, nada: ['C5', 'B5'],
+        gerak: (p, L) => {
+          const e = tahan(p, 0.10, 0.55);
+          L.y = bukit(p / 0.36) * 0.26; L.pitch = -e * 0.08; L.kX = -e * 0.16;
+          L.lentur = e * 0.07 - bukit((p - 0.34) / 0.2) * 0.10;
+          L.kaZ = L.kiZ = e * 0.95; L.kaX = L.kiX = -e * 0.35; L.sayap = e * 0.30;
+        } },
+      { id: 'loncat', label: 'Loncat Kecil', durasi: 1.8, elder: 0.4, nada: ['G4', 'C5', 'E5'],
+        gerak: (p, L) => {
+          L.kZ = Math.sin(p * Math.PI * 4) * bukit(p) * 0.14;
+          const a = bukit((p - 0.14) / 0.30), b = bukit((p - 0.56) / 0.24);
+          L.y = a * 0.46 + b * 0.24;
+          L.lentur = (a + b * 0.6) * 0.06 - (bukit(p / 0.16) + bukit((p - 0.42) / 0.15) + bukit((p - 0.79) / 0.18) * 0.7) * 0.11;
+          L.kaZ = L.kiZ = (a + b * 0.6) * 0.85; L.sayap = (a + b * 0.6) * 0.35;
+        } },
+      { id: 'bersin', label: 'Bersin Lucu', durasi: 2.2, elder: 0.45, nada: ['D5', 'A5'],
+        gerak: (p, L) => {
+          // tarik napas dua kali, bersin, lalu geleng kecil
+          const tarik = bukit(p / 0.24) * 0.5 + bukit((p - 0.20) / 0.34);
+          const hatsyi = bukit((p - 0.46) / 0.22), geleng = bukit((p - 0.66) / 0.34);
+          L.pitch = -tarik * 0.08 + hatsyi * 0.16; L.kX = -tarik * 0.20 + hatsyi * 0.32;
+          L.lentur = tarik * 0.07 - hatsyi * 0.09; L.y = hatsyi * 0.10;
+          L.kaX = L.kiX = -hatsyi * 0.95; L.sayap = hatsyi * 0.45;
+          L.kY = geleng * Math.sin(p * Math.PI * 16) * 0.20;
+        } }
+    ];
+    const KECEPATAN = [0.25, 0.5, 1, 2];
+    const JEDA_RIG = 0.12;      // duet dan Lineup bereaksi bergantian
+    const PUDAR_REAKSI = 0.18;  // crossfade antar klip
+    let kecepatanIdx = 2;
+    let geserWaktu = 0;         // selisih waktu gerak; tetap 0 pada 1x
+    let reaksiBerikut = 0;      // klip berikutnya untuk tombol Reaksi
+    let reaksi = null;          // { klip, waktu }
+    let antreReaksi = false;    // rekam: reaksi menyusul setelah aksi profesi
+    const KANAL = ['y', 'kX', 'kY', 'kZ', 'pitch', 'yaw', 'roll', 'lentur', 'kaX', 'kaZ', 'kiX', 'kiZ', 'sayap'];
+    const lapisan = {};
+    const kosongkan = (L) => { for (let i = 0; i < KANAL.length; i++) L[KANAL[i]] = 0; };
+    kosongkan(lapisan);
+
+    function mulaiReaksi(idx) {
+      try {
+        if (!activeRigs.length) { showToast('Reaksi tersedia untuk karakter Infinite Hub.'); return; }
+        const i = typeof idx === 'number' ? idx : reaksiBerikut, klip = KLIP_REAKSI[i];
+        activeRigs.forEach((rig) => {   // pose sekarang jadi awal crossfade
+          rig.reaksiAwal = Object.assign(rig.reaksiAwal || {}, rig.reaksiKini || lapisan);
+        });
+        reaksi = { klip, waktu: 0 };
+        reaksiBerikut = (i + 1) % KLIP_REAKSI.length;
+        playTone(klip.nada, '16n');
+      } catch (e) {}
+    }
+
+    const teksKecepatan = (v) => `${String(v).replace('.', ',')}x`;
+    function pilihKecepatan(i) {
+      kecepatanIdx = i;
+      document.querySelectorAll('#speed-seg button').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    }
+
+    // Tombol dibuat dari daftar, jadi klip baru langsung punya tombol
+    function pasangTombolReaksi() {
+      const grid = document.getElementById('reaksi-grid'), seg = document.getElementById('speed-seg');
+      KLIP_REAKSI.forEach((klip, i) => {
+        const b = document.createElement('button'), l = document.createElement('span');
+        b.type = 'button'; b.className = 'tool'; b.id = `btn-reaksi-${klip.id}`;
+        l.className = 'tl'; l.textContent = klip.label; b.append(l);
+        b.addEventListener('click', () => mulaiReaksi(i));
+        grid.append(b);
+      });
+      KECEPATAN.forEach((v, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = teksKecepatan(v);
+        b.addEventListener('click', () => pilihKecepatan(i));
+        seg.append(b);
+      });
+      pilihKecepatan(kecepatanIdx);
+      document.getElementById('btn-reaksi').addEventListener('click', () => mulaiReaksi());
+    }
+
+    // Sendi leher: tanduk, antena, dan mahkota yang berdiri di atas kepala ikut kepala
+    function pasangSendiKepala(rig) {
+      let kepala = null;
+      rig.body.traverse((o) => { if (!kepala && o.name === 'IH_HD') kepala = o; });
+      rig.kepala = kepala;
+      if (!kepala) return;
+      const bebas = new Set([...rig.arms, ...rig.wings, ...rig.spinners, ...rig.floaters, ...rig.orbiters].map((x) => x.mesh));
+      rig.root.updateMatrixWorld(true);
+      const pusat = kepala.getWorldPosition(new THREE.Vector3()), kotak = new THREE.Box3(), c = new THREE.Vector3();
+      kepala.parent.children.slice().forEach((o) => {
+        if (o === kepala || bebas.has(o) || /^IH_/.test(o.name) || (!o.isMesh && !o.children.length)) return;
+        kotak.setFromObject(o).getCenter(c);
+        if (c.y > pusat.y + 0.12 && Math.abs(c.x - pusat.x) < 0.36 && kotak.min.y > pusat.y - 0.1) kepala.attach(o);
+      });
+      rig.kepalaAwal = kepala.rotation.clone();
+    }
+
+    function majukanReaksi(dtG) {
+      if (!reaksi) return;
+      reaksi.waktu += dtG;
+      if (reaksi.waktu >= Math.max(reaksi.klip.durasi, PUDAR_REAKSI) + JEDA_RIG * Math.max(0, activeRigs.length - 1)) {
+        reaksi = null;
+        activeRigs.forEach((rig) => { if (rig.reaksiKini) kosongkan(rig.reaksiKini); });
+      }
+    }
+
+    // Tambahkan pose reaksi di atas pose idle/aksi yang sudah ditulis pada bingkai ini
+    function tumpukReaksi(rig, urutan, t) {
+      rig.body.rotation.z = 0;
+      const kep = rig.kepala;
+      if (kep) {   // kepala melihat ke sekeliling pelan-pelan, juga saat diam
+        const tenang = rig.phaseIdx === 3 ? 0.5 : 1, a = t + urutan * 1.7;
+        kep.rotation.set(
+          rig.kepalaAwal.x + Math.sin(a * 0.9) * 0.025 * tenang,
+          rig.kepalaAwal.y + Math.sin(a * 0.55) * 0.09 * tenang,
+          rig.kepalaAwal.z + Math.sin(a * 0.7 + 1) * 0.03 * tenang);
+      }
+      if (!reaksi) return;
+      const L = rig.reaksiKini || (rig.reaksiKini = {});
+      kosongkan(L);
+      const w = reaksi.waktu - urutan * JEDA_RIG;
+      const p = Math.max(0, Math.min(1, w / reaksi.klip.durasi));
+      const elder = rig.phaseIdx === 3;
+      (elder && reaksi.klip.gerakElder || reaksi.klip.gerak)(p, L);
+      const k = elder ? reaksi.klip.elder : 1;
+      const f = Math.max(0, Math.min(1, w / PUDAR_REAKSI));
+      const awal = rig.reaksiAwal || lapisan;
+      for (let i = 0; i < KANAL.length; i++) {
+        const n = KANAL[i];
+        L[n] = awal[n] + (L[n] * k - awal[n]) * f;
+      }
+      if (kep) { kep.rotation.x += L.kX; kep.rotation.y += L.kY; kep.rotation.z += L.kZ; }
+      rig.body.position.y += L.y;
+      rig.body.rotation.x += L.pitch;
+      rig.body.rotation.y += L.yaw;
+      rig.body.rotation.z = L.roll;
+      rig.body.scale.x *= 1 - L.lentur * 0.5;
+      rig.body.scale.y *= 1 + L.lentur;
+      rig.body.scale.z *= 1 - L.lentur * 0.5;
+      for (let i = 0; i < rig.arms.length; i++) {
+        const a = rig.arms[i], kanan = a.side > 0;
+        a.mesh.rotation.x += kanan ? L.kaX : L.kiX;
+        a.mesh.rotation.z += a.side * (kanan ? L.kaZ : L.kiZ);
+      }
+      for (let i = 0; i < rig.wings.length; i++) rig.wings[i].mesh.rotation.y += rig.wings[i].side * L.sayap;
+    }
+
     // =========================================================================
     // STAGE REBUILD, MOBILE VIEWPORT AUTO-FRAMING & LIGHTING
     // =========================================================================
@@ -9123,6 +9352,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         }
         // Bayangan lantai ikut hilang bersama lantai, agar latar Green tetap bersih untuk chroma key
         characterGroup.traverse((o) => { if (o.userData.isGroundShadow) o.visible = floorGroup.visible; });
+        terapkanLatarBening();
       } catch (e) {}
     }
 
@@ -9134,6 +9364,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         disposeHierarchy(characterGroup, customGLBModel);
         disposeHierarchy(actionFxGroup);
         actionTimer = 0;
+        reaksi = null; antreReaksi = false;
         activeRigs = [];
         updateAdaptivePixelRatio();
         const cfg = DOORS[currentDoorIdx];
@@ -9145,6 +9376,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           applyLightingMode();
           updateDossierAndHUD();
           adjustCameraForMode();
+          terapkanKameraTautan();
           if (window.IH) IH.emit('stage');
           return;
         }
@@ -9179,11 +9411,13 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           activeRigs.push(rig);
         }
 
+        activeRigs.forEach(pasangSendiKepala);
         buildWorkplaceBackdrop(cfg.id);
         updateActiveDoorBeam();
         applyLightingMode();
         updateDossierAndHUD();
         adjustCameraForMode();
+        terapkanKameraTautan();
         syncURLWithState();
         if (window.IH) IH.emit('stage');
       } catch (err) {
@@ -9375,6 +9609,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         };
         mediaRecorder.start();
         triggerProfessionAction();
+        antreReaksi = true;   // reaksi menyusul setelah aksi, dalam klip yang sama
         showToast('Merekam klip 4 detik...');
         setTimeout(() => { if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 4000);
       } catch (e) {
@@ -10235,6 +10470,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         });
 
         document.getElementById('btn-action').addEventListener('click', triggerProfessionAction);
+        pasangTombolReaksi();
 
         document.getElementById('btn-expr').addEventListener('click', () => {
           exprIdx = (exprIdx + 1) % EXPRESSIONS.length;
@@ -10242,6 +10478,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         });
 
         document.getElementById('btn-cam').addEventListener('click', () => {
+          PANGGUNG.yaw = PANGGUNG.pitch = PANGGUNG.dist = null;   // pilihan pengguna menggantikan tautan
           camPresetIdx = (camPresetIdx + 1) % CAM_PRESETS.length;
           setTool('btn-cam', CAM_PRESETS[camPresetIdx]);
           adjustCameraForMode();
@@ -10549,11 +10786,12 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       wireControls();
       wireStagePointer(canvas);
       rebuildStage();
+      langsungKePosisi();
 
       // Refit otomatis saat tinggi panel berubah (lipat/perluas dossier, rotasi layar)
       try {
         if (typeof ResizeObserver !== 'undefined') {
-          const ro = new ResizeObserver(() => refitStageNow());
+          const ro = new ResizeObserver(() => { refitStageNow(); terapkanKameraTautan(); });
           ['controls', 'stage-title', 'panel'].forEach((id) => { const e = document.getElementById(id); if (e) ro.observe(e); });
         }
       } catch (e) {}
@@ -10566,6 +10804,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           updateAdaptivePixelRatio();
           renderer.setSize(window.innerWidth, window.innerHeight);
           adjustCameraForMode();
+          terapkanKameraTautan();
         } catch (e) {}
       });
     }
@@ -10644,6 +10883,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       const dt = Math.min(rawDt, 0.05);
       governQuality(rawDt);
       const t = clock.getElapsedTime();
+      // Waktu gerak karakter; pada 1x sama persis dengan waktu nyata
+      const dtG = dt * KECEPATAN[kecepatanIdx];
+      geserWaktu += dtG - dt;
+      const tG = t + geserWaktu;
 
       if (isEvolving || isMasterTour) orb.goalYaw += dt * 0.42;
       orb.yaw += (orb.goalYaw - orb.yaw) * Math.min(1, dt * 6.5);
@@ -10696,16 +10939,20 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       let actProgress = 0;
       let actWave = 0;
       if (isActing) {
-        actionTimer = Math.max(0, actionTimer - dt);
+        actionTimer = Math.max(0, actionTimer - dtG);
         actProgress = 1 - (actionTimer / ACTION_DURATION);
         actWave = Math.sin(actProgress * Math.PI);
         const fade = Math.min(0.92, (actionTimer / ACTION_DURATION) * 1.35);
-        animateActionFX(dt, t, actProgress, fade);
-        if (actionTimer === 0) disposeHierarchy(actionFxGroup);
+        animateActionFX(dtG, tG, actProgress, fade);
+        if (actionTimer === 0) {
+          disposeHierarchy(actionFxGroup);
+          if (antreReaksi) { antreReaksi = false; if (mediaRecorder && mediaRecorder.state === 'recording') mulaiReaksi(); }
+        }
       }
+      majukanReaksi(dtG);
 
       const gearMul = isSuperGear ? 1.85 : 1.0;
-      activeRigs.forEach((rig) => {
+      activeRigs.forEach((rig, urutan) => {
         const hover = rig.phaseIdx === 3 ? 0.14 : 0.05;
         let actLift = 0;
         let bodyPitch = 0;
@@ -10738,18 +10985,18 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           }
         }
 
-        rig.body.position.y = Math.sin(t * 2.2 + rig.phaseIdx) * hover + (rig.phaseIdx === 3 ? 0.16 : 0) + actLift;
+        rig.body.position.y = Math.sin(tG * 2.2 + rig.phaseIdx) * hover + (rig.phaseIdx === 3 ? 0.16 : 0) + actLift;
         rig.body.rotation.x = bodyPitch;
         rig.body.rotation.y = bodySpin;
         rig.body.scale.setScalar(bodyScale);
 
         const wingBoost = (isActing && (activeActionId === 'turbo' || activeActionId === 'sparky' || activeActionId === 'pixel')) ? 2.1 : 1.0;
         rig.wings.forEach((w) => {
-          w.mesh.rotation.y = w.baseRot + Math.sin(t * w.speed * gearMul * wingBoost) * w.amp * (isSuperGear ? 1.5 : 1.0);
+          w.mesh.rotation.y = w.baseRot + Math.sin(tG * w.speed * gearMul * wingBoost) * w.amp * (isSuperGear ? 1.5 : 1.0);
         });
 
         rig.arms.forEach((a) => {
-          let rotX = -Math.sin(t * 1.8) * 0.08;
+          let rotX = -Math.sin(tG * 1.8) * 0.08;
           let rotZ = a.side * (isSuperGear ? 0.22 : 0.06);
           if (isActing) {
             if (activeActionId === 'sparky') {
@@ -10779,24 +11026,26 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           a.mesh.rotation.z = rotZ;
         });
 
+        tumpukReaksi(rig, urutan, tG);
+
         rig.spinners.forEach((s) => {
           const spMul = isActing ? 2.2 : 1.0;
-          if (s.zSpin) s.mesh.rotation.z += dt * s.dir * gearMul * spMul;
-          else s.mesh.rotation.y += dt * s.dir * gearMul * spMul;
+          if (s.zSpin) s.mesh.rotation.z += dtG * s.dir * gearMul * spMul;
+          else s.mesh.rotation.y += dtG * s.dir * gearMul * spMul;
         });
         rig.floaters.forEach((f) => {
-          f.mesh.position.y = f.baseY + Math.sin(t * f.speed) * f.amp;
+          f.mesh.position.y = f.baseY + Math.sin(tG * f.speed) * f.amp;
         });
         rig.orbiters.forEach((o) => {
           const oMul = (isActing && activeActionId === 'pixel') ? 2.4 : 1.0;
-          o.angle += dt * o.speed * gearMul * oMul;
+          o.angle += dtG * o.speed * gearMul * oMul;
           const rBoost = (isActing && activeActionId === 'pixel') ? (1 + actWave * 0.45) : 1.0;
           o.mesh.position.x = Math.cos(o.angle) * o.radius * rBoost;
           o.mesh.position.z = Math.sin(o.angle) * o.radius * 0.78 * rBoost;
-          o.mesh.position.y = o.baseY + Math.sin(t * 2.5 + o.angle) * 0.12;
+          o.mesh.position.y = o.baseY + Math.sin(tG * 2.5 + o.angle) * 0.12;
         });
         rig.corePulseMeshes.forEach((c) => {
-          const s = 1 + Math.sin(t * 3.8 * gearMul) * (isActing ? 0.14 : 0.08);
+          const s = 1 + Math.sin(tG * 3.8 * gearMul) * (isActing ? 0.14 : 0.08);
           c.scale.setScalar(s);
         });
       });
@@ -10889,7 +11138,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       try {
         if (!/pintu-\d/.test(window.location.hash) || !renderer) return;
         isLineupMode = /lineup/.test(window.location.hash);
-        readDeepLinkFromURL(); rebuildStage();
+        readDeepLinkFromURL(); rebuildStage(); langsungKePosisi();
       } catch (e) {}
     });
 
