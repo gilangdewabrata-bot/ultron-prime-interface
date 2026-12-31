@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v11.9.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v12.0.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -51,6 +51,13 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v12.0.0
+- **Enam belas badan Teen baru** di `js/nimfa.js`. Tiap spesies memakai bentuk masa mudanya sendiri: nimfa belalang sembah berkaki empat, larva kunang-kunang beruas, nimfa tonggeret yang bungkuk, ngengat di kepompong, calon ratu di sel sarang, nimfa capung, dan lainnya. Kepala, perut, kaki, sikap berdiri, dan sayapnya berbeda satu sama lain.
+- Mata Teen kini punya bentuk sendiri, di antara mata bulat Baby dan mata runcing Adult.
+- **Daur hidup** (menu Alat): empat fase tiap klan, tahap serangga yang ditiru, dan rantai manfaat delapan klan yang kembali ke awal.
+- Bongkar pasang mengenali cangkang yang sejak awal setengah terbuka dan letak mesin sayap pada badan yang condong.
+- Pembangun badan Teen lama dihapus. Badan Adult dan Elder belum berubah.
 
 ### v11.9.0
 - **Bongkar pasang** (menu Alat): robot dibuka bertahap lewat engselnya. Empat penjepit leher membuka satu per satu, cincin kunci berputar, colokan menjulur, lalu kepala naik lewat rel pemandu. Lengan, sayap, cangkang, dan kaki menyusul. Saat dipasang, urutannya dibalik dan kepala masuk ke slot paling akhir.

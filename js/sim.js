@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v11.9.0 (Bongkar pasang di atas v11.8.0): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v12.0.0 (badan Teen dan Daur hidup di atas v11.9.0): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -467,7 +467,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v11.9.0)`,
+          `Kartu lore Infinite Hub (v12.0.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -1451,13 +1451,19 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (isSilhouette) return;
       const face = new THREE.Group();
       face.position.set(0, yOff, zPos);
-      const expr = EXPRESSIONS[exprIdx] || 'Senang', b = ihBin(), sc = scale, baby = ihBuild.phase === 0;
+      const expr = EXPRESSIONS[exprIdx] || 'Senang', b = ihBin(), sc = scale, baby = ihBuild.phase === 0, muda = ihBuild.phase === 1;
       const eyeMat = m.core, dark = m.visor || m.core, lite = m.warmWhite || m.core, dx = (baby ? 0.150 : 0.130) * sc;
       const round = (s, r) => {
         b.add(ihBall(r, 16, 10), eyeMat, [s * dx, 0.022 * sc, -0.018 * sc], [0, 0, 0], [0.92, 1.08, 0.30]);
         b.add(ihBall(r * 0.56, 12, 8), dark, [s * dx * 0.94, 0.016 * sc, r * 0.24 - 0.018 * sc], [0, 0, 0], [0.90, 1.08, 0.26]);
         b.add(ihBall(r * 0.23, 8, 6), lite, [s * dx * 0.94 + r * 0.24, 0.022 * sc + r * 0.36, r * 0.40 - 0.018 * sc], [0, 0, 0], [1, 1, 0.4]);
         b.add(ihBall(r * 0.12, 6, 5), lite, [s * dx * 0.94 - r * 0.22, 0.022 * sc - r * 0.24, r * 0.40 - 0.018 * sc], [0, 0, 0], [1, 1, 0.4]);
+      };
+      // v12.0.0: mata Teen, di antara bulat Baby dan runcing Adult
+      const lonjong = (s, r) => {
+        b.add(ihBall(r, 18, 12), eyeMat, [s * dx, 0.022 * sc, -0.014 * sc], [0, 0, -s * 0.10], [0.86, 1.28, 0.30]);
+        b.add(ihBall(r * 0.50, 12, 8), dark, [s * dx * 0.95, 0.012 * sc, r * 0.24 - 0.014 * sc], [0, 0, -s * 0.10], [0.86, 1.34, 0.26]);
+        b.add(ihBall(r * 0.22, 8, 6), lite, [s * dx * 0.95 + r * 0.20, 0.022 * sc + r * 0.44, r * 0.40 - 0.014 * sc], [0, 0, 0], [1, 1, 0.4]);
       };
       const wink = (s) => b.add(new THREE.TorusGeometry(0.054 * sc, 0.016 * sc, 8, 14, Math.PI), eyeMat, [s * dx, 0.012 * sc, 0]);
       let blushMat = null;
@@ -1471,8 +1477,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         b.add(ihBall(0.014 * sc, 6, 5), lite, [s * dx + 0.022 * sc, 0.045 * sc, 0.020 * sc], [0, 0, 0], [1, 1, 0.4]);
       };
       [-1, 1].forEach((s) => {
-        if (expr === 'Senang') { if (baby) round(s, 0.088 * sc); else almond(s); }
-        else if (expr === 'Kaget') { if (baby) round(s, 0.100 * sc); else b.add(new THREE.TorusGeometry(0.056 * sc, 0.016 * sc, 8, 18), eyeMat, [s * dx, 0.024 * sc, 0]); }
+        if (expr === 'Senang') { if (baby) round(s, 0.088 * sc); else if (muda) lonjong(s, 0.072 * sc); else almond(s); }
+        else if (expr === 'Kaget') { if (baby) round(s, 0.100 * sc); else if (muda) lonjong(s, 0.084 * sc); else b.add(new THREE.TorusGeometry(0.056 * sc, 0.016 * sc, 8, 18), eyeMat, [s * dx, 0.024 * sc, 0]); }
         else if (expr === 'Bintang') {
           const q = new THREE.Shape(), R = 0.078 * sc;
           for (let i = 0; i < 10; i++) { const r = i % 2 ? R * 0.48 : R, a = Math.PI / 2 + i * Math.PI / 5; if (i) q.lineTo(Math.cos(a) * r, Math.sin(a) * r); else q.moveTo(0, r); }
@@ -1956,58 +1962,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       ihBootLegs(body, 0.235, 0.35, 0.03, 1.05, arm, m.joint, fr);
     }
 
-    function buildSparkyTeenA(m, rig) {
-      const body = new THREE.Group();
-      rig.body.add(body);
-
-      // Sculpted heroic legs (agile athletic proportion)
-      [-1, 1].forEach((s) => {
-        const leg = createSculptedMechaLeg(m, s, 1.12, 0.78, false);
-        leg.position.set(s * 0.23, 1.12, 0);
-        body.add(leg);
-      });
-
-      // Pelvis armor skirt
-      const pelvis = new THREE.Mesh(
-        ihPelvisGeo(0.28, 0.08, -0.16, 0.30),
-        m.armor
-      );
-      pelvis.position.set(0, 1.14, 0.02);
-      body.add(pelvis);
-
-      // Sculpted V-taper chest
-      const chest = createSculptedChestGroup(m, 0.78, 0.76, false);
-      chest.position.set(0, 1.18, 0);
-      body.add(chest);
-
-      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 1), m.core);
-      core.position.set(0, 1.66, 0.29);
-      body.add(core);
-      rig.corePulseMeshes.push(core);
-
-      // Sculpted head + twin swept lightning horns
-      const head = createSculptedSparkyHead(m, 0.88, false);
-      head.position.set(0, 2.12, 0.04);
-      body.add(head);
-
-      [-1, 1].forEach((s) => {
-        const bolt = new THREE.Mesh(makeLightningBoltGeo(1.05, 0.045), m.core);
-        bolt.position.set(s * 0.18, 2.34, 0.04);
-        bolt.rotation.set(-0.22, s < 0 ? Math.PI : 0, s * -0.42);
-        body.add(bolt);
-
-        const arm = createSculptedMechaArm(m, s, 0.96, 0.76, false);
-        arm.position.set(s * 0.54, 1.80, 0);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        // Sleek sculpted translucent neon blade wings
-        mountSculptedWing(body, rig, s, [0.26, 1.78, -0.26], 1.25, 0.34, 0.44, m.armor, m.wing, 6.2, 0.36);
-        // v9.5.0: pasangan sayap belakang (kumbang bersayap empat)
-        mountSculptedWing(body, rig, s, [0.24, 1.50, -0.28], 0.98, 0.30, -0.16, m.wing, null, 6.2, 0.42);
-      });
-    }
-
     function buildSparkyAdultA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
@@ -2397,62 +2351,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
 
       ihArmKit(rig, body, [0.490, 0.82, 0.08], 0.88, arm, pink, fr);
       ihBootLegs(body, 0.225, 0.32, 0.03, 1.00, arm, pink, fr);
-    }
-
-    function buildSparkyTeenB(m, rig) {
-      const body = new THREE.Group();
-      rig.body.add(body);
-      const wingMat = makeValkyrieWingMat(m);
-
-      // Long agile legs
-      [-1, 1].forEach((s) => {
-        const leg = createSculptedMechaLeg(m, s, 1.16, 0.60, false);
-        leg.position.set(s * 0.17, 1.16, 0);
-        body.add(leg);
-
-        // Pink hip petal tassets
-        const tas = new THREE.Mesh(makePetalGeo(0.42, 0.10, 0.04), m.secondary);
-        tas.position.set(s * 0.24, 1.22, 0.05);
-        tas.rotation.set(-0.12, 0, s * -0.30);
-        body.add(tas);
-      });
-
-      const pelvis = new THREE.Mesh(
-        ihPelvisGeo(0.22, 0.08, -0.16, 0.24),
-        m.armor
-      );
-      pelvis.position.set(0, 1.18, 0.02);
-      body.add(pelvis);
-
-      const chest = createSculptedChestGroup(m, 0.64, 0.74, false);
-      chest.position.set(0, 1.20, 0);
-      body.add(chest);
-
-      const waist = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.03, 8, 20), m.secondary);
-      waist.rotation.x = Math.PI / 2;
-      waist.position.set(0, 1.32, 0);
-      body.add(waist);
-
-      const heart = new THREE.Mesh(makeHeartGeo(0.19, 0.06), m.core);
-      heart.position.set(0, 1.68, 0.29);
-      body.add(heart);
-      rig.corePulseMeshes.push(heart);
-
-      const head = createValkyrieHead(m, 0.84, 'teen');
-      head.position.set(0, 2.08, 0.04);
-      body.add(head);
-      head.userData.glows.forEach((g) => rig.corePulseMeshes.push(g));
-
-      [-1, 1].forEach((s) => {
-        const arm = createSculptedMechaArm(m, s, 0.94, 0.58, false);
-        arm.position.set(s * 0.45, 1.80, 0);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        // Four iridescent wings (upper large pair, lower small pair)
-        mountIridescentWing(body, rig, s, [0.20, 1.80, -0.24], 1.18, 0.46, 0.52, wingMat, m.gold, 7.0, 0.34);
-        mountIridescentWing(body, rig, s, [0.18, 1.56, -0.26], 0.86, 0.34, -0.14, wingMat, m.gold, 7.0, 0.40);
-      });
     }
 
     function buildSparkyAdultB(m, rig) {
@@ -2903,85 +2801,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       body.add(hj, kn, pad);
     }
 
-    function buildDocBotTeenA(m, rig) {
-      const body = new THREE.Group();
-      rig.body.add(body);
-      const foam = docSolid(m, 0xf8fafc);
-      const blade = docGlass(m, 0x5eead4, 0x14b8a6, 0.7, 0.50);
-
-      // Forward-leaning thorax with teal belly plate and cross emblem
-      const thorax = new THREE.Group();
-      thorax.position.set(0, 1.28, 0.02);
-      thorax.rotation.x = 0.50;
-      thorax.add(new THREE.Mesh(makeLatheProfile([[0.20, -0.62], [0.30, -0.34], [0.35, 0.04], [0.30, 0.40], [0.18, 0.62]], 20), m.armor));
-      thorax.add(new THREE.Mesh(
-        makeLatheProfile([[0.318, -0.30], [0.368, 0.04], [0.318, 0.38]], 14, -Math.PI * 0.30, Math.PI * 0.60),
-        m.secondary
-      ));
-      const emblem = new THREE.Mesh(makePlusGeo(0.22, 0.05), m.core);
-      emblem.position.set(0, 0.06, 0.375);
-      thorax.add(emblem);
-      rig.corePulseMeshes.push(emblem);
-      body.add(thorax);
-
-      // Neck joint and scanner head
-      const neck = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), m.joint);
-      neck.position.set(0, 1.86, 0.36);
-      neck.name = 'IH_NK';
-      body.add(neck);
-      const head = createMantisHeadA(m, 0.86, 'teen');
-      head.position.set(0, 2.02, 0.48);
-      head.rotation.x = 0.26;
-      body.add(head);
-      head.userData.glows.forEach((g) => rig.corePulseMeshes.push(g));
-
-      // Big teardrop abdomen rising behind
-      const abd = createMantisAbdomen(m, 1.65, 0.44, m.secondary, m.armor);
-      abd.position.set(0, 0.98, -0.28);
-      abd.rotation.x = -1.10;
-      body.add(abd);
-      rig.corePulseMeshes.push(abd.userData.tip);
-
-      // Four long mantis legs
-      [-1, 1].forEach((s) => {
-        addMantisLeg(body, m, [s * 0.22, 1.05, 0.10], [s * 0.66, 1.28, 0.30], [s * 0.80, 0.0, 0.64], 0.068, 0.032);
-        addMantisLeg(body, m, [s * 0.24, 0.92, -0.26], [s * 0.74, 1.02, -0.52], [s * 0.92, 0.0, -0.98], 0.068, 0.032);
-      });
-
-      // Front arms: folded forearm, foam mitt, folded soft rescue blade
-      [-1, 1].forEach((s) => {
-        const arm = new THREE.Group();
-        arm.position.set(s * 0.32, 1.62, 0.26);
-        const pose = new THREE.Group();
-        arm.add(pose);
-        const sj = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), m.joint);
-        pose.add(sj);
-        pose.add(new THREE.Mesh(
-          makeCurvedHorn([[0, 0, 0], [s * 0.10, -0.18, 0.10], [s * 0.16, -0.36, 0.24]], 0.075, 0.06, 14, 8),
-          m.armor
-        ));
-        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), m.joint);
-        elbow.position.set(s * 0.16, -0.36, 0.24);
-        pose.add(elbow);
-        pose.add(new THREE.Mesh(
-          makeCurvedHorn([[s * 0.16, -0.36, 0.24], [s * 0.15, -0.28, 0.42], [s * 0.12, -0.14, 0.58]], 0.062, 0.05, 14, 8),
-          m.armor
-        ));
-        addFoamMitt(pose, [s * 0.12, -0.10, 0.64], 0.14, m, foam, m.secondary);
-
-        const bl = new THREE.Group();
-        bl.position.set(s * 0.21, -0.33, 0.28);
-        bl.rotation.x = -0.22;
-        const bm = new THREE.Mesh(makeSculptedWingBlade(0.72, 0.16, 0.02), blade);
-        bm.rotation.y = -Math.PI / 2;
-        bl.add(bm);
-        pose.add(bl);
-
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-      });
-    }
-
     function buildDocBotAdultA(m, rig) {
       const body = new THREE.Group();
       rig.body.add(body);
@@ -3231,65 +3050,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         [1, -1].forEach((s) => { const yaw = Math.atan2(-(q[5] - q[2]), q[3] - q[0]); lf.add(ihLeaf(0.27, 0.115, 0.034, { n: 8, peak: 0.55, arch: 0.05, cup: 0.02, root: 0.35 }), petal, [s * (q[0] + 0.03), q[1] + 0.075, q[2]], [0, s > 0 ? yaw : PI - yaw, 0]); });
       });
       lf.into(body);
-    }
-
-    function buildDocBotTeenB(m, rig) {
-      const body = new THREE.Group();
-      rig.body.add(body);
-      const wingMat = makeMedWingMat(m);
-
-      [-1, 1].forEach((s) => {
-        const leg = createSculptedMechaLeg(m, s, 1.18, 0.52, false);
-        leg.position.set(s * 0.15, 1.18, 0);
-        body.add(leg);
-        const tas = new THREE.Mesh(makePetalGeo(0.40, 0.09, 0.035), m.secondary);
-        tas.position.set(s * 0.22, 1.24, 0.05);
-        tas.rotation.set(-0.12, 0, s * -0.28);
-        body.add(tas);
-      });
-
-      const pelvis = new THREE.Mesh(
-        ihPelvisGeo(0.19, 0.08, -0.16, 0.22),
-        m.armor
-      );
-      pelvis.position.set(0, 1.20, 0.02);
-      body.add(pelvis);
-
-      const chest = createSculptedChestGroup(m, 0.58, 0.72, false);
-      chest.position.set(0, 1.22, 0);
-      body.add(chest);
-
-      const waist = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 20), m.secondary);
-      waist.rotation.x = Math.PI / 2; waist.position.set(0, 1.34, 0);
-      body.add(waist);
-
-      const emblem = new THREE.Mesh(makePlusGeo(0.17, 0.045), m.core);
-      emblem.position.set(0, 1.70, 0.27);
-      body.add(emblem);
-      rig.corePulseMeshes.push(emblem);
-
-      const head = createMantisHeadB(m, 0.84, 'teen');
-      head.position.set(0, 2.08, 0.04);
-      body.add(head);
-      head.userData.glows.forEach((g) => rig.corePulseMeshes.push(g));
-
-      // Teardrop abdomen drooping behind like a train
-      const abd = createMantisAbdomen(m, 1.50, 0.28, m.secondary, m.armor, 'teardrop');
-      abd.position.set(0, 1.26, -0.22);
-      abd.rotation.x = -2.35;
-      body.add(abd);
-      rig.corePulseMeshes.push(abd.userData.tip);
-
-      [-1, 1].forEach((s) => {
-        const arm = createSculptedMechaArm(m, s, 0.96, 0.50, false);
-        arm.position.set(s * 0.40, 1.82, 0);
-        body.add(arm);
-        mountSonicRing(arm, rig, [s * 0.06, -0.78, 0.06], [0.30, 0, s * 0.25], 0.19, 0.012, m.core, m.secondary, s * 1.8, 2);
-        rig.arms.push({ mesh: arm, side: s });
-
-        mountIridescentWing(body, rig, s, [0.18, 1.82, -0.24], 1.18, 0.46, 0.52, wingMat, m.gold, 7.0, 0.34);
-        mountIridescentWing(body, rig, s, [0.16, 1.58, -0.26], 0.86, 0.34, -0.14, wingMat, m.gold, 7.0, 0.40);
-      });
     }
 
     function buildDocBotAdultB(m, rig) {
@@ -4004,7 +3764,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildGearboxTeenA(m, rig) { buildGearboxMechaA(m, rig, 'teen'); }
     function buildGearboxAdultA(m, rig) { buildGearboxMechaA(m, rig, 'adult'); }
     function buildGearboxElderA(m, rig) { buildGearboxMechaA(m, rig, 'elder'); }
 
@@ -4187,7 +3946,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildGearboxTeenB(m, rig) { buildGearboxScoutB(m, rig, 'teen'); }
     function buildGearboxAdultB(m, rig) { buildGearboxScoutB(m, rig, 'adult'); }
     function buildGearboxElderB(m, rig) { buildGearboxScoutB(m, rig, 'elder'); }
 
@@ -4560,7 +4318,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildMelodyTeenA(m, rig) { buildMelodyCicadaA(m, rig, 'teen'); }
     function buildMelodyAdultA(m, rig) { buildMelodyCicadaA(m, rig, 'adult'); }
     function buildMelodyElderA(m, rig) { buildMelodyCicadaA(m, rig, 'elder'); }
 
@@ -4751,10 +4508,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildMelodyTeenB(m, rig) { buildMelodySilkMothB(m, rig, 'teen'); }
     function buildMelodyAdultB(m, rig) { buildMelodySilkMothB(m, rig, 'adult'); }
     function buildMelodyElderB(m, rig) { buildMelodySilkMothB(m, rig, 'elder'); }
-
 
     // =========================================================================
     // PATCH A6 (PART 6/9): PIXEL OPSI A & B, SCULPTED (BABY / TEEN / ADULT / ELDER)
@@ -5369,10 +5124,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildPixelTeenA(m, rig) { buildPixelMecha(m, rig, 'teen', 'A'); }
     function buildPixelAdultA(m, rig) { buildPixelMecha(m, rig, 'adult', 'A'); }
     function buildPixelElderA(m, rig) { buildPixelMecha(m, rig, 'elder', 'A'); }
-    function buildPixelTeenB(m, rig) { buildPixelMecha(m, rig, 'teen', 'B'); }
     function buildPixelAdultB(m, rig) { buildPixelMecha(m, rig, 'adult', 'B'); }
     function buildPixelElderB(m, rig) { buildPixelMecha(m, rig, 'elder', 'B'); }
 
@@ -5968,10 +5721,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildNovaTeenA(m, rig) { buildNovaMecha(m, rig, 'teen', 'A'); }
     function buildNovaAdultA(m, rig) { buildNovaMecha(m, rig, 'adult', 'A'); }
     function buildNovaElderA(m, rig) { buildNovaMecha(m, rig, 'elder', 'A'); }
-    function buildNovaTeenB(m, rig) { buildNovaMecha(m, rig, 'teen', 'B'); }
     function buildNovaAdultB(m, rig) { buildNovaMecha(m, rig, 'adult', 'B'); }
     function buildNovaElderB(m, rig) { buildNovaMecha(m, rig, 'elder', 'B'); }
 
@@ -6539,7 +6290,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
             solGrp.add(frame, panel);
             body.add(solGrp);
 
-
             mountIridescentWing(body, rig, s, [0.28, chTop - 0.10, -0.34], 1.75, 0.62, 0.46, wingMat, m.gold, 4.8, 0.30);
             mountIridescentWing(body, rig, s, [0.24, chTop - 0.46, -0.36], 1.28, 0.44, -0.20, wingMat, m.secondary, 5.0, 0.36);
           });
@@ -6591,9 +6341,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildFloraTeenA(m, rig) { buildFloraMecha(m, rig, 'teen', 'A'); }
     function buildFloraAdultA(m, rig) { buildFloraMecha(m, rig, 'adult', 'A'); }
-    function buildFloraTeenB(m, rig) { buildFloraMecha(m, rig, 'teen', 'B'); }
     function buildFloraAdultB(m, rig) { buildFloraMecha(m, rig, 'adult', 'B'); }
     function buildFloraElderB(m, rig) { buildFloraMecha(m, rig, 'elder', 'B'); }
 
@@ -7199,10 +6947,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       }
     }
 
-    function buildTurboTeenA(m, rig) { buildTurboMecha(m, rig, 'teen', 'A'); }
     function buildTurboAdultA(m, rig) { buildTurboMecha(m, rig, 'adult', 'A'); }
     function buildTurboElderA(m, rig) { buildTurboMecha(m, rig, 'elder', 'A'); }
-    function buildTurboTeenB(m, rig) { buildTurboMecha(m, rig, 'teen', 'B'); }
     function buildTurboAdultB(m, rig) { buildTurboMecha(m, rig, 'adult', 'B'); }
     function buildTurboElderB(m, rig) { buildTurboMecha(m, rig, 'elder', 'B'); }
 
@@ -8343,84 +8089,70 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       rig.root.userData.clickPhase = phaseIdx;
       rig.root.add(rig.body);
 
-      if (cfg.id === 'sparky' && currentVariant === 'A') {
+      if (phaseIdx === 1 && IH.nimfa.ada(cfg.id, currentVariant)) {   // v12.0.0: badan muda serangga, js/nimfa.js
+        IH.nimfa(cfg.id, currentVariant, m, rig);
+      } else if (cfg.id === 'sparky' && currentVariant === 'A') {
         if (phaseIdx === 0) buildSparkyBabyA(m, rig);
-        else if (phaseIdx === 1) buildSparkyTeenA(m, rig);
         else if (phaseIdx === 2) buildSparkyAdultA(m, rig);
         else buildSparkyElderA(m, rig);
       } else if (cfg.id === 'sparky' && currentVariant === 'B') {
         if (phaseIdx === 0) buildSparkyBabyB(m, rig);
-        else if (phaseIdx === 1) buildSparkyTeenB(m, rig);
         else if (phaseIdx === 2) buildSparkyAdultB(m, rig);
         else buildSparkyElderB(m, rig);
       } else if (cfg.id === 'docbot' && currentVariant === 'A') {
         if (phaseIdx === 0) buildDocBotBabyA(m, rig);
-        else if (phaseIdx === 1) buildDocBotTeenA(m, rig);
         else if (phaseIdx === 2) buildDocBotAdultA(m, rig);
         else buildDocBotElderA(m, rig);
       } else if (cfg.id === 'docbot' && currentVariant === 'B') {
         if (phaseIdx === 0) buildDocBotBabyB(m, rig);
-        else if (phaseIdx === 1) buildDocBotTeenB(m, rig);
         else if (phaseIdx === 2) buildDocBotAdultB(m, rig);
         else buildDocBotElderB(m, rig);
       } else if (cfg.id === 'gearbox' && currentVariant === 'A') {
         if (phaseIdx === 0) buildGearboxBabyA(m, rig);
-        else if (phaseIdx === 1) buildGearboxTeenA(m, rig);
         else if (phaseIdx === 2) buildGearboxAdultA(m, rig);
         else buildGearboxElderA(m, rig);
       } else if (cfg.id === 'gearbox' && currentVariant === 'B') {
         if (phaseIdx === 0) buildGearboxBabyB(m, rig);
-        else if (phaseIdx === 1) buildGearboxTeenB(m, rig);
         else if (phaseIdx === 2) buildGearboxAdultB(m, rig);
         else buildGearboxElderB(m, rig);
       } else if (cfg.id === 'melody' && currentVariant === 'A') {
         if (phaseIdx === 0) buildMelodyBabyA(m, rig);
-        else if (phaseIdx === 1) buildMelodyTeenA(m, rig);
         else if (phaseIdx === 2) buildMelodyAdultA(m, rig);
         else buildMelodyElderA(m, rig);
       } else if (cfg.id === 'melody' && currentVariant === 'B') {
         if (phaseIdx === 0) buildMelodyBabyB(m, rig);
-        else if (phaseIdx === 1) buildMelodyTeenB(m, rig);
         else if (phaseIdx === 2) buildMelodyAdultB(m, rig);
         else buildMelodyElderB(m, rig);
       } else if (cfg.id === 'pixel' && currentVariant === 'A') {
         if (phaseIdx === 0) buildPixelBabyA(m, rig);
-        else if (phaseIdx === 1) buildPixelTeenA(m, rig);
         else if (phaseIdx === 2) buildPixelAdultA(m, rig);
         else buildPixelElderA(m, rig);
       } else if (cfg.id === 'pixel' && currentVariant === 'B') {
         if (phaseIdx === 0) buildPixelBabyB(m, rig);
-        else if (phaseIdx === 1) buildPixelTeenB(m, rig);
         else if (phaseIdx === 2) buildPixelAdultB(m, rig);
         else buildPixelElderB(m, rig);
       } else if (cfg.id === 'nova' && currentVariant === 'A') {
         if (phaseIdx === 0) buildNovaBabyA(m, rig);
-        else if (phaseIdx === 1) buildNovaTeenA(m, rig);
         else if (phaseIdx === 2) buildNovaAdultA(m, rig);
         else buildNovaElderA(m, rig);
       } else if (cfg.id === 'nova' && currentVariant === 'B') {
         if (phaseIdx === 0) buildNovaBabyB(m, rig);
-        else if (phaseIdx === 1) buildNovaTeenB(m, rig);
         else if (phaseIdx === 2) buildNovaAdultB(m, rig);
         else buildNovaElderB(m, rig);
       } else if (cfg.id === 'flora' && currentVariant === 'A') {
         if (phaseIdx === 0) buildFloraBabyA(m, rig);
-        else if (phaseIdx === 1) buildFloraTeenA(m, rig);
         else if (phaseIdx === 2) buildFloraAdultA(m, rig);
         else buildFloraElderA(m, rig);
       } else if (cfg.id === 'flora' && currentVariant === 'B') {
         if (phaseIdx === 0) buildFloraBabyB(m, rig);
-        else if (phaseIdx === 1) buildFloraTeenB(m, rig);
         else if (phaseIdx === 2) buildFloraAdultB(m, rig);
         else buildFloraElderB(m, rig);
       } else if (cfg.id === 'turbo' && currentVariant === 'A') {
         if (phaseIdx === 0) buildTurboBabyA(m, rig);
-        else if (phaseIdx === 1) buildTurboTeenA(m, rig);
         else if (phaseIdx === 2) buildTurboAdultA(m, rig);
         else buildTurboElderA(m, rig);
       } else if (cfg.id === 'turbo' && currentVariant === 'B') {
         if (phaseIdx === 0) buildTurboBabyB(m, rig);
-        else if (phaseIdx === 1) buildTurboTeenB(m, rig);
         else if (phaseIdx === 2) buildTurboAdultB(m, rig);
         else buildTurboElderB(m, rig);
       } else {
@@ -9584,7 +9316,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (on !== undefined && on !== null) b.setAttribute('aria-pressed', String(Boolean(on)));
     }
     window.setTool = setTool;
-
 
     let shownDoor = -1;
     function updateDossierAndHUD() {

@@ -28,6 +28,7 @@
     imersif: ['Imersif', 'Layar penuh cerita'], batas: ['Uji Batas', 'Ukur kekuatan HP'],
     klan: ['Bunyi klan', '8 alat musik dan Tik-Tik'],
     bongkar: ['Bongkar pasang', 'Buka engsel dan slotnya'],
+    daur: ['Daur hidup', '4 fase dan lingkarannya'],
     serempak: ['Belajar serempak', '8 bayi, satu irama'],
     jeda: ['Jeda Napas', '3 detik bersama'], kata: ['Kata', 'Bank kata tiap momen']
   };
@@ -133,7 +134,7 @@
     readDeepLinkFromURL(); buildDoorButtons(); updateDossierAndHUD();
     step(12, 'Memuat mesin 3D');
     ready = IH.muatThree()
-      .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/kamar.js').then(() => script('js/fitur.js')).then(() => script('js/klan.js').catch((e) => console.warn('[IH] klan', e))).then(() => script('js/rasa.js').catch((e) => console.warn('[IH] rasa', e))).then(() => script('js/serempak.js').catch((e) => console.warn('[IH] serempak', e))).then(() => script('js/bongkar.js').catch((e) => console.warn('[IH] bongkar', e))); })
+      .then(() => { step(55, 'Menyiapkan musik dan semesta'); return script('js/nimfa.js').then(() => script('js/kamar.js')).then(() => script('js/fitur.js')).then(() => script('js/klan.js').catch((e) => console.warn('[IH] klan', e))).then(() => script('js/daur.js').catch((e) => console.warn('[IH] daur', e))).then(() => script('js/rasa.js').catch((e) => console.warn('[IH] rasa', e))).then(() => script('js/serempak.js').catch((e) => console.warn('[IH] serempak', e))).then(() => script('js/bongkar.js').catch((e) => console.warn('[IH] bongkar', e))); })
       .then(() => { step(78, 'Membangun ' + DOORS[currentDoorIdx].name); return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))); })
       .then(() => { IHStartStage(); step(100, 'Siap'); $('panel').inert = false; })
       .catch((e) => { showBootError('Mesin 3D gagal dimuat. Periksa koneksi lalu muat ulang. Halaman lain tetap bisa dibuka.'); throw e; });

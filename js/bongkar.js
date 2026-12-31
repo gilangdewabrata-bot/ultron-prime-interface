@@ -191,7 +191,7 @@
     A.kaki = kaki.length > 0;
     // cangkang berengsel: hanya karakter yang memang punya elytra
     A.engsel = rig.engsel || [];
-    if (A.engsel.length) { A.mesin = mesinKecil(M, hex, cfg.id === 'nova' ? -0.29 : -0.41); rig.body.add(A.mesin.g); }
+    if (A.engsel.length) { A.mesin = mesinKecil(M, hex, cfg.id === 'nova' ? -0.29 : -0.41); if (rig.mesinDi) { A.mesin.g.position.set(...rig.mesinDi[0]); A.mesin.g.rotation.x = rig.mesinDi[1]; } rig.body.add(A.mesin.g); }
     // cincin lorong: jalan masuk kepala, menyala saat kepala lewat
     const lebar = Math.max(L.kotak.max.x - L.kotak.min.x, L.kotak.max.z - L.kotak.min.z) * 0.60;
     A.lorong = [0.16, 0.42, 0.68, 0.94].map((k) => {
@@ -227,7 +227,7 @@
       K.geser = geser; K.buka = kep ? S01(m, m + 0.8, T) : buka;
     });
     rig.body.position.y = 0.16 * A.H * naik;
-    A.engsel.forEach((e) => { const k = S01(4.6, 5.5, T) , r = e.mesh.rotation; r.order = 'YXZ'; r.set(0.62 * k, -e.side * 0.42 * k, e.side * 0.78 * k); });
+    A.engsel.forEach((e) => { const k = S01(4.6, 5.5, T) , r = e.mesh.rotation; r.order = 'YXZ'; const a = e.awal || [0, 0, 0]; r.set(a[0] + (0.62 - a[0]) * k, a[1] + (-e.side * 0.42 - a[1]) * k, a[2] + (e.side * 0.78 - a[2]) * k); });
     const muncul = S01(1.3, 2.2, T), g = A.kepala.geser;
     A.lorong.forEach((m) => { m.material.opacity = muncul * (1 - 0.8 * S01(3.6, 4.6, T)) * (0.08 + 0.42 * Math.exp(-Math.pow((g * 0.30 + 0.12 - (0.10 + m.userData.k * 0.55)) * 7, 2))); m.scale.setScalar(1.25 - 0.25 * muncul); });
     const redup = S01(0.05, 0.5, T);
