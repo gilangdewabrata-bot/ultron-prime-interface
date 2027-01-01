@@ -2220,8 +2220,8 @@ Permintaan: ${text.slice(0, 400)}`;
     else if (t < B.win) { o.p.copy(set.batSpot); o.ry = 0.12; o.rz = 0.1; }
     else if (t < B.fly) {
       const k = smooth(seg(t, B.win + 0.1, B.win + 1.05)), held = hand(-1, -0.42); held.y += 0.2; held.z += 0.06;
-      const show = V3(-0.86, 1.62, 0.8), up = smooth(seg(t, B.win + 1.9, B.banana + 0.3));
-      o.p.copy(bend(set.batSpot.clone(), V3(-0.72, 0.8, 1.35), show, k)).lerp(held, up);
+      const show = V3(-0.98, 1.5, 0.72), up = smooth(seg(t, B.win + 1.9, B.banana + 0.3));
+      o.p.copy(bend(set.batSpot.clone(), V3(-1.05, 0.8, 1.25), show, k)).lerp(held, up);
       o.p.y += Math.sin((t - B.win) * 3) * 0.03 * k * (1 - up);
       o.ry = 0.12 + (1 - up) * smooth(seg(t, B.win + 0.1, B.win + 1.6)) * Math.PI * 2; o.rz = 0.1 * (1 - k); o.halo = 0.25 + 0.75 * bell(t, B.win, B.win + 3);
     } else if (t < B.seat) {
@@ -2365,7 +2365,7 @@ Permintaan: ${text.slice(0, 400)}`;
     };
     // bersin kembang api kecil: bintang dan titik warna yang mekar lalu pudar
     if (t > B.sn && t < B.sn + 1.25) {
-      const k = seg(t, B.sn, B.sn + 1.08), m = ASAL.bersin = ASAL.bersin || [sp.x, 1.24, sp.z];
+      const k = seg(t, B.sn, B.sn + 1.08), m = ASAL.bersin = ASAL.bersin || [sp.x, 1.24, sp.z], muka = diKepala(0, 0.1, 0.4);
       P.puff.forEach((o, i) => {
         const a = (i / P.puff.length) * Math.PI * 2;
         show(o, m[0] + Math.cos(a) * 0.5 * k, m[1] - 0.16 + Math.sin(a) * 0.2 * k, sp.z + 0.65 + k * 0.4 + rnd(i + 7) * 0.15, 0.12 + 0.3 * k, 0.4 * (1 - k));
@@ -2375,7 +2375,8 @@ Permintaan: ${text.slice(0, 400)}`;
         if (q <= 0) return;
         const cx = sp.x + (i < 20 ? -0.1 : 0.34), cy = i < 20 ? 1.2 : 1.42, a = (i * 2.399) % (Math.PI * 2), v = (i < 20 ? 0.95 : 0.62) * (0.55 + 0.45 * rnd(i));
         const e = 1 - Math.exp(-q * 4.2), life = 1 - seg(q, 0.45, 1.05);
-        show(o, cx + Math.cos(a) * v * e, cy + Math.sin(a) * v * e - 0.32 * q * q, sp.z + 0.85 + 0.2 * rnd(i + 4), (i % 3 ? 0.13 : 0.17) * (0.55 + 0.45 * life), Math.min(1, life * 1.4));
+        const x = cx + Math.cos(a) * v * e, y = cy + Math.sin(a) * v * e - 0.32 * q * q, dekat = smooth(seg(Math.hypot(x - muka.x, (y - muka.y) * 1.25), 0.34, 0.5));   // tidak ada bintang yang menutupi wajah
+        show(o, x, y, sp.z + 0.85 + 0.2 * rnd(i + 4), (i % 3 ? 0.13 : 0.17) * (0.55 + 0.45 * life), Math.min(1, life * 1.4) * dekat);
         o.material.rotation = a + q * 2;
       });
     }
