@@ -3,6 +3,8 @@
 //   node alat/rakit-tablet.js                      merakit balai/tablet/daftar.js
 //   node alat/rakit-tablet.js --potret             memotret ikon yang belum ada
 //   node alat/rakit-tablet.js --potret <app ...>   memotret ulang ikon satu app, misalnya menara-inti, roda, pola, gabung, panggung
+//   node alat/rakit-tablet.js --lembar             menyusun ikon menjadi satu lembar per app (otomatis sesudah --potret)
+// Halaman hanya memuat lembar/, sedangkan img/ adalah bahan mentahnya.
 // Jalankan lagi setiap kali folder balai/ diganti, katalog bertambah, atau ada bagian baru.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), akar = path.join(__dirname, '..'), B = (f) => path.join(akar, 'balai', f), baca = (f) => fs.readFileSync(f, 'utf8');
@@ -81,9 +83,19 @@ function rakit() {
   for (const i of isi) { if (!i.kait || !i.kait.length) delete i.kait; if (!i.prinsip.length) delete i.prinsip; if (i.coba) i.tanpaRekam = 1; if (i.app === 'pola') i.tanpaRekam = 1; }
   return { skema: 'infinite-hub/tablet@1', gaya: { prinsip: ID.prinsip, daftar: ID.gaya.daftar }, prinsip: PRINSIP.map(([id, nama, kata]) => ({ id, nama, kata })), lingkar: ['menara-inti', 'menara-navigasi', 'pohon-besar', 'taman-penyembuh', 'benteng-bengkel', 'panggung-gema', 'perpustakaan-tersembunyi', 'observatorium-antariksa'], app, isi };
 }
-const D = rakit(), jalur = (g) => path.join(B('tablet'), g);
+const D = rakit();
+/* satu lembar per app: 4 kolom, petak 440 px. Lembar depan berisi ikon app, jadi layar pertama cukup satu gambar */
+D.lembar = { depan: D.app.map((a) => a.ikon).filter((g) => g.startsWith('img/')) };
+for (const i of D.isi) if (i.gambar.startsWith('img/')) (D.lembar[i.app] = D.lembar[i.app] || []).push(i.gambar);
+const jalur = (g) => path.join(B('tablet'), g);
 fs.writeFileSync(B('tablet/daftar.js'), '/* Isi Tablet Hub. Dibuat oleh alat/rakit-tablet.js, jangan disunting dengan tangan */\nwindow.TABLET = ' + JSON.stringify(D).replace(/\},\{/g, '},\n{') + ';\n');
 console.log(`daftar.js: ${D.app.length} app, ${D.isi.length} fungsi, ${D.prinsip.length} prinsip`);
+
+const susunLembar = async (br) => { const p = await br.c.newPage(); await p.goto('about:blank'); fs.mkdirSync(B('tablet/lembar'), { recursive: true });
+  for (const [n, L] of Object.entries(D.lembar)) { const ada = L.map((g) => { if (!fs.existsSync(jalur(g))) throw new Error('Ikon belum ada: ' + g); return fs.readFileSync(jalur(g)).toString('base64'); });
+    const u = await p.evaluate(async ([ada, W]) => { const c = document.createElement('canvas'); c.width = Math.min(4, ada.length) * W; c.height = Math.ceil(ada.length / 4) * W; const x = c.getContext('2d'); for (let i = 0; i < ada.length; i++) { const g = new Image(); g.src = 'data:image/webp;base64,' + ada[i]; await g.decode(); x.drawImage(g, i % 4 * W, (i >> 2) * W, W, W); } return c.toDataURL('image/webp', .84); }, [ada, 440]);
+    fs.writeFileSync(B(`tablet/lembar/${n}.webp`), Buffer.from(u.split(',')[1], 'base64')); } console.log(`${Object.keys(D.lembar).length} lembar disusun`); await p.close(); };
+if (process.argv.includes('--lembar') && !process.argv.includes('--potret')) (async () => { const AM = require('./ambil.js'), br = await AM.buka(await AM.layani(), {}); await susunLembar(br); await br.tutup(); process.exit(0); })().catch((e) => { console.error(e.message); process.exit(1); });
 
 /* ---------- memotret ikon, memakai alat yang sama dengan perekam video ---------- */
 if (process.argv.includes('--potret')) (async () => {
@@ -97,5 +109,5 @@ if (process.argv.includes('--potret')) (async () => {
     if (coba.length) { const q = await br.c.newPage(); await q.goto(`${U}balai/${a}/index.html`); await q.waitForFunction('!!window.BALAI', null, { timeout: 60000, polling: 400 }); for (const i of coba) { const k = i.id.split('/')[1], e = q.locator(`section.${k} canvas, section.${k} svg, section.${k} .baris, section.${k} table`).first(); await e.scrollIntoViewIfNeeded().catch(() => {}); await q.waitForTimeout(1200); const b = await e.boundingBox().catch(() => null); if (b && k === 'coba') { for (const [x, y] of [[.5, .5], [.3, .35], [.7, .6]]) { await q.mouse.move(b.x + b.width * x, b.y + b.height * y); await q.mouse.down(); await q.mouse.move(b.x + b.width * (x + .12), b.y + b.height * (y - .1), { steps: 5 }); await q.mouse.up(); await q.waitForTimeout(500); } await q.waitForTimeout(1500); } await simpan(kosong, i, await e.screenshot({ timeout: 8000 }).catch(() => q.screenshot())); } await q.close(); }
     for (const i of lain) { const bab = /^\d+$/.test(i.id.split('/')[1]) && fs.existsSync(B(a)); if (p && bab) await p.p.evaluate(`(async function(x){ ${''} return (${AM.PASANG.balai.toString().replace(/^async\s+(\w+)/, 'async function $1')})(x); })(${JSON.stringify({ i: +i.id.split('/')[1], W: 640, H: 640 })})`); else { if (p) await p.p.close(); p = await br.siapkan(i.id, { W: 640, H: 640, latar: a === 'roda' ? '#e9e2d2' : a === 'ide' ? '#22302e' : undefined }); } await simpan(kosong, i, await AM.bingkai(p.p, a === 'roda' ? (/kubus|rombo|biji/.test(i.id) ? 3.6 : 0) : a === 'gabung' ? 17 : 0, 0)); }
     if (p) await p.p.close(); }
-  await br.tutup(); process.exit(0);
+  await susunLembar(br); await br.tutup(); process.exit(0);
 })().catch((e) => { console.error(e.message); process.exit(1); });

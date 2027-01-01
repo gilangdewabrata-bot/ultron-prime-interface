@@ -54,7 +54,7 @@ Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lal
 ## Riwayat versi
 
 ### v13.7.0
-- **Tablet Hub** (`balai/tablet/`): 286 fungsi dari semua balai sebagai ikon dalam 18 app. Tiap fungsi menyebut cara kerjanya, tempat lain yang memakai cara yang sama, tautan ke tempat aslinya, dan kode rekamnya. Daftarnya dirakit dari sumber aslinya oleh `node alat/rakit-tablet.js`.
+- **Tablet Hub** (`balai/tablet/`): 286 fungsi dari semua balai sebagai ikon dalam 18 app. Tiap fungsi menyebut cara kerjanya, tempat lain yang memakai cara yang sama, tautan ke tempat aslinya, dan kode rekamnya. Daftarnya dirakit dari sumber aslinya oleh `node alat/rakit-tablet.js`. Ikonnya disusun menjadi 17 lembar, jadi layar pertama cukup mengunduh satu lembar kecil.
 - **Hub Roda** (`balai/bersama/roda.js`): delapan roda kerucut yang menyatu sebagai kubus dan membuka menjadi bintang. Bentuk giginya dihitung, lalu diperiksa `node alat/periksa-roda.js`.
 - **Ide Seni** (`data/ide-seni.json`, `balai/bersama/sketsa.js`): tujuh konsep bangunan di dalam benda alam, digambar sebagai garis putih, ditambah penilaian 19 gaya grafis.
 - **Perekam mulus** (`js/rekam.js`): film digambar satu per satu lalu disusun menjadi MP4 di dalam browser. HP yang lambat hanya lebih lama, hasilnya tetap 30 gambar per detik. Browser yang belum mendukung memakai perekam lama.

@@ -31,7 +31,7 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 - Halaman yang membutuhkan Denyut menunggu `SEMESTA.denyut`. Denyut tidak pernah mengirim data ke server.
 
 ## Tablet Hub dan render
-- Setelah menambah bagian balai, benda, pola, atau konsep seni, jalankan `node alat/rakit-tablet.js`, lalu `--potret` untuk ikon yang kurang. Alatnya menolak bagian yang belum punya prinsip.
+- Setelah menambah bagian balai, benda, pola, atau konsep seni, jalankan `node alat/rakit-tablet.js`, lalu `--potret` untuk ikon yang kurang. Halaman memuat `balai/tablet/lembar/` (satu lembar per app), sedangkan `img/` hanya bahan mentahnya. Alatnya menolak bagian yang belum punya prinsip.
 - Semua foto dan video diambil dengan `node alat/ambil.js <kode>`. Kodenya sama dengan yang tertulis di Tablet Hub.
 - Roda gigi datang dari `RODA` atau `makeGearGeo`. Setelah mengubahnya, jalankan `node alat/periksa-roda.js`.
 - Ide dari rujukan orang lain ditulis ulang di `data/ide-seni.json` beserta sumbernya. Gambar rujukannya tidak disimpan di repo.
