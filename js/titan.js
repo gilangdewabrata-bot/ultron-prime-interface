@@ -25,25 +25,30 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
     busur: { garis: [[-0.95, 0.44], [-0.68, 0.92], [-0.20, 1.24], [0.30, 1.22], [0.66, 0.94], [0.92, 0.66]], kaki: [0.08, 0.90] },
     kobra: { garis: [[-0.62, 1.52], [-0.98, 1.14], [-0.88, 0.70], [-0.40, 0.56], [0.10, 0.66], [0.30, 1.08], [0.34, 1.52]], kaki: [0.34, 0.68] },
     renang: { garis: [[-1.20, 1.06], [-0.70, 0.90], [-0.15, 0.94], [0.35, 1.12], [0.72, 1.36]], kaki: null },
-    menara: { garis: [[-0.46, 0.50], [-0.30, 0.86], [-0.06, 1.20], [0.10, 1.56], [0.14, 1.96]], kaki: [0.02, 0.44] }
+    menara: { garis: [[-0.46, 0.50], [-0.30, 0.86], [-0.06, 1.20], [0.10, 1.56], [0.14, 1.96]], kaki: [0.02, 0.44] },
+    // Siluet dinosaurus. profil: lebar badan [letak, kali]. tebal: tinggi badan dibanding lebarnya. kolom: kaki lurus di bawah badan. sapu: jarak langkah. kepala: [lebar, tinggi, panjang]
+    tirano: { dino: 1, garis: [[-1.20, 0.98], [-0.72, 0.84], [-0.24, 0.80], [0.16, 0.92], [0.46, 1.22], [0.62, 1.52]], kaki: [0.40, 0.56], profil: [[0, 0.30], [0.25, 0.60], [0.48, 1.12], [0.68, 1.10], [0.86, 0.84], [1, 0.74]], tebal: 0.98, kolom: 0.30, sapu: 0.62, gemuk: 1.55, kepala: [1.02, 1.80, 1.46], alis: 1, lengan: 0.74 },
+    brakio: { dino: 1, garis: [[-1.20, 0.56], [-0.72, 0.82], [-0.26, 0.92], [0.22, 0.94], [0.48, 1.20], [0.60, 1.62], [0.78, 2.02]], kaki: [0.26, 0.58], profil: [[0, 0.30], [0.22, 0.70], [0.42, 1.20], [0.58, 1.10], [0.72, 0.62], [0.88, 0.42], [1, 0.40]], tebal: 0.96, kolom: 0.28, sapu: 0.62, gemuk: 1.40, kepala: [1.02, 1.40, 1.24], jambul: 1 },
+    stego: { dino: 1, garis: [[-1.15, 0.66], [-0.70, 0.78], [-0.22, 1.00], [0.24, 0.92], [0.62, 0.66], [0.92, 0.48]], kaki: [0.27, 0.76], profil: [[0, 0.30], [0.22, 0.66], [0.46, 1.24], [0.68, 1.04], [0.88, 0.58], [1, 0.52]], tebal: 1.02, kolom: 0.34, sapu: 0.66, gemuk: 1.30, kepala: [0.90, 1.34, 1.34], lempeng: 1.55 },
+    trisera: { dino: 1, garis: [[-1.05, 0.50], [-0.62, 0.66], [-0.16, 0.80], [0.30, 0.78], [0.66, 0.70], [0.94, 0.66]], kaki: [0.24, 0.80], profil: [[0, 0.34], [0.22, 0.76], [0.48, 1.22], [0.72, 1.10], [0.90, 0.78], [1, 0.70]], tebal: 0.96, kolom: 0.34, sapu: 0.70, gemuk: 1.40, kepala: [1.22, 1.62, 1.48], tanduk: 1, lengan: 0.80 }
   };
   const DEPAN = ['gulung', 'sabit', 'kipas'], EKOR = ['kipas', 'lentera', 'cambuk', 'bulat'], PUNGGUNG = ['polos', 'layar', 'tangkai', 'gerbang'];
-  const NAMA = { tulang: { rendah: 'rendah dan lebar', tegak: 'separuh badannya berdiri', busur: 'melengkung seperti jembatan', kobra: 'ekor dan lehernya sama-sama naik', renang: 'melayang', menara: 'tegak dengan kaki di bawah' }, depan: { gulung: 'lengan depan yang menggulung', sabit: 'lengan depan yang melipat', kipas: 'tangan kipas dari sayap' } };
+  const NAMA = { tulang: { rendah: 'rendah dan lebar', tegak: 'separuh badannya berdiri', busur: 'melengkung seperti jembatan', kobra: 'ekor dan lehernya sama-sama naik', renang: 'melayang', menara: 'tegak dengan kaki di bawah', tirano: 'siluetnya Tiranosaurus, berat di dua pasang kaki belakang', brakio: 'siluetnya Brakiosaurus berleher panjang', stego: 'siluetnya Stegosaurus dengan lempeng di punggung', trisera: 'siluetnya Triseratops bertanduk tumpul' }, depan: { gulung: 'lengan depan yang menggulung', sabit: 'lengan depan yang melipat', kipas: 'tangan kipas dari sayap' } };
   // fase: [tinggi dunia, ruas, pasang kaki, mata]
   const FASE = [[1.62, [6, 7], [3, 4], [3, 5]], [2.05, [8, 9], [4, 5], [5, 5]], [2.30, [9, 11], [4, 6], [5, 8]], [2.52, [12, 14], [6, 7], [8, 12]]];
-  // Delapan bentuk awal. Sisanya lahir dari benih
+  // Delapan bentuk awal: Opsi A bersiluet dinosaurus, Opsi B makhluk beruas. Sisanya lahir dari benih
   const AWAL = [
-    [{ tulang: 'rendah', lebar: 1.34, ruas: 7, kaki: 4, mata: 5, depan: 'gulung', ekor: 'bulat', punggung: 'polos', perisai: 1.25 }, { tulang: 'busur', lebar: 0.96, ruas: 7, kaki: 4, mata: 3, depan: 'kipas', ekor: 'lentera', punggung: 'tangkai', perisai: 0.95 }],
-    [{ tulang: 'renang', lebar: 1.10, ruas: 9, kaki: 0, mata: 5, depan: 'gulung', ekor: 'kipas', punggung: 'polos', perisai: 1.05 }, { tulang: 'kobra', lebar: 0.92, ruas: 9, kaki: 4, mata: 5, depan: 'sabit', ekor: 'lentera', punggung: 'polos', perisai: 1.10 }],
-    [{ tulang: 'tegak', lebar: 1.14, ruas: 10, kaki: 4, mata: 5, depan: 'sabit', ekor: 'bulat', punggung: 'layar', perisai: 1.15 }, { tulang: 'busur', lebar: 1.12, ruas: 11, kaki: 6, mata: 8, depan: 'gulung', ekor: 'cambuk', punggung: 'tangkai', perisai: 1.20 }],
-    [{ tulang: 'tegak', lebar: 1.24, ruas: 13, kaki: 6, mata: 8, depan: 'gulung', ekor: 'kipas', punggung: 'gerbang', perisai: 1.40 }, { tulang: 'menara', lebar: 1.18, ruas: 12, kaki: 6, mata: 12, depan: 'kipas', ekor: 'lentera', punggung: 'gerbang', perisai: 1.30 }]];
+    [{ tulang: 'trisera', lebar: 1.16, ruas: 7, kaki: 3, mata: 3, depan: 'gulung', ekor: 'bulat', punggung: 'polos', perisai: 1.20 }, { tulang: 'busur', lebar: 0.96, ruas: 7, kaki: 4, mata: 3, depan: 'kipas', ekor: 'lentera', punggung: 'tangkai', perisai: 0.95 }],
+    [{ tulang: 'tirano', lebar: 1.02, ruas: 9, kaki: 2, mata: 5, depan: 'sabit', ekor: 'cambuk', punggung: 'polos', perisai: 1.20 }, { tulang: 'kobra', lebar: 0.92, ruas: 9, kaki: 4, mata: 5, depan: 'sabit', ekor: 'lentera', punggung: 'polos', perisai: 1.10 }],
+    [{ tulang: 'stego', lebar: 1.06, ruas: 11, kaki: 4, mata: 5, depan: 'gulung', ekor: 'cambuk', punggung: 'layar', perisai: 1.15 }, { tulang: 'busur', lebar: 1.12, ruas: 11, kaki: 6, mata: 8, depan: 'gulung', ekor: 'cambuk', punggung: 'tangkai', perisai: 1.20 }],
+    [{ tulang: 'brakio', lebar: 1.10, ruas: 14, kaki: 4, mata: 8, depan: 'sabit', ekor: 'cambuk', punggung: 'gerbang', perisai: 1.45 }, { tulang: 'menara', lebar: 1.18, ruas: 12, kaki: 6, mata: 12, depan: 'kipas', ekor: 'lentera', punggung: 'gerbang', perisai: 1.30 }]];
   const HADAP = -0.62;   // sedikit menyamping supaya panjang badannya terbaca dari depan
   function gen(fase, v, nomor) {
     if (nomor === undefined) nomor = IH.benihTitan || 0;
     if (!nomor) return Object.assign({ benih: fase * 2 + (v === 'B' ? 1 : 0) + 101 }, AWAL[fase][v === 'B' ? 1 : 0]);
     const r = acakDari(nomor * 16 + fase * 2 + (v === 'B' ? 1 : 0)), p = (L) => L[Math.floor(r() * L.length)], n = (L) => L[0] + Math.floor(r() * (L[1] - L[0] + 1)), F = FASE[fase]; for (let i = 0; i < 6; i++) r();
     const calon = () => { const tulang = p(Object.keys(TULANG));
-      return { benih: nomor, tulang, lebar: (tulang === 'rendah' ? 1.15 : 0.90) + r() * 0.32, ruas: n(F[1]), kaki: TULANG[tulang].kaki ? n(F[2]) : 0, mata: p([3, 5, 8, 12].filter((x) => x >= F[3][0] && x <= F[3][1])), depan: p(DEPAN), ekor: p(EKOR), punggung: fase === 3 ? 'gerbang' : p(PUNGGUNG.slice(0, 3)), perisai: 0.95 + r() * 0.45 }; };
+      return { benih: nomor, tulang, lebar: (tulang === 'rendah' ? 1.15 : 0.90) + r() * 0.32, ruas: n(F[1]), kaki: TULANG[tulang].kaki ? (tulang === 'tirano' ? 2 : TULANG[tulang].dino ? min(4, n(F[2])) : n(F[2])) : 0, mata: p([3, 5, 8, 12].filter((x) => x >= F[3][0] && x <= F[3][1])), depan: p(DEPAN), ekor: p(EKOR), punggung: fase === 3 ? 'gerbang' : tulang === 'stego' ? 'layar' : p(PUNGGUNG.slice(0, 3)), perisai: 0.95 + r() * 0.45 }; };
     let G = calon(); for (let i = 0; i < 40 && periksa(G, fase).length; i++) G = calon();   // benih yang sama selalu berhenti di bentuk yang sama
     return G;
   }
@@ -52,17 +57,17 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
   // Semua yang perlu diketahui dunia tentang makhluk ini: ruas, tapak, konektor, titik berat, dan batas berdirinya.
   const di = (q, x, y, z) => [q.p[0] + x, q.p[1] + q.d[1] * y + q.t[1] * (z || 0), q.p[2] + q.d[2] * y + q.t[2] * (z || 0)];
   const sela = (C, i, f) => { const a = C[i], c = C[min(C.length - 1, i + 1)]; return { u: a.u + (c.u - a.u) * f, p: campur(a.p, c.p, f), t: a.t, d: campur(a.d, c.d, f), w: a.w + (c.w - a.w) * f, h: a.h + (c.h - a.h) * f }; };
-  const SOKET = [8, 12, 16, 24];
+  const SOKET = [8, 12, 16, 24], lerengan = (P, u) => { let i = 0; while (i < P.length - 2 && u > P[i + 1][0]) i++; const k = halus((u - P[i][0]) / (P[i + 1][0] - P[i][0])); return P[i][1] + (P[i + 1][1] - P[i][1]) * k; };
   function anatomi(G, fase) {
     const K = FASE[fase][0], D = TULANG[G.tulang], n = G.ruas, X = new THREE.Vector3(1, 0, 0), C = [], kaki = [], soket = [];
     const kurva = new THREE.CatmullRomCurve3(D.garis.map((q) => new THREE.Vector3(0, q[1] * K, q[0] * K)), false, 'centripetal'), L = kurva.getLength() / n;
     for (let i = 0; i <= n; i++) {
       const u = i / n, p = kurva.getPointAt(u), t = kurva.getTangentAt(u), d = new THREE.Vector3().crossVectors(t, X).normalize();
-      const w = K * 0.215 * G.lebar * (0.46 + 0.54 * Math.pow(sin(PI * min(1, 0.16 + u * 0.72)), 0.9)) * (1 + 0.10 * sin(u * 9 + G.benih)); C.push({ u, p: p.toArray(), t: t.toArray(), d: d.toArray(), w, h: w * (G.tulang === 'rendah' ? 0.52 : 0.74) });
+      const w = K * 0.215 * G.lebar * (D.profil ? lerengan(D.profil, u) : (0.46 + 0.54 * Math.pow(sin(PI * min(1, 0.16 + u * 0.72)), 0.9)) * (1 + 0.10 * sin(u * 9 + G.benih))); C.push({ u, p: p.toArray(), t: t.toArray(), d: d.toArray(), w, h: w * (D.tebal || (G.tulang === 'rendah' ? 0.52 : 0.74)) });
     }
     for (let k = 0; k < G.kaki; k++) {   // sisi kanan saja, sisi kiri adalah cerminnya
-      const v = G.kaki > 1 ? k / (G.kaki - 1) : 0.5, u = D.kaki[0] + (D.kaki[1] - D.kaki[0]) * v, q = sela(C, Math.floor(u * n), u * n % 1), p = di(q, q.w * 0.60, -q.h * 0.42), sapu = (v - 0.48) * 0.86 * K, jauh = q.w + K * (0.40 + 0.07 * sin(k * 2.1 + G.benih));
-      kaki.push({ v, q, pangkal: p, lutut: [q.w + K * 0.24, max(p[1] + K * 0.20, K * 0.50), p[2] + sapu * 0.45], pergelangan: [jauh * 1.03, K * 0.21, p[2] + sapu * 0.86], tapak: [jauh, K * 0.030, p[2] + sapu], tebal: K * (0.058 + 0.026 * sin(PI * (0.25 + 0.6 * v))) * (4.6 / (3.4 + G.kaki * 0.3)) });
+      const v = G.kaki > 1 ? k / (G.kaki - 1) : 0.5, u = D.kaki[0] + (D.kaki[1] - D.kaki[0]) * v, q = sela(C, Math.floor(u * n), u * n % 1), p = di(q, q.w * 0.60, -q.h * 0.42), sapu = (v - 0.48) * (D.sapu || 0.86) * K, kl = D.kolom || 1, jauh = q.w * (kl < 1 ? 0.86 : 1) + K * (0.40 + 0.07 * sin(k * 2.1 + G.benih)) * kl;
+      kaki.push({ v, q, pangkal: p, lutut: kl < 1 ? [q.w * 0.94 + K * 0.07, p[1] * 0.60 + K * 0.06, p[2] + sapu * 0.5 + K * 0.10] : [q.w + K * 0.24, max(p[1] + K * 0.20, K * 0.50), p[2] + sapu * 0.45], pergelangan: [jauh * 1.03, K * (kl < 1 ? 0.17 : 0.21), p[2] + sapu * 0.86 - (kl < 1 ? K * 0.05 : 0)], tapak: [jauh, K * 0.030, p[2] + sapu], tebal: K * (0.058 + 0.026 * sin(PI * (0.25 + 0.6 * v))) * (4.6 / (3.4 + G.kaki * 0.3)) * (D.gemuk || 1) });
     }
     const pasang = SOKET[fase] / 2;
     for (let i = 0; i < pasang; i++) {
@@ -162,8 +167,8 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
     const k = (c, met, rough, em) => new THREE.MeshPhysicalMaterial({ color: c, metalness: met, roughness: rough, clearcoat: 0.5, clearcoatRoughness: 0.24, emissive: c, emissiveIntensity: em });
     const kulit = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, metalness: 0.38, roughness: 0.34, clearcoat: 0.85, clearcoatRoughness: 0.16 }), q = KULIT[A ? 'A' : 'B'];
     IH.kulit.pasang({ armor: kulit, secondary: new THREE.MeshStandardMaterial() }, q[0], q[1], max(1, fase), ihRingan);
-    return A ? { kulit, baja: k(0x8d97aa, 0.92, 0.30, 0.03), gelap: k(0x1f2634, 0.80, 0.44, 0.05), cu: k(0xb8682f, 0.80, 0.34, 0.10), lensa: k(0x0b1220, 0.60, 0.10, 0.02) }
-      : { kulit, baja: k(0xa79cb6, 0.92, 0.26, 0.04), gelap: k(0x2c2642, 0.78, 0.42, 0.06), cu: k(0xb06c5c, 0.84, 0.30, 0.08), lensa: k(0x120c22, 0.60, 0.10, 0.02) };
+    return A ? { kulit, baja: k(0x8d97aa, 0.92, 0.30, 0.03), gelap: k(0x1f2634, 0.80, 0.44, 0.05), cu: k(0xb8682f, 0.80, 0.34, 0.10), gading: k(0xeadfc4, 0.06, 0.46, 0.02), lensa: k(0x0b1220, 0.60, 0.10, 0.02) }
+      : { kulit, baja: k(0xa79cb6, 0.92, 0.26, 0.04), gelap: k(0x2c2642, 0.78, 0.42, 0.06), cu: k(0xb06c5c, 0.84, 0.30, 0.08), gading: k(0xefe3e6, 0.06, 0.46, 0.02), lensa: k(0x120c22, 0.60, 0.10, 0.02) };
   }
   // Pengumpul cangkang: semua lembar satu kelompok menjadi satu mesh berwarna titik
   function tas(B) {
@@ -234,7 +239,7 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
       });
     }
     // ---------- 3. cangkang punggung: bertindih dari kepala ke ekor ----------
-    const buka = new THREE.Group(), cang = tas(B), pusat = C[Math.floor(n / 2)].p, lebarA = G.tulang === 'menara' ? 1.05 : 1.22, taju = 0.20 + r() * 0.20, rusuk = 2 + Math.floor(r() * 3), lunas = 0.05 + r() * 0.09;
+    const buka = new THREE.Group(), cang = tas(B), pusat = C[Math.floor(n / 2)].p, lebarA = G.tulang === 'menara' ? 1.05 : TULANG[G.tulang].dino ? 1.66 : 1.22, taju = 0.20 + r() * 0.20, rusuk = 2 + Math.floor(r() * 3), lunas = 0.05 + r() * 0.09;
     for (let i = 0; i < n; i++) {
       const u = (i + 0.5) / n, kuat = cat(1 - u), Lw = C[i].w;
       cang.lembar((s, a, sisi) => {   // s = 0 sisi kepala, s = 1 tepi belakang yang menindih ruas berikutnya
@@ -276,7 +281,7 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
         if (paha[i]) { pasangPart(g, punya(paha[i], s), [0, 0, 0], rel(lutut), [0, 1, 0], [s, 0, 0], tebal * 1.75, z); sendi(z, [0, 0, 0], tebal * 0.62); } else ruasBadan(z, t, [0, 0, 0], rel(lutut), tebal * 0.95, tebal, [0, 1, 0], c);
         // telapak harus tepat menyentuh lantai: dipasang, diukur, lalu dikoreksi
         const o = punya(betis[i], s); let arah = tapak.slice(), w; for (let u = 0, beda = 1; u < 9 && abs(beda) > K * 0.003; u++) { if (w) g.remove(w); w = pasangPart(g, o, rel(lutut), rel(arah), luar, [0, 0, 1], tebal * 2.15); g.updateMatrixWorld(true); const lantai = body.getWorldPosition(new THREE.Vector3()).y; beda = rendahnya(w) - lantai - K * 0.004; if (abs(beda) > K * 0.003) arah[1] -= beda; }
-        g.remove(w); pasangPart(g, o, rel(lutut), rel(arah), luar, [0, 0, 1], tebal * 2.15, z);
+        g.remove(w); w = pasangPart(g, o, rel(lutut), rel(arah), luar, [0, 0, 1], tebal * 2.15, z); { const sisa = rendahnya(w) - body.getWorldPosition(new THREE.Vector3()).y - K * 0.004; if (abs(sisa) > K * 0.003) w.position.y -= sisa; }
         sendi(z, rel(lutut), tebal * 0.80); nyala(T, g, ihBall(tebal * 0.34, 10, 8), geser(rel(lutut), [s * 0.5, 0.8, 0], tebal * 0.74));
         // pelindung paha: satu lembar cangkang hidup di atas part aslinya
         { const M = acuan([0, 0, 0], rel(lutut), [0, 1, 0]), Lx = vv(rel(lutut)).length(); if (paha[i]) t.lembar((y, a, sisi) => { const R = tebal * (1.25 + 0.35 * sin(PI * (0.15 + 0.8 * y))) * (sisi ? 0.90 : 1), A0 = a * 1.15; return titik(M, [sin(A0) * R, Lx * (0.10 + 0.74 * y - 0.06 * a * a * y), cos(A0) * R]); }, 9, 5, c, [tebal * 3 / 0.4, Lx / 0.4]); }
@@ -290,10 +295,10 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
     deret(cari('layar'), 0.22, 0.86, (x, q, s, f, i, g, z) => { const S = K * (0.40 + 0.16 * sin(PI * f)), e = geser(geser([0, 0, 0], [s * (0.55 + 0.35 * (i % 2)), q.d[1], q.d[2]], S * 0.86), q.t, -S * 0.60); pasangPart(g, punya(x, s), [0, 0, 0], e, q.t, [0, 0, 1]); sendi(z, [0, 0, 0], K * 0.022); return { p: di(q, s * q.w * 0.40, q.h * 1.04), gerak: { sumbu: 'z', amp: 0.09, cepat: 2.2 } }; });
     deret(cari('sirip'), 0.16, 0.84, (x, q, s, f, i, g, z) => { const S = K * (0.50 + 0.14 * sin(PI * f)), e = [s * S * 0.90, S * 0.36, -S * 0.42]; pasangPart(g, punya(x, s), [0, 0, 0], e, [0, 1, 0], [0, 0, 1]); sendi(z, [0, 0, 0], K * 0.022); return { p: di(q, s * q.w * 0.86, q.h * 0.40), gerak: { sumbu: 'z', amp: 0.22, cepat: 2.6 } }; });
     // ---------- 5. kepala: perisai lebar dengan banyak mata ----------
-    const ujung = C[n], H = new THREE.Group(), hb = ihBin(), ht = tas(B), hw = ujung.w * 1.5 * G.perisai, hh = hw * 0.56, hl = hw * 0.92, tunduk = G.tulang === 'rendah' ? 0.16 : 0.10; H.name = 'IH_HD';
+    const ujung = C[n], H = new THREE.Group(), hb = ihBin(), ht = tas(B), Dn = TULANG[G.tulang], Kp = Dn.kepala || [1, 1, 1], hw0 = Dn.dino ? K * 0.235 * G.perisai : ujung.w * 1.5 * G.perisai, hw = hw0 * Kp[0], hh = hw0 * 0.56 * Kp[1], hl = hw0 * 0.92 * Kp[2], tunduk = G.tulang === 'rendah' ? 0.16 : 0.10; H.name = 'IH_HD';
     { const a = ujung.p, c = geser(ujung.p, ujung.t, L * 0.55), g = new THREE.Group(), z = ihBin(); g.name = 'IH_NK'; for (let i = 0; i < 4; i++) z.add(ihBone([[0, ujung.w * 0.40], [0.5, ujung.w * 0.50], [1, ujung.w * 0.40]], campur(a, c, i * 0.25), campur(a, c, i * 0.25 + 0.20), 14, 3), i % 2 ? B.baja : B.gelap); z.into(g); body.add(g); H.position.set(c[0], c[1] + hh * 0.10, c[2] + hl * 0.30); H.rotation.x = tunduk; }
     const pr = (s, a, sisi) => {   // perisai: kubah yang melebar ke belakang, dua taju tumpul di sudutnya
-      const A0 = a * 1.50, k = Math.pow(sin(PI * 0.5 * min(1, 0.16 + s * 0.98)), 0.62), e = Math.pow(abs(a), 4) * halus((s - 0.45) / 0.55), t = sisi ? 0.93 : 1; return [sin(A0) * hw * k * (1 + 0.20 * e) * t, cos(A0) * hh * k * t + hh * (0.05 * cos(a * PI * 4) * k * (sisi ? 0 : 1)) - hh * 0.10, hl * (0.86 - 1.50 * s) - e * hl * 0.62 - (1 - abs(a)) * s * hl * 0.05 + (sisi ? -hl * 0.02 : 0)]; };
+      const A0 = a * 1.50, k = Math.pow(sin(PI * 0.5 * min(1, 0.16 + s * 0.98)), 0.62), e = Math.pow(abs(a), 4) * halus((s - 0.45) / 0.55) * (Dn.dino ? 0.12 : 1), t = sisi ? 0.93 : 1; return [sin(A0) * hw * k * (1 + 0.20 * e) * t, cos(A0) * hh * k * t + hh * (0.05 * cos(a * PI * 4) * k * (sisi ? 0 : 1)) - hh * 0.10, hl * (0.86 - (Dn.dino ? 1.16 : 1.50) * s) - e * hl * 0.62 - (1 - abs(a)) * s * hl * 0.05 + (sisi ? -hl * 0.02 : 0)]; };
     ht.lembar(pr, 30, 12, cat(0.02, 0.5), [hw * 3 / 0.4, hl * 1.7 / 0.4]);
     ht.lembar((s, a, sisi) => { const q = pr(0.34 + s * 0.50, a * 0.40, 0); return [q[0], q[1] + hh * ((sisi ? 0.01 : 0.10) * (1 - a * a * 0.7)), q[2]]; }, 12, 6, cat(0.30, 0.8), [hw / 0.4, hl / 0.4]);
     // empat wajah asli: satu memimpin di bawah perisai, dua menjaga sisi, satu menjaga belakang
@@ -306,13 +311,22 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
     const ganjil = G.mata % 2, bar = (G.mata - ganjil) / 2; if (ganjil) mata(0, hh * 1.02, hl * 0.28, hw * 0.105, [0, 0.62, 1]);
     for (let i = 0; i < bar; i++) { const a = (ganjil ? 0.34 : 0.17) + i * (ganjil ? 0.30 : 0.27), R = hw * (0.088 - 0.006 * i); [1, -1].forEach((s) => mata(s * sin(a) * hw * 0.93, hh * (0.98 * cos(a) + 0.02), hl * (0.26 - 0.10 * i), R, [s * sin(a) * 0.9, 0.55, 0.9])); }
     // sepasang peraba: dua lengkung panjang yang berakhir pada bola lunak
-    [1, -1].forEach((s) => { const P = [[s * hw * 0.50, hh * 0.62, hl * 0.20], [s * hw * 0.74, hh * 1.25, hl * 0.38], [s * hw * 1.04, hh * 1.72, hl * 0.06], [s * hw * 1.30, hh * 1.80, -hl * 0.50]]; hb.add(IH.pahat.selang(P, (t) => hw * 0.045 * (1.25 - 0.75 * t), 14, 7), B.cu); [0.3, 0.6].forEach((t) => hb.add(ihBall(hw * 0.055, 8, 6), B.baja, campur(P[1], P[2], t))); nyala(T, H, ihBall(hw * 0.072, 10, 8), P[3]); });
+    if (!Dn.dino) [1, -1].forEach((s) => { const P = [[s * hw * 0.50, hh * 0.62, hl * 0.20], [s * hw * 0.74, hh * 1.25, hl * 0.38], [s * hw * 1.04, hh * 1.72, hl * 0.06], [s * hw * 1.30, hh * 1.80, -hl * 0.50]]; hb.add(IH.pahat.selang(P, (t) => hw * 0.045 * (1.25 - 0.75 * t), 14, 7), B.cu); [0.3, 0.6].forEach((t) => hb.add(ihBall(hw * 0.055, 8, 6), B.baja, campur(P[1], P[2], t))); nyala(T, H, ihBall(hw * 0.072, 10, 8), P[3]); });
+    // ciri dinosaurus di kepala: tanduk, kerah, alis, atau jambul. Semuanya tumpul dan berpangkal cincin tembaga
+    const tanduk = (a, e, R) => { const m = campur(a, e, 0.55); m[1] -= R * 0.5; hb.add(ihBone([[0, R * 1.20], [0.3, R * 1.02], [1, R * 0.84]], a, m, 16, 5), B.gading); hb.add(ihBone([[0, R * 0.84], [0.6, R * 0.62], [1, R * 0.50]], m, e, 16, 5), B.gading); hb.add(new THREE.TorusGeometry(R * 1.20, R * 0.24, 8, 22).applyMatrix4(acuan(a, m, [0, 0, 1]).multiply(new THREE.Matrix4().makeRotationX(PI / 2))), B.cu); };
+    if (Dn.tanduk) {
+      [1, -1].forEach((s) => tanduk([s * hw * 0.42, hh * 0.74, hl * 0.34], [s * hw * 0.62, hh * 1.34, hl * 1.30], hw * 0.105)); tanduk([0, hh * 0.52, hl * 0.84], [0, hh * 0.98, hl * 1.28], hw * 0.085);
+      const R = hw * 1.50, kr = (v, a, sisi) => { const x = a * 2.0, r = R * v * (1 + (v > 0.9 ? 0.055 * cos(a * PI * 9) : 0)); return [sin(x) * r, cos(x) * r * 0.94 + hh * 0.10, -hl * 0.46 - v * v * hl * 0.34 + (sisi ? -hw * 0.05 : 0)]; }; ht.lembar(kr, 40, 10, cat(0.55, 1), [R * 3 / 0.4, R / 0.4]);
+      for (let i = 0; i < 9; i++) { const a = (i - 4) / 4 * 0.90; hb.add(ihBall(hw * 0.062, 10, 8), B.cu, kr(0.86, a, 0).map((x, k) => x + (k === 2 ? hw * 0.02 : 0))); hb.add(ihBone([[0, hw * 0.034], [1, hw * 0.022]], kr(0.32, a, 0), kr(0.80, a, 0), 8, 2), B.baja); }
+    }
+    if (Dn.alis) [1, -1].forEach((s) => tanduk([s * hw * 0.52, hh * 0.66, hl * 0.30], [s * hw * 0.70, hh * 1.16, hl * 0.22], hw * 0.085));
+    if (Dn.jambul) for (let i = 0; i < 3; i++) { const z = hl * (0.36 - 0.34 * i), y = hh * (0.90 + 0.04 * i); tanduk([0, y, z], [0, y + hh * (0.34 + 0.16 * i), z - hl * 0.24], hw * 0.075); }
     hb.into(H); ht.ke(H); body.add(H);
 
     // ---------- 6. anggota depan: lengan asli disambung lengan atau kaki dari robot lain ----------
     const pangkal = antara(n - 2, 0.6), D0 = cari('pangkal depan')[0], D1 = cari('ujung depan')[0], D2 = cari('kipas tangan')[0];
     [1, -1].forEach((s) => {
-      const g = new THREE.Group(), z = ihBin(), t = tas(B), p = di(pangkal, s * pangkal.w * 0.86, -pangkal.h * 0.40), R = K * 0.046, c = cat(0.20, 0.7), dasar = (x) => [x[0], max(x[1], K * 0.10 - p[1]), x[2]]; g.position.set(...p); b.add(ihBone([[0, R * 1.2], [0.5, R * 1.5], [1, R * 1.1]], di(pangkal, s * pangkal.w * 0.3, -pangkal.h * 0.3), p, 10, 3), B.baja);
+      const g = new THREE.Group(), z = ihBin(), t = tas(B), p = di(pangkal, s * pangkal.w * 0.86, -pangkal.h * 0.40), R = K * 0.046, c = cat(0.20, 0.7), dasar = (x) => [x[0], max(x[1], K * 0.10 - p[1]), x[2]]; g.position.set(...p); g.scale.setScalar(Dn.lengan || 1); b.add(ihBone([[0, R * 1.2], [0.5, R * 1.5], [1, R * 1.1]], di(pangkal, s * pangkal.w * 0.3, -pangkal.h * 0.3), p, 10, 3), B.baja);
       const P = { gulung: [[s * K * 0.20, -K * 0.06, K * 0.20], [s * K * 0.10, -K * 0.20, K * 0.48]], sabit: [[s * K * 0.20, K * 0.16, K * 0.20], [s * K * 0.15, -K * 0.22, K * 0.42]], kipas: [[s * K * 0.24, 0, K * 0.14], [s * K * 0.30, K * 0.12, K * 0.42]] }[G.depan], A1 = dasar(P[0]), A2 = dasar(P[1]);
       pasangPart(g, punya(D0, s), [0, 0, 0], A1, [0, 1, 0], [s, 0, 0], K * 0.10, z); pasangPart(g, punya(D1, s), A1, A2, [s, 0.3, 0], [0, 0, 1], K * 0.105, z); sendi(z, [0, 0, 0], R * 0.9); sendi(z, A1, R);
       if (G.depan === 'gulung') { let x = A2, a = -0.2; for (let i = 0; i < 5 + fase; i++) { const k = 1 - i / (7 + fase), y = geser(x, [s * -0.15, sin(a), cos(a)], K * 0.060 * k); y[1] = max(y[1], K * 0.05 - p[1]); z.add(ihBone([[0, R * 0.60 * k], [0.5, R * 0.78 * k], [1, R * 0.52 * k]], x, y, 9, 3), i % 2 ? B.cu : B.gelap); x = y; a += 0.55; } nyala(T, g, ihBall(R * 0.42, 10, 8), x); }
@@ -327,7 +341,7 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
     if (G.ekor === 'kipas') { cari('kipas ekor').forEach((x, i) => [1, -1].forEach((s) => { const g = new THREE.Group(), S = K * (0.52 - 0.06 * i), a = 0.34 + i * 0.62, e = di({ p: [0, 0, 0], d: q0.d, t: q0.t }, s * sin(a) * S, S * (0.30 - 0.16 * i), -cos(a) * S); pasangPart(g, punya(x, s), [0, 0, 0], e, q0.d, [0, 0, 1]); g.position.set(...E(s * q0.w * 0.45, 0, 0)); body.add(g); rig.ombak.push({ mesh: g, sumbu: 'x', amp: 0.08, fasa: i * 0.7, cepat: 1.6 }); })); b.add(ihBall(q0.w * 0.62, 14, 10), B.gelap, q0.p); }
     else if (G.ekor === 'bulat') { const R = q0.w * 1.02, c = geser(q0.p, mundur, R * 0.62); nyala(T, body, new THREE.IcosahedronGeometry(R * 0.46, 1), c); const N = bangun('ikosa', new THREE.Matrix4().compose(new THREE.Vector3(...c), new THREE.Quaternion(), new THREE.Vector3(R, R * 0.86, R * 1.1))); N.E.forEach(([x, y]) => batang(b, N.P[x], N.P[y], K * 0.010, B.baja)); N.P.forEach((p) => b.add(ihBall(K * 0.021, 8, 6), B.cu, p)); ujungEkor = geser(c, mundur, R * 1.25); et.lembar((v, a, sisi) => { const A0 = a * 1.45, f = PI * (0.16 + v * 0.66), k = (sisi ? 1.06 : 1.13) + (sisi ? 0 : 0.05 * Math.exp(-a * a * 40)); return geser(geser([sin(A0) * sin(f) * R * k + c[0], c[1], c[2]], q0.d, cos(A0) * sin(f) * R * 0.90 * k), mundur, -cos(f) * R * 1.14 * k); }, 20, 9, cat(0.95), [R * 3 / 0.4, R * 2 / 0.4]); }
     else {   // cambuk dan lentera: rantai ruas kecil yang naik melengkung
-      const N = G.ekor === 'cambuk' ? 9 : 5; let x = q0.p, d = mundur.slice(), R = q0.w * 0.62; for (let i = 0; i < N; i++) { const len = K * 0.115 * (1 - i * 0.05), y = geser(x, d, len); y[1] = max(y[1], K * 0.14); b.add(ihBone([[0, R * 0.46], [0.5, R * 0.62], [1, R * 0.40]], x, y, 10, 4), B.gelap); ruasBadan(b, et, x, y, R, R * 0.86, geser([0, 0, 0], [0, -d[2], d[1]], -1), cat(0.90 + i * 0.01), { sudut: 1.8 }); x = y; R *= 0.87; const a = 0.30, c = cos(a), e = sin(a); d = [0, d[1] * c - d[2] * e, d[2] * c + d[1] * e]; }
+      const N = G.ekor === 'cambuk' ? 9 : 5; const lurus = Dn.dino; let x = q0.p, d = mundur.slice(), R = q0.w * (lurus ? 1.02 : 0.62); for (let i = 0; i < N; i++) { const len = K * 0.115 * (1 - i * 0.05), y = geser(x, d, len); y[1] = max(y[1], K * 0.14); b.add(ihBone([[0, R * 0.46], [0.5, R * 0.62], [1, R * 0.40]], x, y, 10, 4), B.gelap); ruasBadan(b, et, x, y, R, R * 0.86, geser([0, 0, 0], [0, -d[2], d[1]], -1), cat(0.90 + i * 0.01), { sudut: 1.8 }); x = y; R *= lurus ? 0.84 : 0.87; const a = lurus ? (i < 4 ? 0.03 : 0.13) : 0.30, c = cos(a), e = sin(a); d = [0, d[1] * c - d[2] * e, d[2] * c + d[1] * e]; }
       const S = G.ekor === 'lentera' ? K * 0.10 : K * 0.055; nyala(T, body, ihBall(S * 0.80, 16, 12), geser(x, d, S * 0.9)); for (let i = 0; i < 5; i++) { const M = acuan(x, geser(x, d, 1), [1, 0, 0]), a = i / 5 * PI * 2, t = (v, k) => titik(M, [sin(a) * S * k, v * S, cos(a) * S * k]); b.add(IH.pahat.selang([t(-0.05, 0.35), t(0.45, 1.05), t(1.20, 1.10), t(1.95, 0.42)], () => S * 0.10, 10, 6), B.cu); } b.add(ihBall(S * 0.34, 10, 8), B.baja, geser(x, d, S * 1.95)); ujungEkor = geser(x, d, S * 2.1); arahEkor = d;
     }
     et.ke(body);
@@ -337,7 +351,7 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
 
     // ---------- 8. punggung ----------
     if (G.punggung === 'layar' || G.punggung === 'tangkai') for (let i = 1; i < n; i++) {
-      const q = C[i], p = di(q, 0, q.h * 1.08), k = sin(PI * (0.10 + 0.84 * i / n)); if (G.punggung === 'layar') { const g = new THREE.Group(), t = tas(B), S = K * (0.10 + 0.24 * k), M = acuan([0, 0, 0], geser(q.d, q.t, -0.55), [1, 0, 0]); t.lembar((v, a, sisi) => titik(M, [-a * L * 0.52 * Math.pow(sin(PI * min(1, 0.30 + v * 0.58)), 0.8), v * S, (sisi ? -1 : 1) * K * 0.011 * (1.2 - v) * (1 + 0.5 * cos(a * 9))]), 10, 7, cat(1 - q.u, 0.9), [0.5, S / 0.4]); t.ke(g); g.position.set(...p); body.add(g); rig.ombak.push({ mesh: g, sumbu: 'z', amp: 0.06, fasa: q.u * 6, cepat: 1.5 }); }
+      const q = C[i], p = di(q, 0, q.h * 1.08), k = sin(PI * (0.10 + 0.84 * i / n)); if (G.punggung === 'layar') { const g = new THREE.Group(), t = tas(B), S = K * (0.10 + 0.24 * k) * (TULANG[G.tulang].lempeng || 1), M = acuan([0, 0, 0], geser(q.d, q.t, -0.55), [1, 0, 0]); t.lembar((v, a, sisi) => titik(M, [-a * L * 0.52 * Math.pow(sin(PI * min(1, 0.30 + v * 0.58)), 0.8), v * S, (sisi ? -1 : 1) * K * 0.011 * (1.2 - v) * (1 + 0.5 * cos(a * 9))]), 10, 7, cat(1 - q.u, 0.9), [0.5, S / 0.4]); t.ke(g); g.position.set(...p); body.add(g); rig.ombak.push({ mesh: g, sumbu: 'z', amp: 0.06, fasa: q.u * 6, cepat: 1.5 }); }
       else if (i % 2) [1, -1].forEach((s) => { const a = di(q, s * q.w * 0.42, q.h * 0.95), S = K * (0.16 + 0.20 * k), c = geser(geser(a, [s * 0.30, q.d[1], q.d[2]], S * 0.6), q.t, -S * 0.10), e = geser(geser(a, [s * 0.52, q.d[1], q.d[2]], S), q.t, -S * 0.34); b.add(IH.pahat.selang([a, c, e], (t) => K * (0.034 - 0.017 * t), 9, 8), B.baja); [0.25, 0.55].forEach((t) => b.add(ihBall(K * (0.040 - 0.012 * t), 10, 7), B.gelap, campur(a, c, t * 1.4))); b.add(ihBall(K * 0.034, 12, 8), B.cu, e); nyala(T, body, ihBall(K * 0.032, 12, 8), geser(e, [s * 0.4, q.d[1], q.d[2]], K * 0.022)); });
     }
     if (G.punggung === 'gerbang') {   // busur dua belas lampu yang tumbuh dari punggung, satu untuk tiap Pintu
@@ -351,8 +365,8 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
     { rig.root.updateMatrixWorld(true); const y0 = body.getWorldPosition(new THREE.Vector3()).y + K * 0.022, p = new THREE.Vector3(), o = new THREE.Vector3(), kakiG = rig.ombak.slice(0, AN.kaki.length * 2).map((x) => x.mesh);
       const terendah = (g) => { g.updateMatrixWorld(true); let y = 9, l = null; jala(g, (m) => { const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (p.y < y) { y = p.y; l = p.clone(); } } }); return [y, l]; };
       const akar = new THREE.Quaternion(), kawan = rig.ombak.map((x) => x.mesh).concat(rig.arms.map((x) => x.mesh)).filter((x) => !kakiG.includes(x) && x !== H);
-      kawan.forEach((g) => { let [y, l] = terendah(g); if (y >= y0) return; const w = new THREE.Group(); g.children.slice().forEach((x) => w.add(x)); g.add(w); for (let i = 0; i < 7 && y < y0; i++) { g.getWorldPosition(o); l.sub(o); const as = new THREE.Vector3(l.x, 0, l.z), d = max(0.05, as.length()); as.set(-l.z, 0, l.x).normalize(); g.getWorldQuaternion(akar).invert(); w.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(as.applyQuaternion(akar), min(0.5, (y0 - y) * 1.15 / d + 0.01))); [y, l] = terendah(g); } });
-      body.children.filter((x) => x.children[0] && x.children[0].name === 'IH_WAJAH').concat(H).forEach((g) => { const y = terendah(g)[0]; if (y < y0) g.position.y += y0 - y; }); }
+      kawan.forEach((g) => { let [y, l] = terendah(g); if (y >= y0) return; const w = new THREE.Group(); g.children.slice().forEach((x) => w.add(x)); g.add(w); for (let i = 0; i < 7 && y < y0; i++) { g.getWorldPosition(o); l.sub(o); const as = new THREE.Vector3(l.x, 0, l.z), d = max(0.05, as.length()); as.set(-l.z, 0, l.x).normalize(); g.getWorldQuaternion(akar).invert(); w.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(as.applyQuaternion(akar), min(0.5, (y0 - y) * 1.15 / d + 0.01))); [y, l] = terendah(g); } if (y < y0) g.position.y += y0 - y; });
+      body.children.filter((x) => x.type === 'Group' && !kakiG.includes(x) && !kawan.includes(x) && x !== H || x.children[0] && x.children[0].name === 'IH_WAJAH').concat(H).forEach((g) => { const y = terendah(g)[0]; if (y < y0) g.position.y += y0 - y; }); }
     rig.bagian = peran;   // dipakai pemeriksaan: tiap part terpakai tepat satu pasang
   }
 

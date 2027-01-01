@@ -33,7 +33,7 @@ window.potret=(d,ph,v,W,H,pad,yaw)=>{currentDoorIdx=d;currentPhaseIdx=ph;current
   await p.evaluate((f) => { window.requestAnimationFrame = () => 0; webglContextLost = true; isWorkplaceOn = false; (0, eval)(f); }, ALAT);
   const url = (f) => 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64'), simpan = (f, u) => fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); let n = 0, ganti = 0;
   for (let d = dari - 1; d < sampai; d++) for (let f = 0; f < 4; f++) for (const v of 'AB') {
-    const nama = `${KODE[d]}-${f + 1}${v}.webp`, lama = path.join(akar, 'img', nama), r = await p.evaluate((a) => potret(...a), [d, f, v, 560, 640, 1.04, .42]), q = fs.existsSync(lama) ? await p.evaluate((a) => beda(...a), [url(lama), r.u]) : 99; n++;
+    const nama = `${KODE[d]}-${f + 1}${v}.webp`, lama = path.join(akar, 'img', nama), r = await p.evaluate((a) => potret(...a), [d, f, v, 560, 640, d === 11 ? 1.34 : 1.04, .42]   /* badan panjang Pintu 12 butuh ruang lebih */), q = fs.existsSync(lama) ? await p.evaluate((a) => beda(...a), [url(lama), r.u]) : 99; n++;
     if (q > 1.2) { ganti++; console.log(nama, 'berbeda', q.toFixed(1)); if (tulis) { simpan(lama, r.u); simpan(path.join(akar, 'img', 'i-' + nama), await p.evaluate((u) => ikon(u), r.u)); } }
   }
   console.log(`pintu ${dari} sampai ${sampai}: ${n} diperiksa, ${ganti} ${tulis ? 'diganti' : 'berbeda'}`); await b.close(); process.exit(0);
