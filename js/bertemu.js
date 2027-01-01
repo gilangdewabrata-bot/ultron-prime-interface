@@ -90,7 +90,7 @@
     baris.append(seg('Fase tamu', FASE.map((n, i) => [n, i]), pilih.f, (v) => { pilih.f = v; }), seg('Opsi tamu', [['A', 'A'], ['B', 'B']], pilih.v, (v) => { pilih.v = v; }));
     box.append(baris);
     const aksi = el('div', 'ih-row temu-aksi');
-    if (ada) aksi.append(btn('Sapa lagi', 'big gold', () => { IH.ui.close(); adegan(300); }), btn('Pulang', 'big', pulang));
+    if (ada) aksi.append(btn('Sapa lagi', 'big gold', () => { IH.ui.close(); adegan(300); }), btn('Pulang', 'big', pulang), btn('Gabungkan', 'big', () => { const t = tamu, h = currentDoorIdx, v = currentVariant; henti(); IH.bukaGabung({ a: h, b: t.p, v, w: t.v }); }));
     else aksi.append(btn(`Ajak ${NAMA(pilih.p)} masuk`, 'big gold', () => { const q = Object.assign({}, pilih); IH.ui.close(); ajak(q.p, q.f, q.v); }));
     box.append(aksi, el('p', 'ih-note', `${NAMA(pilih.p)} menyapa dengan ${SALAM[DOORS[pilih.p].id][0]}. Tautan halaman ini ikut menyimpan pertemuannya.`));
   }
