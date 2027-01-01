@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v12.1.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v12.2.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -32,6 +32,7 @@ Reaksi karakter ada di daftar `KLIP_REAKSI` di `js/sim.js`. Satu objek baru di d
 
 | Folder | Isi |
 | --- | --- |
+| `balai/` | Delapan balai klan dalam 3D dan kota pintu masuknya. Mesin bersama ada di `balai/bersama/` |
 | `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
@@ -51,6 +52,11 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v12.2.0
+- **Delapan balai** di folder `balai/`: satu halaman 3D untuk tiap klan, satu kota sebagai pintu masuk, dan Lingkar Delapan yang menghubungkan semuanya. Mesin bersamanya hanya satu, di `balai/bersama/`.
+- Tombol "Kunjungi balai" ada di Panggung, Karakter, Cerita, dan Peta 12 Pintu. Klan dicocokkan menurut nama. Pintu gabungan membuka kota delapan balai.
+- Penampil 3D kecil di halaman Cerita dan salinan modelnya di `js/balai/` dihapus, karena halaman balai memuat isi yang sama dengan model yang lebih baru.
 
 ### v12.1.0
 - **Enam belas badan Adult baru** di `js/dewasa.js`. Tiap karakter memakai bentuk serangga dewasanya: kumbang tanduk, belalang sembah berkaki empat, semut, tonggeret, ngengat, lebah, kunang-kunang berperut lentera, serangga daun, kupu-kupu, capung, dan capung jarum. Kepala, dada, perut, kaki, dan sayapnya berbeda satu sama lain.

@@ -8,7 +8,7 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
 | Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult) |
-| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `js/balai.js`, `js/balai/`, `js/habitat.js`, `js/kamar.js` |
+| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js` |
 | Pencerita | film, teks, data semesta | `js/fitur.js`, `js/halaman.js`, `js/daur.js`, `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
 | Penguji | uji headless, anggaran segitiga, lebar 360 px | semua |

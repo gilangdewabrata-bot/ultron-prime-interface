@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Observatorium Antariksa</title>
+<meta name="description" content="Potongan 3D interaktif Observatorium Antariksa, balai klan Nova si kunang-kunang di Infinite Hub Universe. Kubahnya terangkat seperti sayap kumbang, mangkuk marmernya jam matahari sungguhan, dan bintang di kubahnya dihitung dari langit malam ini. Baby tinggal di dalam lentera gedung. Malam hari kunang-kunang belajar berkedip serempak. Biru nila, ungu, dan emas. Mirip planetarium dan jam matahari.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#b9caf0;--surya:#d6e1f8;--ink:#131a4a;--biru:#2b35a0;--garis:#131a4a;--tombol:#1b2360;--tulis:#f2f5ff}
+body.malam{color-scheme:dark;--bg:#0e1230;--surya:#1d255a;--ink:#e9edff;--biru:#ffdc8a;--garis:#e9edff;--tombol:#e9edff;--tulis:#0e1230}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Observatorium Antariksa</h1><p>Balai klan Nova, si kunang-kunang. Gulir untuk melewati satu hari, geser untuk memutar, ketuk untuk memajukan jam. Tahan sebentar untuk jeda napas.</p></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Observatorium Antariksa. Panah kiri dan kanan untuk memutar, Enter untuk mengetuk."><img class="diam" id="diam" src="../gambar/nova.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Kubah yang terangkat seperti sayap</h2><p>Kunang-kunang adalah kumbang. Sayap depannya <a href="https://mdc.mo.gov/node/292148">tebal, dan bertemu dalam satu garis lurus</a> di punggungnya. <button class="bagian" data-b="elitra">Kubah depan</button> membuka dengan cara itu, lalu <button class="bagian" data-b="sayap">sayap halusnya</button> membuka lipat demi lipat di belakang.</p></section>
+<section class="bab"><h2>Mangkuk yang membaca matahari</h2><p><button class="bagian" data-b="lentera">Lentera Pertama</button> digantung tepat di pusat <button class="bagian" data-b="mangkuk">mangkuk marmer</button>. Garisnya jam, lengkungnya musim, jadi letak bayangan lentera memberi tahu keduanya. Prinsip ini juga dipakai <a href="https://jantarmantar.org/learn/observatories/instruments/jaiPrakash/index.html">Jai Prakash Yantra</a> di Jaipur. Ketuk, dan satu jam berlalu.</p></section>
+<section class="bab"><h2>Teen di dalam kepompong</h2><p>Kunang-kunang sering <a href="https://thecanadianencyclopedia.ca/index.php/en/article/firefly">berubah di dalam tanah</a>. <button class="bagian" data-b="teen">Empat kepompong</button> ini memberi Teen ruang sendiri untuk berubah pelan-pelan. Titik kecil yang menyala di tanah adalah telur, yang pada banyak jenis juga berpendar samar.</p></section>
+<section class="bab"><h2>Lampu gedung ini adalah ruang Baby</h2><p>Semua jenis kunang-kunang yang dikenal <a href="https://thecanadianencyclopedia.ca/index.php/en/article/firefly">sudah menyala sejak larva</a>. Jadi <button class="bagian" data-b="baby">Baby</button> tidak diberi lampu tidur; merekalah lampunya. Satu lentera di taman ini padam, dan tetangganya condong untuk berbagi cahaya.</p></section>
+<section class="bab"><h2>Lampu yang dinyalakan udara</h2><p>Sel lampu kunang-kunang butuh oksigen untuk menyala. Biasanya oksigennya habis dipakai bagian lain sel. Lalu datang satu sinyal, bagian itu <a href="https://pubmed.ncbi.nlm.nih.gov/11431567/">berhenti sebentar</a>, dan oksigennya lolos ke lampu. <button class="bagian" data-b="baby">Roset</button> di atas taman Baby meniru urutan itu: katup membuka, udara mengalir ke delapan panel, lalu cahayanya redup. Ketuk untuk membukanya.</p></section>
+<section class="bab"><h2>Dari langit sampai ke tanah</h2><p>Kalau diurai, terlihat satu poros: anjungan Elder, kubah, lentera, lalu lorong cahaya yang turun sampai ke taman Baby. Cahaya itu tidak berhenti sebelum sampai ke yang paling kecil.</p></section>
+<section class="bab"><h2>Langit malam ini</h2><p>Bintang di <button class="bagian" data-b="kubah">kubah</button> adalah bintang sungguhan: langit di atas khatulistiwa pukul sembilan malam ini, dihitung dari tanggal di HP-mu. <span id="hitung"></span> Kubah menyimpan langit utara, dan mangkuk di bawahnya mencerminkan langit selatan. Lampu kerja <button class="bagian" data-b="adult">Adult</button> merah redup, supaya mata tetap terbiasa gelap.</p></section>
+<section class="bab"><h2>Pembaca Bintang</h2><p><button class="bagian" data-b="elder">Dua Elder</button> melayang di tempat paling gelap dan paling tinggi. Cincin di antara mereka berputar mengikuti langit. Tugas mereka hanya satu: memastikan tidak ada yang tersesat saat pulang.</p></section>
+<section class="bab"><h2>Berkedip bersama</h2><p>Di Asia Tenggara, <a href="https://www.iasi.cnr.it/~vbonifaci/semcn/Mirollo1990.pdf">ribuan kunang-kunang di satu pohon</a> bisa berkedip serempak tanpa pemimpin. Tiap ekor hanya sedikit menyesuaikan diri saat melihat kedipan yang lain. Tunggu sampai mereka kompak, lalu ketuk untuk mengacaukannya.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Observatorium di dalam observatorium</h2><p>Di dalam Lentera Pertama ada observatorium kecil yang kubahnya masih tertutup. Gulir terus, dan hari yang baru dimulai lagi.</p></div></section>
+</div></main>
+<style>
+@media(max-width:380px){.judul h1{font-size:38px}}@media(min-width:900px){.judul h1{font-size:clamp(38px,4.4vw,68px)}}
+.kedip{background:#141a45;color:#edf0ff;padding:clamp(44px,7vw,88px) max(4vw,16px)}.kedip>*{max-width:1160px;margin-inline:auto}.kedip>p{margin-top:12px}
+.kedip canvas{display:block;width:100%;height:auto;aspect-ratio:16/11;margin-top:26px;background:#0b0f2b;border-radius:10px;touch-action:pan-y}@media(min-width:900px){.kedip canvas{aspect-ratio:16/6}}
+.kendali{display:grid;gap:10px;margin-top:18px}.kendali label{font-weight:700}.kendali input{width:100%;height:44px;margin:0;accent-color:#ffdc8a}.padu{display:grid;grid-template-columns:auto 1fr 3.2em;align-items:center;gap:12px;font-variant-numeric:tabular-nums}.padu i{height:12px;border-radius:6px;background:#2a3270;overflow:hidden;display:block}.padu i::before{content:"";display:block;height:100%;width:calc(var(--k)*100%);background:#ffdc8a;border-radius:6px}.padu b{text-align:right}
+.ketr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin-top:40px}.ket img{height:calc(var(--o)*27px);margin-top:calc(104px - var(--o)*27px);max-width:100%;object-fit:contain;object-position:0 100%;display:block}.ket{font-size:15px;line-height:1.4}.ket b{display:block;margin-top:10px;font:400 clamp(21px,2.6vw,30px)/1.1 Marcellus,Georgia,serif}.ket span{display:block;margin-top:6px}
+.sumber{background:#0b0f2b;color:#edf0ff;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:#ffdc8a}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}
+</style>
+<section class="kedip"><h2>Seberapa mereka saling melihat?</h2><p>Delapan puluh kunang-kunang, masing-masing dengan irama sendiri. Geser ke kiri sampai mereka tidak saling melihat, lalu pelan-pelan ke kanan. Ketuk langitnya untuk mengacak.</p><canvas id="langit" role="img" aria-label="Delapan puluh kunang-kunang yang berkedip"></canvas><div class="kendali"><label for="lihat">Saling melihat: <span id="kata"></span></label><input id="lihat" type="range" min="0" max="10" step="1" value="4"><div class="padu"><span>Kekompakan</span><i id="padu"></i><b id="angka"></b></div></div><div class="ketr" id="ketr"></div></section>
+<section id="bahan"></section>
+<style>
+.lingkar{background:#2a357f;color:#edf0ff;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}
+</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi. Kalau satu bergerak, semuanya ikut bergerak.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Gerbang oksigen: <a href="https://pubmed.ncbi.nlm.nih.gov/11431567/">Trimmer dkk., Science, 2001</a>. Kunang-kunang: <a href="https://thecanadianencyclopedia.ca/index.php/en/article/firefly">The Canadian Encyclopedia</a> dan <a href="https://mdc.mo.gov/node/292148">Missouri Department of Conservation</a>. Mangkuk matahari: <a href="https://jantarmantar.org/learn/observatories/instruments/jaiPrakash/index.html">Jantar Mantar, Jai Prakash</a>. Irama serempak: <a href="https://www.iasi.cnr.it/~vbonifaci/semcn/Mirollo1990.pdf">Mirollo dan Strogatz, 1990</a>. Data bintang: katalog Hipparcos lewat d3-celestial oleh Olaf Frohn, lisensi BSD-3. Bentuk, bahan, dan ukuran bangunan adalah rancangan untuk Infinite Hub Universe.</p><p>Gagasan masuk ke gambar di dalam gambar dipelajari dari artefak slow light, dan cara mengurai model dari Anatomy of a watch. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script>
+{const G=[['Baby','NVA-1A',1.25,'1 B','Taman lentera','2.200 K, menyala sendiri'],['Teen','NVA-2A',1.95,'1,6 B','Kepompong','2.700–3.500 K'],['Adult','NVA-3A',2.9,'2,5 B','Lab di tepi mangkuk','merah redup saat malam'],['Elder','NVA-4A',3.7,'3 B','Anjungan bintang','hanya bintang']];
+document.getElementById('ketr').innerHTML=G.map(([n,f,o,t,r,c])=>`<div class="ket"><img src="../../img/${f}.webp" alt="" style="--o:${o}"><b>${n}</b><span>${t}</span><span>${r}</span><span>Cahaya ${c}</span></div>`).join('')}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="langit.js"></script>
+<script src="nova.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B); jam = waktu matahari; redam = seberapa jauh bunyi teredam */
+const BY = [-4, -2, -3.7], BT = [0, 14, -9];
+mulaiHalaman({ buat: window.buatObservatorium, latar: ['#b9caf0', '#0e1230'], surya: 1.9, langit: .66, bola: '#8a93b8',
+  SIKAP: [
+    { az: .28, el: .1, l: 43, t: 60, ty: 2.4, jam: 8 },
+    { az: .05, el: .09, l: 45, t: 65, ty: 5, buka: 1, jam: 9.4 },
+    { az: .03, el: .66, l: 20.6, t: 15.4, ty: 1.4, tz: -3.4, buka: 1, gali: 1, jam: 14, lihatMaket: 1 },
+    { az: .04, el: .05, l: 23.6, t: 11, ty: -9.4, buka: 1, gali: 1, jam: 15, redam: .5 },
+    { az: .06, el: .13, l: 12.8, t: 9, ty: -18.6, buka: 1, gali: 1, jam: 16, redam: 1 },
+    { az: .04, el: -.10, l: 6.4, t: 6, ty: -16.6, tz: -1, buka: 1, gali: 1, jam: 16.3, redam: 1 },
+    { az: .42, el: .13, l: 47, t: 76, ty: 3.6, buka: 1, gali: 1, urai: 1, jam: 16.8 },
+    { az: .05, el: .07, l: 28, t: 20, ty: 9.8, tz: -4, buka: 1, gali: 1, malam: 1, jam: 17.3 },
+    { az: .14, el: .07, l: 16.4, t: 13, ty: 25.8, buka: 1, gali: 1, malam: 1, jam: 17.3 },
+    { az: -.16, el: .07, l: 45, t: 65, ty: 5, buka: 1, malam: 1, hujan: 1, jam: 17.3 },
+    { maket: 1, buka: 1, gali: 1, jam: 8 }],
+  TANDA: {
+    1: [['Sayap keras', 'elitra', [-13, 24, -2], [17, 8]], ['Teras', 'teras', [-15.4, 4.8, -2], [15, 74]]],
+    2: [['Jam 14.00', 'mangkuk', BY, [85, 72]], ['Lentera Pertama', 'lentera', [-.8, 5.6, .4], [24, 9]]],
+    3: [['Telur berpendar', 'tubuh', [-6.1, -13, .1], [22, 91]], ['Lorong cahaya', 'tubuh', [0, -6.6, 0], [50, 8]]],
+    4: [['Lentera yang padam', 'baby', [4.75, -19.9, -1], [72, 9]], ['Genangan', 'baby', [-.7, -20.4, -1.2], [16, 91]]],
+    5: [['Katup udara', 'baby', [.1, -17, -1.2], [22, 92]], ['Panel cahaya', 'baby', [1.9, -17, -1.2], [82, 8]]],
+    6: [['Elder', 'elder', [5.6, 22.4, -.6], [88, 13]], ['Kubah', 'kubah', [12.6, 10, -.4], [89, 38]], ['Mangkuk', 'mangkuk', [-9.4, 3, -.2], [13, 50]], ['Teen', 'teen', [-10.8, -8.6, 0], [12, 68]], ['Baby', 'baby', [-6.6, -18.6, 0], [14, 90]]],
+    7: [['Bintang', 'kubah', BT, [20, 9]], ['Teropong', 'adult', [6.4, 9.6, -8], [82, 91 - 60]]],
+    8: [['Cincin langit', 'elder', [-2.6, 26.6, -.6], [20, 8]]] } });
+pasangSuara({ motif: '../../audio/motif/NVA.mp3', suasana: 'kunang' }); pasangLingkar('Nova');
+pasangBahan(['#dbe3f8', '#131a4a'], [
+  ['nila', 'Titanium biru', 'Birunya tanpa pigmen. Lapisan oksida yang sangat tipis memilih warna mana yang dipantulkan.'],
+  ['elitra', 'Pelindung sayap', 'Kilau banyak kumbang juga lahir dari lapisan tipis yang bertumpuk, bukan dari zat warna.'],
+  ['marmer', 'Marmer garis jam', 'Dihaluskan tetapi tidak dipoles, supaya bayangannya tajam dan pantulannya tidak menyilaukan.'],
+  ['jati', 'Kayu jati', 'Serapat ini jarang memuai saat udara malam lembap, jadi dudukan teropongnya tidak bergeser.'],
+  ['laken', 'Laken', 'Menelan bunyi langkah dan pantulan cahaya, dua hal yang mengganggu saat mengamati langit.']]);
+/* label yang mengikuti model: jam di mangkuk, dan bintang paling terang di kubah malam ini */
+if (window.BALAI) { const M = BALAI.M, s = [...document.querySelectorAll('#tanda span')], j = s.find(e => e.textContent.startsWith('Jam')), b = s.find(e => e.textContent === 'Bintang'); const tulis = x => { const m = Math.round(x * 6) * 10; j.textContent = `Jam ${String(Math.floor(m / 60)).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`; [BY[0], BY[1], BY[2]] = [M.bayangan.x, M.bayangan.y, M.bayangan.z]; }; M.saatJam = tulis; tulis(M.st.jam || 8); if (M.terang) { b.textContent = M.terang.nama; [BT[0], BT[1], BT[2]] = M.terang.p; } document.getElementById('hitung').textContent = `Ada ${M.bintang} bintang di atas cakrawala.`; dispatchEvent(new Event('resize')); }
+/* mainan: 80 osilator, satu geseran */
+{ const cv = document.getElementById('langit'), g = cv.getContext('2d'), r = document.getElementById('lihat'), kata = document.getElementById('kata'), pd = document.getElementById('padu'), ak = document.getElementById('angka'), N = 80, o = KEDIP(N, { T: 1.4, eps: 0, beda: .03, benih: 5 }), P = [...Array(N)].map((_, i) => { const a = i * 2.39996, q = Math.sqrt((i + .5) / N); return [.5 + Math.cos(a) * q * .47, .5 + Math.sin(a) * q * .45, i * 1.7]; }); let w = 0, h = 0, k = 1, lihat = false, akhir = 0, wt = 0, halus = 0; const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const atur = () => { const v = +r.value; o.eps = v ? .00022 * Math.pow(1.52, v) : 0; kata.textContent = v ? v < 4 ? 'sedikit' : v < 8 ? 'cukup' : 'sangat' : 'tidak sama sekali'; }; atur(); r.addEventListener('input', atur); cv.addEventListener('click', () => o.acak());
+  new ResizeObserver(() => { w = cv.clientWidth; h = cv.clientHeight; k = Math.min(devicePixelRatio || 1, 2); cv.width = w * k; cv.height = h * k; if (w) lukis(0); }).observe(cv); new IntersectionObserver(e => { lihat = e[0].isIntersecting; }).observe(cv);
+  const lukis = t => { g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; const R0 = Math.max(9, Math.min(20, w / 34)); P.forEach(([x, y, s], i) => { const X = x * w + (tenang ? 0 : Math.sin(t * .4 + s) * 5), Y = y * h + (tenang ? 0 : Math.cos(t * .33 + s * 2) * 4), b = o.terang[i]; if (b > .03) { const G = g.createRadialGradient(X, Y, 0, X, Y, R0 * (1 + b)); G.addColorStop(0, `rgba(255,250,190,${b})`); G.addColorStop(.25, `rgba(205,240,110,${b * .55})`); G.addColorStop(1, 'rgba(120,170,40,0)'); g.fillStyle = G; g.fillRect(X - R0 * 2, Y - R0 * 2, R0 * 4, R0 * 4); } g.fillStyle = b > .03 ? '#fffbd6' : '#6d7434'; g.beginPath(); g.arc(X, Y, 2, 0, 7); g.fill(); }); };
+  const jalan = q => { requestAnimationFrame(jalan); if (!lihat || document.hidden) { akhir = q; return; } const dt = Math.min(.05, (q - akhir) / 1000); if (dt < .016) return; akhir = q; o.langkah(dt); lukis(q / 1000); halus += (o.padu - halus) * Math.min(1, dt * 2.4); if ((wt += dt) > .12) { wt = 0; pd.style.setProperty('--k', halus.toFixed(3)); ak.textContent = Math.round(halus * 100) + '%'; } }; requestAnimationFrame(jalan); }
+</script>
+</body></html>

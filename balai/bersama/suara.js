@@ -1,7 +1,7 @@
 /* Bunyi balai: motif klan dari simulator, lalu suasana ruang yang dibuat langsung oleh Web Audio.
    pasangSuara({ motif: 'audio/motif.mp3', suasana: 'listrik' | 'air' | 'bengkel' | 'gema' | 'bisik' | 'kunang' | 'daun' | 'layar' }). Baru berbunyi setelah tombolnya diketuk. */
-window.pasangSuara = function ({ motif, suasana, tombol }) {
-  const tmb = tombol, AC = window.AudioContext || window.webkitAudioContext; if (!tmb || !AC) { if (tmb) tmb.hidden = true; return () => {}; }
+window.pasangSuara = function ({ motif, suasana }) {
+  const tmb = document.getElementById('bunyi'), AC = window.AudioContext || window.webkitAudioContext; if (!tmb || !AC) { if (tmb) tmb.hidden = true; return; }
   let c = null, tariG = null, taliG = null, induk, saring, basah, degup = 0, lagu, jam = 0, nyala = false, dasar, cuaca, dengung = [], kilatTadi = 0, giliran = 0;
   const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), acak = (a, b) => a + Math.random() * (b - a);
   const derau = () => { const n = c.sampleRate * 3, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); let q = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; q = .97 * q + .03 * w; d[i] = q * 6 + w * .12; } for (let i = 0; i < 4000; i++) d[i] = d[i] * (i / 4000) + d[n - 4000 + i] * (1 - i / 4000); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = (n - 4000) / c.sampleRate; s.start(); return s; };
@@ -38,11 +38,8 @@ window.pasangSuara = function ({ motif, suasana, tombol }) {
     if (suasana === 'listrik') { const k = BALAI.M.kilat || 0; if (k > .8 && kilatTadi <= .8) guntur(); kilatTadi = k; }
     if (tariG) { tariG.gain.setTargetAtTime((BALAI.M.tari || 0) * (s.buka > .5 ? .20 : 0), t, .05); if (jam > giliran) { /* halaman buku dibalik */ for (const q of [0, .11]) { const k = c.createGain(); k.gain.setValueAtTime(.0001, t + q); k.gain.linearRampToValueAtTime(acak(.10, .2), t + q + .05); k.gain.exponentialRampToValueAtTime(.0005, t + q + .2); cuaca.a.s.connect(k); k.connect(induk); setTimeout(() => k.disconnect(), 700); } giliran = jam + acak(2.4, 6); } }
     if (suasana === 'bengkel' && jam > giliran) { if (n < .5) { ting(acak(0, 1) < .3 ? 640 : 470, acak(.05, .11)); giliran = jam + (Math.random() < .55 ? .5 : acak(1.4, 3)); } else { const k = c.createGain(); k.gain.setValueAtTime(acak(.03, .09), t); k.gain.exponentialRampToValueAtTime(.0005, t + acak(.05, .3)); cuaca.a.s.connect(k); k.connect(induk); setTimeout(() => k.disconnect(), 500); giliran = jam + acak(.1, .9); } } };
-  const denyut = setInterval(detak, 120);
-  const sambung = () => { if (window.BALAI) { BALAI.M.saatNada = nada; /* kedipan kunang-kunang: acak terdengar seperti rintik, serempak menjadi satu ketukan */ let kt = 0; BALAI.M.saatKedip = (f, padu) => { if (!nyala || !c) return; const w = c.currentTime; if (f > .22) { kt = w; nada(5, .55 * f + .2); nada(8, .4 * f); nada(12, .3 * f); } else if (w - kt > .11 && Math.random() < .5) { kt = w; nada(6 + (Math.random() * 9 | 0), .10); } }; } }; sambung();
+  setInterval(detak, 120);
+  const sambung = () => { if (window.BALAI) { BALAI.M.saatNada = nada; /* kedipan kunang-kunang: acak terdengar seperti rintik, serempak menjadi satu ketukan */ let kt = 0; BALAI.M.saatKedip = (f, padu) => { if (!nyala || !c) return; const w = c.currentTime; if (f > .22) { kt = w; nada(5, .55 * f + .2); nada(8, .4 * f); nada(12, .3 * f); } else if (w - kt > .11 && Math.random() < .5) { kt = w; nada(6 + (Math.random() * 9 | 0), .10); } }; } else setTimeout(sambung, 400); }; sambung();
   const atur = v => { nyala = v; if (v && !c) mulai(); if (!c) return; if (v) { c.resume(); lagu.currentTime = 0; lagu.play().catch(() => {}); } else lagu.pause(); induk.gain.setTargetAtTime(v ? .5 : 0, c.currentTime, v ? 1.4 : .15); tmb.setAttribute('aria-pressed', v); tmb.setAttribute('aria-label', v ? 'Matikan bunyi' : 'Nyalakan bunyi'); };
-  tmb.addEventListener('click', () => atur(!nyala)); const tidur = () => { if (!c) return; if (document.hidden) { c.suspend(); lagu.pause(); } else if (nyala) c.resume(); };
-  document.addEventListener('visibilitychange', tidur);
-  /* dipanggil saat model ditutup */
-  return () => { clearInterval(denyut); document.removeEventListener('visibilitychange', tidur); window.BUNYI = null; if (c) { lagu.pause(); lagu.removeAttribute('src'); c.close(); } };
+  tmb.addEventListener('click', () => atur(!nyala)); document.addEventListener('visibilitychange', () => { if (!c) return; if (document.hidden) { c.suspend(); lagu.pause(); } else if (nyala) c.resume(); });
 };

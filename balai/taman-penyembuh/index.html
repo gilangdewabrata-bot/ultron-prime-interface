@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Taman Penyembuh</title>
+<meta name="description" content="Potongan 3D interaktif Taman Penyembuh, balai klan Doc-Bot si belalang sembah di Infinite Hub Universe. Balainya berdiri dalam sikap sembah di tapak bundar: mata faset yang menatap balik, dua lengan pengambil berkas, atap ganda tegmina dan kipas kaca, delapan pasang ruang, dan garis air di tengahnya. Travertin, cangkang putih, dan emas di atas latar biru telur asin.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#8cc6c9;--surya:#aedbd9;--ink:#0b2f38;--biru:#0d4f5c;--garis:#0b2f38;--tombol:#0b2f38;--tulis:#e6fbfa}
+body.malam{color-scheme:dark;--bg:#0f3a44;--surya:#1c5560;--ink:#e6f7f4;--biru:#9feef0;--garis:#e6f7f4;--tombol:#e6f7f4;--tulis:#0f3a44}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Taman Penyembuh</h1><p>Balai klan Doc-Bot, si belalang sembah. Dibangun para Elder, dihuni empat generasi. Gulir untuk membukanya, geser untuk memutar, dan ketuk daun pohonnya supaya lengan balai mengambilkan satu catatan. Tahan sebentar untuk jeda napas.</p></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Taman Penyembuh. Panah kiri dan kanan untuk memutar."><img class="diam" id="diam" src="../gambar/taman.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Berdiri dalam sikap sembah</h2><p>Belalang sembah menegakkan dada dan kepalanya, sementara perutnya rebah. Balai ini berdiri dengan cara yang sama: <button class="bagian" data-b="perut">delapan pasang ruang</button> di tapak bundar, lalu <button class="bagian" data-b="kepala">kepala</button> dan <button class="bagian" data-b="pohon">pohon data</button> terangkat 10 B di atasnya. Di bawah, <button class="bagian" data-b="air">parit</button> menggambar bayangan tubuhnya. Air terjunnya jatuh di halaman, karena <a href="https://www.cdc.gov/infection-control/media/pdfs/guideline-environmental-h.pdf">air mancur hias tidak dianjurkan di dekat pasien</a>.</p></section>
+<section class="bab"><h2>Dua lapis atap, dua gerakan</h2><p><button class="bagian" data-b="tegmina">Atap luar</button> meniru sayap depan yang kaku. Ia terangkat dulu, lalu mengayun keluar. Setelah itu baru <button class="bagian" data-b="kipas">atap kaca</button> di bawahnya bergerak: bilah depannya berputar di engsel, sisanya membuka seperti kipas lipat.</p></section>
+<section class="bab"><h2>Ototnya di dada, kakinya menahan</h2><p>Pada serangga, sayap digerakkan otot di dada. Maka silinder hidroliknya juga berdiri di sini, dan <button class="bagian" data-b="kaki">kaki tengah dan belakang</button> naik menopang atap yang sudah terbuka. <button class="bagian" data-b="teen">Teen</button> belajar mekanika di antara silinder itu. Kulit lama mereka dipajang di ruang sebelah.</p></section>
+<section class="bab"><h2>Pohon mencari, lengan mengantar</h2><p>Ketuk satu daun. Bantalan di tiap percabangan berputar sampai daun itu tiba di titik baca, lalu <button class="bagian" data-b="lengan">lengan</button> menjepit catatannya dan membawanya ke laci. Belalang sembah asli <a href="https://doi.org/10.1242/jeb.139675">mendekat dalam 21 milidetik dan menyapu dalam 9 milidetik</a>. Lengan ini seratus kali lebih pelan, dan durinya dari silikon lunak.</p></section>
+<section class="bab"><h2>Mata yang selalu menatap balik</h2><p>Putar balainya dan perhatikan titik gelap di <button class="bagian" data-b="kepala">mata</button>. Ia selalu menghadap kamu. Titik itu cuma permainan cahaya: faset yang lurus ke arahmu menelan cahaya, sedangkan yang lain memantulkannya. Elder mengamati taman dari sini, di antara tiga jendela atap yang meniru tiga mata kecil belalang.</p></section>
+<section class="bab"><h2>Delapan pasang ruang, delapan pasang napas</h2><p>Perut belalang sembah punya <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5673847/">delapan pasang lubang napas</a>. <button class="bagian" data-b="perut">Ruang Adult</button> mengikutinya: triase di depan, perawatan di tengah, pemulihan di belakang. Kisi udaranya membuka bergantian seperti orang menarik napas. Tiap ranjang menghadap tanaman, karena pasien yang jendelanya menghadap pohon <a href="https://pubmed.ncbi.nlm.nih.gov/6143402/">pulang lebih cepat</a>.</p></section>
+<section class="bab"><h2>Baby di dalam kantong busa</h2><p>Belalang sembah menyimpan telurnya dalam busa yang mengeras, dengan pintu keluar berjajar dua baris. <button class="bagian" data-b="baby">Ruang Baby</button> meminjam susunan itu. Tempatnya di bawah ekor, paling teduh dan paling jauh dari bunyi mesin.</p></section>
+<section class="bab"><h2>Kalau diurai</h2><p>Atap luar paling atas, atap kaca di bawahnya, lalu pohon data. Ruang-ruangnya berjajar di atas <button class="bagian" data-b="tanah">tebing travertin</button>, dan Baby menggantung di bawahnya. Semua sendi yang bergerak berwarna emas.</p></section>
+<section class="bab"><h2>Saat hujan, urutannya dibalik</h2><p>Dua antena pendek di ekor merasakan angin lebih dulu. Kipas kaca melipat, atap luar turun menutupinya, lalu kaki-kakinya kembali ke tanah. Air hujan jatuh ke <button class="bagian" data-b="air">parit</button> dan ikut berputar.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Taman di dalam mata</h2><p>Di jendela atap yang tengah, Elder menyimpan maket kecil dari balai ini. Gulir terus, masuk ke dalamnya, dan kamu tiba lagi di depan.</p></div></section>
+</div></main>
+<style>
+.barisan{background:#0d4f5c;color:#e6fbfa;padding:clamp(44px,7vw,88px) max(4vw,20px)}.barisan>*{max-width:1160px;margin-inline:auto}.barisan>p{margin-top:12px}
+.empat{--b:clamp(24px,6.6vw,84px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(8px,2vw,28px);margin-top:36px}
+.sosok{height:calc(var(--b)*3.7);display:flex;align-items:flex-end;justify-content:center;border-bottom:5px solid #7fdfe6}.sosok img{height:calc(var(--b)*var(--o));width:auto;max-width:none;display:block}
+.ket{padding-top:12px;font-size:15px;line-height:1.4}.ket b{display:block;font:400 clamp(21px,2.6vw,30px)/1.1 Marcellus,Georgia,serif}.ket span{display:block;margin-top:6px}
+.sumber{background:#0b2f38;color:#e6fbfa;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:#9feef0}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}
+</style>
+<style>
+.mesin{background:#eaf4f3;color:#0c3942;padding:clamp(44px,7vw,88px) max(4vw,16px)}.mesin>*{max-width:1160px;margin-inline:auto}.mesin>p{margin-top:12px}
+.mesin canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;margin-top:20px;touch-action:pan-y;cursor:pointer}@media(min-width:900px){.mesin canvas{aspect-ratio:16/8}}
+.mesin label{display:block;font-weight:700}.mesin input{width:100%;height:44px;margin:0;accent-color:#b9791c}
+.hasil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;margin:10px 0 0;font-variant-numeric:tabular-nums}.hasil dt{font-size:15px;line-height:1.35}.hasil dd{margin:0 0 4px;font:400 clamp(26px,5vw,46px)/1.1 Marcellus,Georgia,serif;grid-row:1}
+</style>
+<section class="mesin"><h2>Kalau catatannya terus bertambah?</h2><p>Geser untuk menambah data, lalu ketuk pohonnya. Rantingnya bertambah banyak, tetapi kubahnya berhenti melebar di sekitar 110%. Putaran untuk mengambil satu catatan cuma naik satu tiap kali daunnya menjadi tiga kali lipat.</p><canvas id="ranting" role="img" aria-label="Pohon bercabang tiga berbentuk kubah, dengan satu jalur emas dari batang ke daun yang dicari"></canvas><label for="banyak">Jumlah catatan</label><input id="banyak" type="range" min="2" max="10" step="1" value="5"><dl class="hasil"><dd id="h1"></dd><dt>catatan</dt><dd id="h2"></dd><dt>putaran untuk mengambil satu</dt><dd id="h3"></dd><dt>lebar kubah dibanding 81 daun</dt></dl></section>
+<section class="mesin titik"><h2>Belalang melihat yang berubah</h2><p>Ada satu gambar tersembunyi di antara titik-titik ini. Selama semuanya diam, kamu tidak akan menemukannya. Gerakkan titiknya, lalu hentikan lagi.</p><canvas id="titik" role="img" aria-label="Kotak berisi ribuan titik acak. Sebuah gambar baru terlihat saat titiknya bergerak."></canvas><div class="kendali"><button id="jalan" type="button" aria-pressed="false">Gerakkan titiknya</button><button id="ganti" type="button">Gambar lain</button></div><p id="sebut" aria-live="polite"></p><p>Pada tahun 2018, peneliti memasangkan kacamata 3D mungil pada belalang sembah. Ternyata ia mengukur jarak dengan <a href="https://viveknityananda.com/wp-content/uploads/2019/04/nityananda-et-al.-2018-a-novel-form-of-stereo-vision-in-the-praying-mantis.pdf">membandingkan apa yang berubah</a> di kedua matanya. Mainan ini versi sederhananya, cukup untuk satu mata.</p></section>
+<style>.titik{background:#12313d;color:#e6fbfa}.titik a{color:#9feef0}.titik canvas{aspect-ratio:1/1;max-width:560px;border-radius:10px;image-rendering:pixelated}@media(min-width:900px){.titik canvas{aspect-ratio:1/1}}.kendali{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.kendali button{min-height:48px;border:0;border-radius:24px;padding:12px 20px;background:#e6fbfa;color:#0b2f38}.kendali button+button{background:none;color:inherit;box-shadow:inset 0 0 0 2px #7fdfe6}.titik p{margin-top:12px}.titik #sebut{min-height:1.6em;font-weight:700}</style>
+<section class="barisan"><h2>Empat generasi di satu tubuh</h2><p>1 B adalah tinggi satu Baby tanpa antena. Semua sosok digambar dalam skala yang sama.</p><div class="empat" id="empat"></div></section>
+<section id="bahan"></section>
+<style>
+.lingkar{background:#0f6472;color:#e6fbfa;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}
+</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi. Kalau satu bergerak, semuanya ikut bergerak.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Susunan ruas, letak sayap, lubang napas, dan kantong telur: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5673847/">Brannoch dkk., ZooKeys, 2017</a>. Waktu sambaran, diukur pada belalang hantu muda: <a href="https://doi.org/10.1242/jeb.139675">Oufiero dkk., Journal of Experimental Biology, 2016</a>. Penglihatan jarak: <a href="https://viveknityananda.com/wp-content/uploads/2019/04/nityananda-et-al.-2018-a-novel-form-of-stereo-vision-in-the-praying-mantis.pdf">Nityananda dkk., Current Biology, 2018</a>. Pemandangan dan pemulihan: <a href="https://pubmed.ncbi.nlm.nih.gov/6143402/">Ulrich, Science, 1984</a>, dengan 23 pasang pasien. Air di fasilitas kesehatan: <a href="https://www.cdc.gov/infection-control/media/pdfs/guideline-environmental-h.pdf">pedoman CDC</a>. Tebal cabang pohon mengikuti aturan Leonardo da Vinci, bahwa <a href="https://phys.org/news/2012-01-leonardo-da-vinci-tree.html">luas penampang semua cabang sama dengan luas batangnya</a>.</p><p>Sudut buka atap, jumlah lipatan kipas, dan panjang ruas lengan adalah rancangan untuk Infinite Hub Universe, karena ukuran pastinya belum kami temukan di penelitian. Idenya dari sketsa tangan pembuat Infinite Hub Universe.</p><p>Gagasan masuk ke gambar di dalam gambar dipelajari dari artefak slow light, rumput dan hujan dari The Yard, dan cara mengurai model dari Anatomy of a watch. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script>
+{const G=[['Baby','DOC-1A',1.28,'1 B','Kantong busa di bawah ekor','2.200–2.700 K'],['Teen','DOC-2A',2,'1,7 B','Ruang otot sayap dan ruang ganti kulit','2.700–3.500 K'],['Adult','DOC-3A',3,'2,6 B','Delapan pasang ruang rawat','4.000–5.000 K saat kerja'],['Elder','DOC-4A',3.5,'3 B','Kepala, di antara dua mata','matahari, malam 2.700 K']];
+document.getElementById('empat').innerHTML=G.map(([n,f,o])=>`<div class="sosok" style="--o:${o}"><img src="../../img/${f}.webp" alt="${n}"></div>`).join('')+G.map(([n,,,t,r,c])=>`<div class="ket"><b>${n}</b><span>${t}</span><span>${r}</span><span>Cahaya ${c}</span></div>`).join('')}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="taman.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B) */
+mulaiHalaman({ buat: window.buatTamanPenyembuh, latar: ['#8cc6c9', '#0f3a44'], surya: 1.55, langit: .58, bola: '#93a7a5',
+  SIKAP: [
+    { az: .52, el: .2, l: 49, t: 44, ty: 8, tz: -3 },
+    { az: .3, el: .62, l: 48, t: 46, ty: 7, tz: -3 },
+    { az: .78, el: .3, l: 48, t: 42, ty: 9, tz: -4, buka: 1 },
+    { az: 1.32, el: .2, l: 17, t: 17, tx: 2.6, ty: 5.6, tz: -1.2, buka: 1 },
+    { az: .3, el: .3, l: 22, t: 21.5, ty: 18, tz: 6.5, buka: 1 },
+    { az: .16, el: .14, l: 21, t: 15, ty: 15.4, tz: 15.5, buka: 1 },
+    { az: 1.4, el: .5, l: 15.5, t: 12, tx: 2.6, ty: 2, tz: -13, buka: 1 },
+    { az: 3.3, el: .03, l: 13.5, t: 13, ty: -5.4, tz: -25, buka: 1, redam: .8 },
+    { az: .6, el: .2, l: 49, t: 62, ty: 11, tz: -3, urai: 1 },
+    { az: -.55, el: .2, l: 49, t: 44, ty: 8, tz: -3, malam: 1, hujan: 1 },
+    { maket: 1 }],
+  TANDA: {
+    1: [['Kepala', 'air', [0, 16.5, 16], [22, 90]], ['Pohon data', 'air', [0, 27, 4], [80, 8]], ['Parit', 'air', [6.6, 0, 9.4], [86, 78]], ['Antena air', 'air', [-9.8, 14, 14.2], [12, 62]]],
+    2: [['Atap luar', 'kaki', [12.6, 17, -6], [46, 7]], ['Kipas kaca', 'kaki', [9.6, 14, -9], [84, 8]]],
+    3: [['Silinder', 'kaki', [2.3, 7.2, -3.4], [22, 8]], ['Kaki penopang', 'kaki', [7.4, 6.4, 1.2], [30, 93]]],
+    4: [['Bantalan putar', 'pohon', [.4, 19.6, 4.8], [78, 6]], ['Laci berkas', 'toraks', [6.6, 13.2, 5], [84, 74]], ['Lengan', 'kepala', [-5.9, 15.6, 9.9], [16, 12]]],
+    5: [['Faset', 'kepala', [-6.4, 16.4, 16.8], [16, 10]], ['Jendela atap', 'kepala', [0, 17.4, 16.1], [82, 8]], ['Pintu', 'kepala', [-.9, 11.6, 19], [22, 93]]],
+    6: [['Pipa napas', 'perut', [6.8, 3, -11], [22, 8]], ['Kisi udara', 'perut', [7.6, 1.9, -14.5], [24, 93]]],
+    7: [['Dua baris pintu', 'baby', [-1.1, -3.7, -27], [74, 8]], ['Busa', 'baby', [3, -6.5, -25.4], [20, 92]]],
+    8: [['Atap luar', 'tegmina', [6, 6.6, -12], [84, 10]], ['Kipas kaca', 'kipas', [3.6, 6, -12], [87, 40]], ['Pohon data', 'pohon', [-3, 24, 4], [18, 6]], ['Tapak', 'tanah', [8, -4, 14], [22, 94]]],
+    9: [['Antena ekor', 'air', [4.6, .8, -26], [20, 9]]] } });
+</script>
+<script>
+pasangSuara({ motif: '../../audio/motif/DOC.mp3', suasana: 'air' }); pasangLingkar('Doc-Bot');
+pasangBahan(['#d7ece9', '#0c3942'], [
+  ['traver', 'Travertin', 'Batu kapur yang lahir dari mata air. Lubang-lubang kecilnya bekas gelembung gas saat batunya terbentuk.'],
+  ['opal', 'Kulit sayap depan', 'Rancangan klan Doc-Bot. Tebal dan lentur seperti sayap depan belalang, dengan urat emas yang membagi bebannya.'],
+  ['kipas', 'Kaca sayap', 'Warnanya bukan cat. Cahaya memantul dari sisi depan dan belakang lapisan yang sangat tipis, lalu saling menguatkan.'],
+  ['busa', 'Busa kantong telur', 'Rongga udaranya menahan panas dan meredam bunyi, jadi ruang Baby tetap hangat dan sepi.'],
+  ['susu', 'Kaca susu', 'Cahaya yang lewat dihamburkan ke segala arah. Ruangnya terang, tetapi orang di dalamnya tetap tidak terlihat jelas.'],
+  ['emas', 'Kuningan', 'Tembaga di dalamnya melemahkan banyak jenis bakteri yang menempel. Cocok untuk sendi yang sering disentuh.']]);
+/* titik acak: gambarnya hanya ada di arah gerak, jadi saat diam benar-benar tidak terlihat */
+{ const cv = document.getElementById('titik'), g = cv.getContext('2d'), N = 132, tb = document.getElementById('jalan'), sb = document.getElementById('sebut'); cv.width = cv.height = N; const im = g.createImageData(N, N), acak = () => Uint8Array.from({ length: N * N }, () => Math.random() < .5 ? 1 : 0), A = acak(), Z = acak(), k = document.createElement('canvas'); k.width = k.height = N; const c = k.getContext('2d', { willReadFrequently: true });
+  const poli = (n, f) => { c.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2 - Math.PI / 2, r = f(i, a); c.lineTo(N / 2 + Math.cos(a) * r, N / 2 + Math.sin(a) * r); } c.fill(); };
+  const G = [['daun', () => { c.beginPath(); c.moveTo(66, 14); c.quadraticCurveTo(116, 60, 66, 118); c.quadraticCurveTo(16, 60, 66, 14); c.fill(); }], ['bintang', () => poli(10, i => i % 2 ? 21 : 50)], ['segi enam', () => poli(6, () => 44)], ['tetes air', () => { c.beginPath(); c.arc(66, 80, 33, 0, 7); c.fill(); c.beginPath(); c.moveTo(66, 14); c.lineTo(96, 68); c.lineTo(36, 68); c.fill(); }], ['tanda tambah', () => { c.fillRect(50, 20, 32, 92); c.fillRect(20, 50, 92, 32); }], ['hati', () => { c.beginPath(); c.moveTo(66, 112); c.bezierCurveTo(-8, 62, 28, 4, 66, 40); c.bezierCurveTo(104, 4, 140, 62, 66, 112); c.fill(); }]];
+  let ke = 0, topeng, x = 0, jalan = false, lalu = 0; const isi = () => { c.clearRect(0, 0, N, N); G[ke][1](); const d = c.getImageData(0, 0, N, N).data; topeng = Uint8Array.from({ length: N * N }, (_, i) => d[i * 4 + 3] > 127 ? 1 : 0); };
+  const lukis = () => { for (let y = 0, i = 0; y < N; y++) for (let q = 0; q < N; q++, i++) { const v = topeng[i] ? Z[y * N + (q + x) % N] : A[y * N + (q - x % N + N) % N], o = i * 4; im.data[o] = v ? 159 : 15; im.data[o + 1] = v ? 238 : 100; im.data[o + 2] = v ? 240 : 114; im.data[o + 3] = 255; } g.putImageData(im, 0, 0); };
+  const putar = t => { if (!jalan) return; if (t - lalu > 55) { lalu = t; x++; lukis(); } requestAnimationFrame(putar); };
+  tb.addEventListener('click', () => { jalan = !jalan; tb.setAttribute('aria-pressed', jalan); tb.textContent = jalan ? 'Hentikan' : 'Gerakkan titiknya'; sb.textContent = jalan ? 'Itu ' + G[ke][0] + '.' : 'Hilang lagi, padahal titiknya tidak berubah.'; if (jalan) requestAnimationFrame(putar); });
+  document.getElementById('ganti').addEventListener('click', () => { ke = (ke + 1) % G.length; isi(); lukis(); sb.textContent = jalan ? 'Itu ' + G[ke][0] + '.' : 'Sudah diganti. Bisa menebaknya?'; }); isi(); lukis(); }
+/* alamat daun dibaca per tiga, dan tiap bantalan di jalurnya berputar sekali */
+{ const cv = document.getElementById('ranting'), g = cv.getContext('2d'), r = document.getElementById('banyak'), T3 = Math.PI * 2 / 3, tenang = matchMedia('(prefers-reduced-motion: reduce)').matches; let w = 0, h = 0, k = 1, n = 5, a0 = [], a1 = [], t0 = 0, putar = [...Array(12)].fill(0), angka = [], hidup = 0;
+  const cari = () => { const i = Math.floor(Math.random() * 3 ** n); angka = []; for (let d = n - 1, q = i; d >= 0; d--) { angka[d] = q % 3; q = Math.floor(q / 3); } a0 = putar.slice(); a1 = putar.map((v, d) => { if (d >= n) return v; const s = Math.round(v / T3); let e = ((-angka[d] - s) % 3 + 3) % 3; if (e === 2) e = -1; return (s + e) * T3; }); t0 = performance.now(); if (!hidup) { hidup = 1; requestAnimationFrame(gambar); } };
+  const gambar = q => { const dt = (q - t0) / 1000; let selesai = true; for (let d = 0; d < 12; d++) { const x = tenang ? 1 : Math.min(1, Math.max(0, (dt - d * .16) / .8)), e = x * x * (3 - 2 * x); if (x < 1 && d < n) selesai = false; putar[d] = a0.length ? a0[d] + (a1[d] - a0[d]) * e : 0; }
+    /* pohon yang sama dengan model 3D-nya, dilihat dari samping */
+    g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); const S = Math.min(w / 2.62, h / 2.5), cx = w / 2, cy = h * .97, dalam = Math.min(n, 7), daun = Math.max(1.3, S * .062 * Math.pow(.62, dalam - 4)), A = .5, E = .2, cA = Math.cos(A), sA = Math.sin(A), cE = Math.cos(E), sE = Math.sin(E), garis = [], titik = [], jejak = [];
+    const lay = q => { const x = q[0] * cA + q[2] * sA, z = q[2] * cA - q[0] * sA; return [cx + x * S, cy - (q[1] * cE - z * sE) * S, z * cE + q[1] * sE]; };
+    const tumbuh = (m, q, d, jalur) => { const L = Math.pow(.6, d), u = [q[0] + m[1] * L, q[1] + m[4] * L, q[2] + m[7] * L], P = lay(q), Q = lay(u); garis.push([P[0], P[1], Q[0], Q[1], d]); if (jalur) jejak.push([P[0], P[1], Q[0], Q[1], d]); if (d === dalam) { titik.push([Q[0], Q[1], Q[2], jalur]); return; } const s = d ? .85 : .8, cs = Math.cos(s), ss = Math.sin(s); for (let c = 0; c < 3; c++) { const a = putar[d] + c * T3, ca = Math.cos(a), sa = Math.sin(a), o = []; for (let i = 0; i < 9; i += 3) { const x = m[i], y = m[i + 1], z = m[i + 2], z1 = x * sa + z * ca; o.push(x * ca - z * sa, y * cs + z1 * ss, z1 * cs - y * ss); } tumbuh(o, u, d + 1, jalur && angka[d] === c); } };
+    tumbuh([1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0], 0, angka.length > 0); titik.sort((a, b) => a[2] - b[2]); const zt = titik.length >> 1; g.lineCap = 'round';
+    const bulat = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }, W = ['#37a8b4', '#7fcbd1', '#1f8794', '#a9dde0']; titik.forEach(([x, y, , j], i) => { if (i === zt) { g.strokeStyle = '#8fb0b4'; for (const [a, b, c, e, d] of garis) { g.lineWidth = Math.max(.6, S * .085 * Math.pow(.577, d)); g.beginPath(); g.moveTo(a, b); g.lineTo(c, e); g.stroke(); } } if (!j) { g.fillStyle = W[(i * 7 + (i >> 3)) % 4]; bulat(x, y, daun); } });
+    g.strokeStyle = '#d08a18'; for (const [x, y, X, Y, d] of jejak) { g.lineWidth = Math.max(2, S * .06 * Math.pow(.6, d)); g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); } for (const [x, y, X, Y, d] of jejak) if (d < dalam) { g.fillStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(x + (X - x) * .78, y + (Y - y) * .78, Math.max(3.2, S * .062 * Math.pow(.64, d)), 0, 7); g.fill(); g.stroke(); } if (jejak.length) { const q = jejak[jejak.length - 1]; g.fillStyle = '#d08a18'; bulat(q[2], q[3], Math.max(6, daun * 1.4)); }
+    if (selesai) hidup = 0; else requestAnimationFrame(gambar); };
+  const tulis = () => { n = +r.value; document.getElementById('h1').textContent = (3 ** n).toLocaleString('id-ID'); document.getElementById('h2').textContent = n; document.getElementById('h3').textContent = [74, 90, 100, 105, 108, 109, 109, 109, 110][n - 2] + '%' /* dihitung dari pohon 3D-nya, rata-rata 30 posisi putaran */; cari(); };
+  r.addEventListener('input', tulis); cv.addEventListener('click', cari); new ResizeObserver(() => { w = cv.clientWidth; h = cv.clientHeight; k = Math.min(devicePixelRatio || 1, 2); cv.width = w * k; cv.height = h * k; if (!hidup) { hidup = 1; requestAnimationFrame(gambar); } }).observe(cv); tulis(); }
+</script>
+</body></html>

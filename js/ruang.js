@@ -13,6 +13,9 @@
   const pic = (t) => t.gambar || pics[t.id] || (pics[t.id] = 'data:image/svg+xml,' + encodeURIComponent(t.svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" ')));
   const who = (t) => (/^(Semua|Lokasi)/.test(t.klan) ? t.klan : 'Rumah klan ' + t.klan);
   const ID_PINTU = ['inti', 'penyembuh', 'bengkel', 'gema', 'arsip', 'bintang', 'pohon', 'navigasi'];   // urutan Pintu 1 sampai 8
+  // Balai dibuka sebagai halaman biasa, jadi HP tidak menjalankan dua panggung 3D. Dicocokkan menurut nama klan.
+  const BALAI = { sparky: 'menara-inti', docbot: 'taman-penyembuh', gearbox: 'benteng-bengkel', melody: 'panggung-gema', pixel: 'perpustakaan-tersembunyi', nova: 'observatorium-antariksa', flora: 'pohon-besar', turbo: 'menara-navigasi' };
+  IH.alamatBalai = (klan) => (BALAI[klan] ? `balai/${BALAI[klan]}/index.html` : 'balai/index.html');
   let dataRumah = null;
   IH.dataRumah = () => { if (!dataRumah) { dataRumah = fetch('data/rumah.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); dataRumah.catch(() => { dataRumah = null; }); } return dataRumah; };
   const lipat = (id, judul, isi) => `<details class="lipat" data-l="${id}"><summary>${esc(judul)}</summary><div class="l-isi">${isi}</div></details>`;
@@ -25,47 +28,36 @@
       + lipat('sumber', 'Sumber', r.sumber.map((x) => `<p class="sub">${x}</p>`).join(''));
   }
   function tempat(D) {
-    const root = make(`<div class="tempat"><div class="t-pick" role="group" aria-label="Pilih tempat">${D.tempat.map((t) => `<button type="button" data-t="${t.id}"><img src="${pic(t)}" alt="" width="128" height="72" loading="lazy"><span>${esc(t.nama)}</span></button>`).join('')}</div><div class="t-3d"></div><div class="t-isi" aria-live="polite"></div><div class="t-lebih"></div></div>`);
-    const isi = root.querySelector('.t-isi'), lebih = root.querySelector('.t-lebih'), model = root.querySelector('.t-3d');
+    const root = make(`<div class="tempat"><div class="t-pick" role="group" aria-label="Pilih tempat">${D.tempat.map((t) => `<button type="button" data-t="${t.id}"><img src="${pic(t)}" alt="" width="128" height="72" loading="lazy"><span>${esc(t.nama)}</span></button>`).join('')}</div><div class="t-isi" aria-live="polite"></div><div class="t-lebih"></div></div>`);
+    const isi = root.querySelector('.t-isi'), lebih = root.querySelector('.t-lebih');
     let kini = null;
     const show = (id) => {
       const t = D.tempat.find((x) => x.id === id); if (!t) return;
-      if (IH.balai) IH.balai.tutup();
       kini = id;
       root.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === id)));
       const pintu = ID_PINTU.indexOf(id);
-      isi.innerHTML = `<img src="${pic(t)}" alt="Gambar ${esc(t.nama)}" width="800" height="450"><div><h3>${esc(t.nama)}</h3><p class="sub">${esc(who(t))}</p><p class="gagasan">${esc(t.gagasan)}</p>${t.rumah ? `<div class="row"><button class="btn pri" type="button" data-3d>Buka dalam 3D</button><button class="btn" type="button" data-panggung="${pintu}">Lihat di panggung</button></div>` : ''}<dl><dt>Alam</dt><dd>${esc(t.alam)}</dd>${t.rumah ? `<dt>Bentuk</dt><dd>${esc(t.bentuk)}</dd>` : ''}<dt>Perabot</dt><dd>${esc(t.perabot)}</dd><dt>Cahaya</dt><dd>${esc(t.cahaya)}</dd><dt>Suara</dt><dd>${esc(t.suara)}</dd></dl><ul class="bahan" aria-label="Material">${t.material.map((m) => `<li><i style="background:${esc(m.hex)}"></i>${esc(m.nama)}</li>`).join('')}</ul></div>`;
+      isi.innerHTML = `<img src="${pic(t)}" alt="Gambar ${esc(t.nama)}" width="800" height="450"><div><h3>${esc(t.nama)}</h3><p class="sub">${esc(who(t))}</p><p class="gagasan">${esc(t.gagasan)}</p>${t.rumah ? `<div class="row"><a class="btn pri" href="${IH.alamatBalai(DOORS[pintu].id)}">Kunjungi balai</a><button class="btn" type="button" data-panggung="${pintu}">Lihat di panggung</button></div>` : ''}<dl><dt>Alam</dt><dd>${esc(t.alam)}</dd>${t.rumah ? `<dt>Bentuk</dt><dd>${esc(t.bentuk)}</dd>` : ''}<dt>Perabot</dt><dd>${esc(t.perabot)}</dd><dt>Cahaya</dt><dd>${esc(t.cahaya)}</dd><dt>Suara</dt><dd>${esc(t.suara)}</dd></dl><ul class="bahan" aria-label="Material">${t.material.map((m) => `<li><i style="background:${esc(m.hex)}"></i>${esc(m.nama)}</li>`).join('')}</ul></div>`;
       lebih.textContent = '';
       if (t.rumah) IH.dataRumah().then((R) => { const r = R.rumah.find((x) => x.id === id); if (kini === id && r) lebih.innerHTML = rumah(r); }).catch((e) => console.warn('[IH] data rumah', e));
     };
     root.addEventListener('click', (e) => {
       const b = e.target.closest('[data-t]'), p = e.target.closest('[data-panggung]');
-      if (b) show(b.dataset.t); else if (p) IH.openStage(+p.dataset.panggung, 2, 'A'); else if (e.target.closest('[data-3d]')) buka3D(root, kini);
+      if (b) show(b.dataset.t); else if (p) IH.openStage(+p.dataset.panggung, 2, 'A');
     });
     // Percobaan kecil dibuat saat bagiannya dibuka
     lebih.addEventListener('toggle', (e) => {
       const d = e.target, w = d.open && d.dataset.l === 'coba' && d.querySelector('[data-coba]'); if (!w || w.shadowRoot) return;
       const id = kini; w.textContent = 'Memuat.';
-      Promise.all([skrip('js/balai/coba.js'), { arsip: 1, bintang: 1 }[id] ? skrip(`js/balai/${id}.js`) : 0]).then(() => { w.textContent = ''; if (w.isConnected) IH.coba[id].pasang(w); }).catch((x) => { console.warn('[IH] percobaan', x); w.textContent = 'Gagal dimuat. Tutup lalu buka lagi.'; });
+      Promise.all([skrip('js/balai/coba.js'), { arsip: 1, bintang: 1 }[id] ? skrip(id === 'arsip' ? 'balai/perpustakaan-tersembunyi/pustaka.js' : 'balai/observatorium-antariksa/nova.js') : 0]).then(() => { w.textContent = ''; if (w.isConnected) IH.coba[id].pasang(w); }).catch((x) => { console.warn('[IH] percobaan', x); w.textContent = 'Gagal dimuat. Tutup lalu buka lagi.'; });
     }, true);
     show(D.tempat[0].id);
-    root.pilih = show; root.buka3D = (id) => { show(id); return buka3D(root, id); };
+    root.pilih = show;
     return root;
   }
 
-  // Model 3D dimuat hanya saat diminta, supaya halaman tetap ringan
+  // Skrip percobaan dimuat hanya saat diminta, supaya halaman tetap ringan
   const muat = {};
   const skrip = (src) => muat[src] || (muat[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete muat[src]; s.remove(); no(new Error(src)); }; document.head.append(s); }));
-  function buka3D(root, id) {
-    const isi = root.querySelector('.t-isi'), b = isi.querySelector('[data-3d]'); if (!b) return Promise.resolve();
-    b.disabled = true; b.textContent = 'Memuat model 3D';
-    const pulih = (teks) => { b.disabled = false; b.textContent = teks; };
-    return Promise.all([IH.dataRumah(), IH.muatThree(), skrip('js/balai/alat.js'), skrip('js/balai/suara.js'), skrip('js/balai.js'), id === 'bintang' ? skrip('js/balai/langit.js') : 0]).then(([R]) => skrip(`js/balai/${id}.js`).then(() => {
-      if (!b.isConnected) return;
-      const gambar = isi.querySelector('img'); gambar.hidden = true; pulih('Model 3D terbuka'); b.disabled = true;
-      IH.balai.pasang(root.querySelector('.t-3d'), R.rumah.find((x) => x.id === id), () => { gambar.hidden = false; pulih('Buka dalam 3D'); if (b.isConnected) b.focus({ preventScroll: true }); });
-    })).catch((e) => { console.warn('[IH] model balai', e); pulih('Gagal dimuat. Coba lagi'); });
-  }
 
   // ---------- Peta 120 Ruang ----------
   // Tiap ruang adalah satu kuaternion satuan. Ruang terpilih diputar ke pusat bola, lalu jarak dari pusat
@@ -183,8 +175,9 @@
   const hukum = (D) => make(`<ul class="list">${D.hukum.map((h) => `<li><h3>${esc(h.nama)}</h3><p>${esc(h.makna)}</p><p class="sub">${esc(h.matematika)}</p></li>`).join('')}</ul>`);
   // Buka satu rumah dari mana saja: id tempat atau nomor pintu mulai 0
   function rumahKe(id, tiga) {
+    const pintu = ID_PINTU.indexOf(id); if (tiga && pintu >= 0) { location.href = IH.alamatBalai(DOORS[pintu].id); return; }   // tautan lama -3d menuju halaman balai
     const slot = document.querySelector('#c-tempat'); if (!slot) return;
-    const jalan = () => { const k = kept.tempat; if (!k) return false; tiga ? k.buka3D(id) : k.pilih(id); slot.closest('.sec').scrollIntoView({ block: 'start' }); return true; };
+    const jalan = () => { const k = kept.tempat; if (!k) return false; k.pilih(id); slot.closest('.sec').scrollIntoView({ block: 'start' }); return true; };
     if (!jalan()) IH.dataSemesta().then(() => setTimeout(jalan, 0), () => {});
   }
   IH.cerita = { rumahKe, idPintu: (i) => ID_PINTU[i], pasang(page) { mount(page.querySelector('#c-tempat'), 'tempat', tempat); mount(page.querySelector('#c-ruang'), 'peta', peta120); mount(page.querySelector('#c-hukum'), 'hukum', hukum); }, get tempat() { return kept.tempat; }, get peta() { return kept.peta && kept.peta.peta; } };

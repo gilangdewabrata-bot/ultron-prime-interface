@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Pohon Besar</title>
+<meta name="description" content="Model 3D interaktif Pohon Besar, balai klan Flora si kupu-kupu di Infinite Hub Universe. Digulir, pohonnya tumbuh dari satu benih di dalam jambangan tanah liat: teras daun untuk Baby, kepompong gantung untuk Teen, rumah kaca beratap empat sayap untuk Adult, dan bunga 233 biji untuk Elder. Semua daun memakai sudut 137,5 derajat. Hijau zamrud, terakota, merah muda, dan emas. Mirip bonsai raksasa dan rumah pohon.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#efc6a8;--surya:#f8dfca;--ink:#3a1710;--biru:#14573b;--garis:#3a1710;--tombol:#15462f;--tulis:#fdf3ea}
+body.malam{color-scheme:dark;--bg:#2b1720;--surya:#4a2433;--ink:#fdeee6;--biru:#8ff0cf;--garis:#fdeee6;--tombol:#fdeee6;--tulis:#2b1720}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Pohon Besar</h1><p>Balai klan Flora, si kupu-kupu. Gulir untuk menumbuhkannya dari satu benih, geser untuk memutar, dan ketuk untuk mengirim angin. Tahan sebentar untuk jeda napas.</p></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Pohon Besar. Panah kiri dan kanan untuk memutar, Enter untuk mengirim angin."><img class="diam" id="diam" src="../gambar/flora.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Semua dimulai dari satu benih</h2><p>Balai ini tidak dibangun, tetapi ditanam. <button class="bagian" data-b="benih">Benih Pertama</button> menyala di dalam <button class="bagian" data-b="pot">jambangan</button> tanah liat. Retakan di depannya sudah lama ada. Klan Flora menutupnya dengan emas, supaya semua bisa melihat bahwa yang pernah retak pun masih bisa menumbuhkan sesuatu.</p></section>
+<section class="bab"><h2>Baby boleh menggigit rumahnya</h2><p>Banyak ulat <a href="https://www.floridamuseum.ufl.edu/wp-content/uploads/sites/16/2022/08/Butterfly-Life-Cycle.pdf">hanya makan tumbuhan inangnya</a> dan tinggal di sana. Jadi <button class="bagian" data-b="baby">Teras Baby</button> adalah daun sungguhan, dan tepinya penuh bekas gigitan. Daun yang paling tua ditopang <button class="bagian" data-b="sangga">penyangga</button> buatan klan Gearbox. Pohon sekuat ini pun boleh bersandar.</p></section>
+<section class="bab"><h2>Satu Teen, satu pintu</h2><p>Di dalam <a href="https://www.amnh.org/exhibitions/the-butterfly-conservatory/metamorphosis">kepompong</a>, ulat berubah menjadi kupu-kupu. Lima <button class="bagian" data-b="teen">Ruang Kepompong</button> digantung berjauhan supaya tiap Teen punya ruang sendiri. Kalau pintunya hampir tertutup, artinya ia sedang butuh waktu.</p></section>
+<section class="bab"><h2>Atapnya empat sayap</h2><p><button class="bagian" data-b="adult">Rumah kaca</button> Adult dinaungi empat <button class="bagian" data-b="sayap">sayap kaca</button> yang mekar saat pohonnya cukup besar. Kupu-kupu betina <a href="https://carleton.ca/biology/faq-archive/butterfly-show">mencicipi daun dengan kakinya</a>. Maka lantai di sini dibiarkan polos, dan Adult membaca keadaan pohon sambil melangkah.</p></section>
+<section class="bab"><h2>Belalai yang menjadi perosotan</h2><p>Kupu-kupu menggulung belalainya seperti pegas jam. Untuk menjulurkannya, ia <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4040413/">memompa cairan tubuh</a> ke dalamnya. Untuk menggulungnya lagi, cukup otot kecil dan kelenturan kulitnya sendiri. <button class="bagian" data-b="adult">Belalai</button> rumah kaca ini bekerja sama persis: panjangnya tetap, hanya lengkungnya yang berubah. Baby memakainya untuk meluncur ke jambangan.</p></section>
+<section class="bab"><h2>Mahkota yang mekar di malam hari</h2><p><button class="bagian" data-b="elder">Dua Elder</button> melayang di atas bunga dengan 233 biji. Dari sini mereka melihat setiap dahan. Mereka tahu siapa yang haus, bahkan sebelum ada yang berani meminta.</p></section>
+<section class="bab"><h2>Satu sudut untuk semua daun</h2><p>Lihat dari atas. Tiap daun baru berputar sekitar 137,5 derajat dari daun sebelumnya, sudut yang <a href="https://www.the-scientist.com/angling-for-more-light-49848">sering ditemukan pada tumbuhan</a>. Teras, kepompong, <button class="bagian" data-b="tajuk">tajuk</button>, dan biji di mahkota memakai sudut yang sama.</p></section>
+<section class="bab"><h2>Yang muda dekat akar, yang tua dekat langit</h2><p>Kalau diurai, terlihat empat generasi di satu <button class="bagian" data-b="batang">batang</button>. Rusuknya melilit 8 ke satu arah dan 13 ke arah lain, seperti sisik buah pinus. Tidak ada lantai yang berdiri sendiri.</p></section>
+<section class="bab"><h2>Daun yang gugur tidak hilang</h2><p>Setahun sekali tajuknya berubah menjadi tembaga dan emas, lalu turun pelan ke jambangan. Di sana daunnya menjadi tanah, dan tanah itu memberi makan teras Baby tahun depan. Yang dilepas di atas menjadi bekal di bawah.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Pohon di dalam benih</h2><p>Di dalam Benih Pertama sudah ada satu pohon kecil. Gulir terus, masuk ke dalamnya, dan semuanya tumbuh lagi dari awal.</p></div></section>
+</div></main>
+<style>
+@media(min-width:900px){.judul h1{font-size:clamp(42px,5.4vw,76px)}}
+.sudut{background:#174a34;color:#f6f1e4;padding:clamp(44px,7vw,88px) max(4vw,16px)}.sudut>*{max-width:1160px;margin-inline:auto}.sudut>p{margin-top:12px}
+.main2{display:grid;gap:8px 32px;margin-top:22px}#mawar{display:block;width:100%;height:auto;aspect-ratio:1;max-width:520px;margin-inline:auto;touch-action:pan-y}#kurva{display:block;width:100%;height:auto;aspect-ratio:16/8}
+.main2 label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700}.main2 output{font:400 clamp(30px,6vw,52px)/1 Marcellus,Georgia,serif;font-variant-numeric:tabular-nums}.main2 input{width:100%;height:44px;margin:0;accent-color:#f3b548}.main2 .kata{min-height:3.2em}.cepat{display:flex;flex-wrap:wrap;gap:8px}.cepat button{min-height:44px;padding:8px 16px;border:0;border-radius:22px;background:#0f3524;color:inherit}
+@media(min-width:900px){.main2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.ketr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin-top:44px}.ket img{height:calc(var(--o)*27px);margin-top:calc(116px - var(--o)*27px);max-width:100%;object-fit:contain;object-position:0 100%;display:block}.ket{font-size:15px;line-height:1.4}.ket b{display:block;margin-top:10px;font:400 clamp(21px,2.6vw,30px)/1.1 Marcellus,Georgia,serif}.ket span{display:block;margin-top:6px}
+.sumber{background:#2b1720;color:#fdeee6;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:#8ff0cf}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}
+</style>
+<section class="sudut"><h2>Berapa derajat supaya semua dapat cahaya?</h2><p>Tiga puluh empat daun, dilihat dari arah matahari. Geser sudutnya, lalu lihat berapa daun yang tertutup daun lain.</p><div class="main2"><canvas id="mawar" role="img" aria-label="Susunan daun dilihat dari atas"></canvas><div><label for="putar">Sudut antar daun <output id="nilai" for="putar"></output></label><input id="putar" type="range" min="60" max="180" step="0.5" value="120"><div class="cepat"><button type="button" data-s="90">90°</button><button type="button" data-s="120">120°</button><button type="button" data-s="137.5">137,5°</button><button type="button" data-s="180">180°</button></div><canvas id="kurva" role="img" aria-label="Grafik cahaya yang tertangkap untuk tiap sudut dari 60 sampai 180 derajat"></canvas><p class="kata" id="kata"></p></div></div><div class="ketr" id="ketr"></div></section>
+<section id="bahan"></section>
+<style>
+.lingkar{background:#8f3f22;color:#fdf3ea;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}
+</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi. Kalau satu bergerak, semuanya ikut bergerak.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Belalai: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4040413/">Krenn, Annual Review of Entomology, 2010</a>. Kupu-kupu: <a href="https://www.floridamuseum.ufl.edu/wp-content/uploads/sites/16/2022/08/Butterfly-Life-Cycle.pdf">Florida Museum</a>, <a href="https://carleton.ca/biology/faq-archive/butterfly-show">Carleton University</a>, dan <a href="https://www.amnh.org/exhibitions/the-butterfly-conservatory/metamorphosis">American Museum of Natural History</a>. Sudut daun: <a href="https://www.the-scientist.com/angling-for-more-light-49848">The Scientist</a> dan <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4607949/">tinjauan di PubMed Central</a>. Grafik cahaya dihitung di halaman ini dari 34 daun yang disederhanakan, jadi bukan pengukuran tumbuhan sungguhan. Bentuk, bahan, dan ukuran bangunan adalah rancangan untuk Infinite Hub Universe.</p><p>Gagasan masuk ke gambar di dalam gambar dipelajari dari artefak slow light, dan cara mengurai model dari Anatomy of a watch. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script>
+{const G=[['Baby','FLR-1A',1.28,'1 B','Teras daun inang','2.200–2.700 K'],['Teen','FLR-2B',1.95,'1,6 B','Ruang Kepompong','2.700–3.000 K'],['Adult','FLR-3A',3.05,'2,5 B','Rumah kaca','siang tersaring daun'],['Elder','FLR-4A',4.2,'3,3 B','Mahkota bunga','bulan dan 2.700 K']];
+document.getElementById('ketr').innerHTML=G.map(([n,f,o,t,r,c])=>`<div class="ket"><img src="../../img/${f}.webp" alt="" style="--o:${o}"><b>${n}</b><span>${t}</span><span>${r}</span><span>Cahaya ${c}</span></div>`).join('')}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="flora.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B); tumbuh = umur pohon; redam = seberapa jauh bunyi teredam */
+mulaiHalaman({ buat: window.buatPohonBesar, latar: ['#efc6a8', '#2b1720'], surya: 1.7, langit: .60, bola: '#a88a78',
+  SIKAP: [
+    { az: .3, el: .12, l: 35, t: 43, ty: 11.4, tumbuh: 1 },
+    { az: -.1, el: .22, l: 12.8, t: 10.2, ty: .7, tz: 6, tumbuh: 0, redam: .9, lihatMaket: 1 },
+    { az: .05, el: .2, l: 24, t: 14, ty: 4.4, tz: 3, tumbuh: .4 },
+    { az: .16, el: .05, l: 19.5, t: 13, ty: 8.9, tumbuh: .6, redam: .3 },
+    { az: .05, el: .2, l: 24, t: 15, ty: 17.4, tumbuh: .86 },
+    { az: .78, el: .1, l: 15.5, t: 19, ty: 7.8, tz: 7, tumbuh: 1, buka: 1 },
+    { az: .1, el: .22, l: 17, t: 12.6, ty: 28.6, tumbuh: 1, malam: 1 },
+    { az: .1, el: 1.14, l: 27, t: 27, ty: 24, tz: .6, tumbuh: 1 },
+    { az: .4, el: .13, l: 38, t: 66, ty: 15, tumbuh: 1, urai: 1 },
+    { az: -.28, el: .1, l: 36, t: 45, ty: 11.6, tumbuh: 1, hujan: 1 },
+    { maket: 1, tumbuh: 1 }],
+  TANDA: {
+    1: [['Benih Pertama', 'benih', [.6, 2.8, .4], [74, 10]], ['Ditutup emas', 'pot', [-5.2, -1.6, 14.9], [20, 90]]],
+    2: [['Bekas gigitan', 'baby', [6.6, 4.3, 3.3], [80, 10]], ['Dari klan Gearbox', 'baby', [-7.9, 1.5, 4.6], [24, 91]]],
+    3: [['Pintu hampir tertutup', 'teen', [7.3, 10.6, -.9], [78, 9]], ['Benih, ikut naik', 'benih', [.3, 7.4, .6], [27, 91]]],
+    4: [['Sayap kaca', 'sayap', [9.6, 18.9, .4], [84, 14]], ['Bibit disungkup', 'adult', [-1.5, 15.3, 6.8], [22, 91]]],
+    5: [['Pompa', 'adult', [.9, 15.3, 6.8], [80, 7]], ['Dua belahan yang terkait', 'adult', [.5, 8.4, 11.9], [32, 92]]],
+    6: [['233 biji', 'elder', [-.4, 26.9, 2.6], [20, 90]]],
+    7: [['13 kelopak luar, 8 dalam', 'elder', [6.4, 27, 5.2], [70, 73]], ['Daun tertua', 'tajuk', [-8.6, 21.6, 5], [16, 90]]],
+    8: [['Elder', 'elder', [3.6, 28.6, 1], [84, 6]], ['Tajuk', 'tajuk', [-8.6, 23, 2], [12, 22]], ['Adult', 'adult', [7.6, 15, 1], [88, 44]], ['Teen', 'teen', [-11, 9.6, 1], [10, 58]], ['Baby', 'baby', [-7.6, 3.6, 4], [12, 80]]],
+    9: [['Menjadi tanah', 'pot', [4, .3, 9], [22, 92]]] } });
+pasangSuara({ motif: '../../audio/motif/FLR.mp3', suasana: 'daun' }); pasangLingkar('Flora');
+pasangBahan(['#f7e6d6', '#3a1710'], [
+  ['terakota', 'Terakota', 'Tanah liat yang dibakar tetap berpori. Air menguap pelan lewat dindingnya, jadi akar di dalamnya tetap sejuk.'],
+  ['kayuMuda', 'Kayu lapis lengkung', 'Bilah tipis direkatkan mengikuti lengkungnya. Seratnya tidak terpotong, jadi rusuknya tetap kuat.'],
+  ['rotan', 'Rotan', 'Tumbuhan merambat dengan batang padat. Setelah dikukus ia bisa ditekuk, lalu mengeras lagi dalam bentuk barunya.'],
+  ['sayap', 'Sayap kaca', 'Kaca berwarna yang tipis. Selaput di permukaannya menambah kilau yang berubah menurut arah pandang, seperti pada sayap serangga.'],
+  ['emas', 'Emas dan resin', 'Dipakai menutup retakan jambangan. Bekasnya sengaja tidak disembunyikan.']]);
+/* sudut daun: 34 daun, daun muda di atas dan lebih pendek. Cahaya = luas daun yang terlihat dari atas dibanding luas seluruh lingkaran */
+{ const N = 34, el = i => document.getElementById(i), mw = el('mawar'), kv = el('kurva'), r = el('putar'), g = mw.getContext('2d'), h = kv.getContext('2d'), tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, P = i => .95 - .6 * i / N, lebar = u => .17 * Math.pow(Math.sin(Math.PI * Math.pow(u, .8)), .72), WR = [[23, 104, 70], [142, 214, 132]]; let kini = 120, tuju = 120, tabel = new Float32Array(241), jadi = 0, maks = .001, jalan = 0;
+  const hitung = (d, M = 46) => { let n = 0, tot = 0; const cs = [], sn = []; for (let i = 0; i < N; i++) { const a = i * d * Math.PI / 180; cs[i] = Math.cos(a); sn[i] = Math.sin(a); } for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) { const X = (x + .5) / M * 2 - 1, Y = (y + .5) / M * 2 - 1; if (X * X + Y * Y > 1) continue; tot++; for (let i = 0; i < N; i++) { const p = P(i), u = (X * cs[i] + Y * sn[i] - .04) / p; if (u <= 0 || u >= 1) continue; if (Math.abs(Y * cs[i] - X * sn[i]) < p * lebar(u)) { n++; break; } } } return n / tot; };
+  const ukur = (c, q) => { const w = c.clientWidth, t = c.clientHeight, k = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(w * k)) { c.width = w * k; c.height = t * k; } q.setTransform(k, 0, 0, k, 0, 0); q.clearRect(0, 0, w, t); return [w, t]; };
+  const bunga = () => { const [w] = ukur(mw, g), R = w * .5; g.translate(R, R); for (let i = 0; i < N; i++) { const p = P(i) * R, f = i / (N - 1), c = WR[0].map((v, j) => Math.round(v + (WR[1][j] - v) * f)); g.save(); g.rotate(i * kini * Math.PI / 180 - Math.PI / 2); g.translate(.04 * R, 0); g.beginPath(); g.moveTo(0, 0); for (const s of [1, -1]) for (let k = 0; k <= 20; k++) { const u = s > 0 ? k / 20 : 1 - k / 20; g.lineTo(u * p, s * p * lebar(u)); } g.closePath(); g.fillStyle = `rgb(${c})`; g.fill(); g.strokeStyle = '#0c3222'; g.lineWidth = 1.4; g.stroke(); g.beginPath(); g.moveTo(.06 * p, 0); g.lineTo(.9 * p, 0); g.strokeStyle = 'rgba(12,50,34,.45)'; g.stroke(); g.restore(); } g.fillStyle = '#f3b548'; g.beginPath(); g.arc(0, 0, R * .05, 0, 7); g.fill(); };
+  const grafik = () => { const [w, t] = ukur(kv, h), x = d => 6 + (d - 60) / 120 * (w - 12), y = v => t - 26 - v / .8 * (t - 44); h.fillStyle = '#f6f1e4'; h.font = '500 14px Figtree,system-ui,sans-serif'; h.textBaseline = 'alphabetic'; for (const d of [60, 90, 120, 150, 180]) { h.textAlign = d === 60 ? 'left' : d === 180 ? 'right' : 'center'; h.fillText(d + '°', x(d), t - 4); } h.strokeStyle = 'rgba(246,241,228,.35)'; h.lineWidth = 1; h.beginPath(); h.moveTo(x(60), y(0)); h.lineTo(x(180), y(0)); h.stroke(); h.strokeStyle = '#8ed684'; h.lineWidth = 2; h.lineJoin = 'round'; h.beginPath(); for (let i = 0; i < jadi; i++) h[i ? 'lineTo' : 'moveTo'](x(60 + i / 2), y(tabel[i])); h.stroke(); const i = Math.round((kini - 60) * 2); if (i < jadi) { h.strokeStyle = 'rgba(243,181,72,.6)'; h.beginPath(); h.moveTo(x(kini), y(0)); h.lineTo(x(kini), y(tabel[i])); h.stroke(); h.fillStyle = '#f3b548'; h.beginPath(); h.arc(x(kini), y(tabel[i]), 7, 0, 7); h.fill(); } };
+  const tulis = () => { el('nilai').textContent = String(+r.value).replace('.', ',') + '°'; const v = hitung(+r.value), p = Math.round(v * 100); el('kata').textContent = `Daunnya menangkap ${p}% cahaya. ` + (v > .66 ? (Math.abs(r.value - 137.5) < .6 ? 'Sudut emas termasuk yang terbaik, dan tetap baik berapa pun jumlah daunnya.' : 'Ini juga sudut yang baik. Tumbuhan punya lebih dari satu jawaban.') : v > .52 ? 'Lumayan, tetapi beberapa daun mulai bertumpuk.' : 'Daun baru jatuh tepat di atas daun lama, jadi yang di bawah kelaparan cahaya.'); };
+  const gerak = () => { const d = tuju - kini; kini = Math.abs(d) < .05 || tenang ? tuju : kini + d * .16; bunga(); grafik(); jalan = kini === tuju ? 0 : requestAnimationFrame(gerak); }, mulai = () => { if (!jalan) jalan = requestAnimationFrame(gerak); };
+  r.addEventListener('input', () => { tuju = +r.value; tulis(); mulai(); }); document.querySelectorAll('.cepat button').forEach(b => b.addEventListener('click', () => { r.value = b.dataset.s; tuju = +r.value; tulis(); mulai(); })); new ResizeObserver(mulai).observe(mw);
+  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const isi = () => { const t = performance.now(); while (jadi < 241 && performance.now() - t < 9) { tabel[jadi] = hitung(60 + jadi / 2, 34); jadi++; } mulai(); if (jadi < 241) requestAnimationFrame(isi); }; isi(); }, { rootMargin: '300px' }).observe(kv); tulis(); }
+</script>
+</body></html>

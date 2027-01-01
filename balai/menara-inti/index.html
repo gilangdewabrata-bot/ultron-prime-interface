@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Menara Inti</title>
+<meta name="description" content="Potongan 3D interaktif Menara Inti, balai klan Sparky di Infinite Hub Universe. Gulir untuk membuka gerbang, masuk ke ruang Baby, Teen, Adult, dan Elder, mengurai bangunan per lapisan, menyaksikan badai petir, lalu masuk ke menara di dalam menara. Beton biru, kuningan, dan kayu di atas latar pasir keemasan. Mirip maket arsitek atau gambar anatomi bangunan.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#dfba78;--surya:#ebcd97;--ink:#0f2c3f;--biru:#1d5677;--garis:#0f2c3f;--tombol:#0f2c3f;--tulis:#fff3dc}
+body.malam{color-scheme:dark;--bg:#123547;--surya:#1f4a5f;--ink:#f7ead0;--biru:#ffd58c;--garis:#f7ead0;--tombol:#f7ead0;--tulis:#123547}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Menara Inti</h1><p>Balai klan Sparky. Dibangun para Elder, dihuni empat generasi. Gulir untuk membukanya, geser untuk memutar, dan ketuk untuk menutup rahangnya. Tahan sebentar untuk jeda napas.</p></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Menara Inti. Panah kiri dan kanan untuk memutar."><img class="diam" id="diam" src="../gambar/menara.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Rahang yang menyambung arus</h2><p>Gigitan kumbang rusa jantan <a href="https://journals.biologists.com/jeb/article/217/7/1065/13119/Biomechanical-determinants-of-bite-force">enam kali lebih kuat</a> dari betinanya, karena ototnya lebih besar dan tuasnya lebih panjang di pangkal. Dua <button class="bagian" data-b="tanduk">rahang</button> menara ini memakai tuas yang sama. Piston pendek di kakinya mendorong tumit, dan ujung setinggi 39 B bertemu. Arusnya tersambung, lalu reaktor menyala. Ketuk untuk mencobanya.</p></section>
+<section class="bab"><h2>Cangkang dulu, baru sayap</h2><p>Kumbang menyimpan sayapnya di bawah dua cangkang keras. <button class="bagian" data-b="gerbang">Cangkang</button> ini bergeser lebih dulu, lalu dua <button class="bagian" data-b="jala">sayap jala</button> yang terlipat di punggung menara mengembang. Kainnya tidak pernah melar, hanya lipatannya yang membuka. Pada kepik, urat sayapnya bekerja <a href="https://pubmed.ncbi.nlm.nih.gov/28507159/">seperti pita pegas</a>: lentur saat dilipat, kaku saat terbentang.</p></section>
+<section class="bab"><h2>Baby tidur paling dalam</h2><p>Larva kumbang rusa tumbuh di dalam tanah selama <a href="https://belgianjournalofzoology.eu/BJZ/article/download/95/140/239">dua sampai tiga tahun</a>. Maka <button class="bagian" data-b="baby">ruang Baby</button> ada di bawah aula: dinding kayu tua, lima sarang empuk, balok rendah seperti akar, dan satu tungku cahaya di tengah.</p></section>
+<section class="bab"><h2>Teen punya pintu sendiri</h2><p>Delapan <button class="bagian" data-b="teen">bilik</button> mengelilingi aula. Isinya ranjang, meja, dan pintu kaca. Pintu dibuka, ia langsung di tengah keluarga. Pintu ditutup, ia boleh sendirian.</p></section>
+<section class="bab"><h2>Adult bekerja di atas aula</h2><p>Enam meja menghadap panel daya di <button class="bagian" data-b="adult">lantai kerja</button>. Dari pagarnya, aula di bawah tetap terlihat. <button class="bagian" data-b="jembatan">Jembatan</button> membawa mereka ke Menara Pembangkit setiap hari.</p></section>
+<section class="bab"><h2>Meja tanpa kepala</h2><p>Meja Dewan berbentuk <button class="bagian" data-b="meja">cincin</button>. Delapan tanda warna untuk delapan klan, semuanya sama jauh dari <button class="bagian" data-b="reaktor">Reaktor Teras</button>. Undakan di belakang disediakan untuk Baby dan Teen, supaya mereka mendengar keputusan yang nanti mereka warisi.</p></section>
+<section class="bab"><h2>Elder paling atas, tanpa tangga</h2><p>Elder mengambang, jadi <button class="bagian" data-b="elder">galeri</button> ini tidak butuh tangga atau kursi. Dua <button class="bagian" data-b="dermaga">cincin emas</button> menjadi dermaga tempat mereka berhenti. Sirip beton menyaring matahari, dan lubang atap meneruskannya sampai ke lantai aula.</p></section>
+<section class="bab"><h2>Enam lapisan, satu poros cahaya</h2><p>Semua lantai berlubang di tengah, tepat segaris. Tangga dan lift dipisah ke <button class="bagian" data-b="pelayan">menara pelayan</button> di belakang, supaya ruang tinggal tetap tenang.</p></section>
+<section class="bab"><h2>Badai memberi makan reaktor</h2><p>Saat badai, dua <button class="bagian" data-b="tanduk">tanduk</button> menangkap petir dan mengirimnya ke Reaktor Teras. Di ruang tidur, lampu justru meredup. Para peneliti menyarankan <a href="https://doi.org/10.1371/journal.pbio.3001571">paling banyak 10 lux melanopik</a> dalam tiga jam sebelum tidur.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Menara di dalam menara</h2><p>Di galeri Elder ada maket kecil menara ini. Gulir terus, masuk ke dalamnya, dan kamu tiba lagi di depan gerbang.</p></div></section>
+</div></main>
+<style>
+.ukur{background:#1d5677;color:#fff3dc;padding:clamp(44px,7vw,88px) max(4vw,20px)}
+.ukur>*{max-width:1160px;margin-inline:auto}.ukur>p{margin-top:12px}
+.baris{--b:clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(8px,2vw,28px);margin-top:36px;align-items:end}
+.ruang{height:calc(var(--b)*var(--t));background:#2a6b90;border-top:4px solid #ffcf7a;display:flex;align-items:flex-end;justify-content:center}
+.ruang img{height:calc(var(--b)*var(--o));width:auto;display:block}
+.ket{align-self:start;padding-top:12px;font-size:15px;line-height:1.4}.ket b{display:block;font:400 clamp(21px,2.6vw,30px)/1.1 Marcellus,Georgia,serif}.ket span{display:block;margin-top:6px}
+.sumber{background:#0f2c3f;color:#fff3dc;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:#ffcf7a}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}
+</style>
+<section class="ukur"><h2>Satu rumah, empat ukuran</h2><p>1 B adalah tinggi satu Baby tanpa antena. Garis emas adalah plafon ruangnya, dalam skala yang sama.</p><div class="baris" id="baris"></div></section>
+<section class="tuas"><h2>Kuat atau jauh?</h2><p>Tuas menukar tenaga dengan jarak. Jauhkan ototnya dari engsel, dan gigitannya menguat. Panjangkan rahangnya, dan ujungnya bergerak lebih jauh, tetapi lebih lemah.</p><canvas id="tuas" role="img" aria-label="Rahang yang berputar di engsel, dengan otot di satu sisi dan ujung di sisi lain"></canvas><label for="masuk">Jarak otot ke engsel</label><input id="masuk" type="range" min="1" max="4" step="0.5" value="2"><label for="keluar">Panjang rahang</label><input id="keluar" type="range" min="4" max="10" step="1" value="8"><dl><dd id="gaya"></dd><dt>gaya di ujung, kalau ototnya menarik 10 newton</dt><dd id="jauh"></dd><dt>gerak ujung, tiap 1 sentimeter gerak otot</dt></dl></section>
+<style>.tuas{background:#141f33;color:#fff3dc;padding:clamp(44px,7vw,88px) max(4vw,20px)}.tuas>*{max-width:1160px;margin-inline:auto}.tuas>p{margin-top:12px}.tuas canvas{display:block;width:100%;aspect-ratio:1/.8;margin-top:16px;touch-action:pan-y}@media(min-width:900px){.tuas canvas{aspect-ratio:16/7}}.tuas label{display:block;font-weight:700}.tuas input{display:block;width:100%;height:44px;margin-block:0;accent-color:#ffcf7a}.tuas dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-block:8px 0;font-variant-numeric:tabular-nums}.tuas dd{margin:0;grid-row:1;font:400 clamp(28px,6vw,48px)/1.15 Marcellus,Georgia,serif;color:#ffcf7a}.tuas dt{font-size:15px;line-height:1.35}</style>
+<section id="bahan"></section>
+<style>
+.lingkar{background:#7c5524;color:#fff6e2;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}
+</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi. Kalau satu bergerak, semuanya ikut bergerak.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Gaya gigit, 6,9 dan 1,1 newton: <a href="https://journals.biologists.com/jeb/article/217/7/1065/13119/Biomechanical-determinants-of-bite-force">Goyens dkk., Journal of Experimental Biology, 2014</a>, pada kumbang Cyclommatus metallifer. Data larva: <a href="https://belgianjournalofzoology.eu/BJZ/article/download/95/140/239">Belgian Journal of Zoology, studi Lucanus cervus</a>. Data cahaya: <a href="https://doi.org/10.1371/journal.pbio.3001571">Brown dkk., PLOS Biology, 2022</a>. Bentuk, bahan, dan ukuran bangunan adalah rancangan untuk Infinite Hub Universe.</p><p>Cara mengurai model dan menyorot bagian dipelajari dari artefak Anatomy of a watch, dan gagasan masuk ke gambar di dalam gambar dari slow light. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script>
+{const G=[['Baby','SPK-1A',1.2,3.3,'2.200–2.700 K',1],['Teen','SPK-2A',1.85,4.9,'2.700–3.500 K',1.6],['Adult','SPK-3A',2.9,6.9,'4.000–5.000 K saat kerja',2.4],['Elder','SPK-4A',3.4,8.7,'matahari, malam 2.700 K',2.8]],k=n=>String(n).replace('.',',');
+baris.innerHTML=G.map(([n,f,o,t])=>`<div class="ruang" style="--o:${o};--t:${t}"><img src="../../img/${f}.webp" alt="${n}"></div>`).join('')+G.map(([n,,,t,c,b])=>`<div class="ket"><b>${n}</b><span>Tinggi<br>${k(b)} B</span><span>Plafon<br>${k(t)} B</span><span>Cahaya<br>${c}</span></div>`).join('')}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="menara.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B) */
+mulaiHalaman({ buat: window.buatMenaraInti, latar: ['#dfba78', '#123547'],
+  SIKAP: [
+    { az: .34, el: .1, l: 45, t: 47, ty: 18.2 },
+    { az: .26, el: .07, l: 45, t: 49, ty: 18.6, gali: 1 },
+    { az: .02, el: .1, l: 52, t: 49, ty: 18.6, buka: 1 },
+    { az: .12, el: .2, l: 17.5, t: 9, ty: -3.7, buka: 1, redam: .9 },
+    { az: -.3, el: .2, l: 26, t: 12, ty: 2.6, buka: 1 },
+    { az: -.36, el: .13, l: 36, t: 13, tx: 3.6, ty: 8.6, buka: 1 },
+    { az: .16, el: .13, l: 22, t: 12, ty: 16.9, buka: 1 },
+    { az: -.16, el: .05, l: 20, t: 13, ty: 25.2, buka: 1, lihatMaket: 1 },
+    { az: .55, el: .2, l: 45, t: 82, ty: 26, buka: 1, urai: 1 },
+    { az: -.24, el: .09, l: 43, t: 58, ty: 19, buka: 1, malam: 1, hujan: 1 },
+    { maket: 1, buka: 1 }],
+  TANDA: {
+    1: [['Titik sambung', 'tanduk', [0, 38.6, 0], [80, 7]], ['Piston', 'tanduk', [19.6, 2.2, -7.2], [84, 74]], ['Tumit tuas', 'tanduk', [-18.8, 3.8, -7.2], [15, 66]]],
+    2: [['Rahang', 'tanduk', [-18.2, 21, -5.6], [15, 12]], ['Cangkang', 'tanduk', [14.6, 12, 5.4], [84, 74]]],
+    3: [['Tungku cahaya', 'baby', [0, -4.4, 0], [50, 12]], ['Sarang', 'baby', [-4.4, -5, 2.1], [16, 88]]],
+    4: [['Bilik Teen', 'teen', [-6.6, 2.2, -6.6], [22, 12]], ['Aula', 'teen', [1.8, 0, 3.4], [42, 90]]],
+    5: [['Panel daya', 'adult', [-2.4, 8.7, -11], [24, 12]], ['Lantai kerja', 'adult', [9.6, 5.6, 3.4], [84, 14]]],
+    6: [['Reaktor Teras', 'dewan', [0, 17.8, .8], [50, 10]], ['Undakan', 'dewan', [-9.4, 14.2, -3.4], [16, 90]]],
+    7: [['Dermaga Elder', 'elder', [-3.8, 22.9, -2.4], [24, 91]], ['Sirip cahaya', 'elder', [-6.3, 26.4, -5.4], [18, 10]], ['Maket menara', 'elder', [0, 22.8, -5.6], [58, 82]]],
+    8: [['Mahkota', 'mahkota', [6.6, 34.6, 0], [82, 6]], ['Elder', 'elder', [8.8, 25, 0], [82, 21]], ['Dewan', 'dewan', [11.4, 17, 0], [84, 36]], ['Adult', 'adult', [-13, 9.5, -2], [14, 50]], ['Teen', 'teen', [-13, 3, -2], [13, 66]], ['Baby', 'baby', [-1, -4, 6], [22, 95]]] } });
+</script>
+<script>
+pasangSuara({ motif: '../../audio/motif/SPK.mp3', suasana: 'listrik' }); pasangLingkar('Sparky');
+pasangBahan(['#2f4d63', '#f3ead9'], [
+  ['elitra', 'Cangkang berlapis', 'Lapisan tipis di permukaannya memilih warna yang dipantulkan. Miringkan sedikit, dan birunya bergeser ke hijau.'],
+  ['beton', 'Beton cetak papan', 'Semen mengingat cetakannya. Garis serat di permukaannya adalah bekas papan kayu yang menahannya saat masih basah.'],
+  ['tembaga', 'Tembaga', 'Penghantar listrik terbaik setelah perak. Di udara terbuka kulitnya pelan-pelan menjadi hijau, dan kulit itu melindungi logam di bawahnya.'],
+  ['kayu', 'Bilah kayu', 'Terasa hangat saat disentuh karena kayu menghantarkan panas jauh lebih lambat daripada beton.'],
+  ['lantai', 'Ubin batu', 'Berat dan lambat panas. Siang hari, lantainya masih menyimpan sejuk dari malam sebelumnya.'],
+  ['emas', 'Kuningan', 'Campuran tembaga dan seng. Dipasang di tepi yang sering disentuh, supaya tangan penghuninya yang membuatnya mengilap.']]);
+</script>
+<script>
+/* tuas satu engsel: gaya x lengan masuk = gaya ujung x lengan keluar */
+{ const cv = document.getElementById('tuas'), g = cv.getContext('2d'), a = document.getElementById('masuk'), b = document.getElementById('keluar'), tenang = matchMedia('(prefers-reduced-motion: reduce)').matches; let w = 0, h = 0, k = 1, tampak = false, hidup = false;
+  const fmt = (v, n) => v.toLocaleString('id-ID', { maximumFractionDigits: n });
+  const gambar = t => { hidup = tampak && !tenang; const m = +a.value, p = +b.value, s = Math.min(w / 15.5, h / 12), ex = w / 2 - 2.6 * s, ey = h * .5, fase = tenang ? .6 : .5 - .5 * Math.cos(t / 1000), tarik = .55 * fase, sudut = tarik / m; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const y of [1, -1]) { g.save(); g.translate(ex, ey); g.scale(1, y); g.rotate(sudut - .55 / 4 - .16); const q = u => [p * s * u, (-1.7 * Math.sin(Math.PI * u * .86)) * s];
+      g.fillStyle = '#2f6f96'; g.beginPath(); for (let i = 0; i <= 24; i++) { const [x, z] = q(i / 24); g.lineTo(x, z - (.62 - .5 * i / 24) * s); } for (let i = 24; i >= 0; i--) { const [x, z] = q(i / 24); g.lineTo(x, z + (.62 - .5 * i / 24) * s); } g.fill(); for (const u of [.6, .74, .86]) { const [x, z] = q(u); g.beginPath(); g.moveTo(x - .22 * s, z + .1 * s); g.lineTo(x + .1 * s, z + .85 * s); g.lineTo(x + .26 * s, z + .1 * s); g.fill(); }
+      g.strokeStyle = '#2f6f96'; g.lineWidth = .62 * s; g.beginPath(); g.moveTo(0, 0); g.lineTo(-m * s * .35, -m * s * .94); g.stroke(); const M = g.getTransform(), tx = M.a * (-m * s * .35) + M.c * (-m * s * .94) + M.e, ty = M.b * (-m * s * .35) + M.d * (-m * s * .94) + M.f, uj = q(1), ux = M.a * uj[0] + M.c * uj[1] + M.e, uy = M.b * uj[0] + M.d * uj[1] + M.f; g.restore();
+      g.strokeStyle = '#d9785a'; g.lineWidth = (.95 - .25 * (1 - fase)) * s; g.beginPath(); g.moveTo(tx / k, ty / k); g.lineTo(ex - 4.6 * s, ty / k + y * .1 * s); g.stroke(); g.fillStyle = '#ffcf7a'; g.beginPath(); g.arc(tx / k, ty / k, .3 * s, 0, 7); g.fill(); g.beginPath(); g.arc(ux / k, uy / k, (.12 + .5 * Math.sqrt(m / p)) * s, 0, 7); g.fill(); }
+    g.fillStyle = '#ffcf7a'; g.beginPath(); g.arc(ex, ey, .62 * s, 0, 7); g.fill(); g.fillStyle = '#141f33'; g.beginPath(); g.arc(ex, ey, .24 * s, 0, 7); g.fill(); if (hidup) requestAnimationFrame(gambar); };
+  const tulis = () => { document.getElementById('gaya').textContent = fmt(10 * a.value / b.value, 1) + ' N'; document.getElementById('jauh').textContent = fmt(b.value / a.value, 1) + ' cm'; if (!hidup) requestAnimationFrame(gambar); }; a.addEventListener('input', tulis); b.addEventListener('input', tulis);
+  new ResizeObserver(() => { w = cv.clientWidth; h = cv.clientHeight; k = Math.min(devicePixelRatio || 1, 2); cv.width = w * k; cv.height = h * k; if (!hidup) requestAnimationFrame(gambar); }).observe(cv); new IntersectionObserver(e => { tampak = e[0].isIntersecting; if (tampak && !hidup) requestAnimationFrame(gambar); }).observe(cv); tulis(); }
+</script>
+</body></html>

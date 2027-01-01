@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v12.1.0 (badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v12.2.0 (delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -467,7 +467,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v12.1.0)`,
+          `Kartu lore Infinite Hub (v12.2.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -10210,7 +10210,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         };
         document.querySelectorAll('.var-btn').forEach((b) => b.addEventListener('click', () => variantClick(b.dataset.v)));
 
-        document.getElementById('btn-rumah').addEventListener('click', () => { IH.ui.close(); IH.go('cerita-rumah-' + RUMAH_PINTU[DOORS[currentDoorIdx].id][0][0]); });
+        document.getElementById('btn-rumah').addEventListener('click', () => { IH.ui.close(); location.href = IH.alamatBalai(DOORS[currentDoorIdx].id); });
         document.getElementById('btn-workplace').addEventListener('click', () => {
           isWorkplaceOn = !isWorkplaceOn;
           buildWorkplaceBackdrop(DOORS[currentDoorIdx].id);

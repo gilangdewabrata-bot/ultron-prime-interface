@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Menara Navigasi</title>
+<meta name="description" content="Model 3D interaktif Menara Navigasi, balai klan Turbo si capung di Infinite Hub Universe. Satu balok panjang hinggap di puncak tiang tensegriti. Empat sayap menggerakkan engkol dan roda gila, dua kabin bergantung pada satu tali, dan kompas giroskopnya tetap menunjuk arah yang sama saat bangunan diputar. Baby tinggal di kolam, Teen di buluh, Adult di koridor ekor, Elder di geladak kompas. Krem, jingga, dan toska. Mirip jam mekanis dan kincir angin.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#f4ead2;--surya:#f2a968;--ink:#0f2c33;--biru:#0a5a63;--garis:#0f2c33;--tombol:#0f3a42;--tulis:#fbf4e4}
+body.malam{color-scheme:dark;--bg:#0b222b;--surya:#17404a;--ink:#f6ecd8;--biru:#ffb673;--garis:#f6ecd8;--tombol:#f6ecd8;--tulis:#0b222b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Menara Navigasi</h1><p>Balai klan Turbo, si capung. Gulir untuk menyusurinya, geser untuk memutar, dan ketuk untuk menukar dua kabin di tengah tiang. Tahan sebentar untuk jeda napas.</p></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Menara Navigasi. Panah kiri dan kanan untuk memutar, Enter untuk menukar kabin."><img class="diam" id="diam" src="../gambar/turbo.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Hinggap di satu titik</h2><p>Balai ini satu balok panjang yang hinggap di puncak tiang, seperti capung di ujung buluh. Ekornya di satu sisi, kompasnya di sisi lain, dan beban emas di bawahnya bergeser menjaga keduanya seimbang. <button class="bagian" data-b="tiang">Tiangnya</button> tersusun dari 24 balok ulin yang tidak saling menyentuh. Yang menahannya hanya tali.</p></section>
+<section class="bab"><h2>Kolam yang tidak tergesa</h2><p>Capung menghabiskan <a href="https://mdc.mo.gov/node/219206">sebagian besar hidupnya di dalam air</a>. Jadi <button class="bagian" data-b="baby">Baby</button> tinggal di <button class="bagian" data-b="kolam">kolam</button>, di lima buaian yang nyaris tidak bergerak. Nimfa sungguhan bisa melesat dengan menyemburkan air. Di sini mereka belajar dulu bahwa diam juga boleh.</p></section>
+<section class="bab"><h2>Kulit lama boleh ditinggal</h2><p>Saat siap, nimfa memanjat batang tanaman dan keluar dari kulitnya. <a href="https://vc.bridgew.edu/gorga_odonates/1">Kulit kosongnya tetap menempel</a> di sana. Empat <button class="bagian" data-b="teen">Ruang Teen</button> meminjam bentuk kulit yang terbuka itu. Satu masih hampir tertutup, karena memang belum waktunya.</p></section>
+<section class="bab"><h2>Ekor yang menguji angin</h2><p><button class="bagian" data-b="adult">Adult</button> bekerja di sepuluh ruas ekor. Di dalam tabung kaca, mereka menaruh potongan sayap berlipat dan membaca garis asap di sekitarnya. Garis itu dihitung dari rumus aliran udara, jadi bentuknya berubah saat potongan sayapnya miring.</p></section>
+<section class="bab"><h2>Empat sayap, tanpa titik mati</h2><p>Angin menggerakkan <button class="bagian" data-b="sayap">sayap</button>, dan <button class="bagian" data-b="mesin">engkol</button> mengubah naik-turunnya menjadi putaran roda gila. Pasangan depan dan belakang berselisih 90 derajat, jadi selalu ada satu yang sedang mendorong. Capung yang terbang maju memakai <a href="https://engineering.purdue.edu/%7Exdeng/ICRA09_Hu.pdf">selisih 54 sampai 100 derajat</a>. Kalau putarannya terlalu cepat, bola emas naik dan mengangkat remnya.</p></section>
+<section class="bab"><h2>Yang turun mengangkat yang naik</h2><p>Dua <button class="bagian" data-b="lift">kabin</button> bergantung pada satu tali. Supaya Flora kecil bisa naik, Turbo kecil harus mau turun. Di ujungnya, rem menyimpan sisa tenaga ke roda gila. Di balai ini mengerem bukan berarti kalah. Mengerem adalah cara membawa teman.</p></section>
+<section class="bab"><h2>Kompas yang tidak ikut berputar</h2><p>Geser layarnya pelan-pelan. Seluruh bangunan berputar, tetapi poros <button class="bagian" data-b="elder">Kompas Arus</button> tetap menunjuk arah yang sama, karena roda yang berputar cepat mempertahankan arah porosnya. Delapan anak panah di lantainya menunjuk delapan balai, supaya yang pergi jauh tahu jalan pulang.</p></section>
+<section class="bab"><h2>Siang hari, ekornya menunjuk matahari</h2><p>Beberapa capung <a href="https://en.wikipedia.org/wiki/Obelisk_posture">mengangkat perutnya ke arah matahari</a> saat kepanasan. Tubuhnya jadi terkena cahaya sesedikit mungkin. Balok ini melakukan hal yang sama: seluruh koridor kerja berlindung di balik ujung ekornya sendiri. Geladak kompas tetap datar.</p></section>
+<section class="bab"><h2>Angin di atas, air di bawah</h2><p>Kalau diurai, jalan tenaganya terlihat: angin ke sayap, sayap ke roda gila, lalu roda gila menemani kabin dan kompas. Bagian yang paling tenang ada paling bawah.</p></section>
+<section class="bab"><h2>Perjalanan yang tidak selesai sendirian</h2><p>Capung kembara diduga menempuh <a href="https://en.wikipedia.org/wiki/Pantala_flavescens">lingkaran migrasi sekitar 18.000 kilometer</a> melintasi Samudra Hindia. Tidak ada satu ekor pun yang menempuh semuanya. <a href="https://ore.exeter.ac.uk/repository/handle/10871/128538">Generasi berikutnya</a> yang melanjutkan. Empat warna di langit ini adalah empat generasi klan Turbo.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Menara di dalam kompas</h2><p>Di pusat Kompas Arus ada bola kaca, dan di dalamnya berdiri menara kecil ini. Gulir terus, masuk ke dalamnya, dan kamu hinggap lagi dari awal.</p></div></section>
+</div></main>
+<style>
+@media(max-width:380px){.judul h1{font-size:40px}}@media(min-width:900px){.judul h1{font-size:clamp(40px,4.9vw,72px)}}
+.kejar{background:#0f3a42;color:#fbf4e4;padding:clamp(44px,7vw,88px) max(4vw,16px)}.kejar>*{max-width:1160px;margin-inline:auto}.kejar>p{margin-top:12px}.kejar a{color:#ffb673}
+.kejar canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;margin-top:22px;touch-action:pan-y;cursor:pointer}@media(min-width:900px){.kejar canvas{aspect-ratio:16/7}}
+.kejar label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700;margin-top:10px}.kejar output{white-space:nowrap;font:400 clamp(26px,5vw,44px)/1 Marcellus,Georgia,serif;font-variant-numeric:tabular-nums}.kejar input{width:100%;height:44px;margin:0;accent-color:#f2a968}
+.hasil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:8px 0 0;font-variant-numeric:tabular-nums}.hasil dt{font-size:16px;line-height:1.35}.hasil dd{margin:0 0 4px;font:400 clamp(28px,6vw,50px)/1.1 Marcellus,Georgia,serif;grid-row:1}.hasil dd:nth-of-type(1){color:#ff9a4e}.hasil dd:nth-of-type(2){color:#7fdbe2}
+.ketr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin-top:44px}.ket img{height:calc(var(--o)*27px);margin-top:calc(112px - var(--o)*27px);max-width:100%;object-fit:contain;object-position:0 100%;display:block}.ket{font-size:15px;line-height:1.4}.ket b{display:block;margin-top:10px;font:400 clamp(21px,2.6vw,30px)/1.1 Marcellus,Georgia,serif}.ket span{display:block;margin-top:6px}
+.sumber{background:#0b222b;color:#f6ecd8;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:#ffb673}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}
+</style>
+<section class="kejar"><h2>Mengejar atau mencegat?</h2><p>Dua capung berangkat bersama, sama cepatnya, untuk menyusul seorang teman. Yang jingga terbang ke tempat temannya sekarang. Yang biru menghitung ke mana temannya akan pergi. <a href="https://ece.umd.edu/news/news_story.php?id=8726">Capung sungguhan memakai cara kedua</a>, dan berhasil sekitar 95 dari 100 kali.</p><canvas id="kejar" role="img" aria-label="Dua lintasan: yang satu melengkung mengejar, yang satu lurus mencegat"></canvas><label for="cepat">Kecepatan dibanding temannya <output id="kali" for="cepat"></output></label><input id="cepat" type="range" min="1.2" max="2.4" step="0.1" value="1.4"><dl class="hasil"><dd id="wa"></dd><dt>mengejar</dt><dd id="wb"></dd><dt>mencegat</dt></dl><p id="pesan"></p><div class="ketr" id="ketr"></div></section>
+<section id="bahan"></section>
+<style>
+.lingkar{background:#b9502a;color:#fff6ea;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}
+</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi. Kalau satu bergerak, semuanya ikut bergerak.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Capung: <a href="https://mdc.mo.gov/node/219206">Missouri Department of Conservation</a>, <a href="https://vc.bridgew.edu/gorga_odonates/1">Bridgewater State University</a>, <a href="https://engineering.purdue.edu/%7Exdeng/ICRA09_Hu.pdf">Hu dan Deng, 2009</a>, <a href="https://ece.umd.edu/news/news_story.php?id=8726">University of Maryland tentang Mischiati dkk., 2015</a>, <a href="https://ore.exeter.ac.uk/repository/handle/10871/128538">Hedlund dkk., 2021</a>. Pemberat di dekat ujung sayap menunda getaran saat meluncur: <a href="https://en.wikipedia.org/wiki/Pterostigma">pterostigma</a>. Ulin: <a href="https://www.itto.int/direct/topics/topics_pdf_download/topics_id=3765&amp;no=1">International Tropical Timber Organization</a>. Susunan sel di sayap dibuat dengan diagram Voronoi yang dihaluskan. Aliran di terowongan angin adalah aliran potensial di sekitar pelat miring, jadi pusaran udara sungguhan tidak ikut dihitung. Bentuk, bahan, dan ukuran bangunan adalah rancangan untuk Infinite Hub Universe.</p><p>Gagasan masuk ke gambar di dalam gambar dipelajari dari artefak slow light, dan cara mengurai model dari Anatomy of a watch. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script>
+{const G=[['Baby','TRB-1A',1.36,'1 B','Kolam tenang','2.200–2.700 K'],['Teen','TRB-2A',1.98,'1,6 B','Ruang di buluh','2.700–3.000 K'],['Adult','TRB-3A',3.05,'2,5 B','Koridor ekor','siang lewat kain layar'],['Elder','TRB-4A',4.05,'3 B','Geladak kompas','langit, malam 2.700 K']];
+document.getElementById('ketr').innerHTML=G.map(([n,f,o,t,r,c])=>`<div class="ket"><img src="../../img/${f}.webp" alt="" style="--o:${o}"><b>${n}</b><span>${t}</span><span>${r}</span><span>Cahaya ${c}</span></div>`).join('')}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="turbo.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B); buka = ekor diangkat, gali = koridor dibuka */
+mulaiHalaman({ buat: window.buatMenaraNavigasi, latar: ['#f4ead2', '#0b222b'], surya: 1.7, langit: .56, bola: '#a9a08a',
+  SIKAP: [
+    { az: .62, el: .14, l: 36, t: 43.5, tx: -.6, ty: 10.3 },
+    { az: .34, el: .07, l: 21, t: 21, tx: .6, ty: 17 },
+    { az: .02, el: .03, l: 23.5, t: 12, ty: -3.7, tz: 5, redam: 1 },
+    { az: .02, el: .08, l: 23, t: 18, ty: 8.6, tz: 3, redam: .3 },
+    { az: -.42, el: .09, l: 11.4, t: 7, tx: -8.9, ty: 20.9, gali: 1 },
+    { az: .84, el: .17, l: 14, t: 11.5, tx: 1.2, ty: 23.6 },
+    { az: .03, el: .04, l: 11, t: 20.4, ty: 10.4 },
+    { az: .2, el: .15, l: 12.6, t: 9.6, tx: 11, ty: 20.3 },
+    { az: .32, el: .1, l: 37, t: 46, ty: 12.4, buka: 1 },
+    { az: .52, el: .13, l: 45, t: 64, ty: 13.4, urai: 1 },
+    { az: -.4, el: .09, l: 48, t: 46, ty: 12.4, malam: 1, hujan: 1 },
+    { maket: 1 }],
+  TANDA: {
+    1: [['Titik hinggap', 'tiang', [0, 20.7, .3], [22, 9]], ['Beban geser', 'mesin', [5.2, 20.3, .4], [80, 9]], ['Tali menahan balok', 'tiang', [-3.2, 10.4, 2], [24, 91]]],
+    2: [['Buaian', 'baby', [-4.2, -3.3, 8], [22, 9]], ['Kaki tiang', 'kolam', [2.4, -5.6, 4], [26, 91]]],
+    3: [['Kulit kosong', 'teen', [-9.5, 2.9, 3.6], [22, 91]], ['Belum waktunya', 'teen', [6.7, 14.4, 5.6], [78, 8]]],
+    4: [['Terowongan angin', 'adult', [-11.2, 21.6, .6], [28, 9]], ['Potongan sayap', 'adult', [-11.1, 21.1, .4], [22, 91]]],
+    5: [['Bola pengatur', 'mesin', [5.6, 23.6, .3], [82, 9]], ['Roda gila', 'mesin', [2.75, 23.1, 1.95], [24, 91]]],
+    6: [['Katrol', 'tiang', [0, 19.1, .5], [78, 7]], ['Satu tali', 'lift', [-.95, 16.4, 0], [20, 12]]],
+    7: [['Poros tetap', 'elder', [10.9, 21.9, 1.2], [24, 9]], ['Delapan arah', 'elder', [11.4, 18.1, 2], [24, 92]]],
+    8: [['Ujung ekor', 'adult', [-15.8, 33.2, 0], [70, 6]]],
+    9: [['Sayap', 'sayap', [1.2, 26.1, 3], [82, 7]], ['Roda gila', 'mesin', [2.75, 25.8, 0], [88, 30]], ['Adult', 'adult', [-12, 21, 1.4], [12, 28]], ['Elder', 'elder', [12.8, 19, 2.4], [86, 50]], ['Teen', 'teen', [-9.6, 5.4, 3], [12, 58]], ['Baby', 'baby', [-7.8, -4.4, 4.4], [14, 82]]] } });
+pasangSuara({ motif: '../../audio/motif/TRB.mp3', suasana: 'layar' }); pasangLingkar('Turbo');
+pasangBahan(['#f2a968', '#0f2c33'], [
+  ['ulinTiang', 'Kayu ulin', 'Berat jenisnya rata-rata 1,04, jadi balok ulin tenggelam di air. Kayu serapat ini cocok untuk tiang yang kakinya selalu basah.'],
+  ['anodis', 'Aluminium anodis', 'Kulit oksidanya ditumbuhkan dari logamnya sendiri, lalu warnanya dikunci di dalam pori kulit itu. Karena itu warnanya tidak mengelupas seperti cat.'],
+  ['selaput', 'Selaput sayap', 'Warna pelanginya bukan pewarna. Cahaya yang memantul dari sisi atas dan sisi bawah selaput saling menguatkan atau saling memadamkan.'],
+  ['layar', 'Kain layar', 'Kuat ditarik searah benang, tetapi melar kalau ditarik serong. Maka tiap panel dipotong mengikuti arah tarikannya.'],
+  ['baja', 'Baja roda gila', 'Kalau putarannya dua kali lebih cepat, tenaga yang tersimpan di dalamnya menjadi empat kali lipat.'],
+  ['kulit', 'Kulit nimfa', 'Tipis dan ringan, tetapi kaku karena melengkung dan berusuk. Cahaya sore masih bisa menembusnya.']]);
+/* mengejar atau mencegat: temannya terbang lurus, dua penyusul sama cepat */
+{ const cv = document.getElementById('kejar'), g = cv.getContext('2d'), r = document.getElementById('cepat'), el = i => document.getElementById(i), tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, koma = v => v.toFixed(1).replace('.', ','); let w = 0, h = 0, k = 1, A = [], ta = 0, tb = 0, K = 1.4, t0 = 0, hidup = 0, lihat = 0; const S = [2.1, 5], P0 = [0, .9], arahT = [1, .10];
+  const hitung = () => { K = +r.value; A = [[...S]]; let x = S[0], y = S[1], t = 0; const dt = .004; while (t < 40) { const px = P0[0] + arahT[0] * t, py = P0[1] + arahT[1] * t, d = Math.hypot(px - x, py - y); if (d < .06) break; x += (px - x) / d * K * dt; y += (py - y) / d * K * dt; t += dt; A.push([x, y]); } ta = t; const dx = P0[0] - S[0], dy = P0[1] - S[1], a = arahT[0] ** 2 + arahT[1] ** 2 - K * K, b = 2 * (dx * arahT[0] + dy * arahT[1]), c = dx * dx + dy * dy, q = Math.sqrt(b * b - 4 * a * c); tb = Math.max((-b + q) / (2 * a), (-b - q) / (2 * a)); el('kali').textContent = koma(K) + ' kali'; el('wa').textContent = koma(ta) + ' detik'; el('wb').textContent = koma(tb) + ' detik'; el('pesan').textContent = `Menengok lebih dulu menghemat ${Math.round(100 * (1 - tb / ta))}% waktu, tanpa perlu terbang lebih cepat.`; t0 = performance.now(); mulai(); };
+  const capung = (x, y, a, c, u, t) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.globalAlpha = .55; for (const s of [-1, 1]) for (const q of [0, 1]) { g.save(); g.scale(1, s * (.72 + .28 * Math.sin(t * 26 + q * 1.6))); g.beginPath(); g.ellipse(u * (.12 - q * .26), u * .62, u * .13, u * .6, q ? .28 : -.18, 0, 7); g.fill(); g.restore(); } g.globalAlpha = 1; g.beginPath(); g.ellipse(-u * .3, 0, u * .8, u * .08, 0, 0, 7); g.fill(); g.beginPath(); g.arc(u * .42, 0, u * .16, 0, 7); g.fill(); g.restore(); };
+  const lukis = q => { const T = ta + 1.1, t = tenang ? ta : ((q - t0) / 1000 * 1.25) % T, lebar = Math.max(6, P0[0] + ta + .5), s = Math.min((w - 30) / lebar, (h - 40) / 5), X = p => 22 + (w - 30 - lebar * s) / 2 + p[0] * s, Y = p => (h - 5 * s) / 2 + p[1] * s, tm = tt => [P0[0] + arahT[0] * tt, P0[1] + arahT[1] * tt], B = tm(tb), kb = tt => { const u = Math.min(1, tt / tb); return [S[0] + (B[0] - S[0]) * u, S[1] + (B[1] - S[1]) * u]; }, ka = tt => A[Math.min(A.length - 1, Math.round(tt / .004))]; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = 'round';
+    g.lineWidth = 1; for (let i = 0; i <= 40; i++) { const tt = i * .5; if (tt > Math.min(t, tb)) break; const a = kb(tt), b = tm(tt); g.strokeStyle = 'rgba(127,219,226,.35)'; g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.stroke(); }
+    const garis = (f, sampai, c, l) => { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); for (let tt = 0; tt <= sampai + .001; tt += Math.max(.02, sampai / 120)) { const p = f(tt); tt ? g.lineTo(X(p), Y(p)) : g.moveTo(X(p), Y(p)); } g.stroke(); }; g.setLineDash([3, 8]); garis(tm, ta, 'rgba(251,244,228,.5)', 2); g.setLineDash([]); garis(ka, Math.min(t, ta), '#ff9a4e', 4); garis(kb, Math.min(t, tb), '#7fdbe2', 4); const u = Math.max(15, s * .42), p = tm(Math.min(t, ta)), a = ka(Math.min(t, ta)), a2 = ka(Math.max(0, Math.min(t, ta) - .05)), b = kb(t);
+    if (t >= tb) { g.strokeStyle = '#7fdbe2'; g.lineWidth = 3; const e = Math.min(1, (t - tb) * 1.6); g.globalAlpha = 1 - e; g.beginPath(); g.arc(X(B), Y(B), u * (1 + e * 1.6), 0, 7); g.stroke(); g.globalAlpha = 1; const m = tm(Math.min(t, ta)); capung(X(m) - u * 1.5, Y(m) + u * 1.1, .1, '#7fdbe2', u * .9, q / 1000); } else capung(X(b), Y(b), Math.atan2(B[1] - S[1], B[0] - S[0]), '#7fdbe2', u, q / 1000); capung(X(p), Y(p), .1, '#fbf4e4', u, q / 1000 + .4); capung(X(a), Y(a), Math.atan2(a[1] - a2[1], a[0] - a2[0]), '#ff9a4e', u, q / 1000 + .8); };
+  const jalan = q => { if (!lihat || document.hidden) { hidup = 0; return; } lukis(q); if (tenang) { hidup = 0; return; } requestAnimationFrame(jalan); }, mulai = () => { if (!hidup && lihat) { hidup = 1; requestAnimationFrame(jalan); } }; new ResizeObserver(() => { w = cv.clientWidth; h = cv.clientHeight; k = Math.min(devicePixelRatio || 1, 2); cv.width = w * k; cv.height = h * k; if (w && A.length) lukis(performance.now()); }).observe(cv); new IntersectionObserver(e => { lihat = e[0].isIntersecting; mulai(); }).observe(cv); document.addEventListener('visibilitychange', mulai); cv.addEventListener('click', () => { t0 = performance.now(); mulai(); }); r.addEventListener('input', hitung); hitung(); }
+</script>
+</body></html>
