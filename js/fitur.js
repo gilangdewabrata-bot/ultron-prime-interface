@@ -1809,7 +1809,7 @@ Permintaan: ${text.slice(0, 400)}`;
     open: false, t: 0, playing: false, dirty: true, ratio: '9:16', hi: false,
     music: true, sfx: true, text: true, bed: true, narr: false, mic: false,
     thumb: false, clock: null, audio: null, buf: null, rec: null, lastCap: -1,
-    voice: {}, take: null, peek: null
+    voice: {}, take: null, peek: null, gaya: 'lama'
   };
   let ov = null, canvas = null, g = null, ui = {};
   let set = null, saved = null;
@@ -1840,11 +1840,11 @@ Permintaan: ${text.slice(0, 400)}`;
     const s = { root, pools: {} };
 
     // ruang, dinding, dan perabot klan ada di js/kamar.js
-    const { papan, dahan } = IH.kamar.sparky({ root, std, basic, texOf, add });
+    const baru = S.gaya === 'baru', { papan, dahan } = IH.kamar[baru ? 'pola' : 'sparky']({ root, std, basic, texOf, add });   // tampilan baru: js/kamar-pola.js
 
     // ---------- mini glass fridge ----------
     const fr = new T.Group(); fr.position.set(-0.98, 0, -1.0); root.add(fr);
-    const W = 1.06, H = 2.2, D = 0.7, shell = std('#e4604a', { roughness: 0.3, metalness: 0.08 });
+    const W = 1.06, H = 2.2, D = 0.7, shell = std(baru ? '#a83226' : '#e4604a', { roughness: 0.3, metalness: 0.08 });
     // satu cangkang bersudut bulat, seperti punggung kumbang
     add(fr, papan(W, H - 0.06, D, 0.17, [W - 0.17, H - 0.36, 0.09]), shell, 0, H / 2 + 0.03, 0);
     add(fr, papan(W - 0.1, H - 0.2, 0.05, 0.12), shell, 0, H / 2 + 0.03, -D / 2 + 0.03);
@@ -1866,7 +1866,7 @@ Permintaan: ${text.slice(0, 400)}`;
     add(fr, cyl(0.022, 0.022, 0.6, 10), std('#f8fafc', { metalness: 0.7, roughness: 0.2 }), W / 2 - 0.15, 1.25, D / 2 + 0.08);
     s.fridgeLight = new T.PointLight(0xcdefff, 1.2, 3.2, 2); s.fridgeLight.position.set(0, 1.75, 0.08); fr.add(s.fridgeLight);
     // dudukan baterai di atas kulkas
-    add(fr, cyl(0.21, 0.25, 0.08, 24), std('#1f2a44', { metalness: 0.6, roughness: 0.3 }), 0, H + 0.1, D / 2 - 0.12);
+    if (!baru) add(fr, cyl(0.21, 0.25, 0.08, 24), std('#1f2a44', { metalness: 0.6, roughness: 0.3 }), 0, H + 0.1, D / 2 - 0.12);
     s.socketRing = add(fr, new T.TorusGeometry(0.17, 0.028, 10, 32), glow('#ffd23f', 0.2), 0, H + 0.145, D / 2 - 0.12);
     s.socketRing.rotation.x = Math.PI / 2;
     s.socket = new T.Vector3(-0.98, H + 0.3, -1.0 + D / 2 - 0.12);
@@ -2034,6 +2034,7 @@ Permintaan: ${text.slice(0, 400)}`;
     const ringGeo = new T.TorusGeometry(0.3, 0.012, 6, 40);
     pool('ring', 8, () => new T.Mesh(ringGeo, basic('#ffe066', { transparent: true, opacity: 0.8, depthWrite: false })));
 
+    if (baru) IH.kamar.isiPola(s, { root, std, glow, basic, texOf, add }, fr, W, H, D, papan);
     buildSparky(s);
     return s;
   }
@@ -2437,6 +2438,7 @@ Permintaan: ${text.slice(0, 400)}`;
       h.position.set(o.p.x, o.p.y, o.p.z - 0.12);
       h.scale.setScalar((th ? 1.1 : 0.46) + 0.2 * a); h.material.opacity = Math.min(0.62, 0.42 * a);
     });
+    if (s.gerak) { const w = s.gerak(t, B, th, bt); if (!th) s.bat.position.y += s.angkat(t, B) * (1 - smooth(seg(t, B.pull + 0.1, B.pull + 0.38))); s.mesin = w; }
     s.socketRing.material.emissiveIntensity = t > B.seat ? 0.8 + 1.2 * chargeAt(t) : (t < B.pull ? 1 : 0.18);
 
     // sendok es krim
@@ -2586,6 +2588,7 @@ Permintaan: ${text.slice(0, 400)}`;
     }
     const tanV = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const dist = Math.max(c.hw / (tanV * aspect), c.hh / tanV);
+    S.fokus = dist;
     let sx = 0, sy = 0;
     const shake = (from, amp) => { const a = t - from; if (!S.thumb && a > 0 && a < 0.45) { const d = amp * (1 - a / 0.45); sx += Math.sin(a * 24) * d; sy += Math.sin(a * 19) * d * 0.8; } };
     shake(B.sn, 0.032); shake(B.cling, 0.024);
@@ -2746,7 +2749,8 @@ Permintaan: ${text.slice(0, 400)}`;
     const [W, H] = size();
     pose(t);
     placeCamera(S.thumb ? THUMB_T : t, W / H);
-    renderer.render(scene, camera);
+    if (S.gaya === 'baru' && IH.sinema.aktif) IH.sinema.gambar(scene, camera, W, H, { fokus: S.fokus });
+    else renderer.render(scene, camera);
     g.drawImage(renderer.domElement, 0, 0, W, H);
     drawFrameOverlays(t, W, H);
   }
@@ -3171,6 +3175,8 @@ Permintaan: ${text.slice(0, 400)}`;
     }
     if (S.dirty) {
       S.dirty = false;
+      // pemutaran langsung yang tersendat: celah dan fokus diistirahatkan, bayangan tetap ada
+      if (IH.sinema && IH.sinema.aktif) { const kini = performance.now(), d = kini - (S.lalu || kini); S.lalu = kini; if (S.playing && d < 500) { S.rata = (S.rata || 30) * 0.94 + d * 0.06; if (S.rata > 46) { IH.sinema.mutu = 1; S.rata = 30; } } else if (!S.playing) { IH.sinema.mutu = 2; S.rata = 30; } }
       try { drawFrame(Math.max(0, Math.min(S.t, DUR + TAIL - 0.001))); if (S.rec) S.rec.frames++; }
       catch (e) { console.warn('[IH] sutradara frame', e); }
       clockLabel();
@@ -3203,6 +3209,7 @@ Permintaan: ${text.slice(0, 400)}`;
     ui.scrub.disabled = busy;
     ui.toggles.forEach(([b, key]) => { b.setAttribute('aria-pressed', String(!!S[key])); b.disabled = busy; });
     ui.ratios.forEach(([b, r]) => { b.setAttribute('aria-pressed', String(S.ratio === r)); b.disabled = busy; });
+    ui.gaya.textContent = S.gaya === 'baru' ? 'Tampilan baru' : 'Tampilan lama'; ui.gaya.setAttribute('aria-pressed', String(S.gaya === 'baru')); ui.gaya.disabled = busy;
     ui.res.textContent = S.hi ? '1080p' : '720p';
     ui.res.disabled = busy;
     ui.voices.textContent = `Suara ${filled().length}/${CAPTIONS.length}`;
@@ -3238,6 +3245,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
     const r3 = row();
     ui.ratios = ['9:16', '16:9'].map((r) => { const b = btn(r, '', () => { pause(); S.ratio = r; applySize(); refresh(); }); r3.append(b); return [b, r]; });
+    ui.gaya = btn('Tampilan lama', '', () => { ui.gaya.disabled = true; setTimeout(() => gantiGaya(S.gaya === 'baru' ? 'lama' : 'baru'), 30); }, 'Ganti tampilan film: lama atau baru'); r3.append(ui.gaya);
     ui.res = btn('720p', '', () => { pause(); S.hi = !S.hi; applySize(); refresh(); }, 'Resolusi rekaman');
     r3.append(ui.res);
     const toggle = (label, key, title) => {
@@ -3352,6 +3360,23 @@ Permintaan: ${text.slice(0, 400)}`;
     } else if (was && !S.take) try { ui.voices.focus({ preventScroll: true }); } catch (e) {}
   }
 
+  // Tampilan lama memakai cahaya rata. Tampilan baru memakai lampu yang sama, tetapi lebih terarah dan berbayang (js/sinema.js)
+  function pasangLampu() {
+    const lamp = (l, c, i, x, y, z) => { l.color.set(c); l.intensity = i; l.position.set(x, y, z); };
+    if (IH.sinema) IH.sinema.selesai();
+    if (S.gaya === 'baru') {
+      lamp(ambLight, 0xeef0ff, 0.29, 0, 0, 0); lamp(dirLight, 0xffedd0, 1.75, 3.2, 6.4, 5.2); lamp(fillLight, 0x9cc4ff, 0.34, -6, 3, 5); lamp(rimLight, 0xffb964, 0.55, 1, 5, -1);
+      set.root.traverse((o) => { const m = o.material; if (m && m.isMeshStandardMaterial) m.envMapIntensity = m.metalness > 0.5 ? 0.85 : 0.42; });
+      IH.sinema.mulai(set.root, { pusat: [0, 0.8, 0], dari: [3.0, 5.6, 5.4], lebar: 3.7 });
+    } else { lamp(ambLight, 0xfff1dc, 0.52, 0, 0, 0); lamp(dirLight, 0xfff4e2, 0.88, 3.5, 7, 6); lamp(fillLight, 0xbcd8ff, 0.28, -6, 3, 5); lamp(rimLight, 0xffc46b, 0.45, 1, 5, -1); }
+  }
+  const buangSet = () => { scene.remove(set.root); const holder = new THREE.Group(); holder.add(set.root); disposeHierarchy(holder); set = null; };
+  function gantiGaya(x) {
+    if (!S.open || S.rec || x === S.gaya) return; pause(); const lama = S.gaya; S.gaya = x; buangSet();
+    try { set = buildSet(); } catch (e) { console.warn('[IH] tampilan film', e); S.gaya = lama; set = buildSet(); IH.ui.toast('Tampilan baru gagal dibangun di perangkat ini.'); }
+    scene.add(set.root); pasangLampu(); S.dirty = true; refresh();
+  }
+
   // ---------- enter / leave ----------
   async function open() {
     if (S.open || S.opening) return;
@@ -3381,11 +3406,7 @@ Permintaan: ${text.slice(0, 400)}`;
     scene.add(set.root);
     scene.background = new THREE.Color(0x2a1b12);
     renderer.toneMappingExposure = 1.0;
-    const lamp = (l, c, i, x, y, z) => { l.color.set(c); l.intensity = i; l.position.set(x, y, z); };
-    lamp(ambLight, 0xfff1dc, 0.52, 0, 0, 0);
-    lamp(dirLight, 0xfff4e2, 0.88, 3.5, 7, 6);
-    lamp(fillLight, 0xbcd8ff, 0.28, -6, 3, 5);
-    lamp(rimLight, 0xffc46b, 0.45, 1, 5, -1);
+    pasangLampu();
     ov.hidden = false;
     S.open = true; S.t = 0; S.playing = false; S.thumb = false;
     applySize();
@@ -3405,12 +3426,8 @@ Permintaan: ${text.slice(0, 400)}`;
     IH.takeover = null;
     IH.directorActive = false;
     ov.hidden = true;
-    if (set) {
-      scene.remove(set.root);
-      const holder = new THREE.Group(); holder.add(set.root);
-      disposeHierarchy(holder);
-      set = null;
-    }
+    if (IH.sinema) IH.sinema.selesai();
+    if (set) buangSet();
     if (saved) {
       scene.background = saved.bg;
       renderer.toneMappingExposure = saved.exposure;
@@ -3448,7 +3465,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
   IH.ui.register({ id: 'sutradara', label: 'Sutradara', title: 'Mode Sutradara: video Pintu 1', action: () => open() });
 
-  IH.sutradara = { open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
+  IH.sutradara = { gaya: gantiGaya, rasio(r) { pause(); S.ratio = r; applySize(); refresh(); }, open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
 })();
 
 // ---- 6
