@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Central Hub</title>
+<meta name="description" content="Potongan 3D interaktif Central Hub, rumah bersama delapan klan di Infinite Hub Universe. Gulir untuk membuka butir serbuk sari raksasa bermuka dua belas, turun ke halaman berkolam jam matahari, melihat delapan roda gigi yang mengangkat tudungnya, lalu masuk ke Ruang Makan di bawahnya. Tembaga, batu krem, dan delapan bahan klan di atas latar kuning serbuk sari.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#f2dc9a;--surya:#fbedc0;--ink:#33250d;--biru:#8a3d12;--garis:#33250d;--tombol:#4a3413;--tulis:#fff3d3}
+body.malam{color-scheme:dark;--bg:#2b2140;--surya:#44345f;--ink:#f7ecd2;--biru:#ffc978;--garis:#f7ecd2;--tombol:#f7ecd2;--tulis:#2b2140}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script src="../../js/semesta.js"></script></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Central Hub</h1><p>Rumah bersama delapan klan. Delapan balai lahir dari tubuh serangga, dan rumah ini lahir dari sesuatu yang dibawa semua serangga. Gulir untuk memekarkannya, geser untuk memutar, dan ketuk untuk mendorong roda giginya. Tahan sebentar untuk jeda napas.</p><a class="kecoba" href="#coba">Langsung coba: kenapa pintunya dua belas</a></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Central Hub. Panah kiri dan kanan untuk memutar."><img class="diam" id="diam" src="../gambar/hub.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Satu butir serbuk sari</h2><p>Saat kering, butir serbuk sari <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2867878">melipat dindingnya sendiri</a> supaya isinya selamat. Saat lembap, ia membuka lagi. Central Hub bergerak seperti itu: <button class="bagian" data-b="tudung">tudungnya</button> naik lewat batang teleskop, lalu kelopaknya mekar menjadi payung.</p></section>
+<section class="bab"><h2>Dua belas pori, dua belas pintu</h2><p>Setiap muka punya satu pori berkatup iris. Bilahnya kaku dan hanya berputar di pasaknya. Delapan muka memakai bahan asli dari delapan balai, dan sisanya memakai bahan gabungan, karena dibuat bersama.</p></section>
+<section class="bab"><h2>Jam yang dibaca bersama</h2><p>Muka paling bawah menjadi <button class="bagian" data-b="halaman">halaman</button>. Di tengahnya ada kolam, dan <button class="bagian" data-b="batang">batangnya</button> sekaligus jarum jam matahari. Bayangannya berjalan melewati dua belas batu di tepi kolam.</p></section>
+<section class="bab"><h2>Tidak ada singgasana</h2><p>Di balai lain, yang muda tinggal dekat akar dan yang tua dekat langit. Di sini keempat generasi duduk sama tinggi di <button class="bagian" data-b="halaman">bangku lingkar</button>. Delapan ruasnya dari delapan bahan, tanpa kepala meja.</p></section>
+<section class="bab"><h2>Cincin Teen</h2><p>Teen butuh melihat semuanya tanpa selalu ikut. <button class="bagian" data-b="teen">Cincin</button> ini mengelilingi batang, hampir 9 B di atas halaman. Turunnya lewat perosotan spiral yang berakhir di tepi kolam.</p></section>
+<section class="bab"><h2>Yang paling atas dibiarkan kosong</h2><p>Muka teratas tidak dihuni siapa pun. Porinya selalu sedikit terbuka, jadi selalu ada satu lingkaran langit di atas kolam.</p></section>
+<section class="bab"><h2>Delapan roda, satu tudung</h2><p>Di bawah halaman, delapan <button class="bagian" data-b="roda">roda klan</button> bertaut ke satu roda besar. Roda besar memutar batang, dan batang mengangkat tudung. Kalau satu roda macet, tudungnya tidak naik untuk siapa pun.</p></section>
+<section class="bab"><h2>Ruang Makan di ruang paling sejuk</h2><p>Tanah tebal menjaga suhunya, jadi <button class="bagian" data-b="makan">Ruang Makan</button> ada di sini, diapit <button class="bagian" data-b="dapur">dapur bersama</button> dan <button class="bagian" data-b="titip">laci barang titipan</button>. Ruangan ini punya anatominya sendiri: <a href="../ruang-makan/index.html">buka Ruang Makan</a>.</p></section>
+<section class="bab"><h2>Dua belas muka</h2><p>Kalau dijauhkan, terlihat susunannya: satu muka menjadi lantai, lima menjadi dinding, lima menjadi kelopak, dan satu menjadi puncak. Semuanya segi lima yang sama persis.</p></section>
+<section class="bab"><h2>Malam, ia menutup</h2><p>Tudungnya turun dan pori-porinya menyempit. Butir kecil di kulitnya menyala, jadi siapa pun yang terlambat pulang tetap tahu arahnya.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Hub di tepi kolam</h2><p>Di tepi kolam ada model kecil dari rumah ini, tertutup rapat. Gulir terus, dan kamu berdiri lagi di depannya.</p></div></section>
+</div></main>
+<section class="coba" id="coba" style="--cb:#fbedc0;--ci:#33250d;--ca:#8a3d12;--ct:#fff3d3;--cs:#ead08a"><div><div class="kiri"><h2>Kenapa pintunya dua belas</h2><p>Taruh beberapa pori di permukaan bola dan biarkan semuanya saling menjauh. Ketuk untuk menambah, geser untuk memutar.</p><p>Dengan dua belas pori, hasilnya selalu sama: setiap pori menempati <a href="https://arxiv.org/pdf/2612.10505">sudut ikosahedron beraturan</a>, dan bolanya terbagi menjadi dua belas segi lima. Jadi bentuk rumah ini bukan pilihan gaya. Ia muncul sendiri dari angka pintunya.</p></div><canvas class="kanan" tabindex="0" role="img" aria-label="Bola berwarna dengan pori yang saling menjauh sampai menetap. Tekan Enter untuk menjalankannya."></canvas><div class="kendali2"><p class="baca"></p><div class="tata"></div><div class="tata aksi" style="margin-top:8px"></div></div></div></section>
+<section class="ukurhub"><h2>Ukuran untuk adegan</h2><p>1 B adalah tinggi satu Baby tanpa antena. Pakai angka ini supaya semua adegan cocok satu sama lain.</p><dl><div><dt>Sisi satu muka</dt><dd>11 B</dd></div><div><dt>Tinggi saat tertutup</dt><dd>24,5 B</dd></div><div><dt>Garis tengah pori</dt><dd>5,5 B</dd></div><div><dt>Garis tengah kolam</dt><dd>6,6 B</dd></div><div><dt>Tinggi bangku lingkar</dt><dd>0,6 B</dd></div><div><dt>Lebar halaman luar</dt><dd>42 B</dd></div></dl></section><style>.ukurhub{background:#8a3d12;color:#fff3d3;padding:clamp(44px,7vw,88px) max(4vw,16px)}.ukurhub>*{max-width:1160px;margin-inline:auto}.ukurhub p{margin-top:12px}.ukurhub dl{margin-block:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 18px}.ukurhub dt{font-size:16px}.ukurhub dd{margin:2px 0 0;font:400 34px/1.1 Marcellus,Georgia,serif;font-variant-numeric:tabular-nums}</style>
+<section id="bahan"></section>
+<style>.lingkar{background:#6d4426;color:#fdf1dc;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}.sumber{background:#2c3018;color:#f3f6dc;--l:#f2c79a;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:var(--l)}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}@media(max-width:380px){.judul h1{font-size:38px}}@media(min-width:900px){.judul h1{font-size:clamp(38px,4.4vw,68px)}}</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi, dan Central Hub ada di tengahnya.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Lipatan serbuk sari: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2867878">Katifori dkk., PNAS, 2010</a>. Titik yang saling menjauh di bola: <a href="https://arxiv.org/pdf/2612.10505">pengantar soal Thomson di arXiv</a> dan <a href="https://www.mathpages.com/home/kmath005/kmath005.htm">MathPages</a>. Jumlah pori pada serbuk sari asli berbeda-beda menurut tumbuhannya. Dua belas di sini mengikuti pintu Infinite Hub Universe. Bentuk, bahan, dan ukuran bangunan adalah rancangan untuk Infinite Hub Universe.</p><p>Gagasan masuk ke gambar di dalam gambar dipelajari dari artefak slow light, dan cara mengurai model dari Anatomy of a watch. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="../bersama/aset.js"></script>
+<script src="hub.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script src="../bersama/coba.js"></script>
+<script>pasangCoba('pori')</script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B); jam = waktu matahari */
+mulaiHalaman({ buat: window.buatCentralHub, latar: ['#f2dc9a', '#2b2140'], surya: 1.5, langit: .5, bola: '#9a8f74',
+  SIKAP: [
+    { az: .2, el: .13, l: 46, t: 50, ty: 4.6, jam: 9 },
+    { az: .2, el: .15, l: 53, t: 54, ty: 8.4, buka: 1, jam: 10 },
+    { az: .63, el: .0, l: 16, t: 15, ty: 6.4, tz: 8, tx: 5, buka: .55, jam: 9.4 },
+    { az: .0, el: .62, l: 21, t: 15, ty: 1, tz: .6, buka: 1, jam: 14 },
+    { az: .0, el: .78, l: 14, t: 10.4, ty: 1.4, tz: 1.6, buka: 1, jam: 11 },
+    { az: .0, el: .42, l: 12.5, t: 12.6, ty: 7.0, tz: .6, buka: 1, jam: 11.5 },
+    { az: .2, el: 1.12, l: 34, t: 30, ty: 20, buka: 1, jam: 12 },
+    { az: .02, el: .16, l: 18, t: 10.5, ty: -3.1, tz: 2, buka: 1, gali: 1, jam: 13, redam: .4 },
+    { az: .02, el: .05, l: 15.5, t: 8.6, ty: -9.7, tz: -2, buka: 1, gali: 1, jam: 13, redam: .7 },
+    { az: .3, el: .15, l: 62, t: 74, ty: 12, buka: 1, urai: 1, jam: 15 },
+    { az: -.24, el: .1, l: 46, t: 50, ty: 4.6, buka: .05, malam: 1, jam: 17.2 },
+    { maket: 1, jam: 9 }],
+  TANDA: {
+    1: [['Kelopak', 'tudung', [13, 27, 9], [84, 8]], ['Batang teleskop', 'batang', [0, 12, .8], [20, 42]]],
+    2: [['Pori', 'dinding', [7.6, 6.6, 11.8], [22, 91]]],
+    3: [['Batu jam', 'halaman', [3.1, .4, 1.1], [84, 30]], ['Kolam', 'halaman', [-1.8, .2, 1.8], [16, 88]]],
+    4: [['Elder', 'elder', [3.3, 3.6, -4.4], [84, 9]], ['Baby', 'warga', [-2.1, 1.2, 5.1], [20, 91]]],
+    5: [['Perosotan', 'teen', [-3.6, 5.6, 2], [20, 90]]],
+    6: [['Lingkaran langit', 'tudung', [0, 32, 2], [22, 9]]],
+    7: [['Roda Flora', 'roda', [-2, -3.3, 5], [20, 90]], ['Roda besar', 'roda', [0, -3, 2.4], [80, 9]]],
+    8: [['Dapur', 'dapur', [-6.6, -7.6, -2], [16, 12]], ['Titipan', 'titip', [6.6, -7.6, -2], [84, 12]]],
+    9: [['Puncak', 'tudung', [-3, 46, 0], [18, 8]], ['Dinding', 'dinding', [-16, 8, 8], [14, 62]]] } });
+pasangSuara({ motif: '../../audio/motif/CD3.mp3', suasana: 'gema' }); pasangLingkar('Central Hub');
+pasangBahan(['#33250d', '#fff3d3'], [
+  ['kSparky', 'Anodis biru', 'Dari Menara Inti. Warnanya lahir dari lapisan oksida yang sangat tipis, bukan dari cat.'],
+  ['kPixel', 'Kuarsa ungu', 'Dari Perpustakaan Tersembunyi. Di malam hari muka ini menyimpan cahaya paling lama.'],
+  ['kFlora', 'Terakota', 'Dari Pohon Besar. Pori tanah liatnya menyerap embun pagi.'],
+  ['tembaga', 'Tembaga', 'Dipakai di bagian yang sering disentuh, supaya bekas tangan terlihat seiring waktu.'],
+  ['lantai', 'Batu krem', 'Bahan milik bersama. Tidak berasal dari balai mana pun.']]);
+/* tudungnya dilihat dari bawah, jadi kamera boleh turun di bab itu */
+</script>
+</body></html>

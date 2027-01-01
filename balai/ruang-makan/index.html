@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Ruang Makan</title>
+<meta name="description" content="Potongan 3D interaktif Ruang Makan Central Hub, lokasi Episode 1 Infinite Hub Universe. Gulir untuk membuka kulkas kepompong, mencabut baterainya, naik di meja dua belas daun, dan membuka jendela iris. Kayu madu, ubin sisik biru, dan kuningan di atas latar hijau pucat.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:light;--bg:#bcd8c8;--surya:#d9ebde;--ink:#16302a;--biru:#14586b;--garis:#16302a;--tombol:#1b4a45;--tulis:#eefaf0}
+body.malam{color-scheme:dark;--bg:#1d2b3a;--surya:#2c4053;--ink:#e9f4ee;--biru:#8fd9e0;--garis:#e9f4ee;--tombol:#e9f4ee;--tulis:#1d2b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s,color .7s}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}h2{font-size:clamp(28px,3.3vw,44px)}p{margin:0;max-width:34em}
+a{color:var(--biru);text-underline-offset:3px}
+button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script src="../../js/semesta.js"></script></head><body>
+<style>
+.cerita{display:grid;grid-template-columns:minmax(0,1fr)}
+.kembali{display:inline-block;min-height:44px;padding:10px 0;font-weight:700}.judul{padding:6px 20px 10px}.judul p{margin-top:8px}
+.panggung{position:sticky;top:0;height:58vh;height:58svh;z-index:2;background:var(--bg);overflow:hidden;transition:background-color .7s;touch-action:pan-y;cursor:grab}
+.panggung::before{content:"";position:absolute;left:50%;top:46%;width:min(104%,88vh);aspect-ratio:1;border-radius:50%;background:var(--surya);transform:translate(-50%,-50%);transition:background-color .7s,transform 1s}
+.malam .panggung::before{transform:translate(-50%,-50%) scale(.72)}
+.panggung canvas,.panggung img.diam{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panggung img.diam{object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+#tanda{position:absolute;inset:0;pointer-events:none}#tanda svg{position:absolute;inset:0;width:100%;height:100%}
+#tanda line{stroke:var(--garis);stroke-width:1.4}#tanda circle{fill:var(--garis)}
+#tanda span{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;background:var(--bg);padding:3px 7px;border-radius:4px;transition:background-color .7s}
+.tombol{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.tombol button{min-height:44px;border:0;border-radius:22px;background:var(--tombol);color:var(--tulis);padding:10px 16px}.tombol #bunyi{width:44px;padding:11px}#bunyi svg{display:block}#bunyi[aria-pressed=false] .gel,#bunyi[aria-pressed=true] .mati{display:none}
+.bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
+.bab p{margin-top:10px}
+@media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
+.bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
+@media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.judul{grid-column:1;grid-row:1;padding:16vh 24px 0 max(4vw,28px);min-height:74vh}.judul p{margin-top:16px;font-size:19px}
+.panggung{grid-column:2;grid-row:1/3;height:100vh}.teks{grid-column:1;grid-row:2}
+.bab{min-height:100vh;padding:0 24px 0 max(4vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bab p{font-size:18px}#tanda span{font-size:15px}}
+.bab[data-akhir]{min-height:190vh;min-height:190svh}.tetap{position:sticky;top:calc(58vh + 24px);top:calc(58svh + 24px)}
+@media(min-width:900px){.bab[data-akhir]{min-height:200vh;justify-content:flex-start;padding-top:38vh}.tetap{top:38vh}}
+</style>
+<main class="cerita">
+<header class="judul"><a class="kembali" href="../index.html">Semua balai</a><h1>Ruang Makan</h1><p>Ruang paling sederhana di Central Hub, dan tempat Episode 1 terjadi. Dindingnya melengkung menjadi atap seperti bagian dalam kepompong. Gulir untuk menjelajah, geser untuk memutar, ketuk untuk mendengar nadanya. Tahan sebentar untuk jeda napas.</p><a class="kecoba" href="#coba">Langsung coba: bunga es di kaca kulkas</a></header>
+<div class="panggung" id="panggung" tabindex="0" role="img" aria-label="Model 3D Ruang Makan. Panah kiri dan kanan untuk memutar."><img class="diam" id="diam" src="../gambar/makan.webp" alt=""><div id="tanda"></div><div class="tombol"><button id="bunyi" type="button" aria-pressed="false" aria-label="Nyalakan bunyi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="gel" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mati" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="hari" type="button">Lihat malam</button></div></div>
+<div class="teks" id="teks">
+<section class="bab"><h2>Delapan kali enam</h2><p>Semua benda di sini punya letak tetap: <button class="bagian" data-b="kulkas">kulkas</button> di kiri, <button class="bagian" data-b="jendela">jendela</button> di atas, <button class="bagian" data-b="meja">meja</button> di kanan. Dindingnya menebal di luar dan melengkung di dalam, jadi tidak ada sudut tajam setinggi kepala Baby.</p></section>
+<section class="bab"><h2>Kulkas di dalam kepompong</h2><p>Pintunya bergeser memutar mengikuti kapsul kacanya, jadi tidak pernah menabrak siapa pun. Kakinya gentong tanah liat yang basah. Cara tua ini nyata: air yang menguap <a href="https://en.wikipedia.org/wiki/Mohammed_Bah_Abba">menarik panas dari dalam</a> lewat dinding tanah liat.</p></section>
+<section class="bab"><h2>Saat baterainya hilang</h2><p>Lampunya padam lebih dulu. Dinginnya bertahan sebentar di tanah liat yang basah, tetapi tidak lama. Di kaki kulkas ada dua benda kuning: satu baterai, satu <button class="bagian" data-b="balok">pisang</button>.</p></section>
+<section class="bab"><h2>Meja yang menanjak</h2><p><button class="bagian" data-b="meja">Meja</button> ini punya dua belas daun yang naik memutari batangnya, dari 0,62 B sampai hampir 2 B. Baby makan di daun terendah dan Elder di daun tertinggi, di meja yang sama. Semut juga begitu: makanan berpindah dari mulut ke mulut sampai seluruh koloni punya <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6681937">satu perut bersama</a>.</p></section>
+<section class="bab"><h2>Jendela yang bernapas</h2><p>Dua belas bilah tembaga membuka dan menutup seperti pori Central Hub. Pagi hari ia terbuka penuh, dan satu berkas cahaya jatuh ke lantai.</p></section>
+<section class="bab"><h2>Ubin yang bersisik</h2><p><button class="bagian" data-b="ubin">Ubin</button> birunya disusun seperti sisik sayap kupu-kupu: baris atas menindih baris bawah, jadi cipratan kuah mengalir turun tanpa masuk ke sela. Di kanan bawah ada satu <button class="bagian" data-b="lubang">bingkai tembaga</button> yang bundar.</p></section>
+<section class="bab"><h2>Delapan mangkuk</h2><p>Setiap klan membawa satu <button class="bagian" data-b="rak">mangkuk</button> dari bahan balainya sendiri. Bentuknya sama persis, supaya tidak ada yang mendapat lebih banyak.</p></section>
+<section class="bab"><h2>Malam di bawah serbuk sari</h2><p><button class="bagian" data-b="lampu">Lampunya</button> kembaran kecil Central Hub: dua belas muka, dua belas pori bercahaya. Jendelanya menyempit, dan meja menjadi tempat paling terang.</p></section>
+<section class="bab"><h2>Kalau dikeluarkan</h2><p>Tujuh kelompok benda, dan semuanya tercatat di <a href="../katalog-aset/index.html">Katalog Aset</a> dengan ukuran dan bahannya, siap dipakai lagi di adegan lain.</p></section>
+<section class="bab" data-akhir="1"><div class="tetap"><h2>Ruang di atas rak</h2><p>Di rak paling atas ada satu ruang makan kecil, lengkap dengan mejanya. Gulir terus, dan kamu masuk lagi.</p></div></section>
+</div></main>
+<section class="coba" id="coba" style="--cb:#1b4a45;--ci:#eefaf0;--ca:#8fd9e0;--ct:#10302c;--cs:#2b615a"><div><div class="kiri"><h2>Bunga es di kaca kulkas</h2><p>Ketuk kacanya untuk menanam satu kristal, lalu lihat ia bercabang. Pilih Hangatkan untuk menghapusnya dengan jari.</p><p>Bentuknya mengikuti molekul air, yang tersusun segi enam. Model ini cuma punya <a href="https://ideas.repec.org/a/eee/chsofr/v23y2005i4p1111-1119.html">dua angka</a>: seberapa lembap udaranya, dan seberapa cepat uapnya datang. Ubah keduanya, dan kristalnya berubah dari ranting menjadi lempeng.</p></div><canvas class="kanan" tabindex="0" role="img" aria-label="Kaca kulkas tempat kristal es tumbuh bercabang enam. Tekan Enter untuk menjalankannya."></canvas><div class="kendali2"><p class="baca"></p><div class="tata"></div><div class="tata aksi" style="margin-top:8px"></div></div></div></section>
+<section class="titik"><h2>Empat latar Episode 1</h2><p>Sudut kamera yang sama dengan filmnya, tetapi di ruang yang baru. Karakter dan teks tinggal ditaruh di atasnya.</p><div class="lt"><figure><img src="../gambar/latar-1.webp" alt="Bagian atas kulkas kepompong dan baterainya" loading="lazy"><figcaption>1. Puncak kulkas</figcaption></figure><figure><img src="../gambar/latar-2.webp" alt="Meja naik dengan semangkuk es krim melon" loading="lazy"><figcaption>2. Meja dan es krim</figcaption></figure><figure><img src="../gambar/latar-3.webp" alt="Ruang makan dilihat dari depan dengan baterai, balok, dan pisang di lantai" loading="lazy"><figcaption>3. Dua benda kuning</figcaption></figure><figure><img src="../gambar/latar-4.webp" alt="Dinding ubin sisik dengan bingkai tembaga bundar" loading="lazy"><figcaption>4. Bingkai tembaga</figcaption></figure></div></section><style>.titik{background:#f0dfb6;color:#33250d;padding:clamp(44px,7vw,88px) max(4vw,16px)}.titik>*{max-width:1160px;margin-inline:auto}.titik>p{margin-top:12px}.lt{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}.lt figure{margin:0}.lt img{display:block;width:100%;height:auto;border-radius:14px}.lt figcaption{margin-top:8px;font-weight:700}@media(min-width:900px){.lt{grid-template-columns:repeat(4,1fr)}}</style>
+<section id="bahan"></section>
+<style>.lingkar{background:#14586b;color:#eefaf0;padding:clamp(44px,7vw,88px) max(4vw,16px);display:grid;gap:24px;justify-items:center;text-align:center}.lingkar p{margin-top:12px;max-width:32em}#lingkar{width:100%;display:grid;justify-items:center}#lingkar svg{width:min(100%,560px);height:auto;display:block}.lingkar a{cursor:pointer}.lingkar a:hover path{filter:brightness(1.08)}.lingkar a text:last-child{text-decoration:underline}.sumber{background:#102622;color:#e9f4ee;--l:#8fd9e0;padding:36px max(4vw,20px) 48px;font-size:15px}.sumber>*{max-width:1160px;margin-inline:auto}.sumber a{color:var(--l)}.sumber p+p{margin-top:10px}.sumber p{max-width:1160px}@media(max-width:380px){.judul h1{font-size:38px}}@media(min-width:900px){.judul h1{font-size:clamp(38px,4.4vw,68px)}}</style>
+<section class="lingkar"><div><h2>Lingkar Delapan</h2><p>Delapan balai bertaut seperti roda gigi, dan Central Hub ada di tengahnya.</p></div><div id="lingkar"></div></section>
+<footer class="sumber"><p>Pendingin tanah liat: <a href="https://en.wikipedia.org/wiki/Mohammed_Bah_Abba">Mohammed Bah Abba</a> dan <a href="https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator">gentong di dalam gentong</a>. Berbagi makanan pada semut: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6681937">kajian pembagian makanan di koloni semut, PLOS Computational Biology</a>. Kristal es: <a href="https://ideas.repec.org/a/eee/chsofr/v23y2005i4p1111-1119.html">Reiter, Chaos, Solitons &amp; Fractals, 2005</a>. Bentuk, bahan, dan ukuran ruangan adalah rancangan untuk Infinite Hub Universe.</p><p>Gagasan masuk ke gambar di dalam gambar dipelajari dari artefak slow light, dan cara mengurai model dari Anatomy of a watch. Model dan kode di halaman ini ditulis baru.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bersama/balai.js"></script>
+<script src="../bersama/aset.js"></script>
+<script src="makan.js"></script>
+<script src="../bersama/halaman.js"></script>
+<script src="../bersama/suara.js"></script>
+<script src="../bersama/lingkar.js"></script>
+<script src="../bersama/bahan.js"></script>
+<script src="../bersama/coba.js"></script>
+<script>pasangCoba('es')</script>
+<script>
+/* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B); jam = bukaan jendela; tumbuh = baterai hilang */
+mulaiHalaman({ buat: window.buatRuangMakan, latar: ['#bcd8c8', '#1d2b3a'], surya: 1.0, langit: .36, bola: '#8f9a8f',
+  SIKAP: [
+    { az: .12, el: .12, l: 9.6, t: 8.6, ty: 2.1, jam: .8 },
+    { az: -.1, el: .1, l: 8.8, t: 7.6, ty: 2.3, jam: 1 },
+    { az: -.1, el: .1, l: 3.6, t: 4.5, tx: -1.95, ty: 1.85, tz: -1.7, buka: 1, jam: 1 },
+    { az: -.06, el: .14, l: 5.4, t: 5, tx: -1.2, ty: 1.7, tz: .4, tumbuh: 1, jam: .8 },
+    { az: .1, el: .24, l: 4.6, t: 4.2, tx: 2.0, ty: 1.35, tz: -.5, jam: .8 },
+    { az: -.16, el: .02, l: 3.4, t: 3.2, tx: 1.15, ty: 3.3, tz: -3, jam: 1 },
+    { az: -.42, el: .04, l: 2.6, t: 2.4, tx: 2.7, ty: 1.05, tz: -2.9, jam: .6, hujan: 1 },
+    { az: .16, el: .06, l: 2.6, t: 2.2, tx: -2.5, ty: 4.1, tz: -2.9, jam: .6, lihatMaket: 1 },
+    { az: .14, el: .08, l: 7.6, t: 6.8, ty: 2.4, malam: 1, jam: 0 },
+    { az: .52, el: .2, l: 13, t: 10.5, ty: 1.9, tz: 2.6, urai: 1, jam: .7 },
+    { maket: 1, jam: .8 }],
+  TANDA: {
+    1: [['Kulkas', 'kulkas', [-1.95, 2.7, -1], [18, 9]], ['Meja naik', 'meja', [3, 1.6, -.4], [82, 90]]],
+    2: [['Baterai', 'kulkas', [-1.8, 3.4, -1.6], [80, 9]], ['Gentong basah', 'kulkas', [-2.5, .3, -.9], [22, 92]]],
+    3: [['Baterai', 'balok', [-1.75, .5, 2.2], [16, 93]], ['Pisang', 'balok', [.7, .25, 2.4], [84, 56]]],
+    4: [['Daun Baby', 'meja', [1.2, .66, .5], [20, 92]], ['Daun Elder', 'meja', [.8, 1.98, -.4], [20, 9]]],
+    5: [['Bilah tembaga', 'jendela', [1.9, 3.7, -2.9], [82, 9]]],
+    6: [['Bingkai tembaga', 'lubang', [3.05, .9, -2.9], [26, 9]]],
+    7: [['Mangkuk Nova', 'rak', [-1.98, 4.3, -2.6], [82, 9]], ['Mangkuk Sparky', 'rak', [-3.1, 3.8, -2.6], [20, 92]]],
+    8: [['Lampu serbuk sari', 'lampu', [1.9, 3.8, -.5], [28, 9]]] } });
+pasangSuara({ motif: '../../audio/motif/SPK.mp3', suasana: 'bisik' }); pasangLingkar('Ruang Makan');
+pasangBahan(['#14586b', '#eefaf0'], [
+  ['sisik', 'Ubin biru laut', 'Lapisan tipisnya memantulkan warna yang sedikit berbeda dari tiap sudut, seperti sisik sayap.'],
+  ['madu', 'Kayu madu', 'Hangat di kaki dan tidak licin saat basah.'],
+  ['terakota', 'Tanah liat', 'Sengaja tidak diglasir, karena airnya harus bisa menguap.'],
+  ['maduKaca', 'Kaca madu', 'Kulit baterai. Warnanya dibuat paling kuning di seluruh ruangan supaya mudah dicari.'],
+  ['toska', 'Porselen toska', 'Tutup kulkas, dengan dua belas sirip tembaga untuk membuang panas.']]);
+</script>
+</body></html>
