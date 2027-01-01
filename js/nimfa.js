@@ -73,7 +73,7 @@
   function kaki(T, J, k, o) {
     o = o || {};
     const fr = T.fr, shell = o.shell || T.arm, dua = o.dua || shell, tapak = o.kaki || T.sec, K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v)));
-    [1, -1].forEach((s) => {
+    return (o.satu ? [o.satu] : [1, -1]).map((s) => {
       const P = J.map((p) => [p[0] * s, p[1], p[2]]), l = ihBin(), n = P.length;
       const d = new THREE.Vector3(P[1][0] - P[0][0], 0, P[1][2] - P[0][2]); if (d.length() < 0.02) d.set(0, 0, 1); d.normalize();
       const ax = new THREE.Vector3(-d.z, 0, d.x);
@@ -120,7 +120,7 @@
         [1, -1].forEach((e) => { const c = Math.cos(yaw), q = Math.sin(yaw), pt = (x, y, z) => [ps[0] + (x * c + z * q) * k * f, y * k, ps[2] + (-x * q + z * c) * k * f]; l.add(ihBone(K([[0, 0.030], [0.5, 0.034], [0.9, 0.024], [1, 0.010]]), pt(e * 0.040, 0.060, 0.085), pt(e * 0.062, 0.036, 0.205), 10, 5), dua); });
       }
       if (n > 3 && ujung[1] > 0.14 * k) l.add(ihBone(K([[0, 0.040], [1, 0.044]]), ujung, [ujung[0], 0.10 * k, ujung[2]], 10, 1), fr);
-      l.into(ihHipGroup(T.body, P[0]));
+      const isi = ihHipGroup(T.body, P[0]); l.into(isi); return isi;
     });
   }
 
@@ -137,7 +137,7 @@
   function lengan(T, pos, el, wr, k, o) {
     o = o || {};
     const fr = T.fr, shell = o.shell || T.arm, sarung = o.sarung || T.sec, K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v)));
-    return [1, -1].map((s) => {
+    return (o.satu ? [o.satu] : [1, -1]).map((s) => {
       const arm = new THREE.Group(), b = ihBin(), E = [s * el[0], el[1], el[2]], W = [s * wr[0], wr[1], wr[2]];
       arm.position.set(s * pos[0], pos[1], pos[2]);
       b.add(ihBall(0.092 * k, 14, 10), fr);

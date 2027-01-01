@@ -8093,6 +8093,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         IH.nimfa(cfg.id, currentVariant, m, rig);
       } else if (phaseIdx === 2 && IH.dewasa.ada(cfg.id, currentVariant)) {   // v12.1.0: badan dewasa serangga, js/dewasa.js
         IH.dewasa(cfg.id, currentVariant, m, rig);
+      } else if (phaseIdx === 3 && IH.sesepuh.ada(cfg.id, currentVariant)) {   // v12.3.0: badan sesepuh, js/sesepuh.js
+        IH.sesepuh(cfg.id, currentVariant, m, rig);
       } else if (cfg.id === 'sparky' && currentVariant === 'A') {
         if (phaseIdx === 0) buildSparkyBabyA(m, rig);
         else if (phaseIdx === 2) buildSparkyAdultA(m, rig);

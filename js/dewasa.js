@@ -34,7 +34,7 @@
   // Sepasang sayap. o: p pangkal, L, atas/bawah titik tepi, X arah ujung, Y arah tepi atas (sisi kanan), mat, urat, v, bintik
   function sayap(T, o) {
     const at = garis(o.atas), bw = garis(o.bawah), M = arahkan(o.X, o.Y || [0, 1, 0]);
-    [1, -1].forEach((s) => {
+    (o.satu ? [o.satu] : [1, -1]).forEach((s) => {
       const g = new THREE.Group(), b = ihBin(), SC = [s, 1, 1], taruh = (geo, mat) => b.add(geo.applyMatrix4(M), mat, [0, 0, 0], [0, 0, 0], SC);
       const Z = (t, v) => { const w = v * 2 - 1; return (o.cekung || 0) * (1 - w * w) - (o.lengkung || 0) * t * t; }, P = (t, v, z) => [t * o.L, bw(t) + (at(t) - bw(t)) * v, Z(t, v) + (z || 0)];
       g.position.set(s * o.p[0], o.p[1], o.p[2]);
@@ -610,6 +610,9 @@
     h.add(ihPlate(K.H, { a: [PI - 1.7, PI + 1.7], u: [1.1, 5.7], t: 0.046, n: 18, k: 8, round: 0.06, back: true }), arm); h.add(ihPlate(K.H, { a: [PI - 0.15, PI + 0.15], u: [1.6, 5.8], t: 0.080, n: 3, k: 8, round: 0.15, back: true }), sec); [1, -1].forEach((s) => { h.add(ihBone([[0, 0.125], [0.5, 0.100], [1, 0.120]], [s * 0.26, 0.03, 0.01], [s * 0.50, 0.05, 0.02], 18, 4), arm); h.add(selang([[s * 0.10, 0.25, 0.0], [s * 0.18, 0.44, -0.04], [s * 0.26, 0.58, -0.18]], meruncing(0.022, 0.013), 12, 8), sec); nyala(T, K.head, ihBall(0.034, 12, 9), [s * 0.263, 0.586, -0.19]); }); mata(T, h, [0.555, 0.055, 0.025], 0.172, [0.88, 1.0, 1.0], 0.3, sec);
     const gog = createTurboGoggles(m, 1.0, true); gog.position.set(0, 0.215, 0.285); gog.rotation.x = -0.66; K.head.add(gog); gog.userData.glows.forEach((q) => rig.corePulseMeshes.push(q)); K.selesai(); pixelOrbitDots(T.body, rig, m, 4, 1.05, 1.5, 0.32, 1.6, 0.036); b.into(T.body);
   };
+
+  // Dipakai bersama js/sesepuh.js
+  Object.assign(IH.pahat, { garis, lembar, arahkan, sayap, batok, dada, inti, pinggul, berat, beratB, ramping, melayang, putar, prisma, keping });
 
   IH.dewasa = (id, varian, m, rig) => { A[id + varian](m, rig); };
   IH.dewasa.ada = (id, varian) => !!A[id + varian];
