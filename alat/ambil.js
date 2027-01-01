@@ -9,7 +9,7 @@
 //   benteng-bengkel/4                                                         bagian ke-4 balai; videonya bergerak dari bagian sebelumnya
 //   robot/sparky-baby-a      robot/gabungan-elder-b                           karakter berputar
 //   gabung/sparky-gearbox-baby-tirano                                         dua robot terbuka lalu menyatu
-//   film/ep1                 film/ep1-baru                                    film Episode 1, tampilan lama atau baru, lengkap dengan suaranya
+//   film/ep1-baru                                                             film Episode 1, lengkap dengan suaranya
 //
 // Pilihan: --detik 6  --fps 30  --ukuran 1080x1920  --latar '#e9e2d2' (bening hanya untuk png)  --malam 1  --mulai 0  --pekerja 3
 // Perlu playwright, dan ffmpeg untuk mp4. THREE_JS=/jalur/three.min.js bila CDN tidak bisa dijangkau.
@@ -56,8 +56,8 @@ const PASANG = {
     const out = document.createElement('canvas'); out.width = W; out.height = H; const g = out.getContext('2d'); g.imageSmoothingQuality = 'high';
     window.__gambar = (t, lama) => { IH.gabung.ke(lama ? Math.min(IH.gabung.D, t) : IH.gabung.D); g.drawImage(renderer.domElement, 0, 0, W, H); return out; };
   },
-  async film({ gaya, W, H }) {
-    document.querySelector('[data-film]').click(); while (!(IH.sutradara && IH.sutradara.state.open)) await new Promise((y) => setTimeout(y, 200)); const tekan = (x) => { const b = [...document.querySelectorAll('button')].filter((q) => q.textContent.trim().startsWith(x)); b.length && b[0].click(); }; tekan(W > H ? '16:9' : '9:16'); if (gaya) IH.sutradara.gaya(gaya); await document.fonts.load('800 80px "Baloo 2"').catch(() => {});
+  async film({ W, H }) {
+    document.querySelector('[data-film]').click(); while (!(IH.sutradara && IH.sutradara.state.open)) await new Promise((y) => setTimeout(y, 200)); const tekan = (x) => { const b = [...document.querySelectorAll('button')].filter((q) => q.textContent.trim().startsWith(x)); b.length && b[0].click(); }; tekan(W > H ? '16:9' : '9:16'); await document.fonts.load('800 80px "Baloo 2"').catch(() => {});
     const out = document.createElement('canvas'); out.width = W; out.height = H; const g = out.getContext('2d'); g.imageSmoothingQuality = 'high'; window.__lama = 45.7; window.__gambar = (t, lama) => { IH.sutradara.frame(lama ? t : 21); g.drawImage(document.querySelector('#ih-dir-canvas') || renderer.domElement, 0, 0, W, H); return out; };
   }
 };
@@ -68,7 +68,7 @@ function baca(kode, o) {
   if (a === 'roda' || a === 'benda') return { url: 'balai/katalog-aset/index.html', siap: 'window.PAMERAN && window.KATALOG && window.ASET && window.RODA', pasang: 'meja', x: { jenis: a, nama: a === 'benda' ? (['isiKulkas', 'hubRoda'].find((x) => x.toLowerCase() === b) || b) : b }, lama: a === 'roda' ? 12 : 6 };
   if (a === 'robot') { const v = (q.pop() || 'a').toUpperCase(), f = FASE.indexOf(q.pop()), p = KLAN[q.join('-')]; if (p === undefined || f < 0) throw new Error('Contoh kode robot: robot/sparky-baby-a'); return { url: `index.html#pintu-${p + 1}-fase-${f + 1}-opsi-${v}`, siap: "window.IH && IH.bukaGabung && typeof rebuildStage === 'function' && activeRigs.length", pasang: 'robot', x: { p, f, v }, lama: 8 }; }
   if (a === 'gabung') { const [m, n, f, pola] = q; if (!(KLAN[m] < 8 && KLAN[n] < 8)) throw new Error('Contoh kode gabung: gabung/sparky-gearbox-baby-tirano'); return { url: 'index.html#pintu-1-fase-1-opsi-A', siap: "window.IH && IH.bukaGabung && typeof rebuildStage === 'function' && activeRigs.length", pasang: 'gabung', x: { a: KLAN[m], b: KLAN[n], f: Math.max(0, FASE.indexOf(f)), pola }, layar: 1.5, lama: 17 }; }
-  if (a === 'film') return { url: 'index.html#produksi-pintu1', siap: "window.IH && document.querySelector('[data-film]')", pasang: 'film', x: { gaya: /baru/.test(b) ? 'baru' : 'lama' }, lama: 45.7, suara: true };
+  if (a === 'film') return { url: 'index.html#produksi-pintu1', siap: "window.IH && document.querySelector('[data-film]')", pasang: 'film', x: {}, lama: 45.7, suara: true };
   if (fs.existsSync(path.join(akar, 'balai', a, 'index.html')) && /^\d+$/.test(b)) return { url: `balai/${a}/index.html`, siap: 'window.BALAI && window.__HAL', pasang: 'balai', x: { i: +b }, lama: 7 };
   throw new Error('Kode tidak dikenal: ' + kode);
 }
