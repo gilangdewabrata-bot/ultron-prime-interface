@@ -9,7 +9,7 @@
 
   // ---------- perkakas ----------
   const mulai = (m, rig) => {
-    const body = new THREE.Group(); rig.body.add(body);
+    const body = new THREE.Group(); rig.body.add(body); kitM = m;
     return { m, rig, body, b: ihBin(), fr: ihFrame(m), arm: m.armor, sec: m.secondary, tr: m.trim || m.secondary };
   };
   const nyala = (T, induk, geo, p, r, mat) => {
@@ -40,6 +40,8 @@
     for (let j = 0; j < n - 1; j++) for (let i = 0; i < seg; i++) { const a = j * W + i; idx.push(a, a + 1, a + W, a + 1, a + W + 1, a + W); }
     return ihGrid(pos, uv, idx);
   }
+  let kitM = null;   // bahan badan yang sedang dipahat, dipakai lubang napas di perut()
+  const letak = (A, B) => { const a = new THREE.Vector3(...A), d = new THREE.Vector3(...B).sub(a).normalize(); return new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d), new THREE.Vector3(1, 1, 1)); };
   const meruncing = (a, b, p) => (t) => a + (b - a) * Math.pow(t, p || 1);
   const antara = (R, t) => { const u = Math.min(0.9999, Math.max(0, t)) * (R.length - 1), i = Math.floor(u), k = u - i, s = k * k * (3 - 2 * k), A = R[i], B = R[Math.min(R.length - 1, i + 1)]; return A.map((x, j) => x + (B[j] - x) * s); };
 
@@ -56,6 +58,7 @@
       const w = o.w || 1.72;
       if (!o.faset) b.add(bentang(ihPlate(S, { a: [-w, w], u: [(k) => 0.55 - 0.28 * Math.pow(Math.abs(k * 2 - 1), 2), (k) => 4.05 - 0.28 * Math.pow(Math.abs(k * 2 - 1), 2)], t: (o.t || 0.030), n: 14, k: 3, back: true }), P, Q), mat);
       if (o.bawah) b.add(bentang(ihPlate(S, { a: [PI - 0.95, PI + 0.95], u: [0.9, 3.7], t: (o.t || 0.030) * 0.6, n: 8, k: 2, back: true }), P, Q), o.bawah);
+      if (!o.faset && i < n - 1) IH.kit.napas(b, { m: kitM, fr: o.selaput || mat }, S, 2, Math.min(0.022, rm[1] * 0.13), IH.pahat.letak(P, Q));
       if (o.garis) b.add(bentang(ihPlate(S, { a: [-0.13, 0.13], u: [0.7, 3.9], t: (o.t || 0.030) * 1.9, n: 3, k: 3, round: 0.2, back: true }), P, Q), o.garis);
     }
     return c;
@@ -79,6 +82,7 @@
       const ax = new THREE.Vector3(-d.z, 0, d.x);
       l.add(ihBall(0.090 * k, 14, 10), fr, P[0]);
       l.add(ihBone(K(o.paha || [[0, 0.052], [0.20, 0.084, 0.092], [0.50, 0.088, 0.100], [0.84, 0.060, 0.068], [1, 0.046]]), campur(P[0], P[1], 0.08), P[1], 14, 8), shell);
+      if (o.kit !== false && !o.cuping) IH.kit.ruas(l, T, P[1], campur(P[0], P[1], 0.08), K((o.paha || [[0, 0.052], [0.20, 0.084, 0.092], [0.50, 0.088, 0.100], [0.84, 0.060, 0.068], [1, 0.046]]).map((e) => [1 - e[0], e[1], e[2]]).reverse()), Math.atan2(P[1][0] - P[0][0], P[1][2] - P[0][2] + 0.10) * 0.8, { k: k * 0.95, u: [1.1, 3.1] });
       engsel(l, P[1], ax, 0.066 * k * (o.lutut || 1), 0.060 * k * (o.lutut || 1), fr, dua);
       l.add(ihBone(K([[0, 0.036], [1, 0.026]]), P[1], P[2], 10, 2), fr);
       l.add(ihBone(K(o.betis || [[0, 0.048], [0.12, 0.070, 0.076], [0.45, 0.070, 0.078], [0.88, 0.048, 0.054], [1, 0.040]]), campur(P[1], P[2], 0.14), campur(P[1], P[2], 0.90), 14, 7), o.betisMat || shell);
@@ -147,6 +151,7 @@
       engsel(b, E, ax, 0.060 * k, 0.060 * k, fr, sarung);
       b.add(ihBone(K([[0, 0.042], [1, 0.040]]), E, W, 10, 2), fr);
       b.add(ihBone(K(o.bawah || [[0, 0.052], [0.18, 0.082, 0.090], [0.55, 0.088, 0.096], [0.88, 0.070, 0.076], [1, 0.056]]), campur(E, W, 0.14), campur(E, W, 0.97), 14, 7), o.bawahMat || shell);
+      if (o.kit !== false && !o.bawahMat) IH.kit.ruas(b, T, campur(E, W, 0.97), campur(E, W, 0.14), K([[0, 0.056], [0.12, 0.070, 0.076], [0.45, 0.088, 0.096], [0.82, 0.082, 0.090], [1, 0.052]]), s * 0.95, { k: k * 0.95, u: [0.9, 3.1] });
       if (o.ujung) o.ujung(b, s, W, arm); else jari(b, s, W, k * (o.tk || 0.92), sarung, fr);
       b.into(arm);
       if (o.bahu !== false) {
@@ -154,6 +159,7 @@
         const S = K([[-0.125, 0.110, 0.120, 0.115], [-0.060, 0.142, 0.152, 0.146], [0.030, 0.140, 0.150, 0.144], [0.100, 0.100, 0.108, 0.104], [0.138, 0.030, 0.034, 0.034]]).map((e) => [e[0] * k, ...e.slice(1)]);
         q.add(ihPlate(S, { a: [-2.35, 2.35], u: [(c) => 0.05 + 0.5 * Math.pow(Math.abs(c * 2 - 1), 3), 3.96], t: 0.026 * k, n: 16, k: 6, round: 0.05, back: true }), o.bahuMat || shell, [s * 0.018 * k, 0.02 * k, 0], [0, s * PI / 2, -s * 0.42], [r, r, r]);
         q.add(ihPlate(S, { a: [-1.5, 1.5], u: [0.10, 0.95], t: 0.040 * k, n: 12, k: 2, back: true }), sarung, [s * 0.018 * k, 0.02 * k, 0], [0, s * PI / 2, -s * 0.42], [r, r, r]);
+        if (o.kit !== false) IH.kit.hias(q, T, S, { a: 0, w: 1.20, u: [1.05, 3.35], naik: 0.020 * k, k }, { besar: true, p: [s * 0.018 * k, 0.02 * k, 0], r: [0, s * PI / 2, -s * 0.42], sc: [r, r, r] });
         q.into(sh); arm.add(sh);
       }
       T.body.add(arm); T.rig.arms.push({ mesh: arm, side: s });
@@ -922,7 +928,7 @@
   };
 
   // Perkakas pahat yang dipakai bersama js/dewasa.js
-  IH.pahat = { mulai, nyala, sumbu, bentang, selang, meruncing, antara, perut, engsel, campur, kaki, jari, lengan, kepala, leher, mataBaru, mata, bahanMata: () => bahanMata, H7, kristal, cakram, rotor };
+  IH.pahat = { letak, mulai, nyala, sumbu, bentang, selang, meruncing, antara, perut, engsel, campur, kaki, jari, lengan, kepala, leher, mataBaru, mata, bahanMata: () => bahanMata, H7, kristal, cakram, rotor };
 
   IH.nimfa = (id, varian, m, rig) => { N[id + varian](m, rig); };
   IH.nimfa.ada = (id, varian) => !!N[id + varian];

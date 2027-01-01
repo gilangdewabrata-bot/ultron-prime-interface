@@ -1182,7 +1182,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       };
       lay(false);
       if (o.back) lay(true);
-      return ihGrid(pos, uv, idx);
+      const geo = ihGrid(pos, uv, idx); geo.userData.plat = [W, H]; return geo;   // ukuran petak, dipakai js/kulit.js
     }
     // Bilah daun melengkung sepanjang +x (daun, tanduk pipih, kelopak bahu, bulu antena)
     // o: { arch: naik di tengah, droop: turun di ujung, cup: cekung melintang, peak: letak lebar maksimum, saw: gerigi bulu }
@@ -1216,6 +1216,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           if (typeof sc === 'number') sc = [sc, sc, sc];
           M.compose(new THREE.Vector3(p[0], p[1], p[2]), Q.setFromEuler(E.set(r[0], r[1], r[2])), new THREE.Vector3(sc[0], sc[1], sc[2]));
           geo.applyMatrix4(M);
+          if (mat.userData && mat.userData.kulit) mat.userData.kulit.uv(geo);
           if (!by.has(mat)) by.set(mat, []);
           by.get(mat).push({ geo, flip: sc[0] * sc[1] * sc[2] < 0 });
           return this;
@@ -3434,6 +3435,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v))), Y = (S) => S.map((e) => e.map((v) => v * k));
         leg.add(ihBall(0.092 * k, 12, 8), fr, hip);
         leg.add(ihBone(K([[0, 0.052], [0.22, 0.078, 0.084], [0.55, 0.082, 0.092], [0.86, 0.058, 0.064], [1, 0.046, 0.050]]), mix(hip, knee, 0.10), knee, 12, 6), shell);
+        if (IH.kit) IH.kit.ruas(leg, ihKit(ihBuild.m), knee, mix(hip, knee, 0.10), K([[0, 0.046, 0.050], [0.14, 0.058, 0.064], [0.45, 0.082, 0.092], [0.78, 0.078, 0.084], [1, 0.052]]), Math.atan2(out.x, out.z) * 0.8, { u: [1.2, 3.4], k: k * 0.9 });
         leg.add(ihBone(K([[0, 0.066], [0.10, 0.074], [0.90, 0.074], [1, 0.066]]), at(knee, -0.066), at(knee, 0.066), 14, 3), fr);
         [1, -1].forEach((e) => leg.add(ihBone(K([[0, 0.046], [0.7, 0.046], [1, 0.036]]), at(knee, e * 0.058), at(knee, e * 0.086), 6, 3), foot));
         leg.add(ihBone(K([[0, 0.046], [0.25, 0.058], [0.6, 0.046], [1, 0.036]]), knee, ank, 10, 5), fr);
@@ -3454,6 +3456,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const el = P(0.10, -0.20, 0.01), wr = P(0.085, -0.375, 0.115);
         b.add(ihBall(0.105 * k, 14, 10), fr);
         b.add(ihBone(K([[0, 0.045], [0.30, 0.125, 0.135], [0.75, 0.140, 0.150], [1, 0.110, 0.120]]), P(0.015, 0.140, 0), P(0.06, -0.075, 0), 16, 7), shell);
+        if (IH.kit) IH.kit.ruas(b, ihKit(ihBuild.m), P(0.06, -0.075, 0), P(0.015, 0.140, 0), K([[0, 0.110, 0.120], [0.25, 0.140, 0.150], [0.70, 0.125, 0.135], [1, 0.045]]), s * 1.25, { w: 0.95, u: [0.45, 2.35], k: k * 1.25 });
         b.add(ihBone(K([[0, 0.064], [1, 0.058]]), P(0.04, -0.05, 0), el, 12, 2), fr);
         b.add(ihBone(K([[0, 0.060], [0.12, 0.068], [0.88, 0.068], [1, 0.060]]), P(0.035, -0.20, 0.01), P(0.165, -0.20, 0.01), 14, 3), fr);
         b.add(ihBone(K([[0, 0.066], [0.25, 0.092, 0.096], [0.80, 0.100, 0.104], [1, 0.082]]), [el[0], el[1] - 0.03 * k, el[2] + 0.02 * k], wr, 14, 6), shell);
@@ -3482,11 +3485,13 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     }
 
     // Kepala bayi dari profil S: cangkang, bingkai, kaca, wajah. u: tinggi bawah dan atas kaca
+    const ihKit = (m) => ({ m, fr: ihFrame(m), arm: m.armor, sec: m.secondary, tr: m.trim || m.secondary });   // bahan untuk js/kit.js
     function ihBabyHead(m, h, head, S, o = {}) {
       const u = o.u || [1.15, 4.20], w = o.w || 1.03, pad = 0.13;
       h.add(ihLoft(S, 26, 14), o.shell || m.armor);
       h.add(ihPlate(S, { a: [-w - 0.10, w + 0.10], u: [u[0] - pad, u[1] + pad], t: 0.026, n: 14, k: 6, round: 0.14, back: true }), o.rim || m.trim || m.secondary);
       head.add(new THREE.Mesh(ihPlate(S, { a: [-w, w], u, t: 0.022, lift: 0.026, n: 18, k: 8, round: 0.14, back: true }), m.visor));
+      if (o.kit !== false && IH.kit) IH.kit.hias(h, ihKit(m), S, { a: Math.PI, w: 0.80, u: [1.35, S.length - 2.35], k: 1.5 }, { besar: true });   // motif spesies di belakang kepala
       const f = ihPoint(S, u[0] + (u[1] - u[0]) * 0.5, 0, 0.050);
       addExpressionFace(head, f[1] + (o.dy || 0), f[2], o.face || 1.04, o.eye || m);
       head.userData.wajah = { grup: head.children[head.children.length - 1], kaca: m.visor, di: [f[1] + (o.dy || 0), f[2], o.face || 1.04] };
@@ -3519,6 +3524,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v)));
         l.add(ihBall(0.078 * k, 12, 8), fr, hip);
         l.add(ihBone(K([[0, 0.050], [0.3, 0.076, 0.082], [0.75, 0.070, 0.076], [1, 0.048]]), hip, kn, 12, 6), shell);
+        if (IH.kit) IH.kit.ruas(l, ihKit(ihBuild.m), kn, hip, K([[0, 0.048], [0.25, 0.070, 0.076], [0.70, 0.076, 0.082], [1, 0.050]]), s * 0.5, { u: [0.5, 2.5], k: k * 0.85 });
         l.add(ihBone(K([[0, 0.050], [0.12, 0.057], [0.88, 0.057], [1, 0.050]]), [kn[0] - 0.052 * k, kn[1], kn[2]], [kn[0] + 0.052 * k, kn[1], kn[2]], 12, 3), fr);
         l.add(ihBone(K([[0, 0.040], [0.25, 0.060, 0.064], [0.8, 0.052, 0.056], [1, 0.040]]), kn, an, 12, 6), shell);
         l.add(ihBone(K([[0, 0.040, 0.044], [0.25, 0.072, 0.064], [0.70, 0.080, 0.066], [0.94, 0.050, 0.044], [1, 0.022, 0.020]]), [an[0], an[1] + 0.02, an[2] - 0.045 * k], [an[0] + s * 0.012, an[1] - 0.045 * k, an[2] + 0.165 * k], 14, 7), boot);
@@ -8078,6 +8084,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function buildCharacterInstance(cfg, phaseIdx, xOffset = 0, labelText = null) {
       ihBuild = { id: cfg.id, variant: currentVariant, phase: phaseIdx };
       const m = createPaletteMaterials(cfg, phaseIdx);
+      if (!isSilhouette && IH.kulit) IH.kulit.pasang(m, cfg.id, currentVariant, phaseIdx, (ihRingan || isLineupActive()) && window.innerWidth < 768);   // relief khas spesies, js/kulit.js
       const rig = {
         root: new THREE.Group(),
         body: new THREE.Group(),
@@ -8085,6 +8092,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         wings: [], arms: [], spinners: [], floaters: [], orbiters: [], corePulseMeshes: [],
         pedRim: null, pedestal: null
       };
+      ihBuild.m = m;
       rig.root.position.x = xOffset;
       rig.root.userData.clickPhase = phaseIdx;
       rig.root.add(rig.body);

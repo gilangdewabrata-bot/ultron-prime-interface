@@ -60,6 +60,7 @@
       b.add(ihPlate(S, { a: [0.05, (v) => w + 0.28 * v], u: [(c) => p[0] + (o.naik === undefined ? 0.35 : o.naik) * c, (c) => p[1] - 0.15 * c], t: o.t || 0.060, n: 12, k: 7, round: 0.10, back: true }), o.dada || T.arm, D.o, D.r, [s, 1, 1]);
       b.add(ihPlate(S, { a: [w - 0.02, 2.02], u: [0.9, p[0] + 0.30], t: 0.044, n: 9, k: 5, round: 0.12, back: true }), o.sisi || T.tr, D.o, D.r, [s, 1, 1]);
     });
+    if (o.kit !== false) IH.kit.lapisDada(b, T, S, D, { bawah: (c) => p[0] + (o.naik === undefined ? 0.35 : o.naik) * c, lebar: w - 0.02, t: o.t || 0.060, punggung: [n * 0.42, n - 1.25] });
     const L = (p[0] - 0.45) / Math.max(1, r);
     for (let i = 0; i < r; i++) b.add(ihPlate(S, { a: [-0.98 + 0.05 * i, 0.98 - 0.05 * i], u: [(c) => 0.45 + i * L + 0.16 * Math.sin(PI * c), (c) => 0.38 + (i + 1) * L + 0.16 * Math.sin(PI * c)], t: 0.040, n: 12, k: 2, back: true }), i % 2 ? (o.sabuk2 || T.sec) : (o.sabuk || T.arm), D.o, D.r);
     b.add(ihPlate(S, { a: [PI - 1.45, PI + 1.45], u: [0.6, n - 1], t: 0.052, n: 16, k: 10, round: 0.07, back: true }), o.punggung || T.arm, D.o, D.r);
