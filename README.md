@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.0.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.1.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,11 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.1.0
+- **Buku Pola** di `balai/buku-pola/`: delapan pola dari alam, empat fusi, dan mesin 28 ide. Terbuka dari Kota, Katalog Aset, dan kartu baru di tiap balai.
+- **Denyut** (`js/denyut.js`): ingatan bersama semua halaman. Tempat dan pola yang sering dibuka menebal, yang dibiarkan menipis separuh tiap 14 hari. Hasilnya mengatur ulang antrean benda, kartu di tiap balai, dan Jaring Denyut. Catatan hanya ada di browser pengunjung dan tidak dikirim ke mana pun. Di artefak claude.ai, salinannya masuk ruang pribadi pengguna.
+- **Antrean benda** pindah ke satu berkas, `balai/bersama/antrean.js`. Setiap putaran, semua balai mendapat satu benda.
 
 ### v13.0.0
 - **Satu aplikasi.** Aplikasi dan semua halaman di `balai/` memakai satu bilah, satu daftar tempat, dan satu pilihan karakter yang sama (`js/semesta.js`). Pilih Flora Opsi B di Panggung, lalu kota berputar ke Pohon Besar, balainya menampilkan empat fase Flora B, dan halaman Cerita membuka Flora B.

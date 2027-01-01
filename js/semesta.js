@@ -50,6 +50,9 @@
   const bilah = (nav) => { nav.innerHTML = isiBilah(false); };
 
   window.SEMESTA = { KLAN, HUB, FASE, folder, balai, app, baca, simpan, tautan, bilah };
+  // Denyut: antrean benda dan ingatan bersama. Halaman yang membutuhkannya menunggu SEMESTA.denyut
+  const muat = (src) => new Promise((ya) => { const s = D.createElement('script'); s.src = akar + src; s.onload = s.onerror = ya; D.head.append(s); });
+  window.SEMESTA.denyut = muat('balai/bersama/antrean.js').then(() => muat('js/denyut.js')).then(() => window.DENYUT || null);
   if (folder === null) return;
 
   // ================= Di halaman balai =================

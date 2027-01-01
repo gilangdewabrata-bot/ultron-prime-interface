@@ -25,6 +25,11 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 | 15% | kelancaran di HP: segitiga, memori, waktu buka |
 | 10% | sisi kecil: teks, tautan, gambar, widget |
 
+## Denyut dan antrean benda
+- Benda baru: tambah satu baris di `balai/bersama/antrean.js`. `id` tidak boleh diganti. Setelah bendanya jadi, ubah `status` menjadi `selesai` dan daftarkan di Katalog Aset.
+- Urutan tampil datang dari `DENYUT.urut()`. Jangan mengurutkan antrean dengan tangan.
+- Halaman yang membutuhkan Denyut menunggu `SEMESTA.denyut`. Denyut tidak pernah mengirim data ke server.
+
 ## Folder balai
 - `balai/` diganti utuh dari berkas pemilik, lalu jalankan `node alat/sambung-balai.js`.
 - Bentuk dasar kedelapan balai, Central Hub, dan Ruang Makan dikunci di `KANON-BENTUK.md`.

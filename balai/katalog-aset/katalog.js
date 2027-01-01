@@ -16,13 +16,4 @@ window.KATALOG = [
   { kunci: 'lampu', nama: 'Lampu Serbuk Sari', dulu: 'Belum ada', ukuran: '0,7 lebar', bahan: 'Kaca madu, kuningan', guna: 'Dua belas pori bercahaya. Kembaran kecil Central Hub.', balai: 'Semua balai, di ruang Baby', kamera: [.3, .1, 1.5, .25] },
   { kunci: 'ubin', nama: 'Ubin Sisik', dulu: 'Ubin kotak biru', ukuran: '0,4 lebar tiap sisik', bahan: 'Keramik berlapis tipis', guna: 'Baris atas menindih baris bawah, seperti sisik sayap.', balai: 'Doc-Bot, di dinding parit', kamera: [.3, .08, 2.0, 0], dinding: 1 },
   { kunci: 'isiKulkas', nama: 'Isi Kulkas', dulu: 'Gelas, kotak, botol, dua bola', ukuran: 'sekitar 1,5 lebar', bahan: 'Campuran', guna: 'Warna dan letaknya dipertahankan supaya sambungan adegannya cocok.', balai: 'Flora, di dapur tanaman', kamera: [.2, .12, 1.9, 1.3] }];
-/* Antrean: yang dikerjakan berikutnya, satu per satu dari atas. status: antre | selesai */
-window.ANTREAN = [
-  { nama: 'Lampu Serbuk Sari versi kecil', untuk: 'Ruang Baby di Menara Inti', status: 'antre' },
-  { nama: 'Bangku Jamur berlapis kain laken', untuk: 'Tribun Panggung Gema', status: 'antre' },
-  { nama: 'Balok Sarang dari sisa roda gigi', untuk: 'Kamar magang Benteng Bengkel', status: 'antre' },
-  { nama: 'Ubin Sisik warna opal', untuk: 'Dinding parit Taman Penyembuh', status: 'antre' },
-  { nama: 'Jendela Iris berkaca nila', untuk: 'Kepompong Teen Observatorium', status: 'antre' },
-  { nama: 'Meja Naik versi tiga daun', untuk: 'Teras Baby Pohon Besar', status: 'antre' },
-  { nama: 'Rak gantung dari kulit lama', untuk: 'Ruang Adult Menara Navigasi', status: 'antre' },
-  { nama: 'Sendok Embun sebagai penunjuk halaman', untuk: 'Lantai tari Perpustakaan Tersembunyi', status: 'antre' }];
+/* Antrean berikutnya ada di balai/bersama/antrean.js */

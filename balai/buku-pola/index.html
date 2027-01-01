@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Buku Pola</title>
+<meta name="claude:search" content="Buku pola Infinite Hub Universe: delapan pola dari halaman rumah (kamboja, anyaman rotan, akar anggrek, pakis, daun beranak, batu retak, lampu, roda) sebagai simulasi kecil yang bisa disentuh, dengan fakta ilmiahnya. Bagian Fusi mengawinkan pola menjadi bola berpori kamboja 3D, jalan jamur lendir, lampu yang menyatu, tirai sisik, dan mesin ide.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:#fff;color:#1c2118;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}h1{font-size:clamp(42px,8vw,80px)}h2{font-size:clamp(32px,5vw,50px)}p{margin:0;max-width:34em}a{color:inherit;text-underline-offset:3px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:pointer}button{font:700 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#6a1fa8;cursor:pointer}:focus-visible{outline:3px solid #6a1fa8;outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script src="../../js/semesta.js"></script></head><body>
+<style>
+header{background:#6a1fa8;color:#fff;padding:clamp(24px,5vw,56px) max(5vw,16px) 22px}header>div{max-width:1160px;margin:auto;display:grid;gap:12px}#c0{height:min(58vh,520px)}header input[type=range]{accent-color:#ffd21f}header :focus-visible{outline-color:#ffd21f}header label{font-weight:700}
+@media(min-width:900px){header>div{grid-template-columns:1fr 1.2fr;column-gap:48px;align-items:center}#c0{grid-row:1/4;grid-column:2}}
+</style>
+<header id="pola-kamboja" data-pola="kamboja"><div><h1>Buku Pola</h1><canvas id="c0" role="img" aria-label="Bunga kamboja dari atas. Lima kelopak saling menindih melingkar."></canvas>
+<p>Delapan pola dari satu halaman rumah. Semuanya bisa disentuh, dan masing-masing menjadi satu benda untuk satu balai. <a href="#fusi">Langsung ke Fusi</a> atau <a href="#jaring">lihat Jaring Denyut</a></p>
+<div><label for="r0">Putar untuk memekarkan</label><input id="r0" type="range" min="0" max="100" value="82"></div></div></header>
+<style>
+.pola{padding:clamp(36px,6vw,76px) max(5vw,16px)}.pola>div{max-width:1160px;margin:auto;display:grid;gap:18px}.pola canvas{height:340px;border-radius:20px}.teks{display:grid;gap:12px;align-content:center;justify-items:start}.teks .k{width:100%;display:grid;gap:4px;justify-items:start}.teks b{font-weight:700}.jadi{border-top:2px solid currentColor;padding-top:12px;width:100%;max-width:34em}output{font-weight:700}
+.bata{background:#b4512b;color:#fff}.pakis{background:#23301f;color:#f1f5ea}.kuning{background:#ffd21f}.bata input,.pakis input{accent-color:#ffd21f}.bata :focus-visible,.pakis :focus-visible{outline-color:#ffd21f}
+@media(min-width:900px){.pola>div{grid-template-columns:1.15fr 1fr;gap:52px}.pola canvas{height:440px}.pola:nth-of-type(even) canvas{order:2}}
+</style>
+<section class="pola kuning" data-pola="kamboja"><div><div class="teks"><h2>Tidak ada kelopak yang paling atas</h2><p>Tiap kelopak kamboja menindih satu tetangga dan ditindih tetangga lainnya, terus melingkar. Kalau dibuat dari logam, tidak ada bilah yang bisa membuka sendirian. Wanginya paling kuat di malam hari untuk memanggil ngengat, padahal <a href="https://www.earth.com/plant-encyclopedia/Angiosperms/Apocynaceae/plumeria-alba/en/">bunganya tidak menyediakan nektar</a>.</p></div>
+<div class="teks"><p class="jadi"><b>Kubah Kamboja</b>, untuk Panggung Gema. Peredam suara lima bilah. Dipilin rapat, ruangan senyap; dipilin balik, suara keluar. Kelima bilahnya selalu bergerak bersama.</p></div></div></section>
+
+<section class="pola" id="pola-anyaman" data-pola="anyaman"><div><canvas id="c1" role="img" aria-label="Pola anyaman segi delapan dengan celah kecil"></canvas><div class="teks"><h2>Segi delapan butuh celah</h2><p>Lubang segi delapan tidak bisa menutup lantai sendirian. Selalu tersisa kotak kecil di antaranya. Pada anyaman rotan, pita lurus dipasang <a href="https://www.mlit.go.jp/tagengo-db/common/001565622.pdf">berpasangan</a>, lalu dua arah pita miring menguncinya.</p><div class="k"><label for="r1">Besarkan celahnya</label><input id="r1" type="range" min="0" max="100" value="59"><output id="o1" for="r1"></output></div><p class="jadi"><b>Kisi Celah</b>, untuk Perpustakaan Tersembunyi. Sekat baca yang lubang besarnya untuk cahaya dan celah kecilnya untuk menyelipkan catatan.</p></div></div></section>
+
+<section class="pola pakis" id="pola-lampu" data-pola="lampu"><div><canvas id="c2" role="img" aria-label="Serangga terbang mengitari lampu"></canvas><div class="teks"><h2>Serangga tidak mengejar cahaya</h2><p>Mereka memunggunginya. Di alam, arah paling terang adalah langit, jadi punggung selalu dihadapkan ke sana. Di dekat lampu, kebiasaan itu <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10827719">membelokkan mereka terus-menerus</a> sampai terjebak berputar.</p><div class="k"><button id="b2">Padamkan lampu</button><span>Geser lampunya dengan jari.</span></div><p class="jadi"><b>Lampu Langit</b>, untuk Menara Inti. Cahayanya lebar dan datang dari atas, sehingga siapa pun yang terbang di bawahnya tetap tegak.</p></div></div></section>
+
+<section class="pola" id="pola-daun" data-pola="daun"><div><canvas id="c3" role="img" aria-label="Daun dengan anakan di tepinya"></canvas><div class="teks"><h2>Tepi daun adalah kamar bayi</h2><p>Kalanchoe menumbuhkan tanaman lengkap di gerigi daunnya. Ia <a href="https://www.ucdavis.edu/index%2Ephp/news/how-mother-thousands-makes-plantlets">sudah tidak bisa membuat biji yang hidup</a>, jadi program pembuat benih dipindahkan ke daun.</p><div class="k"><button id="b3">Goyangkan daun</button></div><p class="jadi"><b>Rak Tepi</b>, untuk Pohon Besar. Pot memanjang yang bibitnya tumbuh di bibir pot, lalu dipetik Baby satu per satu.</p></div></div></section>
+
+<section class="pola bata" id="pola-akar" data-pola="akar"><div><canvas id="c4" role="img" aria-label="Batang pakis yang menebal oleh akar"></canvas><div class="teks"><h2>Batang ini terbuat dari akar</h2><p>Pakis pohon tidak punya kayu. Batang aslinya kurus, lalu <a href="https://www.nzplants.auckland.ac.nz/en/about/ferns/structure/stem.html">diselimuti akar kecil yang saling mengait</a>, paling tebal di bawah.</p><div class="k"><label for="r4">Tambah akar</label><input id="r4" type="range" min="0" max="100" value="55"></div><p class="jadi"><b>Tiang Seribu Akar</b>, untuk Benteng Bengkel. Ribuan batang sisa bengkel dikaitkan tanpa las. Setiap magang menambahkan satu.</p></div></div></section>
+
+<section class="pola" id="pola-anggrek" data-pola="anggrek"><div><canvas id="c5" role="img" aria-label="Akar anggrek yang menghijau saat basah"></canvas><div class="teks"><h2>Sel mati memberi minum yang hidup</h2><p>Akar anggrek dibungkus <a href="https://link.springer.com/article/10.1007/s00339-020-04047-7/fulltext.html">lapisan sel mati</a> yang menyedot hujan seperti spons. Saat kering warnanya keperakan. Saat basah, hijau di bawahnya terlihat.</p><div class="k"><button id="b5">Turunkan hujan</button></div><p class="jadi"><b>Tirai Embun</b>, untuk Taman Penyembuh. Untaian yang menangkap embun pagi. Warnanya memberi tahu kapan airnya cukup.</p></div></div></section>
+
+<section class="pola kuning" id="pola-retak" data-pola="retak"><div><canvas id="c6" role="img" aria-label="Lempeng segi delapan yang bisa diretakkan"></canvas><div class="teks"><h2>Semua retakan menuju angka empat</h2><p>Mulai dari segi delapan, lalu sentuh untuk meretakkannya. Makin banyak retak, rata-rata sisinya makin dekat ke empat. Peneliti menemukan kecenderungan yang sama <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7414180">dari lumpur kering sampai lempeng Bumi</a>, dengan segi enam sebagai pola kedua.</p><div class="k"><output id="o6"></output><button id="b6">Mulai dari utuh</button></div><p class="jadi"><b>Lantai Retak</b>, untuk Observatorium. Lempeng segi delapan yang pecah dan disambung lagi dengan logam terang, seperti peta langit.</p></div></div></section>
+
+<section class="pola pakis" id="pola-roda" data-pola="roda"><div><canvas id="c7" role="img" aria-label="Dua roda melewati batu. Jejak poros roda berjari-jari ombak lebih halus."></canvas><div class="teks"><h2>Jari-jari yang mau mengalah</h2><p>Jari-jari lurus meneruskan setiap guncangan ke poros. Jari-jari berbentuk ombak bisa melentur, jadi porosnya naik lebih pelan. Ini engsel lentur: satu potong bahan tanpa pin. Model di sini disederhanakan.</p><div class="k"><button id="b7">Taruh batu</button></div><p class="jadi"><b>Roda Ombak</b>, untuk Menara Navigasi. Roda kereta barang dari satu lembar logam, tanpa pegas dan tanpa pelumas.</p></div></div></section>
+<style>
+.hukum{background:#6a1fa8;color:#fff;padding:clamp(44px,7vw,88px) max(5vw,16px)}.hukum>div{max-width:1160px;margin:auto;display:grid;gap:22px}.hukum ul{list-style:none;margin:0;padding:0;display:grid;gap:0 48px}.hukum li{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:14px;align-items:baseline;border-top:1px solid #a871d6;padding:12px 0}.hukum li b{font:400 27px/1.1 Marcellus,Georgia,serif;color:#ffd21f}
+footer{padding:26px max(5vw,16px) 40px}footer p{max-width:1160px;margin:auto;font-size:15px}@media(min-width:900px){.hukum ul{grid-template-columns:1fr 1fr}}
+</style>
+<section class="hukum"><div><h2>Pola di balik semua pola</h2><p>Di kedelapan contoh, pekerjaan terpenting dilakukan oleh bagian yang biasanya tidak dilihat.</p>
+<ul><li><b>Celah</b><span>membuat segi delapan bisa bersambung</span></li><li><b>Punggung</b><span>menentukan arah terbang</span></li><li><b>Tepi</b><span>melahirkan tanaman baru</span></li><li><b>Akar</b><span>menjadi batang yang menopang</span></li><li><b>Sel mati</b><span>menyimpan air untuk yang hidup</span></li><li><b>Retakan</b><span>menyusun keteraturan</span></li><li><b>Tindihan</b><span>membuat lima kelopak bergerak serempak</span></li><li><b>Lenturan</b><span>menjaga poros tetap tenang</span></li></ul>
+<p>Aturan untuk benda baru: letakkan fungsi utamanya di celah, tepi, atau punggungnya. Jangan di tengah.</p></div></section>
+<style>
+.judul{background:#1d1233;color:#fff;padding:clamp(48px,8vw,96px) max(5vw,16px) 8px}.judul>div{max-width:1160px;margin:auto;display:grid;gap:14px}.judul h2{font-size:clamp(40px,7vw,72px)}
+.malam{background:#1d1233;color:#f3ecff}.malam input[type=range]{accent-color:#ffd21f}.malam :focus-visible{outline-color:#ffd21f}.pola .tinggi{height:min(92vw,520px)}
+.skala{margin:0;width:100%;display:grid;gap:0}.skala div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid currentColor}.skala dt{font:400 21px/1.3 Marcellus,Georgia,serif}.skala dd{margin:0}
+.aduk{background:#ffd21f;padding:clamp(44px,7vw,84px) max(5vw,16px)}.aduk>div{max-width:1160px;margin:auto;display:grid;gap:18px}.pilih{display:flex;flex-wrap:wrap;gap:8px}.pilih button{border-color:#1c2118;font-weight:500}.pilih button[aria-pressed=true]{background:#1c2118;color:#ffd21f;font-weight:700}.hasil{min-height:190px;display:grid;gap:8px;align-content:start;border-top:2px solid #1c2118;padding-top:16px}.hasil h3{font:400 clamp(34px,6vw,58px)/1.08 Marcellus,Georgia,serif;margin:0}.hasil p{font-size:19px}
+</style>
+<section class="judul" id="fusi"><div><h2>Fusi</h2><p>Sekarang polanya dikawinkan, lalu dicari kembarannya di skala sel dan skala kosmos. Bentuk dan geraknya mirip, tetapi penyebabnya berbeda.</p></div></section>
+
+<section class="pola malam" id="pola-pori" data-pola="pori"><div><canvas id="f1" class="tinggi" role="img" tabindex="0" aria-label="Bola dengan dua belas pori segi lima. Tiap pori ditutup lima kelopak. Panah kiri dan kanan untuk memutar."></canvas><div class="teks"><h2>Pori Kamboja</h2><p>Kamboja × pori daun × dodekahedron. Muka Central Hub ada dua belas dan semuanya segi lima. Kamboja punya lima kelopak. Keduanya ternyata pas.</p><div class="k"><label for="q1">Buka porinya</label><input id="q1" type="range" min="0" max="100" value="60"><button id="p1" aria-pressed="true">Hentikan napas</button></div>
+<dl class="skala"><div><dt>Mikro</dt><dd>Pori daun membuka dan menutup untuk mengatur udara</dd></div><div><dt>Kita</dt><dd>Dua belas pintu yang bernapas bergantian</dd></div><div><dt>Makro</dt><dd>Tumbuhan seluruh Bumi <a href="https://science.nasa.gov/svs/watching-the-earth-breathe-an-animation-of-seasonal-vegetation-and-its-effect-on-earths-global-atmospheric-carbon-dioxide/">menarik karbon dioksida tiap musim tumbuh</a> dan melepasnya lagi</dd></div></dl></div></div></section>
+
+<section class="pola malam" id="pola-jalan" data-pola="jalan"><div><canvas id="f2" class="tinggi" role="img" aria-label="Jalur kuning tumbuh menghubungkan delapan balai dan Central Hub"></canvas><div class="teks"><h2>Jalan yang tumbuh sendiri</h2><p>Jamur lendir × jaringan galaksi × peta kota. Tidak ada yang merancang jalannya. Ribuan butir hanya mengikuti jejak paling ramai, lalu jalan muncul.</p><div class="k"><button id="p2">Hapus semua jalan</button><span>Sentuh peta untuk memindahkan balai terdekat.</span></div>
+<dl class="skala"><div><dt>Mikro</dt><dd>Jamur lendir bersel satu pernah <a href="https://news.ucsc.edu/2020/03/cosmic-web/">meniru susunan jalur kereta Jepang</a></dd></div><div><dt>Kita</dt><dd>Jalan setapak antarbalai yang mengikuti siapa menolong siapa</dd></div><div><dt>Makro</dt><dd>Aturan yang sama dipakai memetakan <a href="https://science.nasa.gov/asset/hubble/cosmic-web-and-slime-mold">jaring kosmik dari 37.000 galaksi</a></dd></div></dl></div></div></section>
+
+<section class="pola malam" id="pola-irama" data-pola="irama"><div><canvas id="f3" class="tinggi" role="img" aria-label="Lampu delapan klan yang berkedip, lalu kompak bila terhubung"></canvas><div class="teks"><h2>Lampu sepakat</h2><p>Kunang-kunang × jantung × bulan Jupiter. Setiap lampu punya irama sendiri. Begitu mereka saling melihat, kedipnya menyatu tanpa pemimpin.</p><div class="k"><label for="q3">Seberapa dekat mereka</label><input id="q3" type="range" min="0" max="100" value="35"><output id="u3" for="q3"></output><span>Sentuh satu klan untuk mengejutkannya.</span></div>
+<dl class="skala"><div><dt>Mikro</dt><dd>Sekitar <a href="https://www.ams.org/publicoutreach/feature-column/fc-2018-08">10.000 sel pacu jantung</a> menyamakan denyutnya</dd></div><div><dt>Kita</dt><dd>Lampu Central Hub yang hanya kompak kalau semua klan hadir</dd></div><div><dt>Makro</dt><dd>Saat Ganymede mengitari Jupiter sekali, <a href="https://www.esa.int/ESA_Multimedia/Videos/2021/07/The_orbits_of_the_Galilean_moons/(lang)">Europa dua kali dan Io empat kali</a></dd></div></dl></div></div></section>
+
+<section class="pola malam" id="pola-kulit" data-pola="kulit"><div><canvas id="f4" class="tinggi" role="img" aria-label="Tirai sisik delapan warna yang beriak saat disentuh"></canvas><div class="teks"><h2>Kulit bernapas</h2><p>Sisik sayap × angin × Matahari. Ribuan sisik kecil dari delapan bahan klan. Tidak ada mesin, hanya angin yang lewat. Usap tirainya.</p>
+<dl class="skala"><div><dt>Mikro</dt><dd>Sisik sayap kupu-kupu tersusun bertindihan seperti genting</dd></div><div><dt>Kita</dt><dd>Tirai di dalam Central Hub yang memperlihatkan angin</dd></div><div><dt>Makro</dt><dd>Permukaan Matahari <a href="https://solarscience.msfc.nasa.gov/Helioseismology.shtml">naik turun tiap sekitar lima menit</a> karena gelombang suara di dalamnya</dd></div></dl></div></div></section>
+
+<section class="aduk"><div><h2>Mesin fusi</h2><p>Pilih dua pola. Ada 28 kemungkinan, dan semuanya menghasilkan satu benda.</p><div class="pilih" id="pilih" role="group" aria-label="Pola"></div><div class="hasil" aria-live="polite"><h3 id="hn"></h3><p id="hi"></p></div><div class="pilih"><button id="acak">Kejutkan saya</button><button id="suka" aria-pressed="false">Masukkan ke antrean</button></div></div></section>
+<style>
+.jar canvas.tinggi{height:min(104vw,560px)}.jar h3{font:400 clamp(26px,4vw,36px)/1.15 Marcellus,Georgia,serif;margin:0}.jar ol{margin:0;padding:0;list-style:none;width:100%;counter-reset:n}.jar ol li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 8px;padding:10px 0;border-top:1px solid #6b5590;counter-increment:n}.jar ol li::before{content:counter(n);font:400 24px/1.2 Marcellus,Georgia,serif;color:#ffd21f}.jar ol b{display:block}.node{border-top:2px solid #ffd21f;padding-top:12px;width:100%;min-height:104px;display:grid;gap:4px;justify-items:start;align-content:start}.node a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="pola malam jar" id="jaring"><div><canvas id="jr" class="tinggi" role="img" aria-label="Jaring delapan balai, delapan pola, dan halaman lain. Jalur yang sering dipakai lebih tebal."></canvas><div class="teks"><h2>Jaring Denyut</h2><p>Aplikasi ini belajar dari caramu memakainya. Jalur yang sering kamu lewati menebal. Yang dibiarkan menipis separuh tiap dua minggu.</p><div class="node" aria-live="polite"><h3 id="jn"></h3><span id="jt"></span><a id="ja" hidden></a></div><p>Akibatnya, urutan benda berikutnya ikut berubah:</p><ol id="ju"></ol><p><a href="../katalog-aset/index.html">Ubah urutannya di Katalog Aset</a></p><button id="jh">Mulai dari nol</button><p id="js" style="font-size:15px"></p></div></div></section>
+<footer><p>Gambar di halaman ini dibuat dengan kode dari pengamatan langsung. Simulasinya menyederhanakan proses aslinya. Semua benda masih berupa usulan.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),diam=matchMedia('(prefers-reduced-motion:reduce)').matches,{sin,cos,PI,hypot,atan2,min,max,random,abs,exp}=Math,TAU=PI*2;
+let bibit=7;const acak=()=>(bibit=(bibit*16807)%2147483647)/2147483647;
+function pasang(id,latar,gambar,sentuh,geser){const c=$(id),g=c.getContext('2d');let w=0,h=0,lihat=false,lalu=0,sampai=0;
+ const ukur=()=>{const d=min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);lukis(0)};
+ const lukis=dt=>{if(!w)return;if(latar){g.fillStyle=latar;g.fillRect(0,0,w,h)}else g.clearRect(0,0,w,h);gambar(g,w,h,dt)};
+ const putar=t=>{if(!lihat)return;const dt=min((t-lalu)/1000,.05);lalu=t;if(!diam||t<sampai)lukis(dt);requestAnimationFrame(putar)};
+ const titik=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},bangun=()=>{sampai=performance.now()+4000;lukis(0)};
+ if(sentuh)c.addEventListener('click',e=>{sentuh(...titik(e),w,h);bangun()});
+ if(geser)for(const n of['pointerdown','pointermove'])c.addEventListener(n,e=>{if(n==='pointerdown'||e.buttons||e.pointerType==='mouse'){geser(...titik(e),w,h);bangun()}});
+ const mata=new IntersectionObserver(a=>{const l=a[a.length-1].isIntersecting;if(l&&!lihat){lihat=true;lalu=performance.now();requestAnimationFrame(putar)}else lihat=l});mata.observe(c);
+ const ro=new ResizeObserver(ukur);ro.observe(c);return bangun}
+
+/* kamboja: susunan menindih melingkar, kelopak pertama digambar ulang separuh */
+let mekar=.82,mk=.3;const b0=pasang('c0',null,(g,w,h,dt)=>{mk+=(mekar-mk)*(diam||!dt?1:min(1,dt*5));const R=min(w,h)*.49,L=R*(.42+.58*mk),pil=2.5*(1-mk)+.28;
+ const kel=i=>{const a=i*TAU/5-PI/2,A=[],M=[],B=[];for(let k=0;k<=28;k++){const s=k/28,t=a+pil*s-.14,r=L*s,l=L*(.2+.17*mk)*max(0,sin(PI*s**.8))**.62,x=r*cos(t),y=r*sin(t),nx=-sin(t),ny=cos(t);M.push([x,y]);A.push([x-nx*l,y-ny*l]);B.push([x+nx*l,y+ny*l])}return{A,M,B}};
+ const jalur=(a,b)=>{g.beginPath();a.forEach(p=>g.lineTo(...p));[...b].reverse().forEach(p=>g.lineTo(...p));g.closePath()};
+ const isi=p=>{jalur(p.A,p.B);const q=g.createRadialGradient(0,0,0,0,0,L);q.addColorStop(0,'#f08a00');q.addColorStop(.22,'#ffc400');q.addColorStop(.55,'#ffe04d');q.addColorStop(.86,'#fffbe6');q.addColorStop(1,'#fff');g.fillStyle=q;g.fill();
+  g.beginPath();p.B.forEach(v=>g.lineTo(...v));g.strokeStyle='rgba(190,105,0,.16)';g.lineWidth=L*.045;g.save();jalur(p.A,p.B);g.clip();g.beginPath();p.B.forEach(v=>g.lineTo(...v));g.stroke();g.restore();jalur(p.A,p.B);g.strokeStyle='rgba(150,84,0,.55)';g.lineWidth=1.3;g.stroke()};
+ g.save();g.translate(w/2,h/2);const P=[0,1,2,3,4].map(kel);P.forEach(isi);g.save();jalur(P[0].A,P[0].M);g.clip();isi(P[0]);g.restore();g.restore()});
+$('r0').oninput=e=>{mekar=e.target.value/100;b0()};
+
+/* anyaman: ubin segi delapan dan kotak */
+let celah=.59;const b1=pasang('c1','#6b7468',(g,w,h)=>{const s=min(w/4.2,96),c=s/2*celah,t=s*.045;for(let y=-1;y*s<h+s;y++)for(let x=-1;x*s<w+s;x++){const X=x*s+s/2+(w%s)/2,Y=y*s+s/2+(h%s)/2,q=s/2-t,k=max(0,c-t*.6);
+ g.fillStyle='#fff';g.beginPath();[[-q+k,-q],[q-k,-q],[q,-q+k],[q,q-k],[q-k,q],[-q+k,q],[-q,q-k],[-q,-q+k]].forEach(p=>g.lineTo(X+p[0],Y+p[1]));g.fill();
+ const d=c-t*1.5;if(d>0){g.fillStyle='#6a1fa8';g.beginPath();[[0,-d],[d,0],[0,d],[-d,0]].forEach(p=>g.lineTo(X+s/2+p[0],Y+s/2+p[1]));g.fill()}}});
+const k1=()=>{$('o1').textContent=celah<.12?'Tanpa celah, semuanya tinggal segi empat':abs(celah-.586)<.05?'Delapan sisi sama panjang':celah>.95?'Celah menang, lubangnya jadi segi empat lagi':'Delapan sisi, belum sama panjang'};k1();
+$('r1').oninput=e=>{celah=e.target.value/100;k1();b1()};
+
+/* serangga: punggung ke arah paling terang */
+let nyala=true,lx=.5,ly=.45;const S=Array.from({length:30},()=>({x:random(),y:random(),a:random()*TAU,s:random()<.5?1:-1,v:70+random()*50,j:[]}));
+const b2=pasang('c2','#101a14',(g,w,h,dt)=>{const X=lx*w,Y=ly*h;if(nyala){const q=g.createRadialGradient(X,Y,0,X,Y,170);q.addColorStop(0,'rgba(255,226,120,.75)');q.addColorStop(.12,'rgba(255,210,31,.32)');q.addColorStop(1,'rgba(255,210,31,0)');g.fillStyle=q;g.fillRect(0,0,w,h)}
+ for(const o of S){let x=o.x*w,y=o.y*h;const ex=X-x,ey=Y-y,d=hypot(ex,ey)||1,k=nyala?5/(1+(d/95)**2):0;let ux=ex/d*k,uy=ey/d*k-.6;const t=atan2(uy,ux)+o.s*(PI/2-(k>1?.16:0));let b=((t-o.a+PI)%TAU+TAU)%TAU-PI;o.a+=max(-5*dt,min(5*dt,b))+(random()-.5)*2.4*dt;
+  x+=cos(o.a)*o.v*dt;y+=sin(o.a)*o.v*dt;if(x<-12||x>w+12||y<-12||y>h+12){o.s=random()<.5?1:-1;x=o.s>0?-10:w+10;y=h*(.08+random()*.84);o.a=o.s>0?0:PI;o.j=[]}
+  if(dt){o.j.push([x,y]);if(o.j.length>34)o.j.shift()}o.x=x/w;o.y=y/h;g.beginPath();o.j.forEach(p=>g.lineTo(...p));g.strokeStyle='rgba(190,225,190,.3)';g.lineWidth=1.2;g.stroke();
+  g.save();g.translate(x,y);g.rotate(o.a);g.fillStyle='#f1f5ea';g.beginPath();g.ellipse(0,0,5,2,0,0,TAU);g.fill();g.strokeStyle='#ffd21f';g.lineWidth=2;g.beginPath();g.moveTo(1,0);g.lineTo(-4,-o.s*7);g.stroke();g.restore()}
+ g.fillStyle=nyala?'#fff3b8':'#55604f';g.beginPath();g.arc(X,Y,10,0,TAU);g.fill()},null,(x,y,w,h)=>{lx=x/w;ly=y/h});
+$('b2').onclick=()=>{nyala=!nyala;$('b2').textContent=nyala?'Padamkan lampu':'Nyalakan lampu';b2()};
+
+/* daun beranak */
+const N=15,tunas=[];for(let s=-1;s<2;s+=2)for(let i=0;i<N;i++)tunas.push({i,s,u:.25+random()*.75,l:.1+random()*.14});let jatuh=[],tanah=[[.14,.8],[.32,.5],[.76,.9]].map(([x,u])=>({x,u}));let goyang=0;
+const roset=(g,r,a=0)=>{for(let k=0;k<6;k++){g.save();g.rotate(a+k*PI/3);g.fillStyle=k%2?'#4f9a72':'#7cc092';g.beginPath();g.ellipse(r*.55,0,r*.55,r*.33,0,0,TAU);g.fill();g.restore()}g.fillStyle='#c9e7a8';g.beginPath();g.arc(0,0,r*.22,0,TAU);g.fill()};
+const b3=pasang('c3','#e6efd3',(g,w,h,dt)=>{goyang*=exp(-3*dt);const Lx=w*.1,Lw=w*.8,cy=h*.36,H=min(h*.19,Lw*.24),by=h-34,wy=goyang*9*sin(performance.now()/45);g.fillStyle='#7a4a2e';g.fillRect(0,by,w,h);
+ const tepi=(f,s)=>[Lx+Lw*f,cy+wy*f-sin(PI*f)*18+s*H*sin(PI*f**.85)];g.beginPath();for(let k=0;k<=90;k++){const f=k/90,p=tepi(f,-1);g.lineTo(p[0],p[1]-abs(sin(f*PI*N))*6)}for(let k=90;k>=0;k--){const f=k/90,p=tepi(f,1);g.lineTo(p[0],p[1]+abs(sin(f*PI*N))*6)}g.fillStyle='#8fc457';g.fill();
+ g.beginPath();for(let k=0;k<=40;k++)g.lineTo(...tepi(k/40,0));g.strokeStyle='#5f9a38';g.lineWidth=3;g.stroke();
+ for(const t of tunas){t.u=min(1,t.u+t.l*dt);const p=tepi((t.i+.5)/N,t.s);g.save();g.translate(p[0],p[1]+t.s*5);roset(g,3+8*t.u,t.i);g.restore()}
+ jatuh=jatuh.filter(j=>{j.v+=420*dt;j.y+=j.v*dt;j.x+=j.d*dt;if(j.y>=by-4){tanah.push({x:j.x/w,u:.12});if(tanah.length>44)tanah.shift();return false}g.save();g.translate(j.x,j.y);roset(g,11,j.y/30);g.restore();return true});
+ for(const t of tanah){t.u=min(1,t.u+.09*dt);const q=6+22*t.u;g.save();g.translate(t.x*w,by);for(let k=-2;k<=2;k++){g.save();g.rotate(k*.52);g.fillStyle=k%2?'#4f9a3e':'#6fb04a';g.beginPath();g.ellipse(0,-q*.55,q*.2,q*.6,0,0,TAU);g.fill();g.restore()}g.restore()}
+ b3.lepas=()=>{goyang=1;for(const t of tunas)if(t.u>.62&&random()<.6){const p=tepi((t.i+.5)/N,t.s);jatuh.push({x:p[0],y:p[1],v:-20*random(),d:(random()-.5)*50});t.u=.05}}},()=>b3.lepas());
+$('b3').onclick=()=>{b3.lepas();b3()};
+
+/* batang dari akar */
+let akar=.55;const Q=Array.from({length:620},()=>({y:acak()**.8*.92,o:(acak()-.5)*2,p:acak()*TAU,c:acak()}));let w4=0;
+const b4=pasang('c4','#f3d9c4',(g,w,h,dt)=>{w4+=dt;const by=h-16,ty=h*.27,T=by-ty,X=w/2,am=(1-akar)**2*w*.11*sin(w4*1.5),gx=f=>X+am*(1-f)**2,n=akar*Q.length|0;g.fillStyle='#7a3419';g.fillRect(0,by-4,w,h);
+ g.save();g.translate(gx(0),ty);g.rotate(am/w*1.6);for(let k=0;k<11;k++){const a=-PI/2+(k-5)*.34,l=min(w*.38,h*.3);g.strokeStyle=k%2?'#3f6b2c':'#5b8f3c';g.lineWidth=2.5;const ex=cos(a)*l,ey=sin(a)*l*.72+abs(k-5)*11,tx=cos(a)*l*.5,tt=sin(a)*l*.62-6;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(tx,tt,ex,ey);g.stroke();for(let s=.16;s<1;s+=.07){const u=1-s,px=2*u*s*tx+s*s*ex,py=2*u*s*tt+s*s*ey,m=15*sin(PI*s**.7)+2;g.beginPath();g.moveTo(px-4,py-m*.3);g.lineTo(px,py);g.lineTo(px+4,py+m);g.moveTo(px,py);g.lineTo(px+m*.4*(ex>0?1:-1),py-m*.8);g.lineWidth=2;g.stroke()}}g.restore();
+ g.beginPath();for(let k=0;k<=24;k++)g.lineTo(gx(k/24),ty+T*k/24);g.strokeStyle='#c07a45';g.lineWidth=9;g.lineCap='round';g.stroke();
+ for(let i=0;i<n;i++){const q=Q[i],pj=.1+.16*q.c,leb=f=>min(w*.15,74)*akar**.6*(.16+.84*f**1.3);g.beginPath();for(let k=0;k<=4;k++){const f=min(1,q.y+pj*k/4);g.lineTo(gx(f)+q.o*leb(f)+sin(q.p+k*1.5)*4,ty+T*f)}g.strokeStyle=q.c<.3?'#6d564a':q.c<.75?'#33261f':'#1b1410';g.lineWidth=1.7;g.stroke()}});
+$('r4').oninput=e=>{akar=e.target.value/100;b4()};
+
+/* akar udara */
+const G=46,basah=Array.from({length:3},(_,r)=>Float32Array.from({length:G},(_,i)=>r===1&&i>8&&i<26?.8:.05));let tetes=[],hujan=0;
+const warna=(a,b,t)=>'rgb('+a.map((v,i)=>v+(b[i]-v)*t|0)+')';
+const b5=pasang('c5','#cfe3ea',(g,w,h,dt)=>{hujan=max(0,hujan-dt);if(hujan)for(let i=0;i<3;i++)tetes.push({x:random()*w,y:-10*random(),k:0});
+ const P=(r,f)=>[w*(.16+.3*r)+sin(f*4+r*1.9)*w*.085,-14+f*h*(.98-.11*((r*2)%3))];tetes=tetes.filter(t=>{t.y+=430*dt;for(let r=0;r<3;r++){const i=((t.y+14)/(h*(.98-.11*((r*2)%3)))*(G-1))|0;if(i>=0&&i<G){const p=P(r,i/(G-1));if(abs(p[0]-t.x)<15){basah[r][i]=min(1,basah[r][i]+.5);return false}}}g.fillStyle='#3f86a8';g.fillRect(t.x,t.y,2,11);return t.y<h});
+ g.lineCap='round';for(let r=0;r<3;r++){const b=basah[r];for(let i=G-1;i>0;i--){const a=(b[i-1]-b[i])*min(1,dt*3);b[i]+=a*.6;b[i-1]-=a*.5}for(let i=0;i<G;i++)b[i]=max(.03,b[i]-.022*dt);
+  for(const[l,sel]of[[28,0],[22,1]])for(let i=1;i<G;i++){const f=i/(G-1);g.strokeStyle=sel?warna([233,234,228],[86,158,72],b[i]**.8):'#8a948c';g.lineWidth=l*(1-.35*f);g.beginPath();g.moveTo(...P(r,(i-1)/(G-1)));g.lineTo(...P(r,f));g.stroke()}
+  const u=P(r,1);g.fillStyle='#4f9a3e';g.beginPath();g.arc(...u,8,0,TAU);g.fill()}});
+const turun=()=>{hujan=2.2;b5()};$('b5').onclick=turun;$('c5').addEventListener('click',turun);
+
+/* retakan */
+let keping=[];const luas=p=>abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0))/2,dalam=(p,x,y)=>{let d=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if(p[i][1]>y!==p[j][1]>y&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])d=!d;return d};
+const potong=(x,y)=>{const i=keping.findIndex(k=>dalam(k.p,x,y));if(i<0||luas(keping[i].p)<.004)return;const p=keping[i].p,a=random()*PI,nx=-sin(a),ny=cos(a),A=[],B=[];p.forEach((u,k)=>{const v=p[(k+1)%p.length],d=(u[0]-x)*nx+(u[1]-y)*ny,e=(v[0]-x)*nx+(v[1]-y)*ny;(d>0?A:B).push(u);if(d*e<0){const t=d/(d-e),m=[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t];A.push(m);B.push(m)}});if(A.length>2&&B.length>2)keping.splice(i,1,{p:A,w:random()*4|0},{p:B,w:random()*4|0});lapor()};
+const lapor=()=>{$('o6').textContent=keping.length+' keping, rata-rata '+(keping.reduce((s,k)=>s+k.p.length,0)/keping.length).toFixed(2).replace('.',',')+' sisi'};
+const utuh=()=>{keping=[{p:Array.from({length:8},(_,i)=>[cos(i*PI/4+PI/8),sin(i*PI/4+PI/8)]),w:0}];lapor()};utuh();[[0,.1],[.5,.3],[-.5,-.2],[.1,-.55],[-.3,.55]].forEach(p=>potong(...p));
+const b6=pasang('c6','#4a3f6b',(g,w,h)=>{const R=min(w,h)*.47;g.save();g.translate(w/2,h/2);g.lineJoin='round';for(const k of keping){g.beginPath();k.p.forEach(p=>g.lineTo(p[0]*R,p[1]*R));g.closePath();g.fillStyle=['#8fa3b0','#a8a29a','#7c8c99','#b9b2a6'][k.w];g.fill();g.strokeStyle='#ffd21f';g.lineWidth=3;g.stroke()}g.restore()},(x,y,w,h)=>{const R=min(w,h)*.47;potong((x-w/2)/R,(y-h/2)/R)});
+$('b6').onclick=()=>{utuh();b6()};
+
+/* roda: kiri kaku, kanan lentur (pegas-redam) */
+let jx=0,batu=[260,430,640];const ro2=[{y:0,v:0,j:[]},{y:0,v:0,j:[]}];
+const b7=pasang('c7','#dfe8ec',(g,w,h,dt)=>{const sp=95,R=min(w*.17,h*.2,84),by=h-46,X=[w*.27,w*.75],tinggi=x=>{let y=0;for(const b of batu){const d=abs(x-b);if(d<46)y=max(y,13*(1+cos(PI*d/46)))}return y};jx+=sp*dt;batu=batu.filter(b=>b>jx-120);if(!batu.some(b=>b>jx+w+40))batu.push(jx+w+90+random()*190);
+ g.fillStyle='#8b6a4f';g.fillRect(0,by,w,h);g.fillStyle='#5b4636';for(const b of batu){g.beginPath();g.ellipse(b-jx,by,22,24,0,PI,0);g.fill()}
+ X.forEach((x,i)=>{const o=ro2[i],rim=tinggi(jx+x),n=8;if(i){for(let k=0;k<4;k++){o.v+=((rim-o.y)*38-o.v*7.5)*dt/4;o.y+=o.v*dt/4}o.y=max(rim-R*.4,min(rim+R*.4,o.y))}else o.y=rim;if(dt){o.j.push([jx+x,o.y]);if(o.j.length>95)o.j.shift()}
+  const ry=by-R-rim,hy=by-R-o.y,pt=(jx+x)/R;g.beginPath();o.j.forEach(p=>{const q=p[0]-jx;if(q>x-w*.27)g.lineTo(q,by-R*2-34-p[1]*1.5)});g.strokeStyle=i?'#6a1fa8':'#b4512b';g.lineWidth=3.5;g.stroke();
+  g.strokeStyle='#23301f';g.lineWidth=7;g.beginPath();g.arc(x,ry,R-3.5,0,TAU);g.stroke();g.lineWidth=4;g.strokeStyle=i?'#6a1fa8':'#b4512b';for(let k=0;k<n;k++){const a=pt+k*TAU/n,ex=x+cos(a)*(R-5),ey=ry+sin(a)*(R-5);g.beginPath();g.moveTo(x,hy);if(i){const q=R*.5;g.bezierCurveTo(x+cos(a+.95)*q,hy+sin(a+.95)*q,ex-cos(a-.95)*q,ey-sin(a-.95)*q,ex,ey)}else g.lineTo(ex,ey);g.stroke()}
+  g.fillStyle='#23301f';g.beginPath();g.arc(x,hy,8,0,TAU);g.fill();g.font='700 15px Figtree,sans-serif';g.textAlign='center';g.fillText(i?'Ombak':'Lurus',x,26)})},()=>taruh());
+function taruh(){batu.push(jx+$('c7').clientWidth*.52,jx+$('c7').clientWidth+20);b7()}$('b7').onclick=taruh;
+/* ===== fusi ===== */
+const KW=['#3f9bd1','#26b3b8','#e0683a','#e6d3a8','#b98a4e','#e07cc0','#a47bff','#6f83ff'],KN=['Sparky','Turbo','Flora','Doc-Bot','Gearbox','Melody','Pixel','Nova'],rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+
+/* jamur lendir */
+let GW=0,GH=0,jj,jk,A2=[],lay,lx2,im;const bal=[{x:.5,y:.5,n:'Central Hub',c:'#ffffff'},...KN.map((n,i)=>({n,c:KW[i],x:.5+.38*cos(i*TAU/8-PI/2+.2)*(i%2?.82:1),y:.5+.4*sin(i*TAU/8-PI/2+.2)*(i%2?.9:1)}))];
+const mulai=()=>{jj=new Float32Array(GW*GH);jk=new Float32Array(GW*GH);A2=Array.from({length:3000},(_,i)=>{const b=bal[i%9];return{x:b.x*GW+(random()-.5)*8,y:b.y*GH+(random()-.5)*8,a:random()*TAU}})};
+const langkah=()=>{const cium=(a,x,y)=>{const X=x+cos(a)*10|0,Y=y+sin(a)*10|0;return X<1||Y<1||X>=GW-1||Y>=GH-1?-1:jj[Y*GW+X]};
+ for(const o of A2){if(random()<.004){const b=bal[random()<.3?0:1+(random()*8|0)];o.x=b.x*GW;o.y=b.y*GH;o.a=random()*TAU}const c=cium(o.a,o.x,o.y),l=cium(o.a-.5,o.x,o.y),r=cium(o.a+.5,o.x,o.y);if(c<l||c<r)o.a+=l>r?-.42:r>l?.42:(random()-.5)*.9;o.a+=(random()-.5)*.12;const x=o.x+cos(o.a),y=o.y+sin(o.a);if(x<2||y<2||x>GW-3||y>GH-3)o.a=random()*TAU;else{o.x=x;o.y=y;jj[(y|0)*GW+(x|0)]+=1}}
+ for(const b of bal){const X=b.x*GW|0,Y=b.y*GH|0;for(let v=-3;v<4;v++)for(let u=-3;u<4;u++){const i=(Y+v)*GW+X+u;if(i>=0&&i<jj.length)jj[i]+=b===bal[0]?4.5:2.2}}
+ for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){const i=y*GW+x;jk[i]=(jj[i]*2+jj[i-1]+jj[i+1]+jj[i-GW]+jj[i+GW]+(jj[i-GW-1]+jj[i-GW+1]+jj[i+GW-1]+jj[i+GW+1])*.5)/8*.915};[jj,jk]=[jk,jj]};
+const b8=pasang('f2','#140b26',(g,w,h,dt)=>{const nw=170,nh=170*h/w|0;if(nw!==GW||abs(nh-GH)>1){GW=nw;GH=nh;lay=document.createElement('canvas');lay.width=GW;lay.height=GH;lx2=lay.getContext('2d');im=lx2.createImageData(GW,GH);mulai();for(let i=0;i<170;i++)langkah()}if(dt){langkah();langkah()}
+ const D=im.data;for(let i=0;i<jj.length;i++){const v=min(1,jj[i]/9),k=i*4;D[k]=20+235*v;D[k+1]=11+205*v*v**.25;D[k+2]=38+20*v;D[k+3]=255}lx2.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(lay,0,0,w,h);
+ g.font='700 14px Figtree,sans-serif';g.textAlign='center';for(const b of bal){const X=b.x*w,Y=b.y*h;g.fillStyle=b.c;g.beginPath();g.arc(X,Y,b===bal[0]?11:8,0,TAU);g.fill();g.strokeStyle='#140b26';g.lineWidth=3;g.stroke();g.lineWidth=4;const tx=max(38,min(w-38,X)),ty=Y>h-34?Y-17:Y+26;g.strokeText(b.n,tx,ty);g.fillStyle='#fff';g.fillText(b.n,tx,ty)}},
+ (x,y,w,h)=>{const u=x/w,v=y/h,b=bal.reduce((m,o)=>hypot(o.x-u,o.y-v)<hypot(m.x-u,m.y-v)?o:m);b.x=max(.06,min(.94,u));b.y=max(.06,min(.92,v))});
+$('p2').onclick=()=>{mulai();b8()};
+
+/* irama: osilator Kuramoto */
+let dekat=.35,hit=0;const KU=[];for(let k=0;k<8;k++)for(let i=0;i<13;i++){const a=i*2.4,r=.021*Math.sqrt(i)*1.5;KU.push({k,x:.5+.36*cos(k*TAU/8-PI/2)+r*cos(a),y:.5+.36*sin(k*TAU/8-PI/2)+r*sin(a),f:random()*TAU,w:3.1+(random()+random()-1)*1.5,s:2+random()*2.4})}
+const b9=pasang('f3','#0e0820',(g,w,h,dt)=>{const H=Array.from({length:8},()=>[0,0]);let X=0,Y=0;for(const o of KU){const c=cos(o.f),s=sin(o.f);X+=c;Y+=s;H[o.k][0]+=c/13;H[o.k][1]+=s/13}X/=KU.length;Y/=KU.length;const K=dekat**1.4*5;for(const o of KU){const c=cos(o.f),s=sin(o.f),[a,b]=H[o.k];o.f+=dt*(o.w+K*(Y*c-X*s)+K*.5*(b*c-a*s))}
+ const R=hypot(X,Y),m=min(w,h),ox=(w-m)/2,oy=(h-m)/2;hit+=dt;if(hit>.3||!dt){hit=0;const t='Kekompakan '+Math.round(R*100)+'%';if($('u3').textContent!==t)$('u3').textContent=t}
+ const pusat=max(0,cos(atan2(Y,X)))**5*R**2;let q=g.createRadialGradient(w/2,h/2,0,w/2,h/2,m*.2);q.addColorStop(0,`rgba(255,226,120,${.12+.88*pusat})`);q.addColorStop(1,'rgba(255,210,31,0)');g.fillStyle=q;g.fillRect(0,0,w,h);g.fillStyle=`rgba(255,246,205,${.2+.8*pusat})`;g.beginPath();g.arc(w/2,h/2,m*.05,0,TAU);g.fill();
+ for(const o of KU){const t=max(0,cos(o.f))**5,x=ox+o.x*m,y=oy+o.y*m;g.fillStyle=KW[o.k];g.globalAlpha=.16*t;g.beginPath();g.arc(x,y,m*.032,0,TAU);g.fill();g.globalAlpha=.2+.8*t;g.beginPath();g.arc(x,y,o.s*m/400+1,0,TAU);g.fill()}g.globalAlpha=1;
+ g.fillStyle='#d9ccf2';g.font='500 14px Figtree,sans-serif';g.textAlign='center';for(let k=0;k<8;k++){const a=k*TAU/8-PI/2;g.fillText(KN[k],ox+(.5+.235*cos(a))*m,oy+(.5+.235*sin(a))*m+5)}},
+ (x,y,w,h)=>{const m=min(w,h),k=((Math.round((atan2(y-h/2,x-w/2)+PI/2)/TAU*8))%8+8)%8;for(const o of KU)if(o.k===k)o.f=random()*TAU});
+$('q3').oninput=e=>{dekat=e.target.value/100;b9()};
+
+/* kulit: gelombang pada kisi sisik */
+const NX=34,NY=34;let ua=new Float32Array(NX*NY),ub=new Float32Array(NX*NY),angin=0;const KR=KW.map(rgb);
+const b10=pasang('f4','#140b26',(g,w,h,dt)=>{angin+=dt;const n=dt?2:0;for(let t=0;t<n;t++){for(let y=1;y<NY-1;y++){const i=y*NX+1;ua[i]+=.05*sin(angin*1.7+y*.16)*(1+sin(angin*.43))}for(let y=1;y<NY-1;y++)for(let x=1;x<NX-1;x++){const i=y*NX+x;ub[i]=((ua[i-1]+ua[i+1]+ua[i-NX]+ua[i+NX])/2-ub[i])*.986};[ua,ub]=[ub,ua]}
+ const s=w/22,r=s*.64;for(let y=Math.ceil(h/(s*.72))+1;y>=-1;y--)for(let x=-1;x<23;x++){const X=(x+(y&1?.5:0))*s,Y=y*s*.72,gx=max(1,min(NX-2,X/w*(NX-3)+1|0)),gy=max(1,min(NY-2,Y/h*(NY-3)+1|0)),i=gy*NX+gx,d=max(-1,min(1,(ua[i+1]-ua[i-1])*2.4+(ua[i+NX]-ua[i-NX])*1.5)),f=max(0,min(6.999,(X/w+sin(Y/h*5)*.05)*7)),k=f|0,m=f-k,t=.62+.38*d,C=KR[m>.5?k+1:k].map(v=>max(0,min(255,v*(.42+.6*t)+(d>.3?(d-.3)*150:0)))|0);g.fillStyle=`rgb(${C})`;g.beginPath();g.ellipse(X,Y,r*.9,r*(1.25-.5*abs(d)),d*.35,0,TAU);g.fill();g.strokeStyle='rgba(20,11,38,.45)';g.lineWidth=1;g.stroke()}},null,
+ (x,y,w,h)=>{const X=x/w*(NX-3)+1|0,Y=y/h*(NY-3)+1|0;for(let v=-2;v<3;v++)for(let u=-2;u<3;u++){const a=X+u,b=Y+v;if(a>0&&b>0&&a<NX-1&&b<NY-1)ua[b*NX+a]+=.55*exp(-(u*u+v*v)/3)}});
+
+/* mesin fusi */
+const PN=['Kamboja','Anyaman','Lampu','Daun beranak','Batang akar','Akar anggrek','Retakan','Roda ombak'],ID={
+'01':['Pintu Anyam Putar','Pita anyaman melilit melingkar. Satu pita ditarik, semua celahnya menyempit bersama.'],'02':['Bunga Langit','Lampu lima kelopak yang melebar saat ada yang terbang mendekat, supaya cahayanya selalu terasa dari atas.'],'03':['Kelopak Titipan','Setiap kelopak membawa satu tunas. Begitu mekar penuh, kelimanya dilepas bersamaan.'],'04':['Simpul Lima Akar','Lima akar saling menindih melingkar menjadi kaki meja tanpa paku.'],'05':['Payung Embun','Kelopaknya membuka saat kering dan menutup setelah kenyang air.'],'06':['Piring Lima Pecahan','Pecahannya saling menindih, jadi piringnya utuh tanpa lem.'],'07':['Kincir Mengalah','Kelopak lentur yang menguncup sendiri saat angin terlalu kencang.'],
+'12':['Langit Anyaman','Lampu disembunyikan di balik lubang segi delapan, sehingga seluruh atap menjadi langit.'],'13':['Pagar Semai','Bibit ditanam di celah kecil. Setelah besar, batangnya mengunci anyaman.'],'14':['Jembatan Hidup','Akar dianyam sejak muda dan menguat setiap tahun.'],'15':['Tikar Hujan','Pitanya mengembang saat basah, lalu celahnya menutup sendiri.'],'16':['Jendela Jinak','Kaca yang retakannya selalu berhenti di celah anyaman.'],'17':['Ayunan Rotan','Dudukan yang melentur ke arah yang paling berat, pas untuk empat generasi.'],
+'23':['Kunang Semai','Tunas yang menyala ketika sudah siap dipetik.'],'24':['Lentera Akar','Cahaya disimpan di inti batang. Akarnya menjadi tirai.'],'25':['Lampu Haus','Terang saat akarnya basah, redup saat kering. Tanaman bisa meminta minum.'],'26':['Peta Retak','Lempeng gelap yang cahayanya hanya keluar dari garis retakan.'],'27':['Lampu Tenang','Tiang lentur yang menjaga cahaya tetap di atas kepala walau lantainya bergoyang.'],
+'34':['Tiang Beranak','Setiap ruas menumbuhkan tiang kecil yang kelak menggantikannya.'],'35':['Ransel Bibit','Setiap tunas membawa spons air sendiri untuk hari-hari pertamanya.'],'36':['Ubin Beranak','Tepinya sengaja mudah lepas menjadi ubin kecil untuk mainan Baby.'],'37':['Roda Semai','Gerobak yang menjatuhkan satu bibit setiap putaran.'],
+'45':['Dinding Minum','Dinding serabut yang menyimpan hujan lalu menyejukkan ruangan.'],'46':['Tambal Hidup','Akar tumbuh mengisi retakan dinding dan menjadi tulangnya.'],'47':['Bantal Serabut','Kusutan akar lentur di bawah mesin, supaya getarannya tidak sampai ke kamar Baby.'],
+'56':['Lantai Pengukur Hujan','Retakannya melebar saat kering dan merapat saat basah.'],'57':['Roda Hujan','Jari-jari di satu sisi menyerap air, menjadi berat, lalu rodanya berputar sendiri.'],'67':['Kereta Tambal','Lempeng pecah yang disambung bahan lentur, sehingga bisa merayap di tanah tidak rata.']};
+let pl=[2,5];$('pilih').innerHTML=PN.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+const tunjuk=()=>{for(const b of $('pilih').children)b.setAttribute('aria-pressed',pl.includes(+b.dataset.i));const d=ID[[...pl].sort().join('')];$('hn').textContent=d?d[0]:PN[pl[0]]+' × …';$('hi').textContent=d?d[1]:'Pilih satu pola lagi.';dispatchEvent(new CustomEvent('fusi',{detail:d?{id:[...pl].sort().join(''),nama:d[0],a:pl[0]}:null}))};tunjuk();
+$('pilih').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(pl.length===2)pl=[i];else if(pl[0]!==i)pl.push(i);tunjuk()};
+$('acak').onclick=()=>{const lama=pl.join('');do{const a=random()*8|0,b=(a+1+(random()*7|0))%8;pl=[a,b].sort()}while(pl.join('')===lama);tunjuk()};
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{const c=document.getElementById('f1');let ok=window.THREE,R;try{R=ok&&new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true})}catch(e){ok=null}
+if(!ok||!R){const p=document.createElement('p');p.textContent='Model 3D tidak bisa tampil di perangkat ini.';c.replaceWith(p)}else{
+const T=THREE,diam=matchMedia('(prefers-reduced-motion:reduce)').matches,V=(x,y,z)=>new T.Vector3(x,y,z);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const S=new T.Scene(),K=new T.PerspectiveCamera(32,1,.1,40),B=new T.Group();K.position.z=10.2;S.add(B,new T.HemisphereLight('#fff4e0','#5a3a9a',.62));const m=new T.DirectionalLight('#fff',1.15);m.position.set(-4,5,6);S.add(m);const dalam=new T.PointLight('#ffb030',2.2,6);B.add(dalam);
+B.add(new T.Mesh(new T.SphereGeometry(.62,32,24),new T.MeshBasicMaterial({color:'#ffc94a'})));
+/* dua belas arah muka dodekahedron = titik sudut ikosahedron */
+const f=(1+Math.sqrt(5))/2,N=[];for(const a of[-1,1])for(const b of[-f,f])N.push(V(0,a,b),V(a,b,0),V(b,0,a));N.forEach(n=>n.normalize());
+const r=1.62,ap=r*Math.tan(Math.acos(1/Math.sqrt(5))/2),Rk=ap/Math.cos(Math.PI/5),lub=ap*.86;/* apotema, jari sudut, jari lubang */
+const s=new T.Shape();for(let i=0;i<5;i++){const a=i*Math.PI*2/5+Math.PI/2;s[i?'lineTo':'moveTo'](Math.cos(a)*Rk*.985,Math.sin(a)*Rk*.985)}s.closePath();const h=new T.Path();h.absarc(0,0,lub,0,Math.PI*2,true);s.holes.push(h);
+const Gf=new T.ExtrudeGeometry(s,{depth:.09,bevelEnabled:true,bevelSize:.018,bevelThickness:.018,bevelSegments:2,curveSegments:40}),Mf=new T.MeshStandardMaterial({color:new T.Color('#7a3cc4').convertSRGBToLinear(),metalness:.3,roughness:.38}),Gc=new T.TorusGeometry(lub,.026,10,60),Mc=new T.MeshStandardMaterial({color:new T.Color('#f0a83a').convertSRGBToLinear(),metalness:.6,roughness:.28});
+/* bilah: engsel di cincin, ujung di pusat, tepinya berpilin */
+const nu=14,nv=8,ps=[],wr=[],ix=[],ka=new T.Color('#fff6d8'),kb=new T.Color('#ffc21a'),kc=new T.Color('#f08a10'),t=new T.Color();for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv*2-1,q=lub*(1-u),w=Math.min(q*.9+.03,lub*.78*Math.sqrt(Math.min(1,u*5+.15)));ps.push(lub*u*1.03,v*w-.2*lub*Math.sin(Math.PI*u),.05*Math.sin(Math.PI*u)*(1-v*v));t.copy(ka).lerp(kb,Math.min(1,u*1.5)).lerp(kc,Math.max(0,u-.7)*2.2);wr.push(...t.convertSRGBToLinear().toArray());t.set(0);if(i<nu&&j<nv){const a=i*(nv+1)+j;ix.push(a,a+nv+1,a+1,a+1,a+nv+1,a+nv+2)}}
+const Gb=new T.BufferGeometry();Gb.setAttribute('position',new T.Float32BufferAttribute(ps,3));Gb.setAttribute('color',new T.Float32BufferAttribute(wr,3));Gb.setIndex(ix);Gb.computeVertexNormals();const Mb=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.5,metalness:.05});
+const pori=N.map((n,k)=>{const g=new T.Group(),z=n,tt=N.filter(o=>o.dot(n)>.3&&o.dot(n)<.9)[0],x=tt.clone().addScaledVector(n,-tt.dot(n)).normalize(),y=V().crossVectors(z,x);/* x menuju tengah sisi; sudut segi lima 36 derajat darinya */
+ g.matrixAutoUpdate=false;g.matrix.makeBasis(x,y,z).setPosition(n.clone().multiplyScalar(r-.09));B.add(g);const d=new T.Mesh(Gf,Mf);d.rotation.z=Math.PI/2+Math.PI/5-Math.PI/2+(-Math.PI/2);g.add(d);const e=new T.Mesh(Gc,Mc);e.position.z=.11;g.add(e);
+ const b=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5,p=new T.Group(),q=new T.Mesh(Gb,Mb);p.position.set(Math.cos(a)*lub*.97,Math.sin(a)*lub*.97,.1);p.rotation.z=a+Math.PI;p.add(q);g.add(p);b.push(q)}return{b,o:.5,f:n.y*1.5+n.x}});
+let buka=.6,napas=!diam,ry=.5,rx=.32,vy=.16,tahan=null,jam=0,lihat=false,lalu=0;
+const ukur=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w)return;R.setSize(w,h,false);K.aspect=w/h;K.updateProjectionMatrix();lukis(0)};
+function lukis(dt){jam+=dt;for(const p of pori){const o=napas?Math.max(0,Math.min(1,buka+(.5-Math.abs(buka-.5)*.5)*Math.sin(jam*1.1+p.f))):buka;p.o+=(o-p.o)*(dt?Math.min(1,dt*5):1);const e=p.o*p.o*(3-2*p.o);for(const q of p.b)q.rotation.set(.13+.22*e,-e*1.75,0,'YXZ')}if(!tahan)ry+=vy*dt;B.rotation.set(rx,ry,0);R.render(S,K)}
+const jalan=t=>{if(!lihat)return;const dt=Math.min((t-lalu)/1000,.05);lalu=t;lukis(dt);requestAnimationFrame(jalan)};
+const ob=new IntersectionObserver(a=>{const l=a[a.length-1].isIntersecting;if(l&&!lihat&&!diam){lihat=true;lalu=performance.now();requestAnimationFrame(jalan)}else if(!l)lihat=false});ob.observe(c);const rs=new ResizeObserver(ukur);rs.observe(c);
+c.onpointerdown=e=>{tahan=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!tahan)return;ry+=(e.clientX-tahan[0])*.01;rx=Math.max(-1.2,Math.min(1.2,rx+(e.clientY-tahan[1])*.008));tahan=[e.clientX,e.clientY];if(diam)lukis(0)};c.onpointerup=c.onpointercancel=()=>tahan=null;c.onkeydown=e=>{const d={ArrowLeft:-.2,ArrowRight:.2}[e.key];if(d){ry+=d;lukis(0);e.preventDefault()}};
+const P=document.getElementById('p1'),tulis=()=>{P.textContent=napas?'Hentikan napas':'Biarkan bernapas';P.setAttribute('aria-pressed',napas)};tulis();P.onclick=()=>{napas=!napas;tulis();lukis(0)};document.getElementById('q1').oninput=e=>{buka=e.target.value/100;if(diam)lukis(0)}}
+}</script>
+<script>
+SEMESTA.denyut.then(N=>{const $=i=>document.getElementById(i);if(!N){$('jaring').hidden=true;return}
+const{sin,cos,PI,hypot,max,min}=Math,TAU=PI*2,diam=matchMedia('(prefers-reduced-motion:reduce)').matches,K=SEMESTA.KLAN,W=K.map(k=>k[3]);
+/* setiap sentuhan pada pola dan fusi dicatat */
+for(const s of document.querySelectorAll('[data-pola]'))for(const n of['pointerdown','input'])s.addEventListener(n,e=>{if(e.target.closest('canvas,button,input'))N.catat('pola:'+s.dataset.pola)},{passive:true});
+/* mesin fusi: ide yang disukai masuk antrean, di balai pemilik pola pertamanya */
+const PI8=['kamboja','anyaman','lampu','daun','akar','anggrek','retak','roda'],rumah=i=>(window.ANTREAN.find(a=>a.pola===PI8[i])||{}).folder;let ide=null;const suka=$('suka'),tb=()=>{suka.disabled=!ide;const v=ide&&N.nilai('benda:ide-'+ide.id)>.5;suka.setAttribute('aria-pressed',!!v);suka.textContent=v?'Keluarkan dari antrean':'Masukkan ke antrean'};
+addEventListener('fusi',e=>{ide=e.detail;tb()});suka.onclick=()=>{if(!ide)return;const k='benda:ide-'+ide.id;if(N.nilai(k)>.5)N.lupakan(k);else N.catat(k,3,{jeda:0,j:ide.nama,u:rumah(ide.a)})};
+{const d=[...document.querySelectorAll('#pilih [aria-pressed=true]')].map(b=>+b.dataset.i);if(d.length===2)ide={id:d.sort().join(''),nama:$('hn').textContent,a:d[0]}}tb();
+/* simpul */
+const X=[{k:'balai:central-hub',n:'Central Hub',s:'Hub',x:0,y:0,c:'#ffffff',h:'../central-hub/index.html',r:13}];K.forEach((k,i)=>{const a=i*TAU/8-PI/2,A=window.ANTREAN.find(q=>q.folder===k[4]&&q.pola);X.push({k:'balai:'+k[4],n:k[5],s:k[1],x:cos(a)*.42,y:sin(a)*.42,c:W[i],h:'../'+k[4]+'/index.html',r:10});if(A){const b=a+.0;X.push({k:'pola:'+A.pola,n:'Pola '+document.querySelector('#pola-'+A.pola+' h2, section[data-pola="'+A.pola+'"] h2').textContent.toLowerCase(),s:'',x:cos(b)*.305,y:sin(b)*.305,c:'#ffd21f',h:'#pola-'+A.pola,r:5,i:X.length-1,t:'Melahirkan '+A.nama})}});
+[['panggung','Panggung','../../index.html'],['kota','Kota','../index.html'],['ruang-makan','Ruang Makan','../ruang-makan/index.html'],['katalog-aset','Katalog Aset','../katalog-aset/index.html'],['buku-pola','Buku Pola','#']].forEach(([f,n,h],i)=>{const a=i*TAU/5-PI/2+.63;X.push({k:'balai:'+f,n,s:n.split(' ').pop(),x:cos(a)*.18,y:sin(a)*.18,c:'#cbb6ff',h,r:7})});
+const oleh=Object.fromEntries(X.map(x=>[x.k.replace('balai:',''),x]));let T=[],pilih=X[0];
+const susun=()=>{T=[];for(const x of X){if(x.i)T.push({a:x,b:X[x.i],v:N.nilai(x.k)*.6,d:1});else if(x.r===10)T.push({a:x,b:X[0],v:0,d:1})}for(const k of N.semua())if(k.startsWith('jalur:')){const[p,q]=k.slice(6).split('|');if(oleh[p]&&oleh[q])T.push({a:oleh[p],b:oleh[q],v:N.nilai(k)})}
+ const u=N.urut().antre.slice(0,3);$('ju').replaceChildren(...u.map(a=>{const l=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b');b.textContent=a.nama;d.append(b,a.untuk);l.append(d);return l}));tulis();tb();
+ $('js').textContent=N.akun()?'Catatan tersimpan pribadi di akunmu, hanya untukmu.':'Catatan hanya tersimpan di browser ini dan tidak dikirim ke mana pun.'};
+const tulis=()=>{const v=N.nilai(pilih.k);$('jn').textContent=pilih.n;$('jt').textContent=[pilih.t,v<.3?'Belum berdenyut.':v<3?'Denyutnya baru mulai.':v<9?'Denyutnya hangat.':'Denyutnya kuat.'].filter(Boolean).join('. ').replace('..','.');const a=$('ja');a.hidden=pilih.h==='#';a.href=pilih.h;a.textContent=pilih.h[0]==='#'?'Sentuh polanya':'Buka '+pilih.n};
+const c=$('jr'),g=c.getContext('2d');let w=0,h=0,jam=0,lalu=0,lihat=false;const P=x=>{const m=min(w,h);return[w/2+x.x*m*(w>h?1.05:1),h/2+x.y*m]};
+const lukis=dt=>{if(!w)return;jam+=dt;g.fillStyle='#140b26';g.fillRect(0,0,w,h);g.lineCap='round';for(const[i,t]of T.entries()){const p=P(t.a),q=P(t.b),v=min(1,t.v/12),mx=(p[0]+q[0])/2+(t.d?0:(q[1]-p[1])*.14),my=(p[1]+q[1])/2-(t.d?0:(q[0]-p[0])*.14);g.beginPath();g.moveTo(...p);g.quadraticCurveTo(mx,my,...q);g.strokeStyle=t.v>.05?`rgba(255,210,31,${.3+.6*v})`:'rgba(203,182,255,.2)';g.lineWidth=t.v>.05?1.6+9*v**.7:1;g.stroke();
+  if(t.v>.3&&!diam)for(let k=0;k<1+v*3;k++){const s=(jam*(.16+.14*v)+k/(1+v*3)+i*.37)%1,u=1-s;g.fillStyle='#fff';g.beginPath();g.arc(u*u*p[0]+2*u*s*mx+s*s*q[0],u*u*p[1]+2*u*s*my+s*s*q[1],1.8+1.6*v,0,TAU);g.fill()}}
+ g.textAlign='center';g.font='700 14px Figtree,sans-serif';for(const x of X){const p=P(x),v=min(1,N.nilai(x.k)/12),r=x.r*(1+.9*v)*(1+(v>.02&&!diam?.07*sin(jam*3+x.x*9):0));g.globalAlpha=.2*v;g.fillStyle=x.c;g.beginPath();g.arc(...p,r*2.4,0,TAU);g.fill();g.globalAlpha=v>.02||x===X[0]?1:.62;g.beginPath();g.arc(...p,r,0,TAU);g.fill();g.globalAlpha=1;if(x===pilih){g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(...p,r+5,0,TAU);g.stroke()}
+  if(x.s){const ty=p[1]+(x.y<-.35?-r-9:r+18);const tx=max(36,min(w-36,p[0]));g.strokeStyle='#140b26';g.lineWidth=4;g.strokeText(x.s,tx,ty);g.fillStyle='#fff';g.fillText(x.s,tx,ty)}}};
+const ukur=()=>{const d=min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);lukis(0)};const ro=new ResizeObserver(ukur);ro.observe(c);
+const jalan=t=>{if(!lihat)return;const dt=min((t-lalu)/1000,.05);lalu=t;lukis(dt);requestAnimationFrame(jalan)};const io=new IntersectionObserver(a=>{const l=a[a.length-1].isIntersecting;if(l&&!lihat&&!diam){lihat=true;lalu=performance.now();requestAnimationFrame(jalan)}else if(!l)lihat=false});io.observe(c);
+c.onclick=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;pilih=X.reduce((m,o)=>{const p=P(o),q=P(m);return hypot(p[0]-x,p[1]-y)<hypot(q[0]-x,q[1]-y)?o:m});tulis();lukis(0)};
+let yakin=0;$('jh').onclick=()=>{const b=$('jh');if(Date.now()-yakin<4000){N.lupakan();yakin=0;b.textContent='Mulai dari nol'}else{yakin=Date.now();b.textContent='Ketuk lagi untuk menghapus semua jejak';setTimeout(()=>{if(yakin){yakin=0;b.textContent='Mulai dari nol'}},4000)}};
+N.dengar(()=>{susun();lukis(0)});susun();
+/* tautan dari balai: tunggu tata letak selesai */
+if(location.hash){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}});
+</script>
+</body></html>
