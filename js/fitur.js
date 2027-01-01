@@ -514,7 +514,8 @@
     get current() { return S.track ? { sc: S.track.sc, title: S.track.title } : (S.voice ? S.voice.c : null); },
     suggested: () => (S.track ? { sc: S.track.sc, title: S.track.title } : CUE[cueForState()]),
     manifest: M, cue: (id) => CUE[id],
-    ensure: ensureCtx, buffer: (file) => cueBuffer(file), toggle: () => setEnabled(!S.enabled), setEnabled,
+    ensure: ensureCtx, pinjam(oc, fn) { const c = ctx; ctx = oc; try { return fn(); } finally { ctx = c; } },   // efek bunyi dirender ke konteks lain, misalnya luring untuk video
+    buffer: (file) => cueBuffer(file), toggle: () => setEnabled(!S.enabled), setEnabled,
     tone, sfx: SFX, bell, playMotif, stopMotifs, duck, applyMix, beat, levels, cueSheet, playTrack, stopTrack,
     stopAll() { if (IH.klan) IH.klan.stop(); if (ctx) stopVoice(ctx.currentTime, 0.3); S.wanted = null; stopMotifs(); if (S.track) { pauseTracks(); S.track = null; } },
     resume: sync,
@@ -2772,11 +2773,11 @@ Permintaan: ${text.slice(0, 400)}`;
     a.sources.forEach((n) => { try { n.stop(); } catch (e) {} });
     try { a.out.disconnect(); a.comp.disconnect(); } catch (e) {}
   }
-  function startAudio(t0) {
-    stopAudio();
-    const ctx = IH.score && IH.score.ensure();
+  function startAudio(t0, luring) {
+    if (!luring) stopAudio();
+    const ctx = luring || (IH.score && IH.score.ensure());
     if (!ctx) return null;
-    const N = IH.score.nodes;
+    const N = luring ? {} : IH.score.nodes;
     const gain = (v, to) => { const n = ctx.createGain(); n.gain.value = v; if (to) n.connect(to); return n; };
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -5; comp.knee.value = 4; comp.ratio.value = 10; comp.attack.value = 0.003; comp.release.value = 0.2;
@@ -2784,7 +2785,7 @@ Permintaan: ${text.slice(0, 400)}`;
     if (N.rec) comp.connect(N.rec);
     const out = gain(0.7, comp);
     const duck = gain(1, out), sfxBus = gain(SFX_LV, out);
-    const now = ctx.currentTime + 0.12;
+    const now = ctx.currentTime + (luring ? 0 : 0.12);
     const at = (t) => now + Math.max(0, t - t0);
     const a = { ctx, now, out, comp, sources: [] };
     // remix sudah berisi perpindahan adegan, hening, dan mereda di akhir, jadi cukup diputar dari detik film yang sama
@@ -2807,6 +2808,7 @@ Permintaan: ${text.slice(0, 400)}`;
     if (said.length) { dip(duck, said, db(-9)); dip(sfxBus, said, db(-5)); }
     else if (S.bed) dip(duck, TALK, db(-4));
     playVoices(ctx, out, t0, at, a.sources);
+    if (luring) return a;
     S.audio = a;
     return a;
   }
@@ -3055,7 +3057,25 @@ Permintaan: ${text.slice(0, 400)}`;
     S.recWait = true;
     try { await startRecording(); } finally { S.recWait = false; }
   }
+  // v13.7.0: perekam mulus (js/rekam.js). Gambarnya dibuat satu per satu, jadi hasilnya selalu 30 gambar per detik di HP mana pun
+  async function rekamMulus() {
+    if (!IH.muatRekam) return false;
+    try { await IH.muatRekam(); } catch (e) { return false; }
+    const [W, H] = size(), setelan = await IH.rekam.siap({ W, H, fps: 30 }); if (!setelan) return false;
+    await Promise.all([loadAudio(), voicesFor(30000)]); if (!S.open || S.take) return true;
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new OC(2, Math.round((DUR + TAIL) * 48000), 48000); IH.score.pinjam(oc, () => startAudio(0, oc)); const suara = await oc.startRendering();
+    const r = S.rec = { mulus: true, batal: false, p: 0 }, nama = `sparky-pintu1-${S.ratio.replace(':', 'x')}.mp4`; S.lastFile = null; refresh(); let blob = null, gagal = false;
+    try { if (IH.sinema) IH.sinema.mutu = 2; blob = await IH.rekam.buat({ kanvas: canvas, lama: DUR + TAIL, suara, setelan, batal: () => r.batal || !S.open, gambar: (t) => { S.t = t; drawFrame(Math.min(t, DUR + TAIL - 0.001)); }, maju: (p, sisa) => { r.p = p; refresh(); clockLabel(); note(p < 0.02 ? 'Membuat video mulus. Biarkan layar ini terbuka.' : `Membuat video mulus, sisa sekitar ${sisa > 90 ? Math.round(sisa / 60) + ' menit' : Math.max(5, Math.round(sisa / 5) * 5) + ' detik'}. Biarkan layar ini terbuka.`); } }); }
+    catch (e) { console.warn('[IH] rekam mulus', e); gagal = true; }
+    if (S.rec === r) S.rec = null;
+    S.t = 0; S.dirty = true;
+    if (gagal && !r.batal && S.open) { IH.ui.toast('Perekam mulus berhenti di perangkat ini. Memakai perekam biasa.'); refresh(); return false; }
+    if (blob) { S.lastFile = { blob, name: nama, type: 'video/mp4' }; note(`Video jadi: ${nama} (${(blob.size / 1048576).toFixed(1)} MB), 30 gambar per detik.`); IH.save(nama, blob, 'video/mp4'); }
+    refresh(); return true;
+  }
   async function startRecording() {
+    if (!(S.mic && !IH.ARTIFACT)) { pause(); if (await rekamMulus()) return; }
+    if (!S.open) return;
     if (!canRecord()) { IH.ui.toast('Browser ini belum bisa merekam video. Coba Chrome terbaru, atau pakai perekam layar.'); return; }
     pause();
     let mic = null;
@@ -3107,6 +3127,7 @@ Permintaan: ${text.slice(0, 400)}`;
   function stopRecording(keep) {
     const r = S.rec;
     if (!r) return;
+    if (r.mulus) { r.batal = true; refresh(); return; }
     S.rec = null;
     r.keep = keep;
     try { if (r.mr.state !== 'inactive') r.mr.stop(); } catch (e) {}
@@ -3163,6 +3184,7 @@ Permintaan: ${text.slice(0, 400)}`;
   function takeover(clock) {
     clock.getDelta();
     if (!set) return false;
+    if (S.rec && S.rec.mulus) return true;   // perekam mulus menggambar sendiri
     if (S.playing) {
       const t = now();
       if (S.take && t >= S.take.until) endTake(true);
@@ -3203,7 +3225,7 @@ Permintaan: ${text.slice(0, 400)}`;
     ui.play.textContent = S.playing ? 'Jeda' : 'Putar';
     ui.play.disabled = busy;
     ui.rec.textContent = '';
-    if (S.rec) { const d = IH.ui.el('span', 'ih-rec-dot'); ui.rec.append(d, document.createTextNode('Batalkan rekaman')); }
+    if (S.rec) { const d = IH.ui.el('span', 'ih-rec-dot'); ui.rec.append(d, document.createTextNode(S.rec.mulus ? `Batalkan, ${Math.round(S.rec.p * 100)}%` : 'Batalkan rekaman')); }
     else if (S.take) { const d = IH.ui.el('span', 'ih-rec-dot'); ui.rec.append(d, document.createTextNode('Batalkan suara')); }
     else ui.rec.textContent = 'Rekam 45 dtk';
     ui.scrub.disabled = busy;
@@ -3465,7 +3487,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
   IH.ui.register({ id: 'sutradara', label: 'Sutradara', title: 'Mode Sutradara: video Pintu 1', action: () => open() });
 
-  IH.sutradara = { gaya: gantiGaya, rasio(r) { pause(); S.ratio = r; applySize(); refresh(); }, open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
+  IH.sutradara = { gaya: gantiGaya, rasio(r) { pause(); S.ratio = r; applySize(); refresh(); }, open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, maju: S.rec ? S.rec.p : 0, hasil: S.lastFile, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
 })();
 
 // ---- 6
