@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.7.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.8.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -36,7 +36,7 @@ Reaksi karakter ada di daftar `KLIP_REAKSI` di `js/sim.js`. Satu objek baru di d
 | `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
-| `alat/` | Pembuat remix musik dan dialog film. `potret-karakter.js` dan `potret-aset.js` memotret ulang gambar, `cocok-gambar.js` memberi tahu gambar yang tertinggal dari desainnya. `sambung-balai.js` menyambungkan ulang halaman tempat setelah folder `balai/` diganti. `panggang-balai.js` mengubah model balai menjadi latar ringan di `data/rumah/` |
+| `alat/` | Pembuat remix musik dan dialog film. `potret-karakter.js` dan `potret-aset.js` memotret ulang gambar, `ukur-beban.js` menyimpan hasil ukur supaya tidak dihitung ulang, `tanpa-browser.js` menjalankan halaman di Node, `gambar-tautan.js` membuat gambar pratinjau tautan, `cocok-gambar.js` memberi tahu gambar yang tertinggal dari desainnya. `sambung-balai.js` menyambungkan ulang halaman tempat setelah folder `balai/` diganti. `panggang-balai.js` mengubah model balai menjadi latar ringan di `data/rumah/` |
 | `data/` | `semesta.json`: naskah film, tempat, dan ruang. `suara_ep1.json`: daftar berkas suara Episode 1 |
 
 Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
@@ -52,6 +52,16 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.8.0
+- **Balai bisa digulir selagi disiapkan** (`balai/bersama/halaman.js`). Bahan disusun satu per satu selagi halaman tetap bisa digulir. Saat halaman diam, bahan untuk bagian berikutnya disiapkan lebih dulu, jadi guliran pertama ke ruang baru tidak tersendat.
+- **Kekuatan bahan menjadi data** (`balai/bersama/balai.js`). Tebal selaput, relief, tembus cahaya, dan angin dikirim sebagai angka, bukan ditulis di dalam kode gambar. Bahan yang sejenis berbagi satu program: Ruang Makan turun dari 55 menjadi 43, Central Hub dari 58 menjadi 49.
+- **Mode Gabungkan menggambar sepertiganya** (`js/gabung.js`). Semua jala diam di dalam satu part dijahit menjadi satu, dengan warna dan kilau dicatat di tiap titiknya. Jumlah gambar per bingkai turun dari 233 sampai 947 menjadi 71 sampai 305. Segitiga dan bentuknya sama.
+- **Titan dibangun lebih cepat** dengan hasil yang sama persis: penyatuan titik memakai angka, bukan kalimat (`js/titan.js`).
+- **Sembilan konektor Elder terbuka**: Sparky A (5, 6, 13), Pixel B (16, 17), Nova A (1, 9, 13), Flora A (1). Semua 288 konektor Elder kini punya ruang untuk disambung.
+- **Buku ukur** (`alat/ukur-beban.js`, `alat/beban.json`, skema `infinite-hub/beban@1`): beban dan sidik gambar 10 balai, 72 karakter, gabungan, dan film. Yang dihitung ulang hanya bagian yang sumbernya berubah.
+- **Uji tanpa browser** (`alat/tanpa-browser.js`): halaman aplikasi dijalankan dan digambar di dalam Node. `potret-karakter.js` bisa memakainya dengan `--tanpa-browser`.
+- **Sisi kecil**: gambar pratinjau tautan dan warna bilah HP untuk semua halaman (`alat/gambar-tautan.js`, `alat/sambung-balai.js`), nama kanvas untuk pembaca layar, bidang sentuh kata yang lebih tinggi, dan judul halaman yang mengikuti bagian yang dibuka.
 
 ### v13.7.0
 - **Tablet Hub** (`balai/tablet/`): 286 fungsi dari semua balai sebagai ikon dalam 18 app. Tiap fungsi menyebut cara kerjanya, tempat lain yang memakai cara yang sama, tautan ke tempat aslinya, dan kode rekamnya. Daftarnya dirakit dari sumber aslinya oleh `node alat/rakit-tablet.js`. Ikonnya disusun menjadi 17 lembar, jadi layar pertama cukup mengunduh satu lembar kecil.

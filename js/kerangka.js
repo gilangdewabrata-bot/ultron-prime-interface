@@ -156,11 +156,12 @@
   };
   // v13.7.0: #panggung-alat-<id> membuka satu alat, dan #panggung-alat-gabung-sparky-gearbox-baby-tirano membuka gabungannya. Dipakai Tablet Hub
   const sandi = (q) => { const k = (x) => SEMESTA.KLAN.findIndex((z) => z[0] === x), a = k(q[0]), b = k(q[1]), n = ['tirano', 'brakio', 'stego', 'trisera', 'ptera', 'penunggang', 'menara', 'perangkak', 'peluncur'].indexOf(q[3]) + 1; return a < 0 || b < 0 ? undefined : { a, b, fase: Math.max(0, ['baby', 'teen', 'adult', 'elder'].indexOf(q[2])), pola: n, benih: 0 }; };
-  const scroll = {};
+  const scroll = {}, JUDUL = document.title;
   function show(v, sub) {
     if (IH.view && IH.view !== 'panggung') scroll[IH.view] = $('v-' + IH.view).scrollTop;
     const changed = IH.view !== v;
     IH.view = v; document.body.dataset.view = v;
+    { const q = document.querySelector(`#nav [data-view="${v}"]`); document.title = v === 'panggung' || !q ? JUDUL : q.textContent.trim() + ' | Infinite Hub Universe'; }   // riwayat browser menyebut bagian yang dibuka
     IH.paused = v !== 'panggung';
     VIEWS.forEach((x) => { $('v-' + x).hidden = x !== v; });
     document.querySelectorAll('#nav [data-view]').forEach((a) => (a.dataset.view === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));

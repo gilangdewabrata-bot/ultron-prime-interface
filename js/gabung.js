@@ -22,6 +22,39 @@
   const hp = () => window.innerWidth < 768;
 
   // ---------- 1. panen ----------
+  // Meringankan gambar: semua jala diam di dalam satu kelompok dijahit menjadi satu, walaupun bahannya berbeda. Warna, kasar, logam, dan pijar tiap bahan dicatat di titiknya
+  // (data, bukan kode), jadi satu bahan palet menggambar semuanya. Roda yang berputar, kaca, dan bahan bertekstur tetap sendiri. Bentuk dan warnanya tidak berubah.
+  const PIJAR = 8, dicat = (q) => { q.onBeforeCompile = (h) => {
+    h.vertexShader = 'attribute vec4 aWarna, aPijar; varying vec4 vWarna, vPijar;\n' + h.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWarna = aWarna; vPijar = aPijar;');
+    h.fragmentShader = 'varying vec4 vWarna, vPijar;\n' + h.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vWarna.rgb;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor *= vWarna.a;').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= vPijar.a;').replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance += vPijar.rgb * ${PIJAR.toFixed(1)};`);
+  }; q.customProgramCacheKey = () => 'ih-palet'; return q; };
+  const PETA = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap', 'alphaMap', 'envMap', 'aoMap', 'lightMap', 'displacementMap', 'clearcoatMap', 'clearcoatNormalMap', 'clearcoatRoughnessMap', 'transmissionMap'];
+  function kunciPalet(m) {   // kosong = bahan ini tidak bisa masuk palet
+    if (!m || Array.isArray(m) || m.transparent || !m.isMeshStandardMaterial || m.vertexColors || m.flatShading || m.wireframe || m.alphaTest || !m.visible || m.transmission || m.sheen || m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile || PETA.some((k) => m[k])) return '';
+    const c = m.color, e = m.emissive, n = m.emissiveIntensity; if (max(c.r, c.g, c.b) > 1 || max(e.r, e.g, e.b) * n > PIJAR) return '';
+    return [m.type, m.side, m.envMapIntensity, m.toneMapped, m.fog, m.depthTest, m.depthWrite, m.clearcoat || 0, m.clearcoat ? m.clearcoatRoughness : 0, m.isMeshPhysicalMaterial ? m.reflectivity : 0].join('|');
+  }
+  function padatkan(g, putar, palet) {
+    const Nm = new THREE.Matrix3(), L = new Map();
+    const jalan = (o, induk) => { if ((putar && putar.has(o)) || !o.visible) return; const q = o.geometry; let M = induk; if (o !== g) { o.updateMatrix(); M = induk.clone().multiply(o.matrix); }   // letak dihitung terhadap g saja, jadi tidak bergantung pose
+      if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && q.attributes.position && q.attributes.normal && !q.attributes.position.isInterleavedBufferAttribute && !q.morphAttributes.position && !q.groups.length && q.drawRange.count === Infinity && o.onBeforeRender === THREE.Object3D.prototype.onBeforeRender) { const b = kunciPalet(o.material), k = b && b + '#' + o.renderOrder; if (k) { if (!L.has(k)) L.set(k, []); L.get(k).push([o, M]); } }
+      o.children.forEach((c) => jalan(c, M)); };
+    jalan(g, new THREE.Matrix4());
+    L.forEach((daftar, k) => {
+      if (daftar.length < 2) return; let nv = 0, ni = 0; daftar.forEach(([o]) => { const q = o.geometry, c = q.attributes.position.count; nv += c; ni += q.index ? q.index.count : c; });
+      const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), W = new Uint16Array(nv * 4), E = new Uint16Array(nv * 4), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v = 0, w = 0;
+      daftar.forEach(([o, M]) => {
+        const q = o.geometry, a = q.attributes.position.array, b = q.attributes.normal.array, c = q.attributes.position.count, m = o.material, e = M.elements, f = Nm.getNormalMatrix(M).elements, U = (x) => Math.round(klem(x) * 65535), n = m.emissiveIntensity / PIJAR, cw = [U(m.color.r), U(m.color.g), U(m.color.b), U(m.roughness)], ce = [U(m.emissive.r * n), U(m.emissive.g * n), U(m.emissive.b * n), U(m.metalness)];
+        for (let i = 0; i < c; i++) { const r = i * 3, t = (v + i) * 3, x = a[r], y = a[r + 1], z = a[r + 2], X = b[r], Y = b[r + 1], Z = b[r + 2]; P[t] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[t + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[t + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+          const A1 = f[0] * X + f[3] * Y + f[6] * Z, B1 = f[1] * X + f[4] * Y + f[7] * Z, C1 = f[2] * X + f[5] * Y + f[8] * Z, l = Math.sqrt(A1 * A1 + B1 * B1 + C1 * C1) || 1; N[t] = A1 / l; N[t + 1] = B1 / l; N[t + 2] = C1 / l; W.set(cw, (v + i) * 4); E.set(ce, (v + i) * 4); }
+        const ix = q.index && q.index.array, mm = ix ? ix.length : c, balikSisi = M.determinant() < 0; for (let i = 0; i < mm; i += 3) { const x = ix ? ix[i] : i, y = ix ? ix[i + 1] : i + 1, z = ix ? ix[i + 2] : i + 2; I[w++] = v + x; I[w++] = v + (balikSisi ? z : y); I[w++] = v + (balikSisi ? y : z); } v += c;
+      });
+      const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(P, 3)); q.setAttribute('normal', new THREE.BufferAttribute(N, 3)); q.setAttribute('aWarna', new THREE.BufferAttribute(W, 4, true)); q.setAttribute('aPijar', new THREE.BufferAttribute(E, 4, true)); q.setIndex(new THREE.BufferAttribute(I, 1));
+      const k2 = k.slice(0, k.lastIndexOf('#')); if (!palet.has(k2)) { const a = daftar[0][0].material, b = { color: 0xffffff, roughness: 1, metalness: 1, side: a.side, envMapIntensity: a.envMapIntensity, toneMapped: a.toneMapped, fog: a.fog, depthTest: a.depthTest, depthWrite: a.depthWrite }; palet.set(k2, dicat(a.isMeshPhysicalMaterial ? new THREE.MeshPhysicalMaterial(Object.assign(b, { clearcoat: a.clearcoat, clearcoatRoughness: a.clearcoatRoughness, reflectivity: a.reflectivity })) : new THREE.MeshStandardMaterial(b))); }
+      const baru = new THREE.Mesh(q, palet.get(k2)); baru.renderOrder = daftar[0][0].renderOrder; g.add(baru);
+      daftar.forEach(([o]) => { o.geometry.dispose(); if (o.children.length) { const k = new THREE.Group(); k.name = o.name; k.position.copy(o.position); k.quaternion.copy(o.quaternion); k.scale.copy(o.scale); k.visible = o.visible; o.parent.add(k); o.children.slice().forEach((c) => k.add(c)); } o.parent.remove(o); });
+    });
+  }
   function ambil(d, f, v) {
     const opsi = currentVariant, lama = ihBuild, ringan = ihRingan, bayang = isSilhouette; let R;
     currentVariant = v; ihRingan = hp(); isSilhouette = false;
@@ -31,7 +64,7 @@
     akar.children.slice().forEach((c) => { if (c.name === 'IH_HD') H = c; else if (c.name === 'IH_LEG') K.push(c); else if (!L.includes(c) && !W.includes(c)) lain.push(c); });
     const titikDari = (o, st) => { const t = []; o.traverse((m) => { if (!m.isMesh || !m.visible || !m.geometry.attributes.position) return; const a = m.geometry.attributes.position, n = max(1, Math.floor(a.count / (st || 400))); for (let i = 0; i < a.count; i += n) t.push(p.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld).toArray()); }); return t; };
     // batas badan: 4% titik terluar tidak dihitung, supaya antena dan hiasan tidak mengubah ukurannya
-    const batas = (T, q) => { const k = [0, 1, 2].map((i) => T.map((t) => t[i]).sort((a, b) => a - b)), n = T.length - 1; return n < 0 ? null : { min: k.map((a) => a[Math.floor(n * q)]), max: k.map((a) => a[Math.floor(n * (1 - q))]) }; };
+    const batas = (T, q) => { const n = T.length - 1, k = [0, 1, 2].map((i) => { const a = new Float64Array(n + 1); for (let j = 0; j <= n; j++) a[j] = T[j][i]; return a.sort(); }); return n < 0 ? null : { min: k.map((a) => a[Math.floor(n * q)]), max: k.map((a) => a[Math.floor(n * (1 - q))]) }; };
     const inti = lain.filter((c) => !(c.userData && (c.userData.isAura || c.userData.isGroundShadow)) && !c.isSprite), pusatnya = inti.filter((c) => abs(c.position.x) < 0.02), B = batas([].concat(...(pusatnya.length ? pusatnya : inti).map((c) => titikDari(c))), 0.04);
     const c = B.min.map((x, i) => (x + B.max[i]) / 2), s = B.max.map((x, i) => x - B.min[i]), root = new THREE.Group(), bagian = [];
     const lepas = (jenis, L2, pusat) => {
@@ -52,10 +85,12 @@
   // ---------- 3. pola: semua letak akhir sebagai data ----------
   // tuju = { p: letak pangkal, e: putaran tambahan [x, y, z], k: skala }
   const QE = (e) => new THREE.Quaternion().setFromEuler(new THREE.Euler(e[0], e[1], e[2], 'YXZ'));
+  // putaran sebuah letak dipakai untuk ribuan titik, jadi dihitung sekali selama sudutnya sama
+  const putarDari = (o) => { if (o.q) return o.q; const e = o.e, c = o._q; if (c && c.x0 === e[0] && c.y0 === e[1] && c.z0 === e[2]) return c.q; const q = QE(e); Object.defineProperty(o, '_q', { value: { x0: e[0], y0: e[1], z0: e[2], q }, enumerable: false, writable: true, configurable: true }); return q; };
   // Siluet dinosaurus. Kepala robot pertama jadi kepala dino, kepala robot kedua duduk di punggungnya, jadi kedua wajah tetap terlihat.
   function susunDino(A, B, pola, lega) {
     const W = (A.s[0] + B.s[0]) / 2, kA = max(0.85, min(1.18, W / A.s[0])), kB = max(0.85, min(1.18, W / B.s[0])), hA = A.s[1] * kA, hB = B.s[1] * kB, dA = A.s[2] * kA, dB = B.s[2] * kB, U = (hA + hB) / 2, Dm = (dA + dB) / 2, T = new Map(), tiang = [], kunci = [], rantai = [], hiasan = [];
-    const taruh = (x, p, e, k, q) => { const o = { p, e: e || [0, 0, 0], k: k || 1 }; if (q) { o.q = q; const r = new THREE.Euler().setFromQuaternion(q, 'YXZ'); o.e = [r.x, r.y, r.z]; } T.set(x, o); return o; }, putar = (o, t) => vv(t).multiplyScalar(o.k).applyQuaternion(o.q || QE(o.e)).toArray();
+    const taruh = (x, p, e, k, q) => { const o = { p, e: e || [0, 0, 0], k: k || 1 }; if (q) { o.q = q; const r = new THREE.Euler().setFromQuaternion(q, 'YXZ'); o.e = [r.x, r.y, r.z]; } T.set(x, o); return o; }, putar = (o, t) => vv(t).multiplyScalar(o.k).applyQuaternion(putarDari(o)).toArray();
     const keTengah = (x, c, e, k) => { const o = taruh(x, [0, 0, 0], e, k), m = putar(o, x.tengah); o.p = c.map((q, i) => q - m[i]); return o; }, tapak = (x, X, Z, e, k) => { const o = taruh(x, [X, 0, Z], e, k); let y = 9; x.titik.forEach((t) => { y = min(y, putar(o, t)[1]); }); o.p[1] = -y; return o; };
     // mengarahkan sayap: ujungnya ke arah d, mukanya ke arah n
     const arahkan = (x, p, d, n, panjang, kMaks) => { const t = vv(x.tengah).normalize(), u = x.ukur, tipis = u[0] <= u[1] && u[0] <= u[2] ? [1, 0, 0] : u[1] <= u[2] ? [0, 1, 0] : [0, 0, 1], dasar = (a, b) => { const y = vv(a).normalize(), z = vv(b); z.addScaledVector(y, -z.dot(y)); if (z.length() < 0.05) z.set(0.3, 0.2, 1).addScaledVector(y, -y.dot(new V3(0.3, 0.2, 1))); z.normalize(); return new THREE.Matrix4().makeBasis(new V3().crossVectors(y, z), y, z); }; return taruh(x, p, null, max(0.6, min(kMaks || 2, panjang / max(0.05, 2 * vv(x.tengah).length()))), new THREE.Quaternion().setFromRotationMatrix(dasar(d, n).multiply(dasar(t.toArray(), tipis).invert()))); };
@@ -114,7 +149,7 @@
   function susun(A, B, pola, r) {
     if (DINO.includes(pola)) { let q; for (const n of [1, 1.3, 1.6, 2]) { q = susunDino(A, B, pola, n); if (!periksa(q).length) break; } return q; }   // kakinya direnggangkan sampai imbang
     const W = (A.s[0] + B.s[0]) / 2, kA = klem(W / A.s[0] - 0.85) * 1 + 0.85 > 1.18 ? 1.18 : max(0.85, W / A.s[0]), kB = max(0.85, min(1.18, W / B.s[0])), hA = A.s[1] * kA, hB = B.s[1] * kB, dA = A.s[2] * kA, dB = B.s[2] * kB, T = new Map(), tiang = [], kunci = [];
-    const taruh = (x, p, e, k) => { const o = { p, e: e || [0, 0, 0], k: k || 1 }; T.set(x, o); return o; }, putar = (o, t) => vv(t).multiplyScalar(o.k).applyQuaternion(QE(o.e)).toArray();
+    const taruh = (x, p, e, k) => { const o = { p, e: e || [0, 0, 0], k: k || 1 }; T.set(x, o); return o; }, putar = (o, t) => vv(t).multiplyScalar(o.k).applyQuaternion(putarDari(o)).toArray();
     const keTengah = (x, c, e, k) => { const o = taruh(x, [0, 0, 0], e, k), m = putar(o, x.tengah); o.p = c.map((q, i) => q - m[i]); return o; };
     const tapak = (x, X, Z, e, k) => { const o = taruh(x, [X, 0, Z], e, k); let y = 9; x.titik.forEach((t) => { y = min(y, putar(o, t)[1]); }); o.p[1] = -y; return o; };   // titik terendah kaki selalu di lantai
     const ikut = (x, R, pusat, k, e) => { const o = taruh(x, [0, 0, 0], e, k); o.p = pusat.map((q, i) => q + (x.pivot[i] - R.c[i]) * k); return o; };   // letak asli terhadap badannya sendiri
@@ -266,6 +301,7 @@
     // kotak tiga babak untuk kamera
     const ukurKotak = (T) => { pose(T); makhluk.updateMatrixWorld(true); const q = new THREE.Box3(); P.forEach((x) => q.expandByObject(x.g)); if (T >= D) rangka.forEach((x) => q.expandByObject(x[0])); return { min: q.min.toArray(), max: q.max.toArray() }; };
     const kotak = { awal: ukurKotak(0), jam: { min: [-RX * 1.22, pusatJam[1] - RX * 1.28, -0.5], max: [RX * 1.22, pusatJam[1] + RX * 1.28, 0.5] }, akhir: ukurKotak(D) };
+    { const palet = new Map(), putar = new Set(A.spin.concat(B.spin).map((q) => q.mesh)); P.forEach((x) => padatkan(x.g, putar, palet)); rangka.forEach(([g]) => padatkan(g, null, palet)); gigi.forEach((g) => padatkan(g, null, palet)); }
     // kaki tidak boleh menembus lantai dan makhluk darat harus menyentuhnya
     const bulat = (x) => (Array.isArray(x) ? x.map(bulat) : Math.round(x * 1e4) / 1e4), hitung = (j) => P.filter((x) => x.jenis === j).length;
     const resep = { skema: 'infinite-hub/gabung@1', robot: [A, B].map((R) => ({ nama: DOORS[R.d].name, pintu: R.d + 1, fase: FASE[fase], opsi: R.v })), benih: nomor, pola, jumlah: { badan: 2, kepala: hitung('kepala'), lengan: P.filter((x) => x.jenis === 'lengan' && !Q.T.get(x).kaki).length, kaki: P.filter((x) => x.jenis === 'kaki' || Q.T.get(x).kaki).length, sayap: hitung('sayap') }, bagian: P.map((x) => { const t = Q.T.get(x); return { robot: DOORS[x.R.d].name, part: x.jenis, letak: bulat(t.p), putaran: bulat(t.e), skala: bulat(t.k) }; }), ruas: (Q.rantai || []).map((c) => ({ nama: c.nama, titik: bulat(c.P), jariAwal: bulat(c.r0), jariAkhir: bulat(c.r1), jumlah: c.n, sirip: bulat(c.sirip) })), hiasan: (Q.hiasan || []).map((c) => Object.assign({}, c, c.p ? { p: bulat(c.p) } : { dari: bulat(c.dari), ke: bulat(c.ke) }, { r: bulat(c.r) })), sambungan: Q.tiang.concat(Q.kunci).map((q) => ({ dari: bulat(q[0]), ke: bulat(q[1]), jari: bulat(q[2]) })), tapak: bulat(Q.tapak), titikBerat: bulat(Q.berat), cadanganImbang: bulat(Q.sisa), lantai: bulat(kotak.akhir.min[1]), periksa: periksa(Q) };

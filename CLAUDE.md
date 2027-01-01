@@ -66,6 +66,9 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 - Film, Ruang Makan, dan Katalog memakai benda yang sama dari `balai/bersama/aset.js`. Film lama tetap tampilan bawaan sampai pemilik setuju.
 
 ## Beban komputasi
+- Mulai dari `node alat/ukur-beban.js`: buku ukur di `alat/beban.json` menyebut kelompok mana yang berubah. Setelah mengubah bentuk atau bahan, jalankan `--hitung`; kelompok yang lain tidak perlu digambar ulang. Uji yang mengharuskan gambar sama persis memakai `--periksa`.
+- Angka yang membedakan dua bahan dikirim sebagai uniform atau dicatat di titik (lihat `kait` di `balai/bersama/balai.js` dan `padatkan` di `js/gabung.js`), bukan ditulis di dalam kode shader. Tiap variasi kode shader menjadi satu program baru yang harus disusun HP.
+- Lampu yang hilang dan muncul mengubah program semua bahan. Kalau jumlah lampu berubah di tengah guliran, siapkan dulu lewat pemanasan di `balai/bersama/halaman.js`.
 - `ihFokus` memberi detail penuh pada satu karakter dan meringankan barisan karakter.
 - Model besar dimuat saat diminta, menggambar hanya saat berubah, dan dibuang saat ditutup.
 - Bingkai film adalah fungsi murni dari waktu `t`.

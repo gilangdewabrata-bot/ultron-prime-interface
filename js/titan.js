@@ -114,13 +114,14 @@ const IH_TITAN_ASLI = { tulang: (...x) => ihBone(...x), bola: (...x) => ihBall(.
   // Meringankan jala: titik yang berdekatan dalam satu kotak disatukan, segitiga yang menjadi garis dibuang. Tepi tetap rapat karena letaknya dihitung per kotak.
   function padat(geo, sel) {
     const P = geo.attributes.position, N = geo.attributes.normal; if (!P || !N || geo.groups.length > 1 || (geo.index ? geo.index.count : P.count) < 180) return geo;
-    const peta = new Map(), kotak = new Map(), ke = new Int32Array(P.count), wakil = [], milik = [], n = geo.index ? geo.index.count : P.count;
-    for (let i = 0; i < P.count; i++) {
-      const k = `${Math.round(P.getX(i) / sel)},${Math.round(P.getY(i) / sel)},${Math.round(P.getZ(i) / sel)}`, q = `${k}|${Math.round(N.getX(i) * 1.4)},${Math.round(N.getY(i) * 1.4)},${Math.round(N.getZ(i) * 1.4)}`;
-      let c = kotak.get(k); if (!c) kotak.set(k, c = [0, 0, 0, 0, kotak.size]); c[0] += P.getX(i); c[1] += P.getY(i); c[2] += P.getZ(i); c[3]++;
-      let w = peta.get(q); if (w === undefined) { w = wakil.length; peta.set(q, w); wakil.push(i); milik.push(c); } ke[i] = w;
+    // kotak dan arah dicatat sebagai satu angka (bukan kalimat), jadi pencariannya jauh lebih cepat. Urutan dan hasilnya sama
+    const kotak = new Map(), nt = P.count, ke = new Int32Array(nt), wakil = [], milik = [], ix = geo.index && geo.index.array, n = ix ? ix.length : nt, pa = P.array, na = N.array, B = (x) => Math.round(x) + 65536;
+    for (let i = 0; i < nt; i++) {
+      const a = i * 3, x = pa[a], y = pa[a + 1], z = pa[a + 2], k = (B(x / sel) * 131072 + B(y / sel)) * 131072 + B(z / sel), h = Math.round(na[a] * 1.4) * 9 + Math.round(na[a + 1] * 1.4) * 3 + Math.round(na[a + 2] * 1.4) + 13;
+      let c = kotak.get(k); if (!c) kotak.set(k, c = [0, 0, 0, 0, kotak.size, null]); c[0] += x; c[1] += y; c[2] += z; c[3]++;
+      const t = c[5] || (c[5] = new Int32Array(27).fill(-1)); let w = t[h]; if (w < 0) { w = t[h] = wakil.length; wakil.push(i); milik.push(c); } ke[i] = w;
     }
-    const I = []; for (let i = 0; i < n; i += 3) { const [a, b, c] = [0, 1, 2].map((k) => ke[geo.index ? geo.index.getX(i + k) : i + k]), A = milik[a][4], B = milik[b][4], C = milik[c][4]; if (A !== B && B !== C && A !== C) I.push(a, b, c); }
+    const I = []; for (let i = 0; i < n; i += 3) { const a = ke[ix ? ix[i] : i], b = ke[ix ? ix[i + 1] : i + 1], c = ke[ix ? ix[i + 2] : i + 2], A = milik[a][4], C = milik[b][4], E = milik[c][4]; if (A !== C && C !== E && A !== E) I.push(a, b, c); }
     const o = new THREE.BufferGeometry(); Object.keys(geo.attributes).forEach((nama) => { const a = geo.attributes[nama], u = a.itemSize, d = new a.array.constructor(wakil.length * u); wakil.forEach((i, j) => { for (let k = 0; k < u; k++) d[j * u + k] = nama === 'position' ? milik[j][k] / milik[j][3] : a.array[i * u + k]; }); o.setAttribute(nama, new THREE.BufferAttribute(d, u, a.normalized)); });
     o.setIndex(I); geo.dispose(); return o;
   }

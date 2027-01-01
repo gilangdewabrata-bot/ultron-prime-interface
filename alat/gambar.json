@@ -1,71 +1,71 @@
 {
  "karakter-1-11": {
-  "sumber": "dc14683d4ac80d1a",
-  "gambar": "f402e2f875a12b48",
+  "sumber": "6ac0923c31e607f0",
+  "gambar": "466a8338402c1831",
   "jumlah": 176
  },
  "pintu-12": {
-  "sumber": "4d4cf3feee43f8ad",
-  "gambar": "3905d1bc3ea07c7d",
+  "sumber": "bd481d0a88676afe",
+  "gambar": "93a33bd2b122a7e2",
   "jumlah": 16
  },
  "katalog": {
-  "sumber": "655ffb8e9ea53489",
+  "sumber": "281a75fafac663a9",
   "gambar": "13b89bea5d94b7da",
   "jumlah": 16
  },
  "balai-ruang-makan": {
-  "sumber": "2ddf9a006fdc7214",
+  "sumber": "d5f987f1dc4207cd",
   "gambar": "470fc11090bd8f80",
   "jumlah": 1
  },
  "balai-central-hub": {
-  "sumber": "8b0d07baf77a068e",
+  "sumber": "597454df31f798f0",
   "gambar": "6a44d1b5c4030df0",
   "jumlah": 1
  },
  "balai-menara-inti": {
-  "sumber": "17a92a896c29eea9",
+  "sumber": "945156ae60d1aad3",
   "gambar": "dd8750d82cd56d0a",
   "jumlah": 1
  },
  "balai-menara-navigasi": {
-  "sumber": "afa10b51fe9431e1",
+  "sumber": "c4574d3088dfb5a2",
   "gambar": "78a6509bcb7df44d",
   "jumlah": 1
  },
  "balai-pohon-besar": {
-  "sumber": "878d505cc87b7729",
+  "sumber": "b2069320fe017dfa",
   "gambar": "33a1b291fd933532",
   "jumlah": 1
  },
  "balai-taman-penyembuh": {
-  "sumber": "141b184c3cd02546",
+  "sumber": "20a4eb77d70ce7b7",
   "gambar": "55bafb3de4048016",
   "jumlah": 1
  },
  "balai-benteng-bengkel": {
-  "sumber": "c919d998f8ee16d4",
+  "sumber": "73d437a9a37e3e59",
   "gambar": "78d09bae028fa23c",
   "jumlah": 1
  },
  "balai-panggung-gema": {
-  "sumber": "e1224ab541173108",
+  "sumber": "98e8ef12bbe35370",
   "gambar": "11a19ff44832dbf8",
   "jumlah": 1
  },
  "balai-perpustakaan-tersembunyi": {
-  "sumber": "3e109951d8c160d6",
+  "sumber": "f23a10d59cd1af9f",
   "gambar": "11d307ccab15f2b2",
   "jumlah": 1
  },
  "balai-observatorium-antariksa": {
-  "sumber": "192205cf5e9a7867",
+  "sumber": "71404f6f1342f3ea",
   "gambar": "3fe4327d95b7cd3d",
   "jumlah": 1
  },
  "tablet-balai": {
-  "sumber": "1e417eeb0c86c89f",
+  "sumber": "cae6cf00f3ed7a80",
   "gambar": "71d576672612e1ca",
   "jumlah": 125
  },
@@ -75,7 +75,7 @@
   "jumlah": 13
  },
  "tablet-gabung": {
-  "sumber": "af2d844873b0847e",
+  "sumber": "0174726b7f30349e",
   "gambar": "3c6e9564fda2da89",
   "jumlah": 9
  },

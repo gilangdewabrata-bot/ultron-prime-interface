@@ -10,6 +10,9 @@ window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, 
   try { if (!T || !buat) throw 0; R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
   if (!R) { $('#hari').hidden = true; $$('.bagian').forEach(b => b.disabled = true); return; }
 
+  /* kanvas diberi nama dari judul halaman untuk pembaca layar, dan kata yang bisa disentuh diberi bidang sentuh setinggi jari tanpa menggeser barisnya */
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Model 3D ' + ($('h1') || { textContent: document.title }).textContent.trim());
+  { const g = document.createElement('style'); g.textContent = '.bagian{position:relative}.bagian::after{content:"";position:absolute;inset:-9px -5px}'; document.head.append(g); }
   $('#diam').after(cv); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.setClearColor(0, 0);
   const S = new T.Scene(), K = new T.PerspectiveCamera(24, 1, 5, 700), warna = h => new T.Color(h).convertSRGBToLinear();
   /* studio kecil: bidang cahaya hangat dan dingin yang dipantulkan logam */
@@ -90,6 +93,24 @@ window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, 
   const pengukur = new ResizeObserver(() => { ukur(); jangkarkan(); gulir(); }); pengukur.observe(pang); pengukur.observe($('#teks'));
   addEventListener('scroll', gulir, { passive: true }); document.fonts && document.fonts.ready.then(() => { tata(); jangkarkan(); gulir(); kotor = true; });
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); $('#diam').style.opacity = 1; }); cv.addEventListener('webglcontextrestored', () => { R.shadowMap.needsUpdate = true; kotor = true; $('#diam').style.opacity = 0; });
-  ukur(); jangkarkan(); gulir(); p = tuju; R.shadowMap.needsUpdate = true; requestAnimationFrame(putaran);
+  ukur(); jangkarkan(); gulir(); p = tuju; R.shadowMap.needsUpdate = true;
+  /* Pemanasan: tiap jenis bahan digambar sekali ke satu titik sudut kanvas, satu per satu, dan di antaranya halaman sempat bergerak. Selama itu gambar diam tetap tampil, jadi teksnya langsung bisa digulir.
+     Setelah gambar pertama muncul, bahan yang masih tersembunyi (isi ruang yang baru terbuka saat digulir) disusun saat halaman diam, jadi guliran pertamanya tidak tersendat. */
+  { M.atur({ ...Object.fromEntries(KEADAAN.map(k => [k, SIKAP[Math.round(p)][k] || 0])), malam }); R.debug.checkShaderErrors = /[?&]periksa/.test(location.search);
+    const LAPIS = 30, ada = new Set(), teduh = new Set(), depan = [], nanti = [], jelajah = (o, tampak) => { tampak = tampak && o.visible; if (o.isLight) o.layers.enable(LAPIS); if (o.material && o.geometry) { const m = [].concat(o.material), k = m.map(x => x.uuid).join() + (o.isInstancedMesh ? 'i' : '') + (o.geometry.attributes.color ? 'w' : ''); if (!ada.has(k)) { ada.add(k); (tampak ? depan : nanti).push(o); } } o.children.forEach(c => jelajah(c, tampak)); };
+    jelajah(S, true); let n = 0; const lapis = K.layers.mask;
+    const satu = o => { const d = (o.customDepthMaterial || 0).uuid + (o.isInstancedMesh ? 'i' : ''), potong = o.frustumCulled, l = o.layers.mask; R.shadowMap.needsUpdate = !!o.castShadow && !teduh.has(d); teduh.add(d); o.frustumCulled = false; o.layers.enable(LAPIS); K.layers.set(LAPIS);
+      try { R.setScissorTest(true); R.setScissor(0, 0, 1, 1); R.render(S, K); } finally { o.frustumCulled = potong; o.layers.mask = l; K.layers.mask = lapis; R.setScissorTest(false); } };
+    const wakil = Object.create(S); wakil.traverse = f => f(wakil.kini);
+    /* Lampu ruang ikut hilang dan muncul bersama ruangnya, dan jumlah lampu mengubah program semua bahan. Jadi keadaan tiap bagian dicoba lebih dulu, bagian terdekat duluan, lalu dikembalikan sebelum sempat tergambar. */
+    const kunci = o => [].concat(o.material).map(x => x.uuid).join() + (o.isInstancedMesh ? 'i' : '') + (o.geometry.attributes.color ? 'w' : '') + (o.isMesh && o.receiveShadow ? 'b' : ''), sudah = new Set(), isi = i => ({ ...Object.fromEntries(KEADAAN.map(k => [k, SIKAP[i][k] || 0])), malam });
+    const tampakDi = i => { let n = 0; const A = []; M.atur(isi(i)); S.traverseVisible(o => { if (o.isPointLight) n++; else if (o.material && o.geometry) A.push(o); }); return A.filter(o => { const k = n + kunci(o); return !sudah.has(k) && sudah.add(k); }); };
+    const kini = Math.round(p), antre = [...SIKAP.keys()].filter(i => !SIKAP[i].maket).sort((a, b) => Math.abs(a - kini) - Math.abs(b - kini)); let bagian = -1, L = [];
+    const sisa = () => { if (kotor || p !== tuju || !tampil || document.hidden || larut) return setTimeout(sisa, 200); const st = { ...M.st }, nada = M.saatNada; let q = 0; M.saatNada = null;
+      const t = performance.now(), ada0 = R.info.programs.length;
+      /* satu giliran: paling banyak satu program baru, atau 8 milidetik bahan yang programnya sudah ada */
+      try { do { if (!L.length && antre.length) { bagian = antre.shift(); L = tampakDi(bagian); if (bagian === kini) L = []; } else if (L.length) { M.atur(isi(bagian)); wakil.kini = L.shift(); R.compile(wakil, K); } else if (nanti.length) { wakil.kini = nanti.shift(); R.compile(wakil, K); } else q = 1; } while (!q && R.info.programs.length === ada0 && performance.now() - t < 8); } catch (e) { q = 1; }
+      M.atur(st); M.saatNada = nada; if (!q) setTimeout(sisa, L.length ? 40 : 90); };
+    const susun = () => { const t = performance.now(); try { while (n < depan.length && performance.now() - t < 14) satu(depan[n++]); } catch (e) { n = depan.length; } if (n < depan.length) return setTimeout(susun); R.shadowMap.needsUpdate = kotor = true; requestAnimationFrame(putaran); setTimeout(sisa, 700); }; setTimeout(susun); }
   window.BALAI = { get lensa() { return !!lens; }, M, st, R, S, K, gambarUlang: () => { kotor = true; }, jangkar: () => jangkar, p: () => p, segi: () => [M.segitiga(), R.info.render.calls, R.info.render.triangles, q] };
 };
