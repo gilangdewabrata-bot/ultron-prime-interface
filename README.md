@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v12.2.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v12.3.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,13 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v12.3.0
+- **Enam belas badan Elder baru** di `js/sesepuh.js`. Tiap Elder menjadi sebuah tempat: kumbang Hercules berlengkung petir, skarab di atas bola matahari anyaman, belalang daun yang duduk melayang, bengkel berjalan dengan kota kecil di punggung, semut pembawa lampu madu, gaun lonceng berpiringan suara, kecapi bulan sabit, sarang berlaci, angka delapan dari kristal, observatorium berkaki tiga, ekor galaksi, pohon berpintu dan berjendela, bunga lonceng terbalik, giroskop, dan layang-layang naga.
+- **Panel "18 soket"** di menu Alat (`js/soket.js`). Soket menyala menurut urutan tumbuhnya: 6 saat Baby, 10 saat Teen, 14 saat Adult, 18 saat Elder. Ketuk satu nomor untuk memutar kamera ke letaknya.
+- Panel Daur hidup menjelaskan bentuk tiap Elder satu per satu, dengan catatan bahwa serangga asli tidak punya tahap ini.
+- Bongkar pasang mengenali Elder yang beratap di atas kepala (kanopi, teropong, lampu madu). Kepalanya keluar miring ke depan.
+- Hasil uji part cocok dan audit Pixel serta Nova di `js/audit.js` dihitung ulang dengan badan Teen, Adult, dan Elder yang baru. Angka lama masih memakai bentuk sebelumnya.
 
 ### v12.2.0
 - **Delapan balai** di folder `balai/`: satu halaman 3D untuk tiap klan, satu kota sebagai pintu masuk, dan Lingkar Delapan yang menghubungkan semuanya. Mesin bersamanya hanya satu, di `balai/bersama/`.

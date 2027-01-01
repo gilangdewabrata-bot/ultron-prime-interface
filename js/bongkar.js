@@ -82,7 +82,8 @@
     const P = kepala.getWorldPosition(new THREE.Vector3()), kb = new THREE.Box3().setFromObject(kepala), bb = kotakDari(badan), v = new THREE.Vector3();
     const d = kb.getCenter(new THREE.Vector3()).sub(bb.getCenter(new THREE.Vector3()));
     // semut dan lalat kepalanya di depan badan, jadi keluarnya miring ke depan
-    const arah = P.z > 0.07 * H && d.z > 0.45 * Math.max(0.01, d.y) ? new THREE.Vector3(0, Math.max(d.y, 0.55 * d.z), d.z).normalize() : UP.clone();
+    // badan yang beratap di atas kepala (kanopi, lampu, teropong) menyebut sendiri jalan keluarnya
+    const arah = A.rig.keluar ? new THREE.Vector3(...A.rig.keluar.arah).normalize() : P.z > 0.07 * H && d.z > 0.45 * Math.max(0.01, d.y) ? new THREE.Vector3(0, Math.max(d.y, 0.55 * d.z), d.z).normalize() : UP.clone();
     const lebar = Math.min(kb.max.x - kb.min.x, 0.36 * H) / 2, titik = (list) => {
       const out = [];
       list.forEach((o) => o.traverse((m) => {
@@ -106,11 +107,11 @@
   // Kosongkan isi leher di dalam slot, supaya slotnya benar-benar berongga.
   // Segitiga yang seluruhnya di dalam slot dibuang; yang terpotong ditarik rapat ke dinding luar slot
   function lubangi(badan, K) {
-    const M0 = new THREE.Matrix4().compose(K.di, new THREE.Quaternion().setFromUnitVectors(UP, K.arah), new THREE.Vector3(1, 1, 1)), inv = M0.clone().invert(), v = new THREE.Vector3(), R = K.R, miring = K.arah.z > 0.3;
+    const M0 = new THREE.Matrix4().compose(K.di, new THREE.Quaternion().setFromUnitVectors(UP, K.arah), new THREE.Vector3(1, 1, 1)), inv = M0.clone().invert(), v = new THREE.Vector3(), R = K.R, miring = K.arah.z > 0.3 && !A.rig.keluar, atap = A.rig.keluar ? A.rig.body.localToWorld(new THREE.Vector3(0, A.rig.keluar.atap, 0)).y : Infinity;
     badan.forEach((o) => o.traverse((m) => {
       if (!m.isMesh || m.geometry.groups.length > 1 || !m.geometry.attributes.position) return;
       const a = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : a.count, ke = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), dalam = new Uint8Array(a.count), geser = new Uint8Array(a.count), sisa = []; let kena = false;
-      for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(ke); if (v.y > 0.05 * R && v.y < 7 * R && v.x * v.x + v.z * v.z < (miring && v.y > 0.5 * R ? 6.5 : 1.6) * R * R) { dalam[i] = 1; kena = true; } }
+      for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); if (v.y > atap) continue; v.applyMatrix4(inv); if (v.y > 0.05 * R && v.y < 7 * R && v.x * v.x + v.z * v.z < (miring && v.y > 0.5 * R ? 6.5 : 1.6) * R * R) { dalam[i] = 1; kena = true; } }
       if (!kena) return;
       // hiasan kecil yang tersentuh slot (bulu, kancing) dibuang utuh, tidak ditarik
       const akar = new Int32Array(a.count).map((_, i) => i), cari = (i) => { while (akar[i] !== i) i = akar[i] = akar[akar[i]]; return i; }, peta = new Map();
@@ -277,7 +278,7 @@
     }
     const miring = 1.05 * w * klem((L.arah.z - 0.2) * 3);
     const intip = A.engsel.length && !A.fokus ? S01(3.9, 4.8, T) * (1 - S01(5.5, 6.6, T)) * 2.5 : 0;
-    const yaw = A.yaw + A.putar + miring + intip + yawF * A.wF, pitch = A.pitch + (-0.16 + 0.52 * S01(1.7, 2.7, T)) * w + ({ kepala: 0.30, sayap: 0.75, kaki: -0.02 }[A.fk] || 0.05) * A.wF;
+    const yaw = A.yaw + A.putar + miring + intip + yawF * A.wF, rendah = !!A.rig.keluar, pitch = A.pitch + (-0.16 + (rendah ? 0.10 : 0.52) * S01(1.7, 2.7, T)) * w + ({ kepala: rendah ? -0.10 : 0.30, sayap: 0.75, kaki: -0.02 }[A.fk] || 0.05) * A.wF;
     const j = dt > 0 ? Math.min(1, dt * 7) : 1; A.target.lerp(tuju, j); A.jauh += (jauh - A.jauh) * (A.jauh ? j : 1);
     const g = TENANG.matches ? 0 : A.guncang * 0.010 * H * Math.sin(A.t * 46);
     A.kam.position.set(A.target.x + Math.sin(yaw) * Math.cos(pitch) * A.jauh, A.target.y + Math.sin(pitch) * A.jauh + g, A.target.z + Math.cos(yaw) * Math.cos(pitch) * A.jauh);

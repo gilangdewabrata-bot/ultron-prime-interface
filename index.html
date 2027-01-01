@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Infinite Hub Universe v12.2.0</title>
+<title>Infinite Hub Universe v12.3.0</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, delapan rumah klan yang bisa disusuri dalam 3D, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v12.2.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
+<meta name="description" content="Infinite Hub Universe v12.3.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -101,6 +101,8 @@ blockquote::before{content:"\201C"}blockquote::after{content:"\201D"}
 .ih-label{font-family:var(--disp);font-size:17px;font-weight:700;margin-top:6px}
 .ih-note{font-size:15px;color:var(--mute);max-width:62ch}
 .ih-daur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ih-daur button{display:grid;justify-items:center;gap:4px;min-width:0;padding:8px 2px;border:2px solid transparent;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;font:600 15px var(--disp);cursor:pointer}.ih-daur img{width:100%;height:92px;object-fit:contain}.ih-daur [aria-pressed=true]{border-color:currentColor}
+.ih-tahap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ih-tahap button{display:grid;justify-items:center;min-height:56px;padding:6px 2px;border:0;border-radius:14px;background:var(--soft);color:inherit;font:600 15px var(--disp);cursor:pointer}.ih-tahap b{font-size:21px;line-height:1.1}.ih-tahap [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ih-soket{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.ih-soket button{display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 10px;border:2px solid transparent;border-radius:14px;background:var(--soft);color:inherit;font-size:15px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}.ih-soket i{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;border:2px solid #21183d;background:#fff;color:#21183d;font:800 14px var(--disp)}.ih-soket .emas i{background:#ffd24a}.ih-soket [aria-pressed=true]{border-color:currentColor}
 .ih-ubah{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px;max-width:62ch}.ih-ubah dt{font-weight:700}.ih-ubah dd{margin:0}
 .ih-card{padding:12px 14px;border-radius:14px;background:var(--soft)}
 .ih-now{display:flex;gap:14px;align-items:center}.ih-now b{display:block;font-size:16px}.ih-now span,.ih-card span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -306,7 +308,7 @@ body.sheet-on #stage-side{display:none}
 <div id="alat-store" hidden><div id="alat">
 <div class="group"><h3>Reaksi</h3><div class="tools" id="reaksi-grid"></div></div>
 <div class="group"><h3 id="speed-label">Kecepatan gerak</h3><div class="seg" id="speed-seg" role="group" aria-labelledby="speed-label"></div></div>
-<div class="group"><h3>Buat dan rekam</h3><div class="tools" data-panels="sutradara,daur,bongkar,bengkel"><button class="tool" id="btn-swap" type="button" aria-haspopup="dialog"><span class="tl">Tukar part</span><span class="ts">Pilih part</span></button><button class="tool" id="btn-rec" type="button"><span class="tl">Rekam klip</span><span class="ts">4 detik</span></button></div></div>
+<div class="group"><h3>Buat dan rekam</h3><div class="tools" data-panels="sutradara,daur,soket,bongkar,bengkel"><button class="tool" id="btn-swap" type="button" aria-haspopup="dialog"><span class="tl">Tukar part</span><span class="ts">Pilih part</span></button><button class="tool" id="btn-rec" type="button"><span class="tl">Rekam klip</span><span class="ts">4 detik</span></button></div></div>
 <div class="group"><h3>Suara dan suasana</h3><div class="tools" data-panels="serempak,score,klan,jeda,kata,semesta,imersif"><button class="tool" id="btn-music" type="button" aria-pressed="false"><span class="tl">Musik</span><span class="ts">Mati</span></button></div></div>
 <div class="group"><h3>Tampilan</h3><div class="tools">
 <button class="tool" id="btn-lineup" type="button"><span class="tl">Lineup 4 fase</span><span class="ts"></span></button>
@@ -348,7 +350,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '12.2.0',
+    VERSION: '12.3.0',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {
