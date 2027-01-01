@@ -5,7 +5,7 @@ window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, 
   const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lp = (a, b, t) => a + (b - a) * t, ss = t => t * t * (3 - 2 * t);
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, pang = $('#panggung'), bab = [$('.judul'), ...$$('.bab')], N = SIKAP.length - 1;
   /* tautan langsung dari Tablet Hub: #bab-4 membuka bagian ke-4, #alat-tuas membuka alat coba bernama tuas */
-  const tuju = () => { const h = location.hash.slice(1), n = /^bab-(\d+)$/.exec(h), e = n ? bab[+n[1]] : /^alat-[a-z]+$/.test(h) ? $('section.' + h.slice(5)) : null; if (e) e.scrollIntoView({ block: n ? 'center' : 'start' }); }; addEventListener('hashchange', tuju); if (location.hash) { document.readyState === 'complete' ? setTimeout(tuju, 60) : addEventListener('load', () => setTimeout(tuju, 60)); }
+  const keBab = () => { const h = location.hash.slice(1), n = /^bab-(\d+)$/.exec(h), e = n ? bab[+n[1]] : /^alat-[a-z]+$/.test(h) ? $('section.' + h.slice(5)) : null; if (e) e.scrollIntoView({ block: n ? 'center' : 'start' }); }; addEventListener("hashchange", keBab); if (location.hash) { document.readyState === "complete" ? setTimeout(keBab, 60) : addEventListener("load", () => setTimeout(keBab, 60)); }
   let R, M; const cv = document.createElement('canvas');
   try { if (!T || !buat) throw 0; R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
   if (!R) { $('#hari').hidden = true; $$('.bagian').forEach(b => b.disabled = true); return; }

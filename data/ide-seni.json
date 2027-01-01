@@ -1,0 +1,261 @@
+{
+ "skema": "infinite-hub/ide@1",
+ "catatan": "Konsep seni yang diserap dari rujukan, ditulis ulang dengan bahasa sendiri dan dibangun ulang sebagai bentuk 3D sendiri. Gambar rujukan tidak disimpan di sini.",
+ "rujukan": [
+  {
+   "id": "alam-berpenghuni",
+   "isi": "Seri gambar: benda alam yang padat, bangunannya digambar sebagai garis putih di dalamnya.",
+   "sumber": "AIRI lab, unggahan 4 September 2026, 8 gambar",
+   "dilihat": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "roda-bintang",
+   "isi": "Patung meja dari delapan roda kerucut: tertutup menjadi kubus, diputar menjadi bintang.",
+   "sumber": "Hasil pencarian gambar gear cube dan gear star"
+  },
+  {
+   "id": "gaya-grafis",
+   "isi": "Daftar 19 gaya desain grafis.",
+   "sumber": "gobirdmasterclass dan sofian.dkn, bagian 3"
+  }
+ ],
+ "prinsip": [
+  "Alamnya padat dan berwarna, bangunannya hanya garis. Mata langsung tahu mana yang tumbuh dan mana yang dibuat.",
+  "Bangunan mengikuti bentuk yang sudah ada: teras di atas lembar jamur, tangga di dalam putaran keong. Tidak ada yang dipaksakan.",
+  "Selalu ada sosok kecil sebagai pembanding. Di semesta ini sosoknya Baby setinggi 1 B.",
+  "Setiap tempat punya alasan hidup, bukan hanya mirip bentuknya."
+ ],
+ "konsep": [
+  {
+   "id": "rak-jamur",
+   "nama": "Rak Jamur",
+   "folder": "pohon-besar",
+   "prinsip": "sarang,ulir",
+   "slide": 1,
+   "fungsi": "Tiga teras bertumpuk di batang pohon, dengan tangga putar di antaranya.",
+   "alasan": "Jamur rak selalu tumbuh mendatar walaupun batangnya miring. Jadi lantainya rata dengan sendirinya.",
+   "pakai": "Tempat duduk bertingkat di luar Teras Baby.",
+   "kamera": [
+    0.15,
+    0.16,
+    2.75,
+    1.1
+   ]
+  },
+  {
+   "id": "tangga-akar",
+   "nama": "Tangga Akar",
+   "folder": "menara-inti",
+   "prinsip": "sarang,ulir",
+   "slide": 2,
+   "fungsi": "Empat lantai di dalam tunggul berongga, disambung tangga yang berganti arah.",
+   "alasan": "Larva kumbang rusa tumbuh bertahun-tahun di kayu lapuk seperti ini.",
+   "pakai": "Jalan masuk kedua ke ruang Baby di bawah aula.",
+   "kamera": [
+    0.12,
+    0.2,
+    2.7,
+    1.0
+   ]
+  },
+  {
+   "id": "menara-sel",
+   "nama": "Menara Sel",
+   "folder": "perpustakaan-tersembunyi",
+   "prinsip": "susun,sarang",
+   "slide": 3,
+   "fungsi": "Satu sel satu kamar. Beberapa sel dibuka menjadi balkon kecil.",
+   "alasan": "Dinding segi enam dipakai bersama tetangganya, jadi lilin yang dibutuhkan paling sedikit.",
+   "pakai": "Ruang baca untuk satu orang.",
+   "kamera": [
+    0.15,
+    0.14,
+    2.5,
+    1.0
+   ]
+  },
+  {
+   "id": "teater-celah",
+   "nama": "Teater Celah",
+   "folder": "panggung-gema",
+   "prinsip": "bunyi,cahaya",
+   "slide": 4,
+   "fungsi": "Teater kecil di dasar retakan batu. Satu berkas cahaya turun tepat ke tengah panggung.",
+   "alasan": "Nimfa tonggeret keluar dari tanah lewat lubang sempit sebelum bernyanyi di atas.",
+   "pakai": "Panggung latihan yang tenang untuk Baby dan Teen.",
+   "kamera": [
+    0.1,
+    0.2,
+    2.3,
+    0.95
+   ]
+  },
+  {
+   "id": "paviliun-teratai",
+   "nama": "Paviliun Teratai",
+   "folder": "taman-penyembuh",
+   "prinsip": "lipat,alir",
+   "slide": 5,
+   "fungsi": "Kelopak teratai dibalik menjadi atap. Kakinya berdiri di kolam, dengan lantai melingkar di tengah.",
+   "alasan": "Bunga teratai bisa menjaga suhunya tetap hangat selama mekar, seperti ruang pemulihan.",
+   "pakai": "Gazebo di tepi parit Taman Penyembuh.",
+   "kamera": [
+    0.1,
+    0.2,
+    2.7,
+    0.95
+   ]
+  },
+  {
+   "id": "menara-batu",
+   "nama": "Menara Batu",
+   "folder": "menara-navigasi",
+   "prinsip": "imbang,ulir",
+   "slide": 7,
+   "fungsi": "Enam batu kali bertumpuk tanpa perekat. Teras dan tangganya menempel di sela-selanya.",
+   "alasan": "Banyak nimfa capung berlindung di antara batu sungai sebelum terbang.",
+   "pakai": "Tempat belajar seimbang di tepi kolam.",
+   "kamera": [
+    0.15,
+    0.16,
+    2.5,
+    0.98
+   ]
+  },
+  {
+   "id": "rumah-keong",
+   "nama": "Rumah Keong",
+   "folder": "observatorium-antariksa",
+   "prinsip": "ulir,sarang",
+   "slide": 8,
+   "fungsi": "Jalan landai mengikuti putaran cangkang, dari mulutnya sampai ke puncak.",
+   "alasan": "Larva banyak jenis kunang-kunang hidup di dekat siput darat. Cangkang kosongnya menjadi rumah baru.",
+   "pakai": "Jalan pelan dari taman Baby ke tempat melihat bintang.",
+   "kamera": [
+    0.12,
+    0.2,
+    2.5,
+    0.82
+   ]
+  }
+ ],
+ "menunggu": [
+  {
+   "slide": 6,
+   "folder": "benteng-bengkel",
+   "isi": "Gambar keenam belum diterima. Tempatnya disediakan untuk Benteng Bengkel, satu-satunya balai yang belum punya konsep dari seri ini."
+  }
+ ],
+ "gaya": {
+  "utama": {
+   "nama": "Sketsa Hidup",
+   "isi": "Gabungan line art, blueprint, dan botanical: benda alam 3D dengan garis putih yang menggambar dirinya sendiri.",
+   "mesin": "balai/bersama/sketsa.js"
+  },
+  "daftar": [
+   [
+    "Op Art",
+    "coba",
+    "Hanya untuk pola kecil yang diam. Kalau bergerak, bisa membuat pusing."
+   ],
+   [
+    "Low poly",
+    "pakai",
+    "Versi ringan untuk benda yang jauh dan HP lama."
+   ],
+   [
+    "Line art",
+    "inti",
+    "Garis bangunan di Sketsa Hidup."
+   ],
+   [
+    "Duotone",
+    "pakai",
+    "Sampul tiap klan: satu warna klan dan satu warna gelap."
+   ],
+   [
+    "Risograph",
+    "cetak",
+    "Poster dan stiker. Dua atau tiga tinta saja."
+   ],
+   [
+    "Halftone",
+    "cetak",
+    "Bayangan bertitik untuk stiker dan lembar mewarnai."
+   ],
+   [
+    "Blueprint",
+    "inti",
+    "Lembar part dan soket, siap untuk cetak 3D."
+   ],
+   [
+    "Botanical",
+    "inti",
+    "Halaman Buku Pola dan Pohon Besar."
+   ],
+   [
+    "Gothic",
+    "lewat",
+    "Runcing dan gelap. Tidak cocok untuk anak."
+   ],
+   [
+    "Baroque",
+    "lewat",
+    "Terlalu ramai untuk layar HP."
+   ],
+   [
+    "Rococo",
+    "coba",
+    "Lengkung keongnya saja, sebagai hiasan kecil."
+   ],
+   [
+    "Industrial",
+    "pakai",
+    "Benteng Bengkel: baut, pelat, dan tanda ukuran."
+   ],
+   [
+    "Scandinavian",
+    "pakai",
+    "Kamar Baby: kayu terang, sedikit benda, warna lembut."
+   ],
+   [
+    "Japanese Minimalism",
+    "pakai",
+    "Jeda Napas dan Taman Penyembuh: banyak ruang kosong."
+   ],
+   [
+    "Constructivism",
+    "coba",
+    "Judul bagian Gearbox: garis miring dan bentuk tegas."
+   ],
+   [
+    "Deconstructivism",
+    "pakai",
+    "Mode Gabungkan dan Pintu 12: bentuk yang dibongkar lalu disusun lagi."
+   ],
+   [
+    "Acid Graphics",
+    "lewat",
+    "Warnanya terlalu tajam untuk mata anak."
+   ],
+   [
+    "Suprematism",
+    "pakai",
+    "Bentuk dasar untuk tebak gambar: lingkaran, kotak, segitiga."
+   ],
+   [
+    "Frutiger Aero",
+    "pakai",
+    "Ikon tablet: bersih, cerah, dekat dengan air dan langit."
+   ]
+  ]
+ }
+}

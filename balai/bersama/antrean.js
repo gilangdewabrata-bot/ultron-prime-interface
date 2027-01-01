@@ -25,4 +25,11 @@ window.ANTREAN = [
   { id: 'laut-lensa', nama: 'Lensa Udang Mantis', untuk: 'Observatorium Antariksa', folder: 'observatorium-antariksa', status: 'antre' },
   { id: 'laut-siput', nama: 'Hiasan Siput Daun', untuk: 'Pohon Besar', folder: 'pohon-besar', status: 'antre' },
   { id: 'laut-penyu', nama: 'Kompas Penyu', untuk: 'Menara Navigasi', folder: 'menara-navigasi', status: 'antre' },
-  { id: 'laut-sifonofor', nama: 'Untaian Sifonofor', untuk: 'Perpustakaan Tersembunyi', folder: 'perpustakaan-tersembunyi', status: 'antre' }];
+  { id: 'laut-sifonofor', nama: 'Untaian Sifonofor', untuk: 'Perpustakaan Tersembunyi', folder: 'perpustakaan-tersembunyi', status: 'antre' },
+  { id: 'sketsa-rak-jamur', nama: 'Rak Jamur', untuk: 'Pohon Besar', folder: 'pohon-besar', sketsa: 'rak-jamur', guna: 'Tempat duduk bertingkat di luar Teras Baby.', status: 'antre' },
+  { id: 'sketsa-tangga-akar', nama: 'Tangga Akar', untuk: 'Menara Inti', folder: 'menara-inti', sketsa: 'tangga-akar', guna: 'Jalan masuk kedua ke ruang Baby di bawah aula.', status: 'antre' },
+  { id: 'sketsa-menara-sel', nama: 'Menara Sel', untuk: 'Perpustakaan Tersembunyi', folder: 'perpustakaan-tersembunyi', sketsa: 'menara-sel', guna: 'Ruang baca untuk satu orang.', status: 'antre' },
+  { id: 'sketsa-teater-celah', nama: 'Teater Celah', untuk: 'Panggung Gema', folder: 'panggung-gema', sketsa: 'teater-celah', guna: 'Panggung latihan yang tenang untuk Baby dan Teen.', status: 'antre' },
+  { id: 'sketsa-paviliun-teratai', nama: 'Paviliun Teratai', untuk: 'Taman Penyembuh', folder: 'taman-penyembuh', sketsa: 'paviliun-teratai', guna: 'Gazebo di tepi parit Taman Penyembuh.', status: 'antre' },
+  { id: 'sketsa-menara-batu', nama: 'Menara Batu', untuk: 'Menara Navigasi', folder: 'menara-navigasi', sketsa: 'menara-batu', guna: 'Tempat belajar seimbang di tepi kolam.', status: 'antre' },
+  { id: 'sketsa-rumah-keong', nama: 'Rumah Keong', untuk: 'Observatorium Antariksa', folder: 'observatorium-antariksa', sketsa: 'rumah-keong', guna: 'Jalan pelan dari taman Baby ke tempat melihat bintang.', status: 'antre' }];
