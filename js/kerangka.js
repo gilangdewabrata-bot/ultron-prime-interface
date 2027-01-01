@@ -153,6 +153,8 @@
     const h = location.hash.slice(1).toLowerCase(), v = VIEWS.find((x) => h === x || h.startsWith(x + '-'));
     return v ? [v, h.slice(v.length + 1)] : ['panggung', ''];
   };
+  // v13.7.0: #panggung-alat-<id> membuka satu alat, dan #panggung-alat-gabung-sparky-gearbox-baby-tirano membuka gabungannya. Dipakai Tablet Hub
+  const sandi = (q) => { const k = (x) => SEMESTA.KLAN.findIndex((z) => z[0] === x), a = k(q[0]), b = k(q[1]), n = ['tirano', 'brakio', 'stego', 'trisera', 'ptera', 'penunggang', 'menara', 'perangkak', 'peluncur'].indexOf(q[3]) + 1; return a < 0 || b < 0 ? undefined : { a, b, fase: Math.max(0, ['baby', 'teen', 'adult', 'elder'].indexOf(q[2])), pola: n, benih: 0 }; };
   const scroll = {};
   function show(v, sub) {
     if (IH.view && IH.view !== 'panggung') scroll[IH.view] = $('v-' + IH.view).scrollTop;
@@ -163,7 +165,7 @@
     document.querySelectorAll('#nav [data-view]').forEach((a) => (a.dataset.view === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     if ($('kartu').open) $('kartu').close();
     // Tombol Panggung mengikuti karakter yang baru dipilih di halaman lain
-    if (v === 'panggung') { stage().then(() => { const j = SEMESTA.baca(); if (location.hash === '#panggung' && changed && (j.p !== currentDoorIdx || j.v !== currentVariant)) IHShow(j.p, j.f, j.v); refit(); }, () => {}); return; }
+    if (v === 'panggung') { stage().then(() => { const j = SEMESTA.baca(); if (location.hash === '#panggung' && changed && (j.p !== currentDoorIdx || j.v !== currentVariant)) IHShow(j.p, j.f, j.v); refit(); if (sub.startsWith('alat-')) { const q = sub.slice(5).split('-'), t = tiles[q[0]]; if (q[0] === 'gabung') IH.bukaGabung(sandi(q.slice(1))); else if (q[0] === 'sutradara') IH.film(); else if (t) t.click(); } }, () => {}); return; }
     IH.page(v, sub);
     if (changed) $('v-' + v).scrollTop = sub ? 0 : scroll[v] || 0;
   }
