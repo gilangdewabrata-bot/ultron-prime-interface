@@ -415,8 +415,10 @@
     // roda gigi dada yang berputar pada porosnya
     b.add(ihLens(0.195, 0.045), fr, D.p(0, 0.44, 0.262), D.r);
     const roda = new THREE.Group(), pr = new THREE.Group(); pr.position.set(...D.p(0, 0.44, 0.330)); pr.rotation.x = D.r[0];
-    const gg = makeGearGeo(0.205, 0.158, 10, 0.055); gg.center(); roda.add(new THREE.Mesh(gg, sec)); pr.add(roda); T.body.add(pr); rig.spinners.push({ mesh: roda, dir: 0.7, zSpin: true });
+    const gg = makeGearGeo(0.205, 0.158, 10, 0.055); gg.center(); if (sec.userData && sec.userData.kulit) sec.userData.kulit.uv(gg); roda.add(new THREE.Mesh(gg, sec)); pr.add(roda); T.body.add(pr); rig.spinners.push({ mesh: roda, dir: 0.7, zSpin: true });
     nyala(T, T.body, ihLens(0.070, 0.050), D.p(0, 0.44, 0.335), D.r);
+    { // roda penerus kecil yang bertaut dengan roda dada
+      const f = PI * 0.3, d = 0.275, x = Math.cos(f) * d, y = 0.44 + Math.sin(f) * d, gp = makeGearGeo(0.119, 0.066, 6, 0.048), q = new THREE.Group(), r2 = new THREE.Group(); gp.center(); gp.rotateZ(f + PI); q.position.set(...D.p(x, y, 0.332)); q.rotation.x = D.r[0]; r2.add(new THREE.Mesh(gp, g)); q.add(r2); T.body.add(q); rig.spinners.push({ mesh: r2, dir: -0.7 * 10 / 6, zSpin: true }); b.add(ihBone([[0, 0.046], [1, 0.034]], D.p(x, y, 0.22), D.p(x, y, 0.365), 12, 2), fr); }
     // pinggang semut: satu sisik tegak, lalu perut bulat telur
     b.add(ihBone([[0, 0.10], [0.4, 0.066], [0.7, 0.070], [1, 0.11]], [0, 0.93, -0.40], [0, 0.96, -0.68], 14, 6), fr);
     b.add(ihBone([[0, 0.090, 0.066], [0.45, 0.110, 0.056], [0.82, 0.080, 0.038], [1, 0.030, 0.016]], [0, 0.92, -0.52], [0, 1.16, -0.56], 16, 8), sec);
@@ -478,7 +480,7 @@
     tunas(T, [0.14, 1.485, 0.02], 0.60, 0.13, [0.10, 0.98, 0.34], docGlass(m, 0x5eead4, 0x14b8a6, 0.45, 0.88), sec, { buka: 0.10 });
     tunas(T, [0.14, 1.40, -0.18], 0.44, 0.11, [0.10, 1.10, 0.20], docGlass(m, 0x5eead4, 0x14b8a6, 0.45, 0.88), sec, { buka: 0.10 });
     // roda gigi di dada depan, menghadap ke depan bawah
-    const pr = new THREE.Group(), roda = new THREE.Group(), gg = makeGearGeo(0.135, 0.102, 9, 0.042); gg.center(); roda.add(new THREE.Mesh(gg, sec)); pr.add(roda); pr.position.set(0, 1.455, 0.505); pr.rotation.x = 0.62; T.body.add(pr); rig.spinners.push({ mesh: roda, dir: 0.8, zSpin: true });
+    const pr = new THREE.Group(), roda = new THREE.Group(), gg = makeGearGeo(0.135, 0.102, 9, 0.042); gg.center(); if (sec.userData && sec.userData.kulit) sec.userData.kulit.uv(gg); roda.add(new THREE.Mesh(gg, sec)); pr.add(roda); pr.position.set(0, 1.455, 0.505); pr.rotation.x = 0.62; T.body.add(pr); rig.spinners.push({ mesh: roda, dir: 0.8, zSpin: true });
     b.add(ihLens(0.110, 0.080), fr, [0, 1.485, 0.430], [0.62, 0, 0]); nyala(T, T.body, ihLens(0.048, 0.045), [0, 1.453, 0.512], [0.62, 0, 0]);
     lengan(T, [0.21, 1.56, 0.34], [0.20, -0.26, 0.10], [0.12, -0.24, 0.42], 0.92, { sarung: sec, bahuR: 0.92 });
     // kepala lonjong menunduk ke depan, mata besar di samping, topi pandu ringan

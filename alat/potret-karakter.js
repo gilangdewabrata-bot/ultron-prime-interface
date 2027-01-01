@@ -1,8 +1,9 @@
 // Memotret karakter di panggung dengan pose dan ukuran yang sama, lalu membandingkannya dengan gambar di img/.
 // Pakai: node alat/potret-karakter.js <pintu dari> <sampai> [--tulis]   contoh: 12 12 --tulis
+// --ambang=0.3: ganti juga gambar yang selisihnya kecil, untuk part kecil yang baru.
 // Tanpa --tulis: hanya melaporkan selisihnya. Dengan --tulis: gambar yang selisihnya lebih dari 1,2 diganti, beserta ikonnya.
 // Perlu playwright. THREE_JS=/jalur/three.min.js bila CDN tidak bisa dijangkau. Setelah selesai: node alat/cocok-gambar.js --catat
-const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), akar = path.join(__dirname, '..'), [dari, sampai] = [+process.argv[2] || 1, +process.argv[3] || 12], tulis = process.argv.includes('--tulis');
+const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), akar = path.join(__dirname, '..'), [dari, sampai] = [+process.argv[2] || 1, +process.argv[3] || 12], tulis = process.argv.includes('--tulis'), ambang = +((/--ambang=([\d.]+)/.exec(process.argv.join(' ')) || [])[1] || 1.2);
 const JENIS = { html: 'text/html', js: 'text/javascript', json: 'application/json', webp: 'image/webp', css: 'text/css' }, KODE = ['SPK', 'DOC', 'GBX', 'MLD', 'PXL', 'NVA', 'FLR', 'TRB', 'D9', 'D10', 'D11', 'D12'];
 const ALAT = String.raw`window.ikon = async (u) => { const im = new Image(); im.src = u; await im.decode(); const N = 144, q = document.createElement('canvas'); q.width = q.height = N; const g = q.getContext('2d'), k = (N - 12) / Math.max(im.width, im.height), w = im.width * k, h = im.height * k, x = (N - w) / 2, y = (N - h) / 2; g.imageSmoothingQuality = 'high';
   const s = document.createElement('canvas'); s.width = s.height = N; const e = s.getContext('2d'); e.imageSmoothingQuality = 'high'; e.drawImage(im, x, y, w, h); e.globalCompositeOperation = 'source-in'; e.fillStyle = '#0b1226'; e.fillRect(0, 0, N, N);
@@ -34,7 +35,7 @@ window.potret=(d,ph,v,W,H,pad,yaw)=>{currentDoorIdx=d;currentPhaseIdx=ph;current
   const url = (f) => 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64'), simpan = (f, u) => fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); let n = 0, ganti = 0;
   for (let d = dari - 1; d < sampai; d++) for (let f = 0; f < 4; f++) for (const v of 'AB') {
     const nama = `${KODE[d]}-${f + 1}${v}.webp`, lama = path.join(akar, 'img', nama), r = await p.evaluate((a) => potret(...a), [d, f, v, 560, 640, d === 11 ? 1.34 : 1.04, .42]   /* badan panjang Pintu 12 butuh ruang lebih */), q = fs.existsSync(lama) ? await p.evaluate((a) => beda(...a), [url(lama), r.u]) : 99; n++;
-    if (q > 1.2) { ganti++; console.log(nama, 'berbeda', q.toFixed(1)); if (tulis) { simpan(lama, r.u); simpan(path.join(akar, 'img', 'i-' + nama), await p.evaluate((u) => ikon(u), r.u)); } }
+    if (q > ambang) { ganti++; console.log(nama, 'berbeda', q.toFixed(1)); if (tulis) { simpan(lama, r.u); simpan(path.join(akar, 'img', 'i-' + nama), await p.evaluate((u) => ikon(u), r.u)); } }
   }
   console.log(`pintu ${dari} sampai ${sampai}: ${n} diperiksa, ${ganti} ${tulis ? 'diganti' : 'berbeda'}`); await b.close(); process.exit(0);
 })().catch((e) => { console.error(e.message); process.exit(1); });

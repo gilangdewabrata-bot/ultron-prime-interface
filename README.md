@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.6.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.7.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,14 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.7.0
+- **Tablet Hub** (`balai/tablet/`): 286 fungsi dari semua balai sebagai ikon dalam 18 app. Tiap fungsi menyebut cara kerjanya, tempat lain yang memakai cara yang sama, tautan ke tempat aslinya, dan kode rekamnya. Daftarnya dirakit dari sumber aslinya oleh `node alat/rakit-tablet.js`.
+- **Hub Roda** (`balai/bersama/roda.js`): delapan roda kerucut yang menyatu sebagai kubus dan membuka menjadi bintang. Bentuk giginya dihitung, lalu diperiksa `node alat/periksa-roda.js`.
+- **Ide Seni** (`data/ide-seni.json`, `balai/bersama/sketsa.js`): tujuh konsep bangunan di dalam benda alam, digambar sebagai garis putih, ditambah penilaian 19 gaya grafis.
+- **Perekam mulus** (`js/rekam.js`): film digambar satu per satu lalu disusun menjadi MP4 di dalam browser. HP yang lambat hanya lebih lama, hasilnya tetap 30 gambar per detik. Browser yang belum mendukung memakai perekam lama.
+- **Satu perintah render** (`alat/ambil.js`): foto PNG atau video MP4 dari benda, mekanisme, robot, gabungan, balai, dan film.
+- **Roda gigi sungguhan** di semua robot: sisi melengkung, ujung tumpul, berceruk, permukaan tertutup. Roda dada Gearbox A di Teen dan Adult bertaut dengan roda kedua.
 
 ### v13.6.0
 - **Mode Gabungkan** (`js/gabung.js`, di Alat dan di Bertemu). Dua robot terbuka menjadi part yang melayang di roda jam, lalu part yang sama menyusun satu makhluk. Semua 64 karakter bisa dipasangkan.

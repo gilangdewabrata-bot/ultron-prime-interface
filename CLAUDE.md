@@ -8,8 +8,8 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
 | Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (makhluk Pintu 12), `js/gabung.js` (dua robot jadi satu), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
-| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/kamar-pola.js` (kamar film tampilan baru), `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
-| Pencerita | film, teks, data semesta | `js/fitur.js`, `js/sinema.js` (bayangan dan kedalaman), `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
+| Arsitek | tempat, dunia, model balai | `balai/tablet/`, `balai/bersama/roda.js`, `balai/bersama/sketsa.js`, `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/kamar-pola.js` (kamar film tampilan baru), `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
+| Pencerita | film, teks, data semesta | `js/fitur.js`, `js/rekam.js` (perekam mulus), `js/sinema.js` (bayangan dan kedalaman), `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
 | Penguji | uji headless, anggaran segitiga, lebar 360 px | semua |
 
@@ -29,6 +29,12 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 - Benda baru: tambah satu baris di `balai/bersama/antrean.js`. `id` tidak boleh diganti. Setelah bendanya jadi, ubah `status` menjadi `selesai` dan daftarkan di Katalog Aset.
 - Urutan tampil datang dari `DENYUT.urut()`. Jangan mengurutkan antrean dengan tangan.
 - Halaman yang membutuhkan Denyut menunggu `SEMESTA.denyut`. Denyut tidak pernah mengirim data ke server.
+
+## Tablet Hub dan render
+- Setelah menambah bagian balai, benda, pola, atau konsep seni, jalankan `node alat/rakit-tablet.js`, lalu `--potret` untuk ikon yang kurang. Alatnya menolak bagian yang belum punya prinsip.
+- Semua foto dan video diambil dengan `node alat/ambil.js <kode>`. Kodenya sama dengan yang tertulis di Tablet Hub.
+- Roda gigi datang dari `RODA` atau `makeGearGeo`. Setelah mengubahnya, jalankan `node alat/periksa-roda.js`.
+- Ide dari rujukan orang lain ditulis ulang di `data/ide-seni.json` beserta sumbernya. Gambar rujukannya tidak disimpan di repo.
 
 ## Folder balai
 - `balai/` diganti utuh dari berkas pemilik, lalu jalankan `node alat/sambung-balai.js`.

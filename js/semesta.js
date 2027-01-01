@@ -1,4 +1,4 @@
-// Penghubung semesta (v13.6.0). Dimuat oleh aplikasi dan oleh semua halaman di folder balai/.
+// Penghubung semesta (v13.7.0). Dimuat oleh aplikasi dan oleh semua halaman di folder balai/.
 // Isinya tiga: satu daftar tempat, satu bilah navigasi, dan satu ingatan karakter yang sedang dipilih.
 // Halaman balai cukup memuat satu baris skrip ini di <head>; pasang ulang dengan: node alat/sambung-balai.js
 (function () {

@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v13.6.0 (Mode gabung dan siluet dinosaurus, Titan makhluk purba, Buku Pola dan Denyut, tubuh mesin di balik cangkang, Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v13.7.0 (Tablet Hub, perekam mulus, roda gigi sungguhan, Mode gabung dan siluet dinosaurus, Titan makhluk purba, Buku Pola dan Denyut, tubuh mesin di balik cangkang, Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -483,7 +483,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v13.6.0)`,
+          `Kartu lore Infinite Hub (v13.7.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -3228,21 +3228,21 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Child-safe: toy helmet, soft rounded clamps with pads, toy crane with a foam block, no flames, no sharp tips.
     // =========================================================================
 
-    // Beveled cog (square teeth) with a centre hole, lying in the XY plane
+    // v13.7.0: roda gigi sungguhan. Sisi giginya melengkung dan ujungnya tumpul, badannya berceruk dengan leher poros di tengah.
+    // Satu permukaan tertutup di bidang XY. Dipakai Gearbox, rangka mesin, Titan, dan kamar film.
     function makeGearGeo(rOut, rIn, teeth, depth) {
-      const s = new THREE.Shape();
-      const n = teeth * 4;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const r = (i % 4 === 1 || i % 4 === 2) ? rOut : rIn;
-        const x = Math.cos(a) * r, y = Math.sin(a) * r;
-        if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
-      }
-      s.closePath();
-      const hole = new THREE.Path();
-      hole.absarc(0, 0, rIn * 0.42, 0, Math.PI * 2, true);
-      s.holes.push(hole);
-      return makeBeveledExtrude(s, depth, rOut * 0.03, rOut * 0.03, 6);
+      const kecil = rOut < 0.1, K = kecil ? 6 : 10, M = teeth * K, bv = rOut * 0.03, z1 = depth + bv, c = depth / 2, H = z1 - c, h = rIn * 0.34, pos = [], uv = [], idx = [];
+      const halus = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+      // lebar gigi: 62% jarak di kaki, 30% di ujung, seperti gigi involut yang dibulatkan
+      const tepi = []; for (let i = 0; i <= M; i++) { const q = Math.abs(((i / K) % 1) - 0.5) * 2; tepi.push(rIn + (rOut - rIn) * halus((0.66 - q) / 0.36)); }
+      // tiap jalur punya titik sendiri, supaya sudutnya tegas dan kelilingnya tetap halus
+      const jalur = (A, B) => { const o = pos.length / 3; [A, B].forEach(([r, z]) => { for (let i = 0; i <= M; i++) { const a = i / M * Math.PI * 2, R = typeof r === 'function' ? r(tepi[i]) : r; pos.push(Math.cos(a) * R, Math.sin(a) * R, c + z); uv.push(0.5 + Math.cos(a) * R / rOut / 2, 0.5 + Math.sin(a) * R / rOut / 2); } }); for (let i = 0; i < M; i++) { const p = o + i, q = p + M + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); } };
+      const L = kecil ? [[h, 0.8], [rIn * 0.80, 0.8], [(t) => t - bv * 1.6, 0.8], [(t) => t, 0.52]] : [[h, 0.92], [h + bv, 1], [rIn * 0.50, 1], [rIn * 0.56, 0.42], [rIn * 0.76, 0.42], [rIn * 0.82, 0.86], [(t) => t - bv * 1.4, 0.86], [(t) => t, 0.60]];
+      const depan = L.map(([r, z]) => [r, z * H]), semua = [[h, -L[0][1] * H], ...depan, ...depan.slice().reverse().map(([r, z]) => [r, -z])];
+      for (let i = 0; i < semua.length - 1; i++) jalur(semua[i], semua[i + 1]);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      const N = g.attributes.normal, P = semua.length - 1; for (let j = 0; j < P * 2; j++) { const x = j * (M + 1), y = x + M, v = [N.getX(x) + N.getX(y), N.getY(x) + N.getY(y), N.getZ(x) + N.getZ(y)], l = Math.hypot(...v) || 1; N.setXYZ(x, v[0] / l, v[1] / l, v[2] / l); N.setXYZ(y, v[0] / l, v[1] / l, v[2] / l); }
+      return g;
     }
 
     // Deeper, warmer copper for Gearbox Elder parts (shared warmCopper washes to beige under ACES)

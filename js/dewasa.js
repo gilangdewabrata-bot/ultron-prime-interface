@@ -249,6 +249,8 @@
     dada(T, D, S, { pecs: [2.75, 5.0], t: 0.075, w: 1.05, sabuk2: sec, sisi: sec, tulang: g });
     // roda gigi dada berputar
     b.add(ihLens(0.285, 0.060), fr, D.p(0, 0.66, 0.385), D.r); const rg = ihBin(), gg = makeGearGeo(0.290, 0.222, 12, 0.070); gg.center(); rg.add(gg, sec); rg.add(new THREE.TorusGeometry(0.135, 0.022, 8, 26), g, [0, 0, 0.040]); putar(T, rg, D.p(0, 0.66, 0.475), [D.r[0], 0, 0], 0.6, true); nyala(T, T.body, ihLens(0.100, 0.065), D.p(0, 0.66, 0.490), D.r);
+    { // roda penerus: giginya bertaut dengan roda dada, jadi putarannya dua kali lebih cepat ke arah sebaliknya
+      const q = ihBin(), f = PI / 4, d = 0.387, gp = makeGearGeo(0.163, 0.095, 6, 0.060); gp.center(); gp.rotateZ(f + PI); q.add(gp, g); q.add(ihLens(0.050, 0.045), fr, [0, 0, 0.030]); b.add(ihBone([[0, 0.060], [1, 0.048]], D.p(Math.cos(f) * d, 0.66 + Math.sin(f) * d, 0.36), D.p(Math.cos(f) * d, 0.66 + Math.sin(f) * d, 0.475), 14, 2), fr); putar(T, q, D.p(Math.cos(f) * d, 0.66 + Math.sin(f) * d, 0.478), [D.r[0], 0, 0], -1.2, true); }
     // pinggang bersisik lalu perut telur besar
     b.add(ihBone([[0, 0.14], [0.5, 0.095], [1, 0.14]], [0, 1.46, -0.24], [0, 1.36, -0.60], 16, 6), fr); b.add(ihBone([[0, 0.120, 0.086], [0.45, 0.150, 0.072], [0.82, 0.110, 0.048], [1, 0.040, 0.020]], [0, 1.30, -0.42], [0, 1.66, -0.50], 18, 8), sec);
     const c = perut(b, [[0, 1.38, -0.56], [0, 1.34, -0.90], [0, 1.14, -1.24], [0, 0.82, -1.40]], [[0.18, 0.17], [0.48, 0.42], [0.50, 0.43], [0.32, 0.28], [0.09, 0.08]], { n: 5, mat: (i) => (i % 2 ? sec : arm), bawah: tr, selaput: fr, t: 0.050 }), u = c.getPointAt(1); nyala(T, T.body, ihBall(0.082, 16, 12), [u.x, u.y, u.z]);

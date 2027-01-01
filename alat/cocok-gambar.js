@@ -9,7 +9,10 @@ const BADAN = ['js/kit.js', 'js/kulit.js', 'js/nimfa.js', 'js/dewasa.js', 'js/se
 const K = {
   'karakter-1-11': [daftar('img', /^(i-)?(SPK|DOC|GBX|MLD|PXL|NVA|FLR|TRB|D9|D10|D11)-/), BADAN, 'node alat/potret-karakter.js 1 11 --tulis'],
   'pintu-12': [daftar('img', /^(i-)?D12-/), BADAN.concat('js/titan.js'), 'node alat/potret-karakter.js 12 12 --tulis'],
-  katalog: [daftar('balai/katalog-aset/img', /webp$/), BALAI.concat('balai/katalog-aset/katalog.js', 'balai/katalog-aset/pameran.js'), 'node alat/potret-aset.js']
+  katalog: [daftar('balai/katalog-aset/img', /webp$/), BALAI.concat('balai/katalog-aset/katalog.js', 'balai/katalog-aset/pameran.js'), 'node alat/potret-aset.js'],
+  'tablet-balai': [daftar('balai/tablet/img', /^(?!ide-|roda-|pola-|gabung-|film-|panggung-(?!gema)).*webp$/), BALAI.concat(...['benteng-bengkel', 'central-hub', 'menara-inti', 'menara-navigasi', 'observatorium-antariksa', 'panggung-gema', 'perpustakaan-tersembunyi', 'pohon-besar', 'ruang-makan', 'taman-penyembuh'].map((d) => daftar('balai/' + d, /\.js$/))), 'node alat/rakit-tablet.js --potret <nama balai>'],
+  'tablet-benda': [daftar('balai/tablet/img', /^(ide|roda)-/), ['balai/bersama/roda.js', 'balai/bersama/sketsa.js', 'balai/bersama/aset.js'], 'node alat/rakit-tablet.js --potret ide roda'],
+  'tablet-gabung': [daftar('balai/tablet/img', /^gabung-/), BADAN.concat('js/gabung.js'), 'node alat/rakit-tablet.js --potret gabung']
 };
 Object.entries({ makan: ['ruang-makan', 'makan.js', 'mesin.js'], hub: ['central-hub', 'hub.js'], menara: ['menara-inti'], turbo: ['menara-navigasi'], flora: ['pohon-besar'], taman: ['taman-penyembuh'], benteng: ['benteng-bengkel'], panggung: ['panggung-gema'], pustaka: ['perpustakaan-tersembunyi'], nova: ['observatorium-antariksa'] })
   .forEach(([g, [d, ...f]]) => { K['balai-' + d] = [['balai/gambar/' + g + '.webp'], BALAI.concat(f.length ? f.map((x) => `balai/${d}/${x}`) : daftar('balai/' + d, /\.js$/)), 'node alat/potret-aset.js ' + d]; });
