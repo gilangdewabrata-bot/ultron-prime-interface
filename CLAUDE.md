@@ -7,9 +7,9 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
-| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (makhluk Pintu 12), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
-| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
-| Pencerita | film, teks, data semesta | `js/fitur.js`, `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
+| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (makhluk Pintu 12), `js/gabung.js` (dua robot jadi satu), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
+| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/kamar-pola.js` (kamar film tampilan baru), `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
+| Pencerita | film, teks, data semesta | `js/fitur.js`, `js/sinema.js` (bayangan dan kedalaman), `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
 | Penguji | uji headless, anggaran segitiga, lebar 360 px | semua |
 
@@ -32,6 +32,7 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 
 ## Folder balai
 - `balai/` diganti utuh dari berkas pemilik, lalu jalankan `node alat/sambung-balai.js`.
+- Sebelum mengganti, bandingkan dulu bagian yang ditambah di sini: pilihan `lensa` dan tanda `data-i` di `bersama/halaman.js`, `mesinKulkas` dan tekstur madu serta sisik di `bersama/aset.js`, `ruang-makan/mesin.js`, dan pemakaiannya di `makan.js`.
 - Bentuk dasar kedelapan balai, Central Hub, dan Ruang Makan dikunci di `KANON-BENTUK.md`.
 
 ## Aturan part
@@ -49,7 +50,14 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 - Semesta ini akan menjadi dasar mesin pembangun dunia 3D. Anatomi, letak, dan sambungan disimpan sebagai data, lalu gambarnya dibangun dari data itu.
 - Bentuk acak selalu lahir dari nomor benih. Jangan memakai `Math.random` di dalam pembangun bentuk.
 - Skema data punya nomor, misalnya `infinite-hub/makhluk@1`. Kalau isinya berubah arti, naikkan nomornya.
-- Titan tidak humanoid. Setiap bentuk baru harus lolos `IH.titan.periksa`.
+- Titan tidak humanoid. Opsi A bersiluet dinosaurus, Opsi B makhluk beruas. Setiap bentuk baru harus lolos `IH.titan.periksa`.
+- Titan dan mode gabung hanya memakai part asli robotnya. Tiap part terpakai tepat satu kali, tetapi perannya boleh berganti: lengan boleh menjadi kaki.
+- Siluet dinosaurus disimpan sebagai garis tulang dan profil badan, di `TULANG` (`js/titan.js`) dan `susunDino` (`js/gabung.js`).
+
+## Gambar dan aset selalu selaras
+- Setelah mengubah bentuk, jalankan `node alat/cocok-gambar.js`, potret ulang kelompok yang disebut, lalu catat dengan `--catat`. Tidak boleh ada gambar lama yang bertentangan dengan desain baru.
+- `img/rumah/` dan `balai/gambar/k-*.webp` dilihat dengan mata, belum dijaga alat itu.
+- Film, Ruang Makan, dan Katalog memakai benda yang sama dari `balai/bersama/aset.js`. Film lama tetap tampilan bawaan sampai pemilik setuju.
 
 ## Beban komputasi
 - `ihFokus` memberi detail penuh pada satu karakter dan meringankan barisan karakter.

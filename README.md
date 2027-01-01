@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.5.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.6.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -36,7 +36,7 @@ Reaksi karakter ada di daftar `KLIP_REAKSI` di `js/sim.js`. Satu objek baru di d
 | `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
-| `alat/` | Pembuat remix musik dan dialog film. `sambung-balai.js` menyambungkan ulang halaman tempat setelah folder `balai/` diganti. `panggang-balai.js` mengubah model balai menjadi latar ringan di `data/rumah/` |
+| `alat/` | Pembuat remix musik dan dialog film. `potret-karakter.js` dan `potret-aset.js` memotret ulang gambar, `cocok-gambar.js` memberi tahu gambar yang tertinggal dari desainnya. `sambung-balai.js` menyambungkan ulang halaman tempat setelah folder `balai/` diganti. `panggang-balai.js` mengubah model balai menjadi latar ringan di `data/rumah/` |
 | `data/` | `semesta.json`: naskah film, tempat, dan ruang. `suara_ep1.json`: daftar berkas suara Episode 1 |
 
 Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
@@ -52,6 +52,14 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.6.0
+- **Mode Gabungkan** (`js/gabung.js`, di Alat dan di Bertemu). Dua robot terbuka menjadi part yang melayang di roda jam, lalu part yang sama menyusun satu makhluk. Semua 64 karakter bisa dipasangkan.
+- **Lima siluet dinosaurus**: Tiranosaurus, Brakiosaurus, Stegosaurus, Triseratops, dan Pteranodon, ditambah empat bentuk bebas. Leher dan ekornya ruas mekanis yang keluar dari dalam badan. Kalau kakinya kurang, lengan turun menjadi kaki depan.
+- **Titan dari part asli.** Keempat robot benar-benar dibongkar: 4 badan, 4 kepala, dan semua lengan, kaki, serta sayapnya terpakai tepat satu kali. Opsi A bersiluet dinosaurus, Opsi B makhluk beruas. Skema resep naik ke `infinite-hub/makhluk@2`.
+- **Film, tampilan baru** (pilihan di Mode Sutradara, film lama tetap bawaan): kamar yang selaras dengan Ruang Makan, kulkas yang bernapas, baterai dengan pelepasan mekanis, bayangan, dan kedalaman lensa (`js/sinema.js`).
+- **Ruang Makan**: tekstur dan Kulkas Kepompong dari aset yang sama, bayangan, dan kedalaman.
+- **Gambar selaras.** Potret Pintu 12, balai, dan katalog dibuat ulang. `node alat/cocok-gambar.js` memberi tahu bila ada gambar yang tertinggal.
 
 ### v13.5.0
 - **Titan bukan lagi humanoid** (`js/titan.js`, ditulis ulang, menggantikan wujud v13.2.0). Badannya makhluk beruas dari masa paling awal: banyak kaki atau sirip, banyak mata, cangkang hidup yang bertindih, dan rangka mesin segitiga yang terlihat dari celahnya. Delapan bentuk awal, dua untuk tiap fase.

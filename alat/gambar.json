@@ -1,0 +1,67 @@
+{
+ "karakter-1-11": {
+  "sumber": "f4316a249f5b393c",
+  "gambar": "17dd963395b22dab",
+  "jumlah": 176
+ },
+ "pintu-12": {
+  "sumber": "8c6caa52d3fca314",
+  "gambar": "3905d1bc3ea07c7d",
+  "jumlah": 16
+ },
+ "katalog": {
+  "sumber": "9ec7be8a696ab6d2",
+  "gambar": "f05394d3264c9f05",
+  "jumlah": 15
+ },
+ "balai-ruang-makan": {
+  "sumber": "bf64a3343999a07e",
+  "gambar": "470fc11090bd8f80",
+  "jumlah": 1
+ },
+ "balai-central-hub": {
+  "sumber": "43657013441a2e6e",
+  "gambar": "6a44d1b5c4030df0",
+  "jumlah": 1
+ },
+ "balai-menara-inti": {
+  "sumber": "467606bc3c36fac8",
+  "gambar": "dd8750d82cd56d0a",
+  "jumlah": 1
+ },
+ "balai-menara-navigasi": {
+  "sumber": "12611136940e6c0b",
+  "gambar": "78a6509bcb7df44d",
+  "jumlah": 1
+ },
+ "balai-pohon-besar": {
+  "sumber": "889da892ca4ffd68",
+  "gambar": "33a1b291fd933532",
+  "jumlah": 1
+ },
+ "balai-taman-penyembuh": {
+  "sumber": "a717d44bccd565e5",
+  "gambar": "55bafb3de4048016",
+  "jumlah": 1
+ },
+ "balai-benteng-bengkel": {
+  "sumber": "b406a71b98e06480",
+  "gambar": "78d09bae028fa23c",
+  "jumlah": 1
+ },
+ "balai-panggung-gema": {
+  "sumber": "21b6984a8b025fe0",
+  "gambar": "11a19ff44832dbf8",
+  "jumlah": 1
+ },
+ "balai-perpustakaan-tersembunyi": {
+  "sumber": "ee1dc4d7715056ba",
+  "gambar": "11d307ccab15f2b2",
+  "jumlah": 1
+ },
+ "balai-observatorium-antariksa": {
+  "sumber": "7450e478a1a26d80",
+  "gambar": "3fe4327d95b7cd3d",
+  "jumlah": 1
+ }
+}
