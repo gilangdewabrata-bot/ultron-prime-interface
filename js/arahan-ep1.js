@@ -88,6 +88,7 @@
     // baris yang direkam sendiri: ejaannya disebar sepanjang rekaman itu
     const mulut = {}; const ucapan = (n, t) => { const v = bantu.suara && bantu.suara(n), id = v && v.sendiri ? v.id : ''; if (!mulut[n] || mulut[n].id !== id) { let D = UCAP[n][2]; if (id) { const L = D.reduce((s, q) => s + q[2].length + 1, 0), r = (v.sampai - v.dari) / L; let x = v.dari; D = D.map((q) => { const o = [x, x + q[2].length * r, q[2]]; x += (q[2].length + 1) * r; return o; }); } mulut[n] = { id, f: E.ucap(D, keras(n)) }; } return mulut[n].f(t); };
     const bicara = (r, t, punya) => { for (const n in UCAP) if (TIK.includes(+n) === punya) { const u = ucapan(n, t); if (u.ada) return E.bicara(r, u); } return r; };
+    const suara = (t) => { let k = 0; for (const n in UCAP) if (!TIK.includes(+n)) k = max(k, keras(n)(t)); return k; };   // keras suara Sparky, dipakai garis LED
     const gelisah = (t, b) => { const i = Math.floor(t / 0.7 + b); return [(acak(i + b * 9) - 0.5) * 0.16, (acak(i + b * 9 + 50) - 0.5) * 0.1]; };
     function wajah(t, p) {
       const r = bicara(E.main(RASA, t), t, false), [y, e] = pandang(t), g = gelisah(t, 1), dx = (y - (p[NO.kw] + p[NO.dw] + p[NO.pw])) / 0.62, dy = (e + p[NO.kp] + p[NO.dp] + p[NO.pp]) / 0.55;
@@ -130,6 +131,6 @@
       if (q.getar) { const k = cas(t); c.at[0] += sin(t * 71) * 0.006 * k; c.at[1] += sin(t * 83) * 0.006 * k; } if (q.guncang) K.guncang(c, t, q.guncang); return c;
     }
     const kamera = (t, r) => K.hitung(bidikan(t, r), r === '9:16' ? 9 / 16 : 16 / 9);
-    return { akar, badan, wajah, wajahTik, bidikan, kamera, TRANSISI, POTONG, set rasio(r) { rasio = r; }, sikap: (n) => G.sikap(n), LEWAT: RANGKAI.map((r) => r.t) };
+    return { akar, badan, suara, wajah, wajahTik, bidikan, kamera, TRANSISI, POTONG, set rasio(r) { rasio = r; }, sikap: (n) => G.sikap(n), LEWAT: RANGKAI.map((r) => r.t) };
   };
 })();

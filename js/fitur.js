@@ -1976,6 +1976,7 @@ Permintaan: ${text.slice(0, 400)}`;
     // ---------- dua benda kuning: baterai dan pisang mainan, bahan dan kedipnya sama ----------
     const yellow = () => glow('#ffc928', 0.3, { metalness: 0.05, roughness: 0.34 });
     const cr = new T.Group(); root.add(cr); s.bat = cr; cr.name = 'baterai';
+    s.socketRing.material.onBeforeCompile = () => {};   // warnanya mengikuti tenaga, jadi tidak ikut dijahit
     s.batMat = yellow();
     const cell = [[0.001, -0.15], [0.07, -0.15], [0.084, -0.138], [0.086, -0.12], [0.086, 0.09], [0.084, 0.096]].map(([a, b]) => new T.Vector2(a, b));
     add(cr, new T.LatheGeometry(cell, 44), s.batMat, 0, 0, 0);
@@ -2025,14 +2026,12 @@ Permintaan: ${text.slice(0, 400)}`;
     pool('burst', 34, (i) => new T.Sprite(new T.SpriteMaterial({ map: i % 3 ? glowTex : starTex, color: lin(burstHex[i % 5]), toneMapped: false, transparent: true, depthWrite: false })));
     pool('puff', 8, () => new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, depthWrite: false })));
     pool('steam', 9, () => new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xeaf8ff, transparent: true, depthWrite: false })));
-    const confettiHex = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#fde047'];
-    const confettiGeo = new T.PlaneGeometry(0.055, 0.085);
-    pool('confetti', 80, (i) => new T.Mesh(confettiGeo, basic(confettiHex[i % confettiHex.length], { side: T.DoubleSide })));
     const ringGeo = new T.TorusGeometry(0.3, 0.012, 6, 40);
     pool('ring', 8, () => new T.Mesh(ringGeo, basic('#ffe066', { transparent: true, opacity: 0.8, depthWrite: false })));
 
     IH.kamar.isiPola(s, { root, std, glow, basic, texOf, add }, fr, W, H, D, papan);
     buildSparky(s);
+    s.energi = IH.energi.bangun(s, { glowTex, diKepala: (h, x, y, z) => h.localToWorld(new T.Vector3(x, y, z)) });
     return s;
   }
 
@@ -2099,6 +2098,7 @@ Permintaan: ${text.slice(0, 400)}`;
       const { grup: bawaan, kaca, di } = head.userData.wajah; head.remove(bawaan); bawaan.children.forEach((c) => c.geometry.dispose());
       const wajah = IH.ekspresi.pasang(head, { kaca: head.children.find((c) => c.material === kaca), di });
       const hornMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#ffcf3f').convertSRGBToLinear(), emissive: new THREE.Color('#ffb703').convertSRGBToLinear(), emissiveIntensity: 0.5, metalness: 0.45, roughness: 0.25 });
+      hornMat.onBeforeCompile = () => {};   // warnanya mengikuti tenaga, jadi tidak ikut dijahit
       const horns = new THREE.Group(); head.add(horns);
       [-1, 1].forEach((side) => {
         // tanduk rusa tumbuh dari dudukan di pelipis, bercabang satu, ujung tumpul
@@ -2350,6 +2350,9 @@ Permintaan: ${text.slice(0, 400)}`;
       s.bite.visible = t < B.eat;
     }
 
+    // garis LED, listrik, dan cahaya ruangan (js/energi.js)
+    { const r = th ? 1 : IH.energi.redup(t, B); ambLight.intensity = 0.29 * (0.45 + 0.55 * r); dirLight.intensity = 1.75 * r; fillLight.intensity = 0.34 * (0.3 + 0.7 * r); rimLight.intensity = 0.55 * r; }
+    s.energi.atur(t, { B, diam: !!th, isi: th ? 0 : smooth(seg(t, B.charge, B.cling - 0.2)), suara: th ? 0 : ARAH.suara(t), nyala: th ? 0.3 : lerp(0.07, 1, L), tanduk: sp.horn });
     effects(th ? -1 : t, sp);
   }
 
@@ -2392,7 +2395,8 @@ Permintaan: ${text.slice(0, 400)}`;
       });
     }
     // charge stream from the horns to the socket
-    const c = chargeAt(t);
+    const c = chargeAt(t), wc = IH.energi.warna(smooth(seg(t, B.charge, B.cling - 0.2)));
+    P.spark.forEach((o) => { if (c > 0.02 && t < B.cling + 0.5) o.material.color.setRGB(...wc.map((x) => 0.35 + 0.65 * x)); else o.material.color.set('#ffe680'); });
     if (c > 0.02) {
       const to = set.socket, pucuk = [diKepala(-0.57, 0.76, 0.16), diKepala(0.57, 0.76, 0.16)];
       for (let i = 0; i < 26; i++) {
@@ -2403,7 +2407,7 @@ Permintaan: ${text.slice(0, 400)}`;
         const x = (1 - u) * (1 - u) * from.x + 2 * (1 - u) * u * mid.x + u * u * to.x;
         const y = (1 - u) * (1 - u) * from.y + 2 * (1 - u) * u * mid.y + u * u * to.y;
         const z = (1 - u) * (1 - u) * from.z + 2 * (1 - u) * u * mid.z + u * u * to.z;
-        spark(x, y + Math.sin(t * 19 + i) * 0.025, z, 0.07 + 0.11 * c, c * (0.45 + 0.55 * Math.sin(Math.PI * u)));
+        spark(x, y + Math.sin(t * 19 + i) * 0.025, z, 0.05 + 0.06 * c, c * (0.45 + 0.55 * Math.sin(Math.PI * u)));
       }
     }
     // frost sparkles on the refrozen ice cream
@@ -2415,19 +2419,6 @@ Permintaan: ${text.slice(0, 400)}`;
       P.steam.forEach((o, i) => {
         const ph = (t * 0.42 + i / P.steam.length) % 1;
         show(o, 0.82 + Math.sin(i * 2.1 + t) * 0.12, 0.98 + ph * 0.62, -0.18 + (rnd(i) - 0.5) * 0.14, 0.16 + ph * 0.3, 0.4 * Math.sin(Math.PI * ph) * seg(t, B.cling + 0.5, B.cling + 1.3));
-      });
-    }
-    // gentle confetti
-    if (t > B.win + 0.2 && t < B.win + 4.6) {
-      const age = t - B.win - 0.2;
-      P.confetti.forEach((o, i) => {
-        const delay = rnd(i + 2) * 0.5, a = age - delay;
-        if (a < 0) return;
-        const vx = (rnd(i) - 0.5) * 1.6, vy = 1.6 + rnd(i + 1) * 1.6, vz = (rnd(i + 4) - 0.5) * 0.9;
-        const y = 1.55 + vy * a - 0.95 * a * a;
-        if (y < 0.03) return;
-        show(o, 0.25 + vx * a + Math.sin(a * 5 + i) * 0.05, y, 0.7 + vz * a);
-        o.rotation.set(a * (3 + rnd(i) * 5), a * (2 + rnd(i + 3) * 4), rnd(i) * 6);
       });
     }
     // cincin bunyi, muncul bersamaan di kedua benda
@@ -3272,7 +3263,7 @@ Permintaan: ${text.slice(0, 400)}`;
   // Ratusan potongan set dijahit jadi beberapa jala (js/jahit.js). Pose tetap menggerakkan benda aslinya
   function jahitSet() {
     if (set.jahit || !IH.jahit) return; const k = set.sparky, s = set;
-    try { set.jahit = IH.jahit(s.root, { petak: 1.6, gerak: IH.jahit.kumpul([s, k.horns.children]), nyala: new Set([s.panel.material, s.socketRing.material, s.batMat, s.banMat, k.hornMat]), rombongan: [[k.rig.root], [s.table], [s.tik, s.bat, s.ban, s.spoon], s.pools.confetti] }); }
+    try { set.jahit = IH.jahit(s.root, { petak: 1.6, gerak: IH.jahit.kumpul([s, k.horns.children]), nyala: new Set([s.panel.material, s.socketRing.material, s.batMat, s.banMat, k.hornMat]), rombongan: [[k.rig.root], [s.table], [s.tik, s.bat, s.ban, s.spoon]] }); }
     catch (e) { console.warn('[IH] jahit', e); }
   }
   const buangSet = () => { if (set.jahit) set.jahit.buang(); scene.remove(set.root); const holder = new THREE.Group(); holder.add(set.root); disposeHierarchy(holder); set = null; };
