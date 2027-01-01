@@ -137,7 +137,7 @@
     docbotA: { lapis: [505, 0.34], bulu: [0xbdeaff, 0.20, 2.6] }, docbotB: { lapis: [455, 0.30], bulu: [0xffd3e4, 0.34, 1.9], dalam: [0xffb7d0, 0.05] },
     gearboxA: { lapis: [300, 0.26], bulu: [0xffe2b8, 0.16, 3.0] }, gearboxB: { lapis: [285, 0.42], bulu: [0x9fd8ff, 0.18, 2.6] },
     melodyA: { lapis: [395, 0.62], bulu: [0xffc8f4, 0.10, 3.0] }, melodyB: { bulu: [0xffdcf0, 0.46, 1.5], dalam: [0xff8cc6, 0.05] },
-    pixelA: { lapis: [300, 1.0], bulu: [0x8ff4ff, 0.10, 3.0] }, pixelB: { lapis: [420, 0.72], bulu: [0xd4c6ff, 0.16, 2.4] },
+    pixelA: { lapis: [300, 0.72], bulu: [0x8ff4ff, 0.10, 3.0] }, pixelB: { lapis: [420, 0.72], bulu: [0xd4c6ff, 0.16, 2.4] },
     novaA: { lapis: [262, 0.34], dalam: [0x3a2bff, 0.10], bulu: [0x8c9cff, 0.10, 2.8] }, novaB: { lapis: [440, 0.50], dalam: [0x8a4dff, 0.10], bulu: [0xd9b8ff, 0.20, 2.2] },
     floraA: { lapis: [345, 0.30], dalam: [0x6fdc5a, 0.09], bulu: [0xd8ff9a, 0.20, 2.2] }, floraB: { lapis: [350, 0.60], bulu: [0xffb8e6, 0.20, 2.2] },
     turboA: { lapis: [360, 0.50], bulu: [0xffd2a0, 0.14, 2.8] }, turboB: { lapis: [310, 0.66], bulu: [0xa8e8ff, 0.16, 2.6] }
@@ -155,7 +155,7 @@
         float dalamS = sqrt( 1.0 - ( 1.0 - nvS * nvS ) / 2.4336 );
         vec3 filmS = sin( 9.8018 * uLapis.x * ( 1.0 + 0.55 * ( 1.0 - nvS ) ) * dalamS / vec3( 650.0, 532.0, 450.0 ) );
         filmS *= filmS;
-        float tepiS = uLapis.y * smoothstep( 0.02, 0.45, 1.0 - nvS );
+        float tepiS = uLapis.y * smoothstep( 0.26, 0.86, 1.0 - nvS );   // kilau hanya di tepi, supaya warna kanon tetap terbaca
         outgoingLight = mix( outgoingLight, outgoingLight * ( 0.30 + filmS ) + filmS * 0.26, tepiS );
         outgoingLight += uBulu * uBuluK.x * pow( 1.0 - nvS, uBuluK.y );
         outgoingLight += uDalam * ( 0.35 + 0.65 * nvS );

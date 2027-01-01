@@ -55,6 +55,7 @@
       const S = [[-0.10 * L, r0[0] * 0.80, r0[1] * 0.80], [0.10 * L, r0[0] * 0.97, r0[1] * 0.97], [0.50 * L, rm[0], rm[1]], [0.90 * L, r1[0] * q, r1[1] * q], [1.02 * L, r1[0] * q * 0.95, r1[1] * q * 0.95], [1.08 * L, r1[0] * 0.80, r1[1] * 0.80]].map((e) => [e[0], e[1], e[2], e[2] * (o.dasar || 0.92), 0, 0, p]);
       const mat = o.mat(i), P = [A.x, A.y, A.z], Q = [B.x, B.y, B.z];
       b.add(bentang(o.faset ? ihFlat(ihLoft(S, 6, 5)) : ihLoft(S, seg, 7), P, Q), o.selaput || mat);
+      if (o.bingkai) o.bingkai(b, S.slice(1, 5), i, (g) => bentang(g, P, Q));
       const w = o.w || 1.72;
       if (!o.faset) b.add(bentang(ihPlate(S, { a: [-w, w], u: [(k) => 0.55 - 0.28 * Math.pow(Math.abs(k * 2 - 1), 2), (k) => 4.05 - 0.28 * Math.pow(Math.abs(k * 2 - 1), 2)], t: (o.t || 0.030), n: 14, k: 3, back: true }), P, Q), mat);
       if (o.bawah) b.add(bentang(ihPlate(S, { a: [PI - 0.95, PI + 0.95], u: [0.9, 3.7], t: (o.t || 0.030) * 0.6, n: 8, k: 2, back: true }), P, Q), o.bawah);
@@ -606,17 +607,33 @@
   // =========================================================================
   // 9. PIXEL A: tawon kristal muda. Badan bersegi enam, melayang miring, perut menggantung
   // =========================================================================
+  const miring = (D) => new THREE.Matrix4().compose(new THREE.Vector3(...D.o), new THREE.Quaternion().setFromEuler(new THREE.Euler(...D.r)), new THREE.Vector3(1, 1, 1));
+  // Kristal yang dibingkai seperti permata: rusuk di enam tepinya, lalu sel segi enam di muka yang dipilih.
+  // pasang(g) memindahkan bentuk dari sumbu kristal ke badan
+  function bingkai(b, S, rusuk, sel, o, pasang) {
+    const R = S.map((q) => [q[0], q[1], q[2], q[3] === undefined ? q[2] : q[3], q[4] || 0, 0, 2]), n = R.length - 1, t = o.t || 0.016, sudut = (i) => -PI + i / 6 * PI * 2;
+    for (let i = 0; i < 6; i++) for (let j = 0; j < n; j++) b.add(pasang(ihBone([[-0.02, t], [1.02, t]], ihPoint(R, j, sudut(i), t * 0.10), ihPoint(R, j + 1, sudut(i), t * 0.10), 6, 1)), rusuk);
+    if (!sel) return;
+    const u = o.u === undefined ? n / 2 : o.u;
+    (o.muka || [0, 1, 2, 3, 4, 5]).forEach((i) => {
+      const A = new THREE.Vector3(...ihPoint(R, u, sudut(i))), B = new THREE.Vector3(...ihPoint(R, u, sudut(i + 1))), P = A.clone().add(B).multiplyScalar(0.5), L = A.distanceTo(B), h = R[n][0] - R[0][0];
+      const r = Math.min(L * 0.36, h * (o.isi || 0.34)), N = new THREE.Vector3(P.x, 0, P.z).normalize(), M = new THREE.Matrix4().makeRotationY(Math.atan2(N.x, N.z));
+      const sg = (q, tb) => ihFlat(new THREE.CylinderGeometry(q * 0.90, q, tb, 6).rotateX(PI / 2));
+      const taruh = (g, d) => { g.applyMatrix4(M); g.translate(P.x + N.x * d, P.y, P.z + N.z * d); return pasang(g); };
+      b.add(taruh(sg(r, 0.030), 0.004), rusuk); b.add(taruh(sg(r * 0.72, 0.034), 0.010), sel[0]); b.add(taruh(sg(r * 0.34, 0.036), 0.018), sel[1]);
+    });
+  }
   const kristal = (S, rows) => ihFlat(ihLoft(S.map((q) => [q[0], q[1], q[2], q[3], q[4] || 0, 0, 2]), 6, rows || S.length - 1));
   N.pixelA = (m, rig) => {
     const T = mulai(m, rig), { b, fr, arm, sec, tr } = T, D = sumbu([0, 1.34, 0], 0.62);
     mataBaru(T, 0x67e8f9);
     // dada: tiga prisma bertumpuk dengan sela gelap
-    [[[-0.12, 0.20, 0.18, 0.20], [-0.04, 0.29, 0.25, 0.27], [0.10, 0.33, 0.28, 0.30], [0.17, 0.28, 0.24, 0.26]], [[0.19, 0.31, 0.27, 0.29], [0.26, 0.38, 0.32, 0.35], [0.44, 0.39, 0.32, 0.36], [0.51, 0.31, 0.26, 0.29]], [[0.53, 0.31, 0.26, 0.29], [0.59, 0.35, 0.29, 0.32], [0.69, 0.29, 0.24, 0.27], [0.76, 0.17, 0.15, 0.16]]].forEach((S, i) => b.add(kristal(S), i === 1 ? arm : i ? arm : sec, D.o, D.r));
+    [[[-0.12, 0.20, 0.18, 0.20], [-0.04, 0.29, 0.25, 0.27], [0.10, 0.33, 0.28, 0.30], [0.17, 0.28, 0.24, 0.26]], [[0.19, 0.31, 0.27, 0.29], [0.26, 0.38, 0.32, 0.35], [0.44, 0.39, 0.32, 0.36], [0.51, 0.31, 0.26, 0.29]], [[0.53, 0.31, 0.26, 0.29], [0.59, 0.35, 0.29, 0.32], [0.69, 0.29, 0.24, 0.27], [0.76, 0.17, 0.15, 0.16]]].forEach((S, i) => { b.add(kristal(S), i === 1 ? arm : i ? arm : sec, D.o, D.r); bingkai(b, S, i ? sec : tr, i === 1 ? [fr, tr] : null, { t: 0.014, muka: [0, 1, 4, 5] }, (g) => { g.applyMatrix4(miring(D)); return g; }); });
     b.add(ihLoft([[-0.14, 0.16, 0.15, 0.16], [0.3, 0.27, 0.23, 0.25], [0.80, 0.13, 0.13, 0.13]], 16, 6), fr, D.o, D.r);
     const hx = pixelHexPlateGeo(0.185, 0.045); hx.center(); b.add(hx, sec, D.p(0, 0.35, 0.300), D.r);
     const it = pixelHexPlateGeo(0.125, 0.050); it.center(); nyala(T, T.body, it, D.p(0, 0.35, 0.340), D.r);
     // perut kristal melengkung ke bawah dan ke depan, ujungnya lampu segi enam
-    const c = perut(b, [D.p(0, -0.06, -0.02), [0, 1.14, -0.42], [0, 0.84, -0.60], [0, 0.52, -0.52], [0, 0.34, -0.28]], [[0.17, 0.16], [0.29, 0.26], [0.31, 0.27], [0.23, 0.20], [0.13, 0.12]], { n: 6, faset: true, mat: (i) => (i % 2 ? sec : arm), selaput: null, tindih: 0.04 });
+    const c = perut(b, [D.p(0, -0.06, -0.02), [0, 1.14, -0.42], [0, 0.84, -0.60], [0, 0.52, -0.52], [0, 0.34, -0.28]], [[0.17, 0.16], [0.29, 0.26], [0.31, 0.27], [0.23, 0.20], [0.13, 0.12]], { n: 6, faset: true, mat: (i) => (i % 2 ? sec : arm), selaput: null, tindih: 0.04, bingkai: (q, S, i, f) => bingkai(q, S, i % 2 ? tr : sec, i % 2 || i > 4 ? null : [fr, m.core], { t: 0.013, isi: 0.40 }, f) });
     const u = c.getPointAt(1), d = c.getTangentAt(1), lamp = kristal([[0, 0.120, 0.120, 0.120], [0.05, 0.140, 0.140, 0.140], [0.14, 0.120, 0.120, 0.120], [0.20, 0.05, 0.05, 0.05]]), lg = nyala(T, T.body, lamp, [u.x, u.y, u.z]); lg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
     // kaki lebah terlipat saat terbang, dengan keranjang di betis belakang
     const gt = { tapak: 'gantung', dua: sec, kaki: sec, paha: [[0, 0.044], [0.25, 0.068, 0.074], [0.7, 0.058, 0.064], [1, 0.040]] };
@@ -928,7 +945,7 @@
   };
 
   // Perkakas pahat yang dipakai bersama js/dewasa.js
-  IH.pahat = { letak, mulai, nyala, sumbu, bentang, selang, meruncing, antara, perut, engsel, campur, kaki, jari, lengan, kepala, leher, mataBaru, mata, bahanMata: () => bahanMata, H7, kristal, cakram, rotor };
+  IH.pahat = { letak, mulai, nyala, sumbu, bentang, selang, meruncing, antara, perut, engsel, campur, kaki, jari, lengan, kepala, leher, mataBaru, mata, bahanMata: () => bahanMata, H7, kristal, bingkai, miring, cakram, rotor };
 
   IH.nimfa = (id, varian, m, rig) => { N[id + varian](m, rig); };
   IH.nimfa.ada = (id, varian) => !!N[id + varian];
