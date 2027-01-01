@@ -15,7 +15,7 @@ const BALAI = ['menara-inti', 'taman-penyembuh', 'benteng-bengkel', 'panggung-ge
 // kelompok: [sumber, pekerjaan]
 const K = {}; BALAI.forEach((h) => { K['balai/' + h] = ['balai/bersama/balai.js', 'balai/bersama/halaman.js', 'balai/bersama/aset.js', 'js/sinema.js', ...js('balai/' + h)]; });
 KODE.forEach((k, i) => { if (i < 8 || i === 11) K['karakter/' + k] = i === 11 ? BADAN.concat('js/titan.js') : BADAN; }); K.gabung = BADAN.concat('js/gabung.js', 'js/sinema.js');
-['lama', 'baru'].forEach((g) => { K['film/' + g] = BADAN.concat('js/fitur.js', 'js/kamar.js', 'data/semesta.json', g === 'baru' ? ['js/kamar-pola.js', 'js/sinema.js', 'balai/bersama/balai.js', 'balai/bersama/aset.js'] : []); });
+['lama', 'baru'].forEach((g) => { K['film/' + g] = BADAN.concat('js/fitur.js', 'js/kamar.js', 'data/semesta.json', g === 'baru' ? ['js/kamar-pola.js', 'js/jahit.js', 'js/sinema.js', 'balai/bersama/balai.js', 'balai/bersama/aset.js'] : []); });
 const sidikSumber = (L) => { const h = createHash('sha256'); L.forEach((f) => h.update(f).update(fs.readFileSync(path.join(akar, f), 'utf8').replace(/\bv?\d+\.\d+\.\d+\b/g, '')));   // nomor versi tidak mengubah ukuran
   return h.digest('hex').slice(0, 16); }, sidik = (b) => createHash('sha1').update(b).digest('hex').slice(0, 12);
 

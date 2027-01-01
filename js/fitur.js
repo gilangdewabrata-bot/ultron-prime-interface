@@ -1791,7 +1791,8 @@ Permintaan: ${text.slice(0, 400)}`;
     for (let x = wave + 0.35; x < end - 0.35; x += 0.24) SFX_AT.push([x, 'step']);
     // pose dihaluskan di batas ini. Batas lain adalah potongan gambar, jadi tidak perlu dihaluskan
     CUTS = [sneeze, win, banana, horn, wave];
-    SHOTS = makeShots();
+    SHOTS = F.shot.map((x) => ({ t: x[0] }));
+    buatArahan();
   }
   const loadScript = () => IH.dataSemesta().then((d) => setScript(d.film_ep1));
 
@@ -1808,9 +1809,9 @@ Permintaan: ${text.slice(0, 400)}`;
 
   const S = {
     open: false, t: 0, playing: false, dirty: true, ratio: '9:16', hi: false,
-    music: true, sfx: true, text: true, bed: true, narr: false, mic: false,
+    music: true, sfx: true, teks: { '9:16': true, '16:9': false }, bed: true, narr: false, mic: false,
     thumb: false, clock: null, audio: null, buf: null, rec: null, lastCap: -1,
-    voice: {}, take: null, peek: null, gaya: 'lama'
+    voice: {}, take: null, peek: null
   };
   let ov = null, canvas = null, g = null, ui = {};
   let set = null, saved = null;
@@ -1841,11 +1842,11 @@ Permintaan: ${text.slice(0, 400)}`;
     const s = { root, pools: {} };
 
     // ruang, dinding, dan perabot klan ada di js/kamar.js
-    const baru = S.gaya === 'baru', { papan, dahan } = IH.kamar[baru ? 'pola' : 'sparky']({ root, std, basic, texOf, add });   // tampilan baru: js/kamar-pola.js
+    const { papan, dahan } = IH.kamar.pola({ root, std, basic, texOf, add });
 
     // ---------- mini glass fridge ----------
     const fr = new T.Group(); fr.position.set(-0.98, 0, -1.0); root.add(fr);
-    const W = 1.06, H = 2.2, D = 0.7, shell = std(baru ? '#a83226' : '#e4604a', { roughness: 0.3, metalness: 0.08 });
+    const W = 1.06, H = 2.2, D = 0.7, shell = std('#a83226', { roughness: 0.3, metalness: 0.08 });
     // satu cangkang bersudut bulat, seperti punggung kumbang
     add(fr, papan(W, H - 0.06, D, 0.17, [W - 0.17, H - 0.36, 0.09]), shell, 0, H / 2 + 0.03, 0);
     add(fr, papan(W - 0.1, H - 0.2, 0.05, 0.12), shell, 0, H / 2 + 0.03, -D / 2 + 0.03);
@@ -1867,7 +1868,6 @@ Permintaan: ${text.slice(0, 400)}`;
     add(fr, cyl(0.022, 0.022, 0.6, 10), std('#f8fafc', { metalness: 0.7, roughness: 0.2 }), W / 2 - 0.15, 1.25, D / 2 + 0.08);
     s.fridgeLight = new T.PointLight(0xcdefff, 1.2, 3.2, 2); s.fridgeLight.position.set(0, 1.75, 0.08); fr.add(s.fridgeLight);
     // dudukan baterai di atas kulkas
-    if (!baru) add(fr, cyl(0.21, 0.25, 0.08, 24), std('#1f2a44', { metalness: 0.6, roughness: 0.3 }), 0, H + 0.1, D / 2 - 0.12);
     s.socketRing = add(fr, new T.TorusGeometry(0.17, 0.028, 10, 32), glow('#ffd23f', 0.2), 0, H + 0.145, D / 2 - 0.12);
     s.socketRing.rotation.x = Math.PI / 2;
     s.socket = new T.Vector3(-0.98, H + 0.3, -1.0 + D / 2 - 0.12);
@@ -1951,12 +1951,8 @@ Permintaan: ${text.slice(0, 400)}`;
     const hg = new T.ExtrudeGeometry(hex, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.032, bevelSize: 0.022, bevelSegments: 7, curveSegments: 9 });
     hg.translate(0, 0, -0.035); hg.rotateX(-Math.PI / 2);
     add(hd, hg, nut, 0, 0, 0);
-    s.pupils = [-0.065, 0.065].map((x) => {
-      const w = add(hd, sph(0.05, 24, 20), basic('#ffffff'), x, 0.012, 0.135);
-      return add(w, sph(0.026, 16, 14), basic('#14213d'), 0, 0, 0.034);
-    });
-    const grin = add(hd, new T.TorusGeometry(0.034, 0.008, 10, 28, Math.PI), basic('#14213d'), 0, -0.032, 0.158);
-    grin.rotation.z = Math.PI;
+    // wajah Tik-Tik: mata putih menonjol di sisi datar mur, memakai mesin wajah yang sama dengan Sparky
+    s.tikWajah = IH.ekspresi.pasang(hd, { datar: true, lekuk: 0.9, di: [0.004, 0.160, 0.60], jarakMata: 0.108, mata: 0.092, tonjol: 0.52, rok: 0.05, mulut: 0.050, mulutY: 0.078, tinggiMulut: 0.62, pijar: 0.12, kasar: 0.3, warna: { mata: '#ffffff', manik: '#14213d', bibir: '#14213d', alis: '#14213d', dalam: '#3a0f1c', pipi: '#ff8d6b' } });
     add(hd, cyl(0.008, 0.008, 0.12, 12), steel, 0, 0.115, 0);
     add(hd, sph(0.028, 18, 14), glow('#38bdf8', 0.9), 0, 0.185, 0);
     s.legs = [[-0.065, 0.05], [0.065, 0.05], [-0.065, -0.05], [0.065, -0.05]].map(([x, z]) => {
@@ -2035,7 +2031,7 @@ Permintaan: ${text.slice(0, 400)}`;
     const ringGeo = new T.TorusGeometry(0.3, 0.012, 6, 40);
     pool('ring', 8, () => new T.Mesh(ringGeo, basic('#ffe066', { transparent: true, opacity: 0.8, depthWrite: false })));
 
-    if (baru) IH.kamar.isiPola(s, { root, std, glow, basic, texOf, add }, fr, W, H, D, papan);
+    IH.kamar.isiPola(s, { root, std, glow, basic, texOf, add }, fr, W, H, D, papan);
     buildSparky(s);
     return s;
   }
@@ -2093,21 +2089,15 @@ Permintaan: ${text.slice(0, 400)}`;
     let rig;
     try {
       isSilhouette = false; isLineupMode = false; isSuperGear = false; currentVariant = 'A'; exprIdx = 1;
-      rig = buildCharacterInstance(DOORS[0], 0);
-      const body = rig.body.children[0];
+      const utuh = IH.gerak.rakit(() => buildCharacterInstance(DOORS[0], 0)), sendi = utuh.sendi; rig = utuh.rig;
+      const body = sendi.dada, naik = sendi.pusat;
       [rig.pedestal, rig.pedRim].forEach((o) => { if (o) rig.root.remove(o); });
       const head = body.children.find((c) => c.name === 'IH_HD');
       const bolts = head.children.filter((c) => c.isMesh && c.geometry.type === 'ExtrudeGeometry');
-      const pivot = new THREE.Group(); pivot.position.set(0, 1.08, 0.04); body.add(pivot);
+      const pivot = new THREE.Group(); pivot.position.set(0, 1.08 - naik, 0.04); body.add(pivot);
       body.remove(head); head.position.sub(pivot.position); pivot.add(head);
-      const faces = [];
-      {
-        const { grup: first, kaca, di } = head.userData.wajah;
-        const eye = { core: first.children[0].material, visor: kaca, warmWhite: new THREE.MeshBasicMaterial({ color: 0xffffff }) };
-        head.remove(first);
-        first.children.forEach((c) => c.geometry.dispose());
-        [0, 1, 2].forEach((i) => { exprIdx = i; addExpressionFace(head, ...di, eye); faces[i] = head.children[head.children.length - 1]; });
-      }
+      const { grup: bawaan, kaca, di } = head.userData.wajah; head.remove(bawaan); bawaan.children.forEach((c) => c.geometry.dispose());
+      const wajah = IH.ekspresi.pasang(head, { kaca: head.children.find((c) => c.material === kaca), di });
       const hornMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#ffcf3f').convertSRGBToLinear(), emissive: new THREE.Color('#ffb703').convertSRGBToLinear(), emissiveIntensity: 0.5, metalness: 0.45, roughness: 0.25 });
       const horns = new THREE.Group(); head.add(horns);
       [-1, 1].forEach((side) => {
@@ -2123,7 +2113,7 @@ Permintaan: ${text.slice(0, 400)}`;
       // simulator materials use raw sRGB values; decode the bright ones so ACES does not wash them to cream
       const done = new Map();
       rig.root.traverse((o) => {
-        if (!o.material || Array.isArray(o.material) || o.material === hornMat) return;
+        if (!o.material || Array.isArray(o.material) || o.material === hornMat || o === wajah.jala) return;
         let m = done.get(o.material);
         if (!m) {
           m = o.material.clone();
@@ -2132,14 +2122,15 @@ Permintaan: ${text.slice(0, 400)}`;
         }
         o.material = m;
       });
-      const inFace = (o) => { for (; o; o = o.parent) if (faces.includes(o)) return true; return false; };
       rig.root.traverse((o) => {
-        if (!o.isMesh || o.geometry.type === 'ExtrudeGeometry' || o.material.isMeshBasicMaterial || inFace(o)) return;
+        if (!o.isMesh || o.geometry.type === 'ExtrudeGeometry' || o.material.isMeshBasicMaterial || o === wajah.jala) return;
         const g2 = smoothGeo(o.geometry);
         if (g2 !== o.geometry) { o.geometry.dispose(); o.geometry = g2; }
       });
       const bolt = bolts.reduce((a, b) => (b.position.x > a.position.x ? b : a));   // antena di sisi kanan layar
-      s.sparky = { rig, body, pivot, faces, horns, hornMat, bolt };
+      // antena berayun dari pangkalnya
+      const ayun = bolts.map((b) => { b.geometry.computeBoundingBox(); const q = new THREE.Group(), kaki = new THREE.Vector3(0, b.geometry.boundingBox.min.y, 0).applyQuaternion(b.quaternion); q.position.copy(b.position).add(kaki); head.add(q); b.position.copy(kaki).negate(); q.add(b); return q; });
+      s.sparky = { rig, sendi, pivot, head, wajah, ayun, horns, hornMat, bolt };
       s.root.add(rig.root);
     } finally {
       ({ isSilhouette, isLineupMode, isSuperGear, currentVariant, exprIdx } = keep);
@@ -2203,106 +2194,17 @@ Permintaan: ${text.slice(0, 400)}`;
       p.y = TABLE_Y * (1 - hop * hop) + 0.24 * Math.sin(Math.PI * hop) + (u > 0 ? Math.abs(Math.sin(t * 13)) * 0.035 : 0);
       p.yaw = u > 0 ? p.yaw : lerp(-0.85, 1.1, smooth(seg(t, B.wave + 0.05, B.wave + 0.5)));
       p.run = u > 0 && u < 1 ? 0.8 : 0; p.up = hop > 0 && hop < 1 ? 1 : 0;
-    } else { p.x = 1.3; p.z = -1.72; p.yaw = 1.95; p.look = -0.32; }
-    return p;
-  }
-
-  // Sparky's performance. face: 0 senang, 1 kaget, 2 bintang
-  function sparkyRaw(t) {
-    const p = {
-      x: -0.15, y: Math.sin(t * 2.2) * 0.022, z: 0.12, ry: 0, rx: 0, tilt: 0, hy: 0, hx: 0, face: 1,
-      lx: -Math.sin(t * 1.8) * 0.08, lz: -0.1, rxa: -Math.sin(t * 1.8) * 0.08, rz: 0.1, horn: 0
-    };
-    if (t < B.melt) { p.face = 0; p.x = 0.78; p.z = -1.0; p.ry = 0.1; p.hy = 0.3; }
-    else if (t < B.run) {                                   // di balik meja, kaget melihat es krimnya
-      const k = smooth(seg(t, B.melt, B.melt + 0.45));
-      p.x = 0.2; p.z = -1.0; p.ry = 0.42; p.hy = 0.22; p.hx = 0.1 + 0.12 * k + Math.sin(t * 3) * 0.02;
-      p.y += bell(t, B.melt + 0.05, B.melt + 0.5) * 0.08;
-      p.lx = p.rxa = -1.5 * k; p.lz = 0.1 * k; p.rz = -0.1 * k;
-    } else if (t < B.close) {
-      const k = seg(t, B.run, B.stop);
-      p.hy = lerp(-0.5, 0.62, smooth(k)); p.ry = p.hy * 0.4;
-      p.y += bell(t, B.run, B.run + 0.4) * 0.1;
-      p.lx = p.rxa = -0.4; p.lz = -0.75; p.rz = 0.75;
-    } else if (t < B.find) {
-      const say = 1 - smooth(seg(t, B.ha - 0.25, B.ha));    // "Baterai kulkasnya!"
-      const h1 = smooth(seg(t, B.ha, B.ha + 0.3)) * (1 - 0.35 * smooth(seg(t, B.ha + 0.42, B.ha + 0.62)));
-      const h2 = smooth(seg(t, B.ha + 0.7, B.sn - 0.12));
-      const back = Math.max(h1 * 0.6, h2) * (1 - seg(t, B.sn - 0.04, B.sn + 0.06));
-      const snap = t > B.sn ? Math.exp(-(t - B.sn) * 5.5) * Math.sin(Math.min(1, (t - B.sn) * 7) * Math.PI / 2) : 0;
-      const fix = smooth(seg(t, B.fix, B.fix + 0.35)), done = smooth(seg(t, B.fix + 0.62, B.fix + 0.92));
-      p.hy = -0.5 * say * smooth(seg(t, B.close, B.close + 0.25)); p.ry = p.hy * 0.5;
-      p.rx = -0.24 * back + 0.34 * snap; p.hx = -0.2 * back + 0.16 * snap; p.y += 0.09 * back;
-      p.lx = p.rxa = -0.35 * say - 1.1 * back + 0.5 * snap; p.lz = -0.3 - 0.9 * snap - 0.9 * say; p.rz = 0.3 + 0.9 * snap + 0.25 * say;
-      p.tilt = 0.36 * smooth(seg(t, B.sn + 0.1, B.sn + 0.45)) * (1 - outBack(seg(t, B.fix + 0.36, B.fix + 0.62)));
-      p.tilt += 0.03 * Math.sin(t * 5) * seg(t, B.sn + 0.5, B.sn + 0.8) * (1 - fix);
-      const hold = fix * (1 - done);
-      p.lx = lerp(p.lx, -2.15, hold); p.rxa = lerp(p.rxa, -2.15, hold); p.lz = lerp(p.lz, 0.35, hold); p.rz = lerp(p.rz, -0.35, hold);
-      if (t > B.fix + 0.5) p.face = 0;
-    } else if (t < B.win) {
-      p.face = 0;
-      const ask = smooth(seg(t, B.find + 4.8, B.find + 5.3)), wait = smooth(seg(t, B.ask, B.ask + 0.4));
-      p.hy = Math.sin((t - B.find) * 1.5) * 0.4 * (1 - 0.55 * ask); p.ry = p.hy * 0.3; p.hx = 0.1 * (1 - ask);
-      const think = smooth(seg(t, B.find + 1.4, B.find + 1.9)) * (1 - ask);
-      p.rxa = lerp(p.rxa, -2.15, think); p.rz = lerp(p.rz, -0.6, think); p.tilt = -0.13 * think;
-      const point = ask * (1 - wait);                       // menunjuk lurus ke penonton, bukan ke salah satu benda
-      p.rxa = lerp(p.rxa, -1.5 + Math.sin(t * 9) * 0.12, point); p.rz = lerp(p.rz, -0.1, point);
-      p.y += wait * Math.abs(Math.sin((t - B.ask) * Math.PI)) * 0.07;
-      p.lx = lerp(p.lx, -0.5, wait); p.rxa = lerp(p.rxa, -0.5, wait); p.lz = lerp(p.lz, -0.7, wait); p.rz = lerp(p.rz, 0.7, wait);
-    } else if (t < B.banana) {
-      p.face = 2;
-      const k = smooth(seg(t, B.win, B.win + 0.4));
-      p.y += Math.abs(Math.sin((t - B.win) * 5.4)) * 0.22 * (1 - 0.6 * seg(t, B.win + 1.4, B.banana));
-      p.lx = -0.35; p.lz = -0.1 - 1.75 * k; p.rxa = -0.25; p.rz = 0.1 + (2.1 + 0.25 * Math.sin(t * 10)) * k;
-      p.ry = -0.16 * k; p.hy = -0.32 * k;
-    } else if (t < B.horn) {
-      p.face = 0;
-      const reach = smooth(seg(t, B.banana + 0.1, B.stick - 0.15)) * (1 - smooth(seg(t, B.stick + 0.2, B.stick + 0.65)));
-      const up = smooth(seg(t, B.stick + 0.4, B.stick + 0.9)) * (1 - smooth(seg(t, B.slip + 0.4, B.slip + 0.9)));
-      const giggle = smooth(seg(t, B.land - 0.1, B.land + 0.25));
-      p.lx = -1.25; p.lz = -0.7; p.ry = 0.1;
-      p.rxa = lerp(-0.4, -0.25, reach); p.rz = lerp(0.35, 2.62, reach);
-      p.tilt = -0.42 * reach + 0.07 * giggle * Math.sin(t * 13); p.hx = -0.2 * up + 0.2 * giggle; p.hy = 0.25 * up + 0.12 * giggle;
-      if (t > B.slip && t < B.land) p.face = 1;
-      if (giggle > 0) { p.face = 2; p.y += Math.abs(Math.sin(t * 13)) * 0.03 * giggle; p.rxa = lerp(p.rxa, -1.6, giggle * 0.8); p.rz = lerp(p.rz, -0.25, giggle * 0.8); }
-    } else if (t < B.share) {
-      p.face = 0;
-      const up = smooth(seg(t, B.horns - 0.15, B.horns + 0.35)), look = 1 - smooth(seg(t, B.seat - 0.1, B.seat + 0.3));
-      p.ry = -0.16 - 0.24 * look; p.hy = -0.28 * look; p.hx = -0.18 * look;
-      p.lx = lerp(-0.75, -0.5, up); p.rxa = -0.5 * up; p.lz = -0.6 - 2.0 * up; p.rz = 0.1 + 2.5 * up;
-      p.horn = outBack(seg(t, B.horns, B.horns + 0.6));
-      const c = chargeAt(t);
-      p.x += Math.sin(t * 55) * 0.008 * c; p.y -= 0.05 * c; p.hx += 0.08 * c;
-      if (t > B.cling) { p.face = 2; p.y += Math.abs(Math.sin((t - B.cling) * 5)) * 0.1; }
-    } else if (t < B.wave) {                                // sesendok es krim untuk Tik-Tik
-      const give = smooth(seg(t, B.give, B.give + 0.6)), yum = seg(t, B.eat, B.eat + 0.2);
-      p.x = -0.42; p.z = 0.36; p.ry = 0.5 + 0.14 * give; p.hy = 0.14 * give; p.hx = 0.1 * give;
-      p.face = give > 0.2 ? 0 : 2;
-      p.y += (1 - give) * Math.abs(Math.sin((t - B.share) * 5)) * 0.1 + yum * Math.abs(Math.sin((t - B.eat) * 9)) * 0.03;
-      p.lx = -0.3; p.lz = lerp(-1.9, -0.45, give);
-      p.rxa = lerp(-1.75, -1.45, give); p.rz = lerp(0.35, 0.05, give);
     } else {
-      p.face = 0; p.x = -0.42; p.z = 0.36;
-      const k = smooth(seg(t, B.wave, B.wave + 0.35));
-      p.ry = 0.64 * (1 - k); p.lx = -0.3; p.lz = -(0.45 + (2.12 + 0.34 * Math.sin(t * 9)) * k);
-      p.rxa = lerp(-1.45, -0.7, k); p.rz = 0.3; p.tilt = Math.sin(t * 2.6) * 0.07 * k;
-    }
-    return p;
-  }
-  function sparkyAt(t) {
-    const p = sparkyRaw(t);
-    let c = null;
-    for (let i = CUTS.length - 1; i >= 0; i--) if (t >= CUTS[i]) { c = CUTS[i]; break; }
-    if (c !== null && t - c < 0.28) {
-      const q = sparkyRaw(c - 0.001), k = smooth((t - c) / 0.28);
-      Object.keys(p).forEach((key) => { if (key !== 'face') p[key] = lerp(q[key], p[key], k); });
+      const k = smooth(seg(t, B.end + 0.85, B.end + 1.2)), h = seg(t, B.end + 0.85, B.end + 1.2);
+      p.x = 1.3; p.z = -1.72; p.yaw = lerp(1.95, 0.35, k); p.look = -0.32 * (1 - k); p.y = Math.sin(Math.PI * h) * 0.09; p.wave = k; p.lean = 0.05 * k * Math.sin((t - B.end) * 9);
     }
     return p;
   }
 
   // Titik di dunia untuk tangan dan antena, dibaca setelah pose Sparky dipasang
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-  const hand = (side, drop) => { const a = set.sparky.rig.arms.find((q) => q.side === side); a.mesh.updateWorldMatrix(true, false); return a.mesh.localToWorld(V3(side * 0.07, drop - 0.12, 0.2)); };
+  const hand = (side, drop) => { const a = set.sparky.sendi[side < 0 ? 'kiri' : 'kanan'].telapak; a.updateWorldMatrix(true, false); return a.localToWorld(V3(side * 0.07, drop - 0.12, 0.2)); };
+  const diKepala = (x, y, z) => { const h = set.sparky.head; h.updateWorldMatrix(true, false); return h.localToWorld(V3(x, y, z)); };
   const onBolt = (y) => { const b = set.sparky.bolt; b.updateWorldMatrix(true, false); return b.localToWorld(V3(0, y * 0.68, 0.03)); };
   const inHug = (tk) => V3(tk.x + Math.sin(tk.yaw) * 0.19, tk.y + 0.23, tk.z + Math.cos(tk.yaw) * 0.19);
   const bend = (a, m, b, k) => a.multiplyScalar((1 - k) * (1 - k)).addScaledVector(m, 2 * (1 - k) * k).addScaledVector(b, k * k);
@@ -2347,7 +2249,7 @@ Permintaan: ${text.slice(0, 400)}`;
   }
 
   function thumbPose(portrait) {
-    const sparky = { x: portrait ? -0.04 : -0.98, y: 0, z: portrait ? 0.2 : 0.4, ry: portrait ? 0.05 : 0.22, rx: 0.06, tilt: 0.3, hy: 0, hx: 0, face: 1, lx: -2.1, lz: 0.55, rxa: -2.1, rz: -0.55, horn: 0 };
+    const sparky = { x: portrait ? -0.04 : -0.98, z: portrait ? 0.2 : 0.4, ry: portrait ? 0.05 : 0.22 };
     const tik = Object.assign({ yaw: -0.3, run: 1, hug: 0, up: 1, look: 0, wave: 0, squash: 1, lean: 0 }, portrait ? { x: 0.76, y: 0.82, z: 0.35 } : { x: 1.24, y: 0.02, z: 0.85 });
     return { sparky, tik, table: portrait ? [0.04, -0.26, 1.15] : [0.1, -0.2, 0.95], tableScale: portrait ? 0.95 : 1.05 };
   }
@@ -2397,8 +2299,8 @@ Permintaan: ${text.slice(0, 400)}`;
     s.tik.rotation.set(tk.run * 0.12 + tk.lean, tk.yaw, tk.run * Math.sin(t * 17) * 0.09);
     s.tik.scale.set(1, tk.squash, 1);
     s.tik.scale.multiplyScalar(th ? 1.35 : 1.12);
-    s.tikHead.rotation.y = tk.look;
-    s.pupils.forEach((q) => { q.position.x = tk.look * 0.045; });
+    s.tikHead.rotation.set(0, tk.look, tk.run * Math.sin(t * 17 - 0.9) * 0.10 + tk.wave * 0.12 * Math.sin(t * 9 - 0.6));
+    s.tikWajah.atur(th ? Object.assign(IH.ekspresi.rupa('girang'), { waktu: 1 }) : ARAH.wajahTik(t, tk));
     s.legs.forEach((leg, i) => { leg.rotation.x = tk.run * Math.sin(t * 17 + (i === 1 || i === 2 ? Math.PI : 0)) * 0.9; });
     s.tikArms.forEach((a) => {
       const side = a.userData.side;
@@ -2406,24 +2308,17 @@ Permintaan: ${text.slice(0, 400)}`;
       a.rotation.z = tk.up ? side * 2.75 : tk.hug ? side * -0.12 : (tk.wave && side > 0 ? side * (0.35 + (1.95 + Math.sin(t * 9) * 0.4) * tk.wave) : side * 0.35);
     });
 
-    // Sparky
-    const sp = th ? th.sparky : sparkyAt(t);
-    const k = s.sparky;
-    k.rig.root.position.set(sp.x, 0, sp.z);
-    k.rig.body.position.y = sp.y;
-    k.rig.body.rotation.set(sp.rx, sp.ry, 0);
-    k.pivot.rotation.set(sp.hx, sp.hy * 0.55, sp.tilt);
-    k.faces.forEach((f, i) => { f.visible = i === sp.face; });
-    const blink = !th && sp.face === 0 && ((t + 0.6) % 3.4) < 0.11 ? 0.18 : 1;
-    k.faces.forEach((f) => { f.scale.y = blink; });
+    // Sparky: tubuh (js/gerak.js), lalu wajah (js/ekspresi.js). Keduanya mengikuti arahan di js/arahan-ep1.js
+    const sp = th ? th.sparky : ARAH.akar(t), k = s.sparky, NO = IH.gerak.NO, p = th ? JEMPOL() : ARAH.badan(t);
+    k.rig.root.position.set(sp.x, 0, sp.z); k.rig.root.rotation.y = sp.ry + p[NO.hw];
+    IH.gerak.pasang(k, p); k.pivot.rotation.set(p[NO.kp], p[NO.kw], p[NO.kr]);
+    k.ayun.forEach((q, i) => { q.rotation.set(0.10 * p[NO.ant], 0, p[NO.ant] * (i ? 0.34 : 0.28)); });
+    k.wajah.atur(th ? Object.assign(IH.ekspresi.rupa('kaget'), { waktu: 1 }) : ARAH.wajah(t, p));
+    sp.horn = th ? 0 : outBack(seg(t, B.horns, B.horns + 0.6)) * (1 - seg(t, B.share - 0.02, B.share)) * (t >= B.horn && t < B.share ? 1 : 0);
     k.horns.visible = sp.horn > 0.02;
     k.horns.children.forEach((h) => h.scale.setScalar(Math.max(0.001, sp.horn)));
     k.hornMat.emissiveIntensity = 0.45 + 2.1 * chargeAt(t);
-    k.rig.arms.forEach((a) => {
-      a.mesh.rotation.x = a.side > 0 ? sp.rxa : sp.lx;
-      a.mesh.rotation.z = a.side > 0 ? sp.rz : sp.lz;
-    });
-    k.rig.wings.forEach((w) => { w.mesh.rotation.y = w.baseRot + Math.sin(t * w.speed) * w.amp; });
+    k.rig.wings.forEach((w) => { w.mesh.rotation.y = w.baseRot + Math.sin(t * w.speed) * w.amp + p[NO.sy] * Math.sin(t * 46) * 0.3; });
     k.rig.corePulseMeshes.forEach((c) => c.scale.setScalar(1 + Math.sin(t * 3.8) * 0.08 + 0.18 * chargeAt(t)));
 
     // dua benda kuning
@@ -2470,10 +2365,10 @@ Permintaan: ${text.slice(0, 400)}`;
     };
     // bersin kembang api kecil: bintang dan titik warna yang mekar lalu pudar
     if (t > B.sn && t < B.sn + 1.25) {
-      const k = seg(t, B.sn, B.sn + 1.08);
+      const k = seg(t, B.sn, B.sn + 1.08), m = ASAL.bersin = ASAL.bersin || [sp.x, 1.24, sp.z];
       P.puff.forEach((o, i) => {
         const a = (i / P.puff.length) * Math.PI * 2;
-        show(o, sp.x + Math.cos(a) * 0.5 * k, 1.08 + Math.sin(a) * 0.2 * k, sp.z + 0.65 + k * 0.4 + rnd(i + 7) * 0.15, 0.12 + 0.3 * k, 0.4 * (1 - k));
+        show(o, m[0] + Math.cos(a) * 0.5 * k, m[1] - 0.16 + Math.sin(a) * 0.2 * k, sp.z + 0.65 + k * 0.4 + rnd(i + 7) * 0.15, 0.12 + 0.3 * k, 0.4 * (1 - k));
       });
       P.burst.forEach((o, i) => {
         const late = i < 20 ? 0 : 0.16, q = t - B.sn - late;
@@ -2498,11 +2393,11 @@ Permintaan: ${text.slice(0, 400)}`;
     // charge stream from the horns to the socket
     const c = chargeAt(t);
     if (c > 0.02) {
-      const to = set.socket;
+      const to = set.socket, pucuk = [diKepala(-0.57, 0.76, 0.16), diKepala(0.57, 0.76, 0.16)];
       for (let i = 0; i < 26; i++) {
         const side = i % 2 ? 1 : -1;
         const u = (t * 1.5 + i / 26) % 1;
-        const from = tmpA().set(sp.x + side * 0.56, 2.08, sp.z + 0.28);
+        const from = side > 0 ? pucuk[1] : pucuk[0];
         const mid = tmpA().set((from.x + to.x) / 2 + side * 0.2, 2.95 + side * 0.08, (from.z + to.z) / 2 + 0.3);
         const x = (1 - u) * (1 - u) * from.x + 2 * (1 - u) * u * mid.x + u * u * to.x;
         const y = (1 - u) * (1 - u) * from.y + 2 * (1 - u) * u * mid.y + u * u * to.y;
@@ -2547,61 +2442,22 @@ Permintaan: ${text.slice(0, 400)}`;
   // =========================================================================
   // CAMERA
   // =========================================================================
-  // hw/hh = half width / half height (world units) that must fit, so both 9:16 and 16:9 frame well
-  // P = tegak 9:16, L = lebar 16:9. blend 0 = potongan gambar, selain itu kamera bergeser dari shot sebelumnya.
-  // Kotak teks berada di 60% (tegak) atau 85% (lebar) tinggi layar, jadi wajah dan benda penting diletakkan di luarnya.
-  function makeShots() {
-    return [
-      { t: 0, blend: 0, P: { at: [-0.72, 2.08, -0.6], hw: 0.7, hh: 1.2, yaw: 0.14, pitch: 0.06, push: 0.04 }, L: { at: [-0.3, 1.78, -0.6], hw: 1.1, hh: 1.24, yaw: 0.12, pitch: 0.06, push: 0.04 } },
-      { t: B.melt, blend: 0, P: { at: [0.62, 0.8, -0.2], hw: 0.64, hh: 0.9, yaw: -0.1, pitch: 0.2, push: 0.08 }, L: { at: [0.62, 0.98, -0.2], hw: 0.8, hh: 0.66, yaw: -0.1, pitch: 0.18, push: 0.08 } },
-      { t: B.run, blend: 0, follow: true, P: { fx: 0.82, x0: 0.4, y: 0.04, hw: 0.84, hh: 1.4, yaw: 0.02, pitch: 0.12 }, L: { fx: 0.3, x0: 0.62, y: 0.4, hw: 1.2, hh: 1.2, yaw: 0.02, pitch: 0.11 } },
-      { t: B.close, blend: 0, P: { at: [-0.15, 0.88, 0.1], hw: 0.86, hh: 1.24, yaw: -0.02, pitch: 0.05, push: 0.06 }, L: { at: [-0.15, 1.02, 0.1], hw: 0.82, hh: 1.26, yaw: -0.02, pitch: 0.05, push: 0.06 } },
-      { t: B.find, blend: 0, P: { at: [0.4, 0.9, 0.7], hw: 1.12, hh: 1.74, yaw: 0.02, pitch: 0.13, push: 0.05 }, L: { at: [0.4, 0.5, 0.7], hw: 1.12, hh: 1.4, yaw: 0.02, pitch: 0.1, push: 0.05 } },
-      { t: B.win, blend: 0.55, P: { at: [0, 0.92, 0.5], hw: 1.16, hh: 1.7, yaw: 0.02, pitch: 0.1, push: 0.04 }, L: { at: [0, 0.86, 0.5], hw: 1.1, hh: 1.4, yaw: 0.02, pitch: 0.08, push: 0.05 } },
-      { t: B.banana, blend: 0.6, P: { at: [0.12, 0.9, 0.3], hw: 1.14, hh: 1.62, yaw: 0.04, pitch: 0.1, push: 0.03 }, L: { at: [0.2, 0.6, 0.3], hw: 1.1, hh: 1.4, yaw: 0.04, pitch: 0.08, push: 0.05 } },
-      { t: B.horn, blend: 0.65, P: { at: [-0.44, 0.9, -0.25], hw: 1.32, hh: 1.94, yaw: 0.2, pitch: 0.08, push: 0.07 }, L: { at: [0.1, 1.2, -0.25], hw: 1.16, hh: 1.74, yaw: 0.2, pitch: 0.08, push: 0.07 } },
-      { t: B.share, blend: 0, P: { at: [0.04, 0.94, 0.3], hw: 0.86, hh: 1.4, yaw: 0.02, pitch: 0.12, push: 0.05 }, L: { at: [0.2, 1.06, 0.3], hw: 0.9, hh: 1.06, yaw: 0.02, pitch: 0.1, push: 0.05 } },
-      { t: B.wave, blend: 0.6, P: { at: [-0.36, 0.84, 0.2], hw: 1.16, hh: 1.8, yaw: 0.02, pitch: 0.11, push: 0.03 }, L: { at: [0.4, 0.84, 0.2], hw: 1.2, hh: 1.4, yaw: 0.02, pitch: 0.1, push: 0.03 } },
-      { t: B.end, blend: 0, P: { at: [1.52, 0.03, -1.7], hw: 0.62, hh: 1.0, yaw: 0.16, pitch: 0.1, push: 0.05 }, L: { at: [1.6, 0.26, -1.7], hw: 0.7, hh: 0.66, yaw: 0.24, pitch: 0.08, push: 0.05 } }
-    ];
+  // Bidikannya ada di js/arahan-ep1.js, rignya di js/kamera.js. Kotak teks berada di 60% (tegak) atau 85% (lebar) tinggi layar,
+  // jadi wajah dan benda penting diletakkan di luarnya.
+  let ARAH = null; const ASAL = {};
+  const JEMPOL = () => { const p = IH.gerak.sikap('pegangHelm'), NO = IH.gerak.NO; p[NO.kr] = 0.3; p[NO.dp] = 0.06; p[NO.dr] = -0.08; p[NO.Ls] = p[NO.Rs] = 0.1; return p; };
+  function buatArahan() {
+    ASAL.bersin = null;
+    ARAH = IH.arahan.ep1(B, { tik: tikAt, suara: (n) => { const v = S.voice[n]; if (!v) return null; const o = { dari: CAPTIONS[n - 1][0] + v.at, sampai: CAPTIONS[n - 1][0] + v.at + v.to - v.from }; if (v.own) { o.sendiri = true; o.id = v.id = v.id || `${n}-${Math.round(v.buf.length)}-${v.from.toFixed(2)}`; o.id += v.at; o.keras = (t) => kerasSuara(v, t - o.dari); } return o; } });
   }
-  function shotState(i, t) {
-    const shot = SHOTS[i], a = S.ratio === '9:16' ? shot.P : shot.L, end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR + TAIL;
-    const k = seg(t, shot.t, end);
-    let at = a.at;
-    if (shot.follow) at = [a.x0 + a.fx * tikAt(Math.max(shot.t, Math.min(end - 0.001, t))).x, a.y, 0];
-    const z = 1 - (a.push || 0) * k;
-    return { x: at[0], y: at[1], z: at[2], hw: a.hw * z, hh: a.hh * z, yaw: a.yaw, pitch: a.pitch };
+  // kerasnya rekaman sendiri tiap 0,04 detik, diukur sekali
+  function kerasSuara(v, u) {
+    if (!v.peta) { const d = v.buf.getChannelData(0), h = Math.round(v.buf.sampleRate * 0.04), a = []; for (let i = Math.round(v.from * v.buf.sampleRate); i < d.length; i += h) { let q = 0, m = Math.min(d.length, i + h); for (let j = i; j < m; j++) q += d[j] * d[j]; a.push(Math.sqrt(q / h)); } const puncak = a.slice().sort((x, y) => x - y)[Math.floor(a.length * 0.95)] || 1; v.peta = a.map((x) => Math.min(1, x / puncak)); }
+    const x = u / 0.04 - 0.5, i = Math.floor(x), a = v.peta[i] || 0, b = v.peta[i + 1] || 0; return lerp(a, b, x - i);
   }
-  function placeCamera(t, aspect) {
-    let c;
-    if (S.thumb) {
-      c = S.ratio === '9:16' ? { x: 0.05, y: 1.12, z: 0.4, hw: 1.06, hh: 1.9, yaw: 0.04, pitch: 0.12 } : { x: 0.1, y: 1.05, z: 0.5, hw: 1.7, hh: 1.22, yaw: 0.02, pitch: 0.12 };
-    } else {
-      let i = 0;
-      for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].t) i = k;
-      c = shotState(i, t);
-      const b = SHOTS[i].blend;
-      if (i > 0 && b && t - SHOTS[i].t < b) {
-        const q = shotState(i - 1, SHOTS[i].t), m = smooth((t - SHOTS[i].t) / b);
-        Object.keys(c).forEach((key) => { c[key] = lerp(q[key], c[key], m); });
-      }
-    }
-    const tanV = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-    const dist = Math.max(c.hw / (tanV * aspect), c.hh / tanV);
-    S.fokus = dist;
-    let sx = 0, sy = 0;
-    const shake = (from, amp) => { const a = t - from; if (!S.thumb && a > 0 && a < 0.45) { const d = amp * (1 - a / 0.45); sx += Math.sin(a * 24) * d; sy += Math.sin(a * 19) * d * 0.8; } };
-    shake(B.sn, 0.032); shake(B.cling, 0.024);
-    camera.fov = FOV; camera.aspect = aspect;
-    camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(c.pitch) * dist + sx, c.y + Math.sin(c.pitch) * dist + sy, c.z + Math.cos(c.yaw) * Math.cos(c.pitch) * dist);
-    camera.lookAt(c.x + sx, c.y + sy, c.z);
-    camera.updateProjectionMatrix();
-  }
+  const JEMPOL_K = { '9:16': { at: [0.05, 1.12, 0.4], hw: 1.06, hh: 1.9, yaw: 0.04, pitch: 0.12, mm: 37, roll: 0 }, '16:9': { at: [0.1, 1.05, 0.5], hw: 1.7, hh: 1.22, yaw: 0.02, pitch: 0.12, mm: 37, roll: 0 } };
+  function placeCamera(t, aspect) { const h = S.thumb ? IH.kamera.hitung(JEMPOL_K[S.ratio], aspect) : ARAH.kamera(t, S.ratio); S.fokus = h.jarak; IH.kamera.pasang(camera, h, aspect); }
 
-  // =========================================================================
-  // 2D LAYER: captions (55-65% height on 9:16), pop words, countdown, find ring
-  // =========================================================================
   function roundRect(x, y, w, h, r) {
     g.beginPath();
     g.moveTo(x + r, y);
@@ -2733,7 +2589,7 @@ Permintaan: ${text.slice(0, 400)}`;
     drawFindRing(t, W, H);
     drawBig(t, W, H);
     drawCountdown(t, W, H);
-    if (S.text) drawCaption(t, W, H);
+    if (S.teks[S.ratio]) drawCaption(t, W, H);
   }
 
   // ---------- rendering ----------
@@ -2746,13 +2602,23 @@ Permintaan: ${text.slice(0, 400)}`;
     camera.clearViewOffset();
     S.dirty = true;
   }
-  function drawFrame(t) {
-    const [W, H] = size();
-    pose(t);
-    placeCamera(S.thumb ? THUMB_T : t, W / H);
-    if (S.gaya === 'baru' && IH.sinema.aktif) IH.sinema.gambar(scene, camera, W, H, { fokus: S.fokus });
+  function gambarAdegan(t, W, H) {
+    ARAH.rasio = S.ratio; pose(t); if (set.jahit) set.jahit.perbarui();
+    placeCamera(t, W / H);
+    if (IH.sinema.aktif) IH.sinema.gambar(scene, camera, W, H, { fokus: S.fokus });
     else renderer.render(scene, camera);
+  }
+  // bingkai terakhir sebelum potongan, disimpan selama transisinya berjalan
+  let beku = null;
+  function bingkaiLama(c, W, H) {
+    const id = [c, W, H, IH.sinema.mutu, S.set].join(); if (beku && beku.id === id) return beku.c; const q = beku ? beku.c : document.createElement('canvas'); if (q.width !== W || q.height !== H) { q.width = W; q.height = H; }
+    gambarAdegan(c - 0.001, W, H); q.getContext('2d').drawImage(renderer.domElement, 0, 0, W, H); beku = { id, c: q }; return q;
+  }
+  function drawFrame(t) {
+    const [W, H] = size(), saat = S.thumb ? THUMB_T : t, perlu = S.thumb ? null : IH.transisi.perlu(ARAH.TRANSISI, t); if (perlu !== null) bingkaiLama(perlu, W, H);
+    gambarAdegan(saat, W, H);
     g.drawImage(renderer.domElement, 0, 0, W, H);
+    if (!S.thumb) IH.transisi.gambar(g, W, H, ARAH.TRANSISI, t, (c) => bingkaiLama(c, W, H));
     drawFrameOverlays(t, W, H);
   }
 
@@ -3016,6 +2882,12 @@ Permintaan: ${text.slice(0, 400)}`;
     IH.save('suara-sparky-ep1.wav', new Blob([b.buffer], { type: 'audio/wav' }), 'audio/wav');
   }
 
+  // Subtitle untuk YouTube Studio: waktu dan kalimatnya sama dengan teks di film
+  function subtitle() {
+    const jam = (x) => { const m = Math.round(x * 1000), p = (v, n) => String(v).padStart(n, '0'); return `${p(Math.floor(m / 3600000), 2)}:${p(Math.floor(m / 60000) % 60, 2)}:${p(Math.floor(m / 1000) % 60, 2)},${p(m % 1000, 3)}`; };
+    return CAPTIONS.map(([a, b, teks], i) => `${i + 1}\n${jam(a)} --> ${jam(Math.min(b, DUR))}\n${teks.replace(/\*/g, '')}\n`).join('\n');
+  }
+
   // ---------- transport ----------
   function now() {
     const c = S.clock;
@@ -3230,8 +3102,8 @@ Permintaan: ${text.slice(0, 400)}`;
     else ui.rec.textContent = 'Rekam 45 dtk';
     ui.scrub.disabled = busy;
     ui.toggles.forEach(([b, key]) => { b.setAttribute('aria-pressed', String(!!S[key])); b.disabled = busy; });
+    ui.teks.setAttribute('aria-pressed', String(S.teks[S.ratio])); ui.teks.disabled = busy;
     ui.ratios.forEach(([b, r]) => { b.setAttribute('aria-pressed', String(S.ratio === r)); b.disabled = busy; });
-    ui.gaya.textContent = S.gaya === 'baru' ? 'Tampilan baru' : 'Tampilan lama'; ui.gaya.setAttribute('aria-pressed', String(S.gaya === 'baru')); ui.gaya.disabled = busy;
     ui.res.textContent = S.hi ? '1080p' : '720p';
     ui.res.disabled = busy;
     ui.voices.textContent = `Suara ${filled().length}/${CAPTIONS.length}`;
@@ -3267,7 +3139,6 @@ Permintaan: ${text.slice(0, 400)}`;
 
     const r3 = row();
     ui.ratios = ['9:16', '16:9'].map((r) => { const b = btn(r, '', () => { pause(); S.ratio = r; applySize(); refresh(); }); r3.append(b); return [b, r]; });
-    ui.gaya = btn('Tampilan lama', '', () => { ui.gaya.disabled = true; setTimeout(() => gantiGaya(S.gaya === 'baru' ? 'lama' : 'baru'), 30); }, 'Ganti tampilan film: lama atau baru'); r3.append(ui.gaya);
     ui.res = btn('720p', '', () => { pause(); S.hi = !S.hi; applySize(); refresh(); }, 'Resolusi rekaman');
     r3.append(ui.res);
     const toggle = (label, key, title) => {
@@ -3279,8 +3150,11 @@ Permintaan: ${text.slice(0, 400)}`;
       }, title);
       return [b, key];
     };
-    ui.toggles = [toggle('Musik', 'music'), toggle('Efek', 'sfx'), toggle('Teks', 'text')];
+    ui.toggles = [toggle('Musik', 'music'), toggle('Efek', 'sfx')];
     ui.toggles.forEach(([b]) => r3.append(b));
+    // tiap ukuran punya pilihan teksnya sendiri: 9:16 bawaannya bertulisan, 16:9 bawaannya bersih dan memakai berkas subtitle
+    ui.teks = btn('Teks', '', () => { S.teks[S.ratio] = !S.teks[S.ratio]; S.dirty = true; refresh(); }, 'Teks dialog di dalam gambar. 16:9 sebaiknya tanpa teks, subtitlenya berkas terpisah');
+    r3.append(ui.teks);
 
     const r4 = row();
     const extra = [toggle('Ruang narator', 'bed', 'Musik dipelankan supaya suaramu jelas'), toggle('Contoh narasi', 'narr', 'Dibacakan saat pratinjau, tidak ikut direkam')];
@@ -3299,6 +3173,7 @@ Permintaan: ${text.slice(0, 400)}`;
     ui.stills = ['16:9', '9:16'].map((r) => btn(`Thumbnail ${r}`, '', () => thumbnail(r)));
     r5.append(
       ...ui.stills,
+      btn('Subtitle (.srt)', '', () => IH.save('subtitle-sparky-ep1.srt', new Blob([subtitle()], { type: 'application/x-subrip' }), 'application/x-subrip'), 'Simpan subtitle untuk YouTube'),
       btn('Judul & deskripsi', '', () => copyTextSafe(`${YT_TITLE}\n\n${YT_DESC}`, 'Judul dan deskripsi disalin.')),
       ui.share
     );
@@ -3382,22 +3257,24 @@ Permintaan: ${text.slice(0, 400)}`;
     } else if (was && !S.take) try { ui.voices.focus({ preventScroll: true }); } catch (e) {}
   }
 
-  // Tampilan lama memakai cahaya rata. Tampilan baru memakai lampu yang sama, tetapi lebih terarah dan berbayang (js/sinema.js)
+  // Lampu panggung yang sama, tetapi lebih terarah dan berbayang (js/sinema.js)
   function pasangLampu() {
     const lamp = (l, c, i, x, y, z) => { l.color.set(c); l.intensity = i; l.position.set(x, y, z); };
     if (IH.sinema) IH.sinema.selesai();
-    if (S.gaya === 'baru') {
+    {
       lamp(ambLight, 0xeef0ff, 0.29, 0, 0, 0); lamp(dirLight, 0xffedd0, 1.75, 3.2, 6.4, 5.2); lamp(fillLight, 0x9cc4ff, 0.34, -6, 3, 5); lamp(rimLight, 0xffb964, 0.55, 1, 5, -1);
       set.root.traverse((o) => { const m = o.material; if (m && m.isMeshStandardMaterial) m.envMapIntensity = m.metalness > 0.5 ? 0.85 : 0.42; });
+      jahitSet();
       IH.sinema.mulai(set.root, { pusat: [0, 0.8, 0], dari: [3.0, 5.6, 5.4], lebar: 3.7 });
-    } else { lamp(ambLight, 0xfff1dc, 0.52, 0, 0, 0); lamp(dirLight, 0xfff4e2, 0.88, 3.5, 7, 6); lamp(fillLight, 0xbcd8ff, 0.28, -6, 3, 5); lamp(rimLight, 0xffc46b, 0.45, 1, 5, -1); }
+    }
   }
-  const buangSet = () => { scene.remove(set.root); const holder = new THREE.Group(); holder.add(set.root); disposeHierarchy(holder); set = null; };
-  function gantiGaya(x) {
-    if (!S.open || S.rec || x === S.gaya) return; pause(); const lama = S.gaya; S.gaya = x; buangSet();
-    try { set = buildSet(); } catch (e) { console.warn('[IH] tampilan film', e); S.gaya = lama; set = buildSet(); IH.ui.toast('Tampilan baru gagal dibangun di perangkat ini.'); }
-    scene.add(set.root); pasangLampu(); S.dirty = true; refresh();
+  // Ratusan potongan set dijahit jadi beberapa jala (js/jahit.js). Pose tetap menggerakkan benda aslinya
+  function jahitSet() {
+    if (set.jahit || !IH.jahit) return; const k = set.sparky, s = set;
+    try { set.jahit = IH.jahit(s.root, { petak: 1.6, gerak: IH.jahit.kumpul([s, k.horns.children]), nyala: new Set([s.panel.material, s.socketRing.material, s.batMat, s.banMat, k.hornMat]), rombongan: [[k.rig.root], [s.table], [s.tik, s.bat, s.ban, s.spoon], s.pools.confetti] }); }
+    catch (e) { console.warn('[IH] jahit', e); }
   }
+  const buangSet = () => { if (set.jahit) set.jahit.buang(); scene.remove(set.root); const holder = new THREE.Group(); holder.add(set.root); disposeHierarchy(holder); set = null; };
 
   // ---------- enter / leave ----------
   async function open() {
@@ -3417,7 +3294,7 @@ Permintaan: ${text.slice(0, 400)}`;
       bg: scene.background, exposure: renderer.toneMappingExposure, fov: camera.fov, focus: document.activeElement,
       lights: lights.map((l) => [l, l.color.clone(), l.intensity, l.position.clone()])
     };
-    try { set = buildSet(); }
+    try { set = buildSet(); S.set = (S.set || 0) + 1; }
     catch (e) {
       console.warn('[IH] sutradara set', e);
       IH.directorActive = false; saved = null; set = null;
@@ -3487,7 +3364,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
   IH.ui.register({ id: 'sutradara', label: 'Sutradara', title: 'Mode Sutradara: video Pintu 1', action: () => open() });
 
-  IH.sutradara = { gaya: gantiGaya, rasio(r) { pause(); S.ratio = r; applySize(); refresh(); }, open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, maju: S.rec ? S.rec.p : 0, hasil: S.lastFile, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
+  IH.sutradara = { rasio(r) { pause(); S.ratio = r; applySize(); refresh(); }, open, close, play, pause, seek, record, thumbnail, DUR, get CAPTIONS() { return CAPTIONS; }, get beats() { return Object.assign({ shot: SHOTS.map((x) => x.t), sfx: SFX_AT.map((x) => x.slice()) }, B); }, get state() { return { open: S.open, t: S.t, playing: S.playing, recording: !!S.rec, maju: S.rec ? S.rec.p : 0, hasil: S.lastFile, ratio: S.ratio, voices: filled().sort((x, y) => x - y).map((n) => ({ n, at: S.voice[n].at, from: S.voice[n].from, to: S.voice[n].to, gain: S.voice[n].gain, own: S.voice[n].own })) }; }, addVoice, subtitle, frame(t) { if (!S.open) return; pause(); S.t = t; drawFrame(Math.max(0, Math.min(t, DUR + TAIL - 0.001))); clockLabel(); S.dirty = false; } };
 })();
 
 // ---- 6

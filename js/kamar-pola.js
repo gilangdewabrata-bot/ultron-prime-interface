@@ -40,7 +40,10 @@
     });
     beton.wrapS = T.RepeatWrapping; beton.repeat.set(3, 1);
     // dinding berlubang tepat di jendela, jadi jendelanya benar-benar dalam
-    const JX = 0.95, JY = 2.8, JR = 0.60, dg = new T.PlaneGeometry(PANJANG, 4.6, 152, 46); dg.translate(0, 3.56, 0);
+    const JX = 0.95, JY = 2.8, JR = 0.60, kol = [], brs = [];
+    // kisi rapat hanya di sekitar jendela dan di lengkungan. Bidang datar yang luas cukup satu petak
+    for (let i = 0; i <= 152; i++) { const x = (i - 76) * 0.1; if (Math.abs(x) > 2.85 || Math.abs(x - JX) < JR + 0.15) kol.push(x); } for (let i = 46; i >= 0; i--) { const y = 1.26 + i * 0.1; if (i === 0 || i === 46 || Math.abs(y - JY) < JR + 0.15) brs.push(y); }
+    const dg = new T.PlaneGeometry(PANJANG, 4.6, kol.length - 1, brs.length - 1); { const p = dg.attributes.position; for (let q = 0; q < p.count; q++) p.setXYZ(q, kol[q % kol.length], brs[Math.floor(q / kol.length)], 0); }
     { const p = dg.attributes.position, I = dg.index, sisa = []; for (let q = 0; q < p.count; q++) { const x = p.getX(q) - JX, y = p.getY(q) - JY, r = Math.hypot(x, y); if (r < JR + 0.09 && r > JR - 0.07) { p.setX(q, JX + x / r * JR); p.setY(q, JY + y / r * JR); } } for (let q = 0; q < I.count; q += 3) { const t = [0, 1, 2].map((j) => I.getX(q + j)), c = t.reduce((a, j) => [a[0] + p.getX(j) / 3, a[1] + p.getY(j) / 3], [0, 0]); if (Math.hypot(c[0] - JX, c[1] - JY) > JR - 0.015) sisa.push(...t); } dg.setIndex(sisa);
       const u = dg.attributes.uv; for (let q = 0; q < p.count; q++) u.setXY(q, p.getX(q) / PANJANG + 0.5, (p.getY(q) - 1.26) / 4.6); }
     add(root, lengkung(dg), new T.MeshStandardMaterial({ map: beton, roughness: 0.88 }));
@@ -59,7 +62,8 @@
 
     // ubin sisik: baris atas menindih baris bawah. Ukurannya mengikuti aset.js, tidak ada ubin yang menyentuh bingkai lubang
     b.add(lengkung(new T.PlaneGeometry(PANJANG, 1.2, 96, 1).translate(0, 0.62, 0.002)), std('#c3ae82', { roughness: 0.95 }));
-    { const q = new T.Shape(), r = 0.128; q.moveTo(-r, 0.155); q.lineTo(r, 0.155); q.lineTo(r, 0.01); q.absarc(0, 0, r, 0, PI, true); q.lineTo(-r, 0.155); const ub = new T.ExtrudeGeometry(q, { depth: 0.020, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 9 }); ub.rotateX(-0.10);
+    { const q = new T.Shape(), r = 0.128; q.moveTo(-r, 0.155); q.lineTo(r, 0.155); q.lineTo(r, 0.01); q.absarc(0, 0, r, 0, PI, true); q.lineTo(-r, 0.155); const ub = new T.ExtrudeGeometry(q, { depth: 0.020, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 9 }); { const p = ub.attributes.position, s = []; for (let i = 0; i < p.count; i += 3) { const d = [0, 1, 2].map((j) => p.getZ(i + j)); if (Math.max(...d) > 0.001) for (let j = 0; j < 3; j++) s.push(p.getX(i + j), p.getY(i + j), d[j]); } ub.attributes.position = new T.Float32BufferAttribute(s, 3); ub.deleteAttribute('uv'); ub.deleteAttribute('normal'); ub.clearGroups(); ub.computeVertexNormals(); }   // punggung ubin menempel di dinding, jadi tidak dibuat
+      ub.rotateX(-0.10);
       for (let j = 0; j < 7; j++) for (let i = -21; i <= 21; i++) { const x = (i + (j % 2) * 0.5) * 0.262, y = 0.17 + j * 0.172; if (Math.abs(x) > 5.5 || Math.hypot(x - 1.72, y + 0.04 - 0.4) < 0.12) continue; const g = ub.clone(); g.translate(x, y, 0.012 + j * 0.004);
         if (Math.hypot(x - 1.72, y - 0.4) < 0.45) { const p = g.attributes.position; for (let q = 0; q < p.count; q++) { const a = p.getX(q) - 1.72, c = p.getY(q) - 0.4, d = Math.hypot(a, c) || 1e-4; if (d < 0.206) { p.setX(q, 1.72 + a / d * 0.206); p.setY(q, 0.4 + c / d * 0.206); } } }
         b.add(lengkung(g), [laut, laut2, laut, laut3][Math.floor(rnd(i * 13 + j * 57 + 900) * 4)]); } }
@@ -156,6 +160,7 @@
     const kb = new T.Group(); kb.position.set(-1.62, 0, -0.55); kb.rotation.y = 0.9; root.add(kb); { const z = ihBin(); IH.kamar.alat(k).kumbang(z, [0, 0.02, 0], 0, 1.5, std('#2a66b8', { roughness: 0.34 }), gelap, 2); [-1, 1].forEach((x) => [-0.10, 0.12].forEach((y) => z.add(roda(0.058, 12, 0.03).rotateY(PI / 2), kuningan, [x * 0.17, 0.056, y]))); z.into(kb); gerak.kunci = new T.Group(); gerak.kunci.position.set(0, 0.27, -0.05); kb.add(gerak.kunci); const g = ihBin(); g.add(ihBone([[0, 0.014], [1, 0.014]], [0, -0.06, 0], [0, 0.07, 0], 8, 1), baja); [-1, 1].forEach((x) => g.add(new T.TorusGeometry(0.040, 0.013, 8, 20), baja, [x * 0.040, 0.10, 0])); g.into(gerak.kunci); }
     b.into(fr);
 
+    s.gerakMesin = gerak;   // dibaca js/jahit.js: bagian yang bergerak tidak boleh menyatu dengan yang diam
     // semua gerak mesin dari satu angka waktu
     const wkt = (t, B) => { const lepas = S01(B.pull - 0.30, B.pull + 0.02, t) * (1 - S01(B.seat + 0.02, B.seat + 0.34, t)); return { lepas, kunci: S01(B.pull - 0.32, B.pull - 0.08, t) * (1 - S01(B.seat + 0.20, B.seat + 0.48, t)), pegas: S01(B.pull - 0.10, B.pull + 0.10, t) * (1 - S01(B.seat - 0.06, B.seat + 0.10, t)), daya: t < B.off ? 1 : t < B.cling ? 0 : 1 }; };
     s.gerak = (t, B, th, bt) => {
