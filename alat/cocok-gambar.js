@@ -9,7 +9,7 @@ const BADAN = ['js/kit.js', 'js/kulit.js', 'js/nimfa.js', 'js/dewasa.js', 'js/se
 const K = {
   'karakter-1-11': [daftar('img', /^(i-)?(SPK|DOC|GBX|MLD|PXL|NVA|FLR|TRB|D9|D10|D11)-/), BADAN, 'node alat/potret-karakter.js 1 11 --tulis'],
   'pintu-12': [daftar('img', /^(i-)?D12-/), BADAN.concat('js/titan.js'), 'node alat/potret-karakter.js 12 12 --tulis'],
-  katalog: [daftar('balai/katalog-aset/img', /webp$/), BALAI.concat('balai/katalog-aset/katalog.js', 'balai/katalog-aset/pameran.js', 'balai/katalog-aset/katalog-ajaib.js', 'balai/bersama/benda-ajaib.js', 'balai/bersama/benda-depan.js'), 'node alat/potret-aset.js'],
+  katalog: [daftar('balai/katalog-aset/img', /webp$/), BALAI.concat('balai/katalog-aset/katalog.js', 'balai/katalog-aset/pameran.js', 'balai/katalog-aset/katalog-ajaib.js', 'balai/bersama/benda-ajaib.js', 'balai/bersama/benda-depan.js', 'balai/bersama/benda-alat.js'), 'node alat/potret-aset.js'],
   'tablet-balai': [daftar('balai/tablet/img', /^(?!ide-|roda-|pola-|gabung-|film-|panggung-(?!gema)).*webp$/), BALAI.concat(...['benteng-bengkel', 'central-hub', 'menara-inti', 'menara-navigasi', 'observatorium-antariksa', 'panggung-gema', 'perpustakaan-tersembunyi', 'pohon-besar', 'ruang-makan', 'taman-penyembuh'].map((d) => daftar('balai/' + d, /\.js$/))), 'node alat/rakit-tablet.js --potret <nama balai>'],
   'tablet-benda': [daftar('balai/tablet/img', /^(ide|roda)-/), ['balai/bersama/roda.js', 'balai/bersama/sketsa.js', 'balai/bersama/aset.js'], 'node alat/rakit-tablet.js --potret ide roda'],
   'tablet-gabung': [daftar('balai/tablet/img', /^gabung-/), BADAN.concat('js/gabung.js'), 'node alat/rakit-tablet.js --potret gabung'],

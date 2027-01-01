@@ -119,5 +119,5 @@
       n => { if (n === 'turun') tahan = true; else if (n === 'naik') lepas(); });
     tb.addEventListener('pointerdown', () => { tahan = true; b(); }); for (const n of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) tb.addEventListener(n, lepas); tb.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { tahan = true; b(); e.preventDefault(); } }); tb.addEventListener('keyup', lepas); }
 
-  window.BUKU = { nada, nadaKe, bunyi: v => { if (v !== undefined) { bunyi = v; try { localStorage.setItem('ih-bunyi-buku', v ? '1' : '0'); } catch (e) {} } return bunyi; } };
+  window.BUKU = { pasang, nada, nadaKe, bunyi: v => { if (v !== undefined) { bunyi = v; try { localStorage.setItem('ih-bunyi-buku', v ? '1' : '0'); } catch (e) {} } return bunyi; } };
 })();

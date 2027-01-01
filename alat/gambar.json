@@ -10,62 +10,62 @@
   "jumlah": 16
  },
  "katalog": {
-  "sumber": "e72d385c47502364",
-  "gambar": "d3b18d9e481d745a",
-  "jumlah": 65
+  "sumber": "ae5bc5b53d74ed58",
+  "gambar": "744e1453ce011cc7",
+  "jumlah": 73
  },
  "balai-ruang-makan": {
-  "sumber": "d5f987f1dc4207cd",
+  "sumber": "e449c969acd647f1",
   "gambar": "470fc11090bd8f80",
   "jumlah": 1
  },
  "balai-central-hub": {
-  "sumber": "597454df31f798f0",
+  "sumber": "1ed22290fef8175b",
   "gambar": "6a44d1b5c4030df0",
   "jumlah": 1
  },
  "balai-menara-inti": {
-  "sumber": "945156ae60d1aad3",
+  "sumber": "02896ddb01cd09a5",
   "gambar": "dd8750d82cd56d0a",
   "jumlah": 1
  },
  "balai-menara-navigasi": {
-  "sumber": "c4574d3088dfb5a2",
+  "sumber": "c294655782a85aa5",
   "gambar": "78a6509bcb7df44d",
   "jumlah": 1
  },
  "balai-pohon-besar": {
-  "sumber": "b2069320fe017dfa",
+  "sumber": "03bc6d65b8430458",
   "gambar": "33a1b291fd933532",
   "jumlah": 1
  },
  "balai-taman-penyembuh": {
-  "sumber": "20a4eb77d70ce7b7",
+  "sumber": "66c6ff273ba0a9e5",
   "gambar": "55bafb3de4048016",
   "jumlah": 1
  },
  "balai-benteng-bengkel": {
-  "sumber": "73d437a9a37e3e59",
+  "sumber": "ed472bddbc19f4fb",
   "gambar": "78d09bae028fa23c",
   "jumlah": 1
  },
  "balai-panggung-gema": {
-  "sumber": "98e8ef12bbe35370",
+  "sumber": "73ffbd7bdecd33da",
   "gambar": "11a19ff44832dbf8",
   "jumlah": 1
  },
  "balai-perpustakaan-tersembunyi": {
-  "sumber": "f23a10d59cd1af9f",
+  "sumber": "0191d628336e6c33",
   "gambar": "11d307ccab15f2b2",
   "jumlah": 1
  },
  "balai-observatorium-antariksa": {
-  "sumber": "71404f6f1342f3ea",
+  "sumber": "a0d51ac678bbfecc",
   "gambar": "3fe4327d95b7cd3d",
   "jumlah": 1
  },
  "tablet-balai": {
-  "sumber": "cae6cf00f3ed7a80",
+  "sumber": "0b20d7ffbe4d4519",
   "gambar": "71d576672612e1ca",
   "jumlah": 125
  },
@@ -80,8 +80,8 @@
   "jumlah": 9
  },
  "tablet-lembar": {
-  "sumber": "27047a6cfe791d54",
-  "gambar": "2ccc8185e8bcf97c",
+  "sumber": "0ad9ac90a4f31091",
+  "gambar": "382c520fbe30b7b0",
   "jumlah": 17
  }
 }
