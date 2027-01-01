@@ -1,4 +1,4 @@
-// Penghubung semesta (v13.3.0). Dimuat oleh aplikasi dan oleh semua halaman di folder balai/.
+// Penghubung semesta (v13.4.0). Dimuat oleh aplikasi dan oleh semua halaman di folder balai/.
 // Isinya tiga: satu daftar tempat, satu bilah navigasi, dan satu ingatan karakter yang sedang dipilih.
 // Halaman balai cukup memuat satu baris skrip ini di <head>; pasang ulang dengan: node alat/sambung-balai.js
 (function () {
@@ -54,6 +54,9 @@
   const bilah = (nav) => { nav.innerHTML = isiBilah(false); };
 
   window.SEMESTA = { KLAN, HUB, FASE, folder, balai, app, baca, simpan, tautan, bilah, hariIni };
+  // Denyut: antrean benda dan ingatan bersama. Halaman yang membutuhkannya menunggu SEMESTA.denyut
+  const muat = (src) => new Promise((ya) => { const s = D.createElement('script'); s.src = akar + src; s.onload = s.onerror = ya; D.head.append(s); });
+  window.SEMESTA.denyut = muat('balai/bersama/antrean.js').then(() => muat('js/denyut.js')).then(() => window.DENYUT || null);
   if (folder === null) return;
 
   // ================= Di halaman balai =================
