@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.4.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.5.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,13 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.5.0
+- **Titan bukan lagi humanoid** (`js/titan.js`, ditulis ulang, menggantikan wujud v13.2.0). Badannya makhluk beruas dari masa paling awal: banyak kaki atau sirip, banyak mata, cangkang hidup yang bertindih, dan rangka mesin segitiga yang terlihat dari celahnya. Delapan bentuk awal, dua untuk tiap fase.
+- **Acak bentuk**: satu nomor benih melahirkan satu bentuk, dan nomor yang sama selalu memberi bentuk yang sama. Nomornya ikut di tautan, misalnya `#pintu-12-fase-3-opsi-B-benih-77`.
+- **Anatomi sebagai data.** `IH.titan.resep(fase, opsi, benih)` mengembalikan ruas, tapak, konektor beserta arahnya, dan titik berat dengan skema `infinite-hub/makhluk@1`. Tombol Simpan resep 3D mengunduhnya, dan ekspor `.glb` Titan membawanya.
+- **Empat syarat** sebelum bentuk acak tampil: titik berat di dalam daerah tapak, tapak tidak berebut tempat, konektor tidak bertindih, dan perut tidak menyentuh lantai.
+- **Konektor**: 8 di Baby, 12 di Teen, 16 di Adult, 24 di Elder.
 
 ### v13.4.0
 - **Buku Pola** di `balai/buku-pola/`: delapan pola dari alam, empat fusi, dan mesin 28 ide. Terbuka dari Kota, Katalog Aset, dan kartu baru di tiap balai.

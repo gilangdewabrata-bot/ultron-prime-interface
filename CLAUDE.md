@@ -7,7 +7,7 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
-| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (badan Pintu 12), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
+| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (makhluk Pintu 12), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
 | Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
 | Pencerita | film, teks, data semesta | `js/fitur.js`, `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
@@ -44,6 +44,12 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 - Setiap klan punya kamar sendiri di `js/kamar.js`. Ruangnya dibangun orang dewasa sesuai balai klannya, isinya dibuat untuk bayi spesies itu.
 - Jangan menaruh benda kuning lain di dekat baterai dan pisang.
 - Tanpa lampu baru. Benda diam digabung per bahan.
+
+## Fondasi mesin dunia
+- Semesta ini akan menjadi dasar mesin pembangun dunia 3D. Anatomi, letak, dan sambungan disimpan sebagai data, lalu gambarnya dibangun dari data itu.
+- Bentuk acak selalu lahir dari nomor benih. Jangan memakai `Math.random` di dalam pembangun bentuk.
+- Skema data punya nomor, misalnya `infinite-hub/makhluk@1`. Kalau isinya berubah arti, naikkan nomornya.
+- Titan tidak humanoid. Setiap bentuk baru harus lolos `IH.titan.periksa`.
 
 ## Beban komputasi
 - `ihFokus` memberi detail penuh pada satu karakter dan meringankan barisan karakter.

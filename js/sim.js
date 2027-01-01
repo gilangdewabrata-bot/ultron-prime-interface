@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v13.4.0 (Buku Pola dan Denyut, tubuh mesin di balik cangkang, Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v13.5.0 (Titan makhluk purba, Buku Pola dan Denyut, tubuh mesin di balik cangkang, Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -384,6 +384,7 @@
       if ((r = /fase-(\d)/.exec(h))) p.set('fase', r[1]);
       if ((r = /opsi-([ab])/.exec(h))) p.set('opsi', r[1]);
       if (/lineup/.test(h)) p.set('lineup', '1');
+      if ((r = /benih-(\d{1,4})/.exec(h))) p.set('benih', r[1]);
       if ((r = /tamu-([1-8])-([1-4])([ab])/.exec(h))) p.set('tamu', r[1] + r[2] + r[3].toUpperCase());
       return p;
     }
@@ -404,6 +405,8 @@
 
         const o = (params.get('opsi') || '').toUpperCase();
         if (o === 'A' || o === 'B') currentVariant = o;
+
+        IH.benihTitan = currentDoorIdx === 11 ? parseInt(params.get('benih'), 10) || 0 : IH.benihTitan || 0;   // nomor benih bentuk Titan, 0 = bentuk awal
 
         const ln = params.get('lineup');
         if (ln === '1' || ln === 'true') isLineupMode = true;
@@ -426,6 +429,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         if (partSwap.SH !== null) q += `-bahu-${IH_CODE[DOORS[partSwap.SH].id]}`;
         if (partSwap.LM !== null) q += `-lengan-${IH_CODE[DOORS[partSwap.LM].id]}`;
       }
+      if (currentDoorIdx === 11 && IH.benihTitan) q += `-benih-${IH.benihTitan}`;
       if (tamuAktif()) q += `-tamu-${tamu.p + 1}-${tamu.f + 1}${tamu.v}`;
       return q;
     }
@@ -479,7 +483,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v13.4.0)`,
+          `Kartu lore Infinite Hub (v13.5.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -9079,7 +9083,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         $('dos-phase').textContent = cfg.id === 'megababy' ? 'Gabungan 4 Robot' : pData.title.replace(/^FASE (\d) (\w)(\w*)/, (x, n, a, b) => `Fase ${n} ${a}${b.toLowerCase()}`).replace(' • ', ', ');
         $('dos-voice').textContent = pData.voice.replace(/^"|"$/g, '');
         $('dos-desc').textContent = pData.desc.replace(/`/g, '');
-        { const r = cfg.id === 'megababy' && IH.titan ? IH.titan.RANGKA[phase] : ''; $('dos-rangka').hidden = !r; $('dos-rangka').textContent = r; }
+        { const r = cfg.id === 'megababy' && IH.titan ? IH.titan.cerita(phase, currentVariant) : ''; $('dos-rangka').hidden = !r; $('dos-rangka').textContent = r; }
+        $('btn-acak').hidden = $('dos-titan').hidden = cfg.id !== 'megababy'; $('btn-film').hidden = cfg.id === 'megababy'; $('btn-bentuk-awal').disabled = !IH.benihTitan;
         $('dos-workplace-label').textContent = cfg.workplace;
         $('dos-kerja-row').style.display = isElder ? 'none' : '';
         $('dos-rumah').textContent = RUMAH_PINTU[cfg.id].map((r) => r[1]).join(' dan ');
@@ -9483,11 +9488,11 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     }
 
     async function exportCharacter(cfg, phaseIdx, variant) {
-      const rig = buildExportRig(cfg, phaseIdx), id = `IH-${IH_CODE[cfg.id]}-G${phaseIdx + 1}-${variant === 'A' ? 'M' : 'F'}`;
+      const rig = buildExportRig(cfg, phaseIdx), id = `IH-${IH_CODE[cfg.id] || 'TTN'}-G${phaseIdx + 1}-${variant === 'A' ? 'M' : 'F'}`;
       try {
         rig.root.remove(rig.body);
         rig.body.name = id;
-        rig.body.userData = { ihCharacter: { id, name: cfg.name } };
+        rig.body.userData = { ihCharacter: Object.assign({ id, name: cfg.name }, cfg.id === 'megababy' && { resep: IH.titan.resep(phaseIdx, variant) }) };
         return { name: `${id}.glb`, data: new Uint8Array(await sceneToGLB(rig.body)) };
       } finally { rig.root.add(rig.body); disposeHierarchy(rig.root); }
     }
@@ -10133,6 +10138,13 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           e.stopPropagation();
           copyLoreCardToClipboard();
         });
+        const bentuk = (n) => { IH.benihTitan = n; rebuildStage(); syncURLWithState(); showToast(n ? `Bentuk nomor ${n}` : 'Bentuk awal'); };
+        document.getElementById('btn-acak').addEventListener('click', () => bentuk(1 + Math.floor(Math.random() * 9999)));
+        document.getElementById('btn-bentuk-awal').addEventListener('click', () => bentuk(0));
+        document.getElementById('btn-resep').addEventListener('click', () => {
+          const r = IH.titan.resep(getShownPhaseIdx(), currentVariant), a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' })); a.download = `titan-${r.fase}-${r.opsi}-${r.benih}.json`.toLowerCase(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        });
         document.getElementById('btn-copy-link').addEventListener('click', (e) => {
           e.stopPropagation();
           copyTextSafe(getShareableLink(), IH.ARTIFACT ? 'Penanda disalin. Tempel di belakang alamat halaman ini.' : 'Tautan karakter disalin.');
@@ -10640,6 +10652,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         tumpukReaksi(rig, urutan, tG);
         if (rig.panelMesin) rig.panelMesin.forEach((q) => q.mesh.scale.setScalar(1 + q.amp * (0.5 + 0.5 * Math.sin(tG * 1.3)) + (isActing ? actWave * 0.16 : 0)));   // zirah Titan membuka dan menutup
 
+        if (rig.ombak) IH.titan.gerak(rig, tG, isActing ? 1 + actWave * 1.6 : 1);   // kaki dan sirip Titan berombak
         rig.spinners.forEach((s) => {
           const spMul = isActing ? 2.2 : 1.0;
           if (s.zSpin) s.mesh.rotation.z += dtG * s.dir * gearMul * spMul;

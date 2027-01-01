@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Infinite Hub Universe v13.4.0</title>
+<title>Infinite Hub Universe v13.5.0</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, delapan rumah klan yang bisa disusuri dalam 3D, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v13.4.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
+<meta name="description" content="Infinite Hub Universe v13.5.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -291,13 +291,13 @@ body.sheet-on #stage-side{display:none}
 </div>
 <aside id="profil" aria-label="Profil karakter">
 <div class="top"><div><h2 id="dos-phase"></h2><p id="dos-badge"></p></div><button class="x" id="btn-profil-x" type="button">Tutup</button></div>
-<blockquote id="dos-voice"></blockquote><p id="dos-desc"></p><p id="dos-rangka" hidden></p>
+<blockquote id="dos-voice"></blockquote><p id="dos-desc"></p><p id="dos-rangka" hidden></p><div class="row" id="dos-titan" hidden><button class="btn" id="btn-bentuk-awal" type="button">Bentuk awal</button><button class="btn" id="btn-resep" type="button">Simpan resep 3D</button></div>
 <dl class="facts"><div><dt>Desain</dt><dd id="dos-variant"></dd></div><div><dt>Rumah</dt><dd id="dos-rumah"></dd></div><div id="dos-kerja-row"><dt>Ruang kerja</dt><dd id="dos-workplace-label"></dd></div><div id="dos-acc-row"><dt>Aksesori</dt><dd id="dos-acc"></dd></div></dl>
 <ul class="tags" id="dos-tags" aria-label="Ciri"></ul>
 <div class="row"><button class="btn pri" id="btn-rumah" type="button">Kunjungi balai</button></div><div class="row"><button class="btn" id="btn-copy-lore" type="button">Salin kartu lore</button><button class="btn" id="btn-copy-link" type="button">Salin tautan</button></div>
 </aside>
 </div>
-<div id="stage-side"><button class="on-stage" id="btn-profil" type="button" aria-haspopup="dialog">Profil</button><button class="on-stage" id="btn-film" type="button">Film 45 detik</button><button class="on-stage" id="btn-reaksi" type="button">Reaksi</button></div>
+<div id="stage-side"><button class="on-stage" id="btn-profil" type="button" aria-haspopup="dialog">Profil</button><button class="on-stage" id="btn-film" type="button">Film 45 detik</button><button class="on-stage" id="btn-reaksi" type="button">Reaksi</button><button class="on-stage" id="btn-acak" type="button" hidden>Acak bentuk</button></div>
 
 <div id="alat-store" hidden><div id="alat">
 <div class="group"><h3>Mulai dari sini</h3><div class="tools" data-panels="bertemu,hariini"></div></div>
@@ -345,7 +345,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '13.4.0',
+    VERSION: '13.5.0',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {
