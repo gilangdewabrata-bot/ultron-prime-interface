@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.1.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.2.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,20 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.2.0
+- **Titan empat fase** (`js/titan.js`): Gabungan 4 Robot kini punya satu wujud untuk tiap fase, masing-masing dua opsi. Siluetnya mesin, tanpa bentuk serangga. Kepala dari Sparky, inti dari Doc-Bot, lengan dari Gearbox, kaki dari Turbo.
+- **Rangkanya dihitung.** Empat robot membawa 24, 40, 56, lalu 72 soket. Satu batang rangka memakai dua soket.
+
+  | Titan | Rangka dada | Titik | Batang | Soket tersisa | Sifat |
+  | --- | --- | --- | --- | --- | --- |
+  | Baby | tetrahedron | 4 | 6 | 12 | kaku persis, berdiri di tiga kaki |
+  | Teen | oktahedron | 6 | 12 | 16 | kaku persis, pinggang enam piston |
+  | Adult | kuboktahedron | 12 | 24 | 8 | masih bisa melipat, enam muka persegi jadi tempat pasang |
+  | Elder | ikosahedron | 12 | 30 | 12 | kaku persis, satu soket sisa untuk tiap Pintu |
+
+- **Perkakas mesin bersama** (`js/mesin.js`): keping, batang, piston, engsel, selang, dan bangun ruang yang titik, batang, serta mukanya dihitung sendiri.
+- **Yang bergerak**: roda gigi, inti bersarang, gerbang dua belas lampu, dan zirah dada yang membuka saat tombol aksi ditekan.
 
 ### v13.1.0
 - **Bertemu** (`js/bertemu.js`): dua karakter dari klan dan fase mana pun bisa bertemu di panggung. Badan saling menghadap, yang tinggi menunduk, yang kecil menengadah. Tiap klan punya salam khas serangganya, lalu percakapan empat giliran. Tautannya menyimpan pertemuan itu, dan tiap halaman balai bisa mengajak karakter yang terakhir dipilih.

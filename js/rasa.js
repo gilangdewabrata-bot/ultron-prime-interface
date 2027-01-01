@@ -113,8 +113,8 @@
     for (let i = 0; i < 6 && !it; i++) { name = weighted(src); if (!name) return null; it = draw(name, i === 5); }
     if (!it) return null;
     const peri = name === 'peribahasa';
-    const who = peri ? 'Kata lama' : WHO[kind] || cfg.name;
-    const text = it.t.replace(/\{nama\}/g, cfg.name);
+    const who = peri ? 'Kata lama' : WHO[kind] || IH.namaTampil(cfg);
+    const text = it.t.replace(/\{nama\}/g, IH.namaTampil(cfg));
     return { t: text, who, s: peri ? it.s + (it.a ? '. Artinya: ' + it.a : '') : null, kind, raw: it.t };
   }
   function remember(item) {

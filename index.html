@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Infinite Hub Universe v13.1.0</title>
+<title>Infinite Hub Universe v13.2.0</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, delapan rumah klan yang bisa disusuri dalam 3D, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v13.1.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
+<meta name="description" content="Infinite Hub Universe v13.2.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -74,7 +74,7 @@ body:not(.profil-on) #profil{display:none}
 #profil h2{font-size:24px}#dos-badge{color:var(--mute);font-size:15px}
 blockquote{margin:14px 0 0;font-family:var(--disp);font-size:21px;line-height:1.25;font-weight:600;text-wrap:pretty}
 blockquote::before{content:"\201C"}blockquote::after{content:"\201D"}
-#dos-desc{margin-top:12px;max-width:62ch}
+#dos-desc,#dos-rangka{margin-top:12px;max-width:62ch}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:15px}.facts dt{color:var(--mute)}.facts dd{font-weight:600}.facts>div{display:contents}
 .facts>div[hidden]{display:none!important}
 .tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:14px}.tags li{padding:4px 12px;border-radius:10px;background:var(--soft);font-size:14px;font-weight:600}
@@ -291,7 +291,7 @@ body.sheet-on #stage-side{display:none}
 </div>
 <aside id="profil" aria-label="Profil karakter">
 <div class="top"><div><h2 id="dos-phase"></h2><p id="dos-badge"></p></div><button class="x" id="btn-profil-x" type="button">Tutup</button></div>
-<blockquote id="dos-voice"></blockquote><p id="dos-desc"></p>
+<blockquote id="dos-voice"></blockquote><p id="dos-desc"></p><p id="dos-rangka" hidden></p>
 <dl class="facts"><div><dt>Desain</dt><dd id="dos-variant"></dd></div><div><dt>Rumah</dt><dd id="dos-rumah"></dd></div><div id="dos-kerja-row"><dt>Ruang kerja</dt><dd id="dos-workplace-label"></dd></div><div id="dos-acc-row"><dt>Aksesori</dt><dd id="dos-acc"></dd></div></dl>
 <ul class="tags" id="dos-tags" aria-label="Ciri"></ul>
 <div class="row"><button class="btn pri" id="btn-rumah" type="button">Kunjungi balai</button></div><div class="row"><button class="btn" id="btn-copy-lore" type="button">Salin kartu lore</button><button class="btn" id="btn-copy-link" type="button">Salin tautan</button></div>
@@ -345,7 +345,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '13.1.0',
+    VERSION: '13.2.0',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {

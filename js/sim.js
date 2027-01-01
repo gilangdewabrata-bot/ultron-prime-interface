@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v13.1.0 (Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v13.2.0 (Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -314,11 +314,13 @@
     let tamu = null;
     const tamuAktif = () => Boolean(tamu && tamu.tuan === currentDoorIdx && currentDoorIdx < 8 && !isLineupMode && !isEvolving && !isMasterTour && !customGLBModel);
 
-    // v9.0.4: fase yang benar-benar tampil; Pintu 12 selalu Fase 4
+    // v9.0.4: fase yang benar-benar tampil. Sejak v13.2.0 Pintu 12 punya satu Titan untuk tiap fase
     function getShownPhaseIdx() {
-      if (DOORS[currentDoorIdx].id === 'megababy') return 3;
       return isLineupActive() ? lineupHighlightIdx : currentPhaseIdx;
     }
+
+    // Nama yang tampil: Gabungan 4 Robot berganti nama menurut fasenya (tanda hubung yang tidak memecah baris)
+    window.IH.namaTampil = (cfg, fase) => (cfg.id === 'megababy' ? `Mega\u2011${['Baby', 'Teen', 'Adult', 'Elder'][fase === undefined ? getShownPhaseIdx() : fase]} Titan` : cfg.name);
 
     // Halaman artefak: penanda lokasi lewat hash (#pintu-7-fase-4-opsi-A-lineup), bukan query string.
     // -------------------------------------------------------------------------
@@ -477,7 +479,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v13.1.0)`,
+          `Kartu lore Infinite Hub (v13.2.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -7594,220 +7596,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     }
 
     // Four small glowing friend emblems orbiting the Mega-Baby Titan core (no UI text!)
-    function createMegaBabyUnityEmblems(m, rig, body, centerY, radius, isA) {
-      const copperMat = gearCopper(m);
-      const tealOrbMat = isSilhouette ? m.armor : new THREE.MeshStandardMaterial({
-        color: isA ? 0x0e7490 : 0xc046d4, emissive: isA ? 0x06b6d4 : 0xe879f9, emissiveIntensity: 0.72, roughness: 0.18
-      });
-      const orangeRingMat = isSilhouette ? m.armor : new THREE.MeshStandardMaterial({
-        color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.75, roughness: 0.20
-      });
-
-      // 1) Golden Sun Emblem (Sparky)
-      const sunEmb = new THREE.Group();
-      sunEmb.add(
-        new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), m.gold),
-        new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.018, 6, 16), m.core)
-      );
-
-      // 2) Soft White Plus Emblem (Doc-Bot)
-      const plusEmb = new THREE.Group();
-      plusEmb.add(
-        new THREE.Mesh(makePlusGeo(0.22, 0.045), m.warmWhite),
-        pixelHexRing(0.16, 0.016, m.secondary)
-      );
-
-      // 3) Warm Copper Mini-Gear Emblem (Gearbox)
-      const gearEmb = new THREE.Group();
-      const gMesh = new THREE.Mesh(makeGearGeo(0.15, 0.11, 8, 0.04), copperMat);
-      const gDot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), m.gold);
-      gearEmb.add(gMesh, gDot);
-      rig.spinners.push({ mesh: gMesh, dir: 1.8, zSpin: true });
-
-      // 4) Orange-Teal Route Compass Emblem (Turbo)
-      const compEmb = new THREE.Group();
-      const cRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.020, 6, 16), orangeRingMat);
-      const cNeedle = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), tealOrbMat);
-      cNeedle.scale.set(0.65, 1.35, 0.50);
-      compEmb.add(cRing, cNeedle);
-      rig.spinners.push({ mesh: cNeedle, dir: -1.6, zSpin: true });
-
-      [sunEmb, plusEmb, gearEmb, compEmb].forEach((emb, idx) => {
-        const a = (idx / 4) * Math.PI * 2 + Math.PI / 4;
-        const by = centerY + (idx % 2 === 0 ? 0.14 : -0.14);
-        emb.position.set(Math.cos(a) * radius, by, Math.sin(a) * radius * 0.78);
-        body.add(emb);
-        rig.orbiters.push({ mesh: emb, radius, angle: a, speed: 0.78, baseY: by });
-      });
-    }
-
-    function buildMegaBabyTitanCombiner(m, rig) {
-      const isA = currentVariant === 'A';
-      // v9.0.3: Opsi B memakai emas-mawar dan putih mutiara khusus agar jelas beda dari Opsi A (tanpa menyentuh m.gold bersama)
-      if (!isA && !isSilhouette) {
-        m = Object.assign({}, m, {
-          gold: new THREE.MeshStandardMaterial({ color: 0xe9a0a0, emissive: 0xbe185d, emissiveIntensity: 0.28, metalness: 0.84, roughness: 0.20 }),
-          warmWhite: new THREE.MeshStandardMaterial({ color: 0xfdf2f8, emissive: 0xf5d0fe, emissiveIntensity: 0.14, metalness: 0.35, roughness: 0.22 })
-        });
-      }
-      if (isA && !isSilhouette) {
-        m = Object.assign({}, m, { gold: new THREE.MeshStandardMaterial({ color: 0xf7b40a, emissive: 0xd97706, emissiveIntensity: 0.36, metalness: 0.86, roughness: 0.18 }) });
-      }
-      const body = new THREE.Group();
-      rig.body.add(body);
-      const copperMat = gearCopper(m);
-
-      const legLen = isA ? 1.62 : 1.68;
-      const legT = isA ? 1.06 : 0.86;
-      const legX = isA ? 0.36 : 0.28;
-      const chY = legLen + 0.12;
-      const chW = isA ? 1.16 : 0.96;
-      const chH = isA ? 1.10 : 1.08;
-      const chTop = chY + 1.05 * chH;
-      const armY = chY + 0.88 * chH;
-      const armX = isA ? 0.88 : 0.74;
-
-      // Sculpted heroic legs
-      [-1, 1].forEach((s) => {
-        const leg = createSculptedMechaLeg(m, s, legLen, legT, true);
-        leg.position.set(s * legX, legLen, 0);
-        body.add(leg);
-      });
-
-      // Sculpted Pelvis + Gearbox Waist Drive Gear
-      const pelW = isA ? 0.42 : 0.33;
-      const pelvis = new THREE.Mesh(
-        ihPelvisGeo(pelW, 0.14, -0.28, pelW * 0.96),
-        m.gold
-      );
-      pelvis.position.set(0, legLen + 0.04, 0.03);
-      body.add(pelvis);
-
-      if (!isA) {
-        addPetalSkirt(body, legLen + 0.08, 0.34, 8, 0.78, 0.16, m.gold, m.warmWhite, 0.30, 0);
-        addPetalSkirt(body, legLen + 0.06, 0.40, 8, 0.92, 0.18, m.silkCloak, m.goldCloak, 0.42, 0.5);
-      }
-
-      // Shared Drive Gear geometry (reused on waist and both shoulders!)
-      const driveGearGeo = makeGearGeo(0.28, 0.21, 8, 0.06);
-      const waistGear = new THREE.Mesh(driveGearGeo, copperMat);
-      waistGear.scale.setScalar(0.68);
-      waistGear.position.set(0, legLen + 0.06, 0.28);
-      body.add(waistGear);
-      rig.spinners.push({ mesh: waistGear, dir: -0.95, zSpin: true });
-
-      // Sculpted Radiant Unity Chestplate
-      const chest = createSculptedChestGroup(m, chW, chH, true);
-      chest.position.set(0, chY, 0);
-      body.add(chest);
-
-      // Doc-Bot Heritage: Inti Heksagonal Putih + Soft Glowing Medical Plus (+)
-      const coreY = chY + 0.62 * chH;
-      const coreZ = 0.06 + 0.19 * chW + 0.12;
-      const hexCore = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.09, 6), m.warmWhite);
-      hexCore.rotation.x = Math.PI / 2;
-      hexCore.position.set(0, coreY, coreZ);
-      const softPlus = new THREE.Mesh(makePlusGeo(0.24, 0.05), m.core);
-      softPlus.position.set(0, coreY, coreZ + 0.06);
-      const hexFrame = pixelHexRing(0.36, 0.028, m.secondary);
-      hexFrame.position.set(0, coreY, coreZ - 0.01);
-      const outerGoldRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.018, 6, 26), m.gold);
-      outerGoldRing.position.set(0, coreY, coreZ - 0.02);
-      body.add(hexCore, softPlus, hexFrame, outerGoldRing);
-      rig.corePulseMeshes.push(hexCore, softPlus);
-      rig.spinners.push({ mesh: hexFrame, dir: 0.85, zSpin: true }, { mesh: outerGoldRing, dir: -0.55, zSpin: true });
-
-      // Sparky Heritage: Noble Helmet + Mahkota Cahaya Inti (Crown Horns + Sun Halo)
-      const head = createSculptedSparkyHead(m, 1.08, true);
-      head.position.set(0, chTop + 0.28, 0.06);
-      body.add(head);
-
-      [-1, 1].forEach((s) => {
-        const crownHorn = new THREE.Mesh(
-          makeCurvedHorn([
-            [s * 0.15, chTop + 0.46, 0.06],
-            [s * 0.50, chTop + 0.72, 0.10],
-            [s * 0.58, chTop + 1.04, 0.14],
-            [s * 0.38, chTop + 1.22, 0.16]
-          ], 0.064, 0.020, 16, 8),
-          m.gold
-        );
-        const crownTip = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 6), m.core);
-        crownTip.position.set(s * 0.38, chTop + 1.22, 0.16);
-        body.add(crownHorn, crownTip);
-        rig.corePulseMeshes.push(crownTip);
-      });
-
-      const crownArc = new THREE.Mesh(
-        makeCurvedHorn([
-          [-0.38, chTop + 1.22, 0.16], [-0.16, chTop + 1.32, 0.18], [0, chTop + 1.26, 0.18], [0.16, chTop + 1.32, 0.18], [0.38, chTop + 1.22, 0.16]
-        ], 0.018, 0.018, 14, 6),
-        m.core
-      );
-      const crownSun = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), m.gold);
-      crownSun.position.set(0, chTop + 1.28, 0.18);
-      body.add(crownArc, crownSun);
-      rig.corePulseMeshes.push(crownSun);
-
-      // Radiant Core Light Sun Halo behind shoulders (Sparky Crown + Unity Ring)
-      const sunHalo = createNovaConstellationHalo(m, 1.36, 8, m.gold, m.core);
-      sunHalo.position.set(0, chY + 0.74 * chH, -0.52);
-      const innerHalo = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.024, 6, 28), m.secondary);
-      innerHalo.position.set(0, chY + 0.74 * chH, -0.50);
-      body.add(sunHalo, innerHalo);
-      rig.spinners.push({ mesh: sunHalo, dir: 0.42, zSpin: true }, { mesh: innerHalo, dir: -0.68, zSpin: true });
-
-      // Arms + Gearbox Shoulder Drive Gears + Doc-Bot Sanctuary Wrist Rings
-      [-1, 1].forEach((s) => {
-        const arm = createSculptedMechaArm(m, s, 1.42, isA ? 1.06 : 0.88, true);
-        arm.position.set(s * armX, armY, 0);
-        body.add(arm);
-        rig.arms.push({ mesh: arm, side: s });
-
-        // Doc-Bot soft sanctuary ring orbiting wrist (child of arm)
-        mountSonicRing(arm, rig, [s * 0.06, -1.16, 0.07], [0.28, 0, s * 0.22], 0.22, 0.014, m.secondary, m.core, s * 1.4, 2);
-
-        // Gearbox Shoulder Drive Gear mounted cleanly on upper back-shoulder
-        const shGear = new THREE.Mesh(driveGearGeo, copperMat);
-        shGear.position.set(s * (armX * 0.84), chTop + 0.06, -0.26);
-        const shHub = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), m.core);
-        shHub.position.set(s * (armX * 0.84), chTop + 0.06, -0.20);
-        body.add(shGear, shHub);
-        rig.spinners.push({ mesh: shGear, dir: s * 0.95, zSpin: true });
-        rig.corePulseMeshes.push(shHub);
-      });
-
-      // Turbo Heritage: 6 Prismatic Dragonfly Wings (3 pairs sharing ONE wing geometry, compact portrait span)
-      const unityWingPair = createTurboWingGeo(1.0, 0.32);
-      const wingTiers = [
-        { dy: 0.14, sx: 1.62, sy: 1.08, tz: 0.56, sw: 0.28 },
-        { dy: -0.28, sx: 1.46, sy: 0.98, tz: 0.14, sw: 0.34 },
-        { dy: -0.68, sx: 1.18, sy: 0.84, tz: -0.28, sw: 0.40 }
-      ];
-      [-1, 1].forEach((s) => {
-        wingTiers.forEach((wt) => {
-          mountTurboWing(body, rig, s, [0.30, chTop + wt.dy, -0.40], wt.sx, wt.sy, wt.tz, unityWingPair, m.prismaticWing, m.gold, 4.6, wt.sw);
-        });
-      });
-
-      // Flowing Light Cloak
-      const cloak = new THREE.Mesh(makeCurvedCloak(1.08, 1.88, 2.38, 0.34), isA ? m.goldCloak : m.silkCloak);
-      cloak.position.set(0, chY + 0.02, -0.38);
-      body.add(cloak);
-
-      // Four Orbiting Friend Emblems + Gentle Light Particles
-      createMegaBabyUnityEmblems(m, rig, body, chY + 0.45 * chH, 1.48, isA);
-      pixelOrbitDots(body, rig, m, 8, 1.56, chY - 0.15, 0.40, 0.92, 0.046);
-    }
-
     function buildStage4Model(cfg, m, rig) {
       const isA = currentVariant === 'A';
       addElderCoreLightAura(rig, m);
-
-      if (cfg.id === 'megababy') {
-        buildMegaBabyTitanCombiner(m, rig);
-        return;
-      }
 
       if (cfg.id === 'flora' && isA) {
         buildFloraTreeTitanElder(m, rig);
@@ -8107,7 +7898,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       rig.root.userData.clickPhase = phaseIdx;
       rig.root.add(rig.body);
 
-      if (phaseIdx === 1 && IH.nimfa.ada(cfg.id, currentVariant)) {   // v12.0.0: badan muda serangga, js/nimfa.js
+      if (cfg.id === 'megababy') {   // v13.2.0: satu wujud Titan untuk tiap fase, js/titan.js
+        if (phaseIdx === 3) addElderCoreLightAura(rig, m);
+        IH.titan(m, rig, phaseIdx);
+      } else if (phaseIdx === 1 && IH.nimfa.ada(cfg.id, currentVariant)) {   // v12.0.0: badan muda serangga, js/nimfa.js
         IH.nimfa(cfg.id, currentVariant, m, rig);
       } else if (phaseIdx === 2 && IH.dewasa.ada(cfg.id, currentVariant)) {   // v12.1.0: badan dewasa serangga, js/dewasa.js
         IH.dewasa(cfg.id, currentVariant, m, rig);
@@ -8305,7 +8099,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
 
     // Pintu 1 dan duetnya: landasan rel daya, pagar menara kecil, portal, dan Menara Inti yang sama dengan anatomi balai
     function buildHabitatSparky(targetId) {
-      const p = targetId === 'megababy' ? 3 : currentPhaseIdx, H = [3.1, 4.7, 6.0, 6.6][p], R = [0.92, 1.16, 1.4, 1.54][p] * (targetId === 'duet9' ? 0.72 : 1), DX = -[2.0, 2.4, 2.8, 3.0][p], elder = p === 3;
+      const p = currentPhaseIdx, H = [3.1, 4.7, 6.0, 6.6][p], R = [0.92, 1.16, 1.4, 1.54][p] * (targetId === 'duet9' ? 0.72 : 1), DX = -[2.0, 2.4, 2.8, 3.0][p], elder = p === 3;
       const amber = 0xa8560a, honey = 0xc9780f, plum = 0x2a1f5c, cyan = elder ? 0xe8940f : 0x0a9fbe, core = [0xf0a63a, 0xf5b52e, 0xf7bb30, 0xf59a12][p];
       const g = habPiece(targetId === 'duet9' ? DX : -0.7, targetId === 'duet9' ? -7.2 : -8.4), solid = habBag(), glow = habBag();
       const lathe = (pts, seg = 22) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * R, y)), seg);
@@ -8749,7 +8543,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         playTone(act.chord || ['C5', 'E5', 'G5'], '8n');
         spawnBurst(cfg.hex, 26);
         buildSignatureActionFX(cfg);
-        showToast(`${cfg.name}: ${act.label}!`);
+        showToast(`${IH.namaTampil(cfg)}: ${act.label}!`);
         if (window.IH) IH.emit('momen', { kind: 'aksi', id: cfg.id });
       } catch (e) {}
     }
@@ -9204,7 +8998,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           }
           applyLineupHighlightVisuals();
         } else {
-          const rig = buildCharacterInstance(cfg, cfg.id === 'megababy' ? 3 : currentPhaseIdx, 0, null);
+          const rig = buildCharacterInstance(cfg, currentPhaseIdx, 0, null);
           applyPartSwaps(rig);
           characterGroup.add(rig.root);
           activeRigs.push(rig);
@@ -9231,7 +9025,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Rumah klan tiap pintu: id di data/semesta.json dan namanya
     const RUMAH_PINTU = {}; SEMESTA.KLAN.concat([SEMESTA.HUB]).forEach((k) => { RUMAH_PINTU[k[0]] = [[k[6], k[5]]]; });
     RUMAH_PINTU.duet9 = RUMAH_PINTU.sparky.concat(RUMAH_PINTU.docbot); RUMAH_PINTU.duet10 = RUMAH_PINTU.gearbox.concat(RUMAH_PINTU.melody); RUMAH_PINTU.duet11 = RUMAH_PINTU.pixel.concat(RUMAH_PINTU.turbo);
-    const ikonPintu = (i) => `img/i-${IH.ART[i]}-${i === 11 ? 4 : currentPhaseIdx + 1}${currentVariant}.webp`;
+    const ikonPintu = (i) => `img/i-${IH.ART[i]}-${currentPhaseIdx + 1}${currentVariant}.webp`;
     function buildDoorButtons() {
       const bar = document.getElementById('door-bar');
       if (!bar) return;
@@ -9276,12 +9070,13 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         document.getElementById('v-panggung').style.setProperty('--clan', cfg.hex);
 
         $('dos-badge').textContent = `Pintu ${cfg.door}, ${IH.SPECIES[currentDoorIdx]}`;
-        $('dos-title').textContent = cfg.id === 'megababy' ? cfg.name.replace('-', '\u2011') : cfg.name;   // tanda hubung yang tidak memecah baris
+        $('dos-title').textContent = IH.namaTampil(cfg, phase);
         $('dos-role').textContent = cfg.id === 'megababy' ? `Gabungan 4 Robot, Opsi ${currentVariant}` : isElder ? cfg.elder.title : `${phaseName}, Opsi ${currentVariant}`;
         $('dos-variant').textContent = (currentVariant === 'A' ? cfg.titleA : cfg.titleB).replace(/^(Option [AB]|Pintu \d+): /, '');
         $('dos-phase').textContent = cfg.id === 'megababy' ? 'Gabungan 4 Robot' : pData.title.replace(/^FASE (\d) (\w)(\w*)/, (x, n, a, b) => `Fase ${n} ${a}${b.toLowerCase()}`).replace(' • ', ', ');
         $('dos-voice').textContent = pData.voice.replace(/^"|"$/g, '');
         $('dos-desc').textContent = pData.desc.replace(/`/g, '');
+        { const r = cfg.id === 'megababy' && IH.titan ? IH.titan.RANGKA[phase] : ''; $('dos-rangka').hidden = !r; $('dos-rangka').textContent = r; }
         $('dos-workplace-label').textContent = cfg.workplace;
         $('dos-kerja-row').style.display = isElder ? 'none' : '';
         $('dos-rumah').textContent = RUMAH_PINTU[cfg.id].map((r) => r[1]).join(' dan ');
@@ -9299,7 +9094,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           }
         });
         shownDoor = currentDoorIdx;
-        document.querySelectorAll('.phase-btn').forEach((el, i) => { el.setAttribute('aria-pressed', String(i === phase)); el.disabled = cfg.id === 'megababy' && i !== 3; });
+        document.querySelectorAll('.phase-btn').forEach((el, i) => { el.setAttribute('aria-pressed', String(i === phase)); });
         document.querySelectorAll('.var-btn').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.v === currentVariant)));
 
         const on = (v) => (v ? 'Aktif' : 'Mati');
@@ -10840,6 +10635,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         });
 
         tumpukReaksi(rig, urutan, tG);
+        if (rig.panelMesin) rig.panelMesin.forEach((q) => q.mesh.scale.setScalar(1 + q.amp * (0.5 + 0.5 * Math.sin(tG * 1.3)) + (isActing ? actWave * 0.16 : 0)));   // zirah Titan membuka dan menutup
 
         rig.spinners.forEach((s) => {
           const spMul = isActing ? 2.2 : 1.0;

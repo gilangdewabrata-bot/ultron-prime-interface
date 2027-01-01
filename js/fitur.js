@@ -1551,7 +1551,7 @@
     g.fillStyle = '#ffffff'; g.font = '900 76px system-ui, sans-serif';
     g.fillText(o.nick || cfg.name, W / 2, 162);
     g.fillStyle = '#cbd5e1'; g.font = '600 32px system-ui, sans-serif';
-    g.fillText(`${cfg.name}, Fase ${PHASES[getShownPhaseIdx()]}, Opsi ${currentVariant}`, W / 2, 1210);
+    g.fillText(`${IH.namaTampil(cfg)}, Fase ${PHASES[getShownPhaseIdx()]}, Opsi ${currentVariant}`, W / 2, 1210);
     KEYS.forEach((k, i) => { g.fillStyle = pal[k]; g.beginPath(); g.arc(W / 2 - 120 + i * 80, 1255, 24, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.stroke(); });
     g.fillStyle = '#94a3b8'; g.font = '600 24px system-ui, sans-serif';
     g.fillText('Kreasi bebas, tidak mengubah kanon', W / 2, 1318);

@@ -7,7 +7,7 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
-| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
+| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (badan Pintu 12), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
 | Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
 | Pencerita | film, teks, data semesta | `js/fitur.js`, `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |

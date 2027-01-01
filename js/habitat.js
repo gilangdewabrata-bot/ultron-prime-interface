@@ -119,7 +119,7 @@
   const PUTAR = { penyembuh: -0.55, navigasi: 0.18, bengkel: 0.12 };
   const MALAM = [0.12, 0.34, 0.6, 0.85];   // makin dewasa fasenya, makin larut harinya
   const TEMPAT = { sparky: ['inti'], docbot: ['penyembuh'], gearbox: ['bengkel'], melody: ['gema'], pixel: ['arsip'], nova: ['bintang'], flora: ['pohon'], turbo: ['navigasi'], duet9: ['inti', 'penyembuh'], duet10: ['bengkel', 'gema'], duet11: ['arsip', 'navigasi'], megababy: ['hub'] };
-  const fase = (id) => (id === 'megababy' ? 3 : currentPhaseIdx);
+  const fase = () => currentPhaseIdx;
 
   // Bangunan klan di belakang karakter; dipakai juga oleh habitat D1 di sim.js
   function pasangRumah(id, x, z, k = 1, o = {}) { const p = fase(o.target); return rumah(NAMA[id], x, z, Object.assign({ besar: BESAR[p] * k, malam: MALAM[p], ry: PUTAR[id] || 0 }, o)); }
