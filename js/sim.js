@@ -385,6 +385,7 @@
       try {
         const params = hashToParams();
         bacaTautanPanggung();
+        if (!params.get('pintu')) { const j = SEMESTA.baca(); if (j.ada) { currentDoorIdx = j.p; currentPhaseIdx = lineupHighlightIdx = j.f; currentVariant = j.v; } }   // lanjut dari pilihan di halaman lain
         const p = parseInt(params.get('pintu'), 10);
         if (!isNaN(p) && p >= 1 && p <= DOORS.length) currentDoorIdx = p - 1;
 
@@ -421,6 +422,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
 
     function syncURLWithState() {
       try { window.history.replaceState(null, '', buildDeepLinkQuery() + kueriPanggung()); } catch (e) {}
+      SEMESTA.simpan({ p: currentDoorIdx, f: getShownPhaseIdx(), v: currentVariant });   // diingat halaman lain dan semua balai
     }
 
     function getShareableLink() {
@@ -9192,7 +9194,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // UI, MOBILE BOTTOM-SHEET DOSSIER, KEYBOARD SHORTCUTS & CONTROLS
     // =========================================================================
     // Rumah klan tiap pintu: id di data/semesta.json dan namanya
-    const RUMAH_PINTU = { sparky: [['inti', 'Menara Inti']], docbot: [['penyembuh', 'Taman Penyembuh']], gearbox: [['bengkel', 'Benteng Bengkel']], melody: [['gema', 'Panggung Gema']], pixel: [['arsip', 'Perpustakaan Tersembunyi']], nova: [['bintang', 'Observatorium Antariksa']], flora: [['pohon', 'Pohon Besar di Taman Botani']], turbo: [['navigasi', 'Menara Navigasi']], megababy: [['hub', 'Central Hub']] };
+    const RUMAH_PINTU = {}; SEMESTA.KLAN.concat([SEMESTA.HUB]).forEach((k) => { RUMAH_PINTU[k[0]] = [[k[6], k[5]]]; });
     RUMAH_PINTU.duet9 = RUMAH_PINTU.sparky.concat(RUMAH_PINTU.docbot); RUMAH_PINTU.duet10 = RUMAH_PINTU.gearbox.concat(RUMAH_PINTU.melody); RUMAH_PINTU.duet11 = RUMAH_PINTU.pixel.concat(RUMAH_PINTU.turbo);
     const ikonPintu = (i) => `img/i-${IH.ART[i]}-${i === 11 ? 4 : currentPhaseIdx + 1}${currentVariant}.webp`;
     function buildDoorButtons() {

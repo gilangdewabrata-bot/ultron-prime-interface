@@ -157,7 +157,8 @@
     VIEWS.forEach((x) => { $('v-' + x).hidden = x !== v; });
     document.querySelectorAll('#nav [data-view]').forEach((a) => (a.dataset.view === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     if ($('kartu').open) $('kartu').close();
-    if (v === 'panggung') { stage().then(refit, () => {}); return; }
+    // Tombol Panggung mengikuti karakter yang baru dipilih di halaman lain
+    if (v === 'panggung') { stage().then(() => { const j = SEMESTA.baca(); if (location.hash === '#panggung' && changed && (j.p !== currentDoorIdx || j.v !== currentVariant)) IHShow(j.p, j.f, j.v); refit(); }, () => {}); return; }
     IH.page(v, sub);
     if (changed) $('v-' + v).scrollTop = sub ? 0 : scroll[v] || 0;
   }

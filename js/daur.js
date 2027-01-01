@@ -56,6 +56,8 @@
     turbo: { ke: 'docbot', fakta: 'Nimfa capung melesat dengan menyemburkan air dari ekornya.', beri: 'Nimfa capung memakan jentik. Nyamuk berkurang, jadi klinik Doc-Bot lebih tenang.' },
     docbot: { ke: 'sparky', fakta: 'Belalang sembah berganti kulit beberapa kali sebelum bersayap.', beri: 'Ia menjaga jumlah pemakan daun, jadi pohon bisa tumbuh tua dan kelak menjadi rumah kumbang.' }
   };
+  // Tekstur khas spesies, sama dengan yang dipahat js/kulit.js
+  const kulit = (k, f) => { const K = IH.kulit.KULIT[k]; return k.startsWith('sparky') && !f ? 'Masih polos. Motifnya baru muncul setelah remaja.' : `${K.nama}. ${K.cerita}`; };
   const klan = (id) => DOORS.findIndex((d) => d.id === id);
   const kunci = () => [currentDoorIdx, getShownPhaseIdx(), currentVariant].join();
   let terakhir = '';
@@ -76,7 +78,7 @@
       baris.append(b);
     });
     box.append(baris, el('div', 'ih-label', T[0]));
-    const dl = el('dl', 'ih-ubah'); [['Wajah', T[1]], ['Sayap', T[2]], ['Badan', T[3]]].forEach(([k, v]) => dl.append(el('dt', '', k), el('dd', '', v))); box.append(dl);
+    const dl = el('dl', 'ih-ubah'); [['Wajah', T[1]], ['Sayap', T[2]], ['Badan', T[3]], ['Kulit', kulit(d.id + currentVariant, f)]].forEach(([k, v]) => dl.append(el('dt', '', k), el('dd', '', v))); box.append(dl);
     if (f === 3) box.append(el('p', 'ih-note', 'Elder adalah tahap khusus Hub. Serangga asli berhenti di tahap dewasa.'));
     box.append(el('div', 'ih-label', 'Di alam'), el('p', 'ih-note', A.fakta));
     const k = klan(A.ke), dari = Object.keys(ALAM).find((x) => ALAM[x].ke === d.id), j = klan(dari);

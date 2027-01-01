@@ -59,7 +59,7 @@
     kar.querySelectorAll('.fig').forEach((b) => { const i = +b.closest('.clan').dataset.i, p = +b.dataset.p; b.firstChild.src = pic(CLAN[i].k, p, variant); b.setAttribute('aria-label', nameOf(i, p, variant)); });
     document.querySelectorAll('[data-seg="A"],[data-seg="B"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.seg === variant)));
   }
-  function setVariant(v) { variant = v; if (built.karakter) paintFigs(); if (built.cerita) buildCerita(story); }
+  function setVariant(v) { variant = v; SEMESTA.simpan({ v }); if (built.karakter) paintFigs(); if (built.cerita) buildCerita(story); }
   function compare() {
     const a = $('cmp-a').value.split('-'), b = $('cmp-b').value.split('-');
     $('cmp-res').innerHTML = CLAN[a[0]].c.flatMap((x) => CLAN[b[0]].c.map((y) => {
@@ -75,7 +75,7 @@
     dlg.style.setProperty('--clan', d.hex);
     dlg.innerHTML = `<div class="card"><div class="band"><img src="${pic(c.k, p, v)}" alt="${nameOf(i, p, v)}"></div><div class="txt"><div class="top"><div><h2>${d.name} ${PH[p]}</h2><p class="sub">${c.sp}, Opsi ${v}</p></div><button class="x" type="button" data-do="close">Tutup</button></div>
       <blockquote>${esc(quote(d, p))}</blockquote>
-      <dl class="facts"><div><dt>Organ</dt><dd>${c.org}</dd></div><div><dt>Konektor</dt><dd>${c.c[0]} utama, ${c.c[1]} kedua</dd></div><div><dt>Material</dt><dd><code>${c.mat}</code></dd></div><div><dt>ID</dt><dd><code>${id}</code></dd></div></dl>
+      <dl class="facts"><div><dt>Organ</dt><dd>${c.org}</dd></div><div><dt>Konektor</dt><dd>${c.c[0]} utama, ${c.c[1]} kedua</dd></div><div><dt>Material</dt><dd><code>${c.mat}</code></dd></div><div><dt>ID</dt><dd><code>${id}</code></dd></div>${IH.kulit ? `<div><dt>Kulit</dt><dd>${esc(IH.kulit.KULIT[d.id + v].nama)}</dd></div>` : ''}</dl>
       <h3 style="font-size:17px;margin-top:16px">${n} dari 18 soket terbuka</h3><div class="dots" aria-hidden="true">${Array.from({ length: 18 }, (_, k) => `<i${k < n ? '' : ' class="no"'}></i>`).join('')}</div><p class="sub" style="font-size:15px">${GEN[p][1]}</p>
       <div class="row"><button class="btn clan" type="button" data-do="stage">Buka di panggung</button><button class="btn" type="button" data-do="flip">Lihat Opsi ${v === 'A' ? 'B' : 'A'}</button><a class="btn" href="${IH.alamatBalai(d.id)}">Kunjungi balai</a><button class="btn" type="button" data-do="copy">Salin ID</button></div></div></div>`;
     if (!dlg.open) dlg.showModal();
@@ -106,7 +106,7 @@
   }
   function petaInfo(n) {
     const f = IH.dunia.sel().faces[n - 1], w = IH.dunia.worldOf(n), d = DOORS[n - 1], and = (l) => l.slice(0, -1).join(', ') + ' dan ' + l[l.length - 1];
-    return `<h3>Pintu ${n}, ${esc(d.name)}</h3><p>Dunia ${w.id}, ${esc(w.name)}. ${w.done ? 'Portal dan halaman lengkapnya sudah tampil di panggung.' : 'Rumah klannya sudah tampil di panggung.'}</p><p>Berhadapan dengan Pintu ${f.opposite}. Bersebelahan dengan Pintu ${and(f.neighbors)}.</p><div class="row"><button class="btn" type="button" data-door="${n - 1}">Buka di panggung</button>${n <= 8 ? `<a class="btn" href="${IH.alamatBalai(d.id)}">Kunjungi balai</a>` : ''}</div>`;
+    return `<h3>Pintu ${n}, ${esc(d.name)}</h3><p>Dunia ${w.id}, ${esc(w.name)}. ${w.done ? 'Portal dan halaman lengkapnya sudah tampil di panggung.' : 'Rumah klannya sudah tampil di panggung.'}</p><p>Berhadapan dengan Pintu ${f.opposite}. Bersebelahan dengan Pintu ${and(f.neighbors)}.</p><div class="row"><button class="btn" type="button" data-door="${n - 1}">Buka di panggung</button>${n <= 8 ? `<a class="btn" href="${IH.alamatBalai(d.id)}">Kunjungi balai</a>` : n === 12 ? `<a class="btn" href="${IH.alamatBalai('hub')}">Kunjungi Central Hub</a>` : ''}</div>`;
   }
   function pickFace(n) {
     face = n; cer.querySelectorAll('[data-face]').forEach((g) => g.setAttribute('aria-pressed', String(+g.dataset.face === n))); $('peta-info').innerHTML = petaInfo(n);
@@ -138,7 +138,7 @@
   cer.addEventListener('click', (e) => {
     const g = e.target.closest('[data-face]'); if (g) { pickFace(+g.dataset.face); return; }
     const s = e.target.closest('[data-s]'), o = e.target.closest('[data-open]'), d = e.target.closest('[data-door]'), v = e.target.closest('[data-seg]');
-    if (s) { buildCerita(+s.dataset.s); cer.scrollTop = 0; const b = cer.querySelector(`[data-s="${s.dataset.s}"]`); b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.clientWidth / 2 + 26; b.focus({ preventScroll: true }); }
+    if (s) { buildCerita(+s.dataset.s); SEMESTA.simpan({ p: story }); cer.scrollTop = 0; const b = cer.querySelector(`[data-s="${s.dataset.s}"]`); b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.clientWidth / 2 + 26; b.focus({ preventScroll: true }); }
     else if (o) IH.openStage(story, +o.dataset.open, variant);
     else if (d) IH.openStage(+d.dataset.door, 3, variant);
     else if (v) { setVariant(v.dataset.seg); cer.querySelector(`[data-seg="${variant}"]`).focus({ preventScroll: true }); }
@@ -354,13 +354,15 @@ NEGATIVE: rust, scratches, cracks, lava, fire, flames, explosions, sharp spikes,
   const built = {};
   IH.page = (v, sub) => {
     const first = !built[v]; built[v] = true;
+    // Opsi dan klan mengikuti pilihan terakhir di panggung atau di halaman balai
+    const j = SEMESTA.baca(), ganti = j.v !== variant, pindah = j.p < 8 && j.p !== story; variant = j.v;
     if (v === 'karakter') {
-      if (first) buildKarakter();
+      if (first) buildKarakter(); else if (ganti) paintFigs();
       const m = /^ih-([a-z]{3})-g([1-4])-([mf])$/.exec(sub), i = m ? CLAN.findIndex((c) => c.k.toLowerCase() === m[1]) : -1;
       if (i >= 0) card(i, +m[2] - 1, m[3] === 'm' ? 'A' : 'B');
     } else if (v === 'cerita') {
       const i = DOORS.findIndex((d, k) => k < 8 && d.id === sub);
-      if (first || i >= 0) buildCerita(i >= 0 ? i : story);
+      if (first || i >= 0 || ganti || pindah) { buildCerita(i >= 0 ? i : pindah ? j.p : story); if (i >= 0) SEMESTA.simpan({ p: i }); }
       const r = /^rumah-([a-z]+)(-3d)?$/.exec(sub || ''); if (r) IH.cerita.rumahKe(r[1], !!r[2]);
     } else if (v === 'produksi') { if (first) buildProduksi(); if (first || sub) setTab(sub || tab); }
     else if (v === 'aset' && first) buildAset();
