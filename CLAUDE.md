@@ -64,7 +64,8 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 ## Gambar dan aset selalu selaras
 - Setelah mengubah bentuk, jalankan `node alat/cocok-gambar.js`, potret ulang kelompok yang disebut, lalu catat dengan `--catat`. Tidak boleh ada gambar lama yang bertentangan dengan desain baru.
 - `img/rumah/` dan `balai/gambar/k-*.webp` dilihat dengan mata, belum dijaga alat itu.
-- Film, Ruang Makan, dan Katalog memakai benda yang sama dari `balai/bersama/aset.js`. Tampilan baru adalah bawaan film. Tampilan lama disimpan di `?film=lama` dan belum boleh dihapus sampai yang baru terbukti lancar di HP.
+- Film, Ruang Makan, dan Katalog memakai benda yang sama dari `balai/bersama/aset.js`. Film hanya punya satu tampilan; tampilan lamanya dihapus di v13.10.0 dan tersimpan di riwayat git.
+- Arah film (rasa, sikap, pandangan, kamera, transisi) ditulis di `js/arahan-ep1.js`. Mesinnya umum dan dipakai bersama: `js/ekspresi.js`, `js/gerak.js`, `js/kamera.js`, `js/transisi.js`. Semuanya fungsi murni dari waktu: gambar pada detik yang sama harus selalu sama.
 
 ## Beban komputasi
 - Mulai dari `node alat/ukur-beban.js`: buku ukur di `alat/beban.json` menyebut kelompok mana yang berubah. Setelah mengubah bentuk atau bahan, jalankan `--hitung`; kelompok yang lain tidak perlu digambar ulang. Uji yang mengharuskan gambar sama persis memakai `--periksa`.

@@ -3470,7 +3470,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Lengan bayi: bola bahu bertutup, engsel siku, sarung tangan tiga jari dan jempol. Titik asal = bahu
     function ihArmKit(rig, body, pos, k, shell, glove, fr) {
       return [1, -1].map((s) => {
-        const arm = new THREE.Group(), b = ihBin(), K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v))), P = (x, y, z) => [s * x * k, y * k, z * k];
+        // v13.10.0: dengan IH.sendi, siku dan pergelangan menjadi grup sendiri (js/gerak.js). Bentuknya sama persis
+        const arm = new THREE.Group(), b = ihBin(), K = (S) => S.map((e) => e.map((v, i) => (i ? v * k : v))), P = (x, y, z) => [s * x * k, y * k, z * k], pisah = IH.sendi, f = pisah ? ihBin() : b, h = pisah ? ihBin() : b;
         arm.position.set(s * pos[0], pos[1], pos[2]);
         const el = P(0.10, -0.20, 0.01), wr = P(0.085, -0.375, 0.115);
         b.add(ihBall(0.105 * k, 14, 10), fr);
@@ -3478,12 +3479,14 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         if (IH.kit) IH.kit.ruas(b, ihKit(ihBuild.m), P(0.06, -0.075, 0), P(0.015, 0.140, 0), K([[0, 0.110, 0.120], [0.25, 0.140, 0.150], [0.70, 0.125, 0.135], [1, 0.045]]), s * 1.25, { w: 0.95, u: [0.45, 2.35], k: k * 1.25 });
         b.add(ihBone(K([[0, 0.064], [1, 0.058]]), P(0.04, -0.05, 0), el, 12, 2), fr);
         b.add(ihBone(K([[0, 0.060], [0.12, 0.068], [0.88, 0.068], [1, 0.060]]), P(0.035, -0.20, 0.01), P(0.165, -0.20, 0.01), 14, 3), fr);
-        b.add(ihBone(K([[0, 0.066], [0.25, 0.092, 0.096], [0.80, 0.100, 0.104], [1, 0.082]]), [el[0], el[1] - 0.03 * k, el[2] + 0.02 * k], wr, 14, 6), shell);
-        b.add(ihBone(K([[0, 0.060], [1, 0.054]]), wr, P(0.082, -0.425, 0.145), 12, 2), fr);
-        b.add(ihBone(K([[0, 0.052, 0.060], [0.35, 0.078, 0.092], [0.80, 0.074, 0.090], [1, 0.050, 0.070]]), P(0.082, -0.405, 0.135), P(0.074, -0.530, 0.200), 14, 6), glove);
-        [-0.052, 0, 0.052].forEach((z) => b.add(ihBone(K([[0, 0.030], [0.55, 0.033], [0.90, 0.024], [1, 0.010]]), P(0.074, -0.505, 0.200 + z), P(0.050, -0.625, 0.235 + z * 1.15), 10, 5), glove));
-        b.add(ihBone(K([[0, 0.028], [0.6, 0.032], [0.92, 0.022], [1, 0.010]]), P(0.050, -0.450, 0.215), P(0.012, -0.520, 0.285), 10, 5), glove);
-        b.into(arm); body.add(arm); rig.arms.push({ mesh: arm, side: s });
+        f.add(ihBone(K([[0, 0.066], [0.25, 0.092, 0.096], [0.80, 0.100, 0.104], [1, 0.082]]), [el[0], el[1] - 0.03 * k, el[2] + 0.02 * k], wr, 14, 6), shell);
+        h.add(ihBone(K([[0, 0.060], [1, 0.054]]), wr, P(0.082, -0.425, 0.145), 12, 2), fr);
+        h.add(ihBone(K([[0, 0.052, 0.060], [0.35, 0.078, 0.092], [0.80, 0.074, 0.090], [1, 0.050, 0.070]]), P(0.082, -0.405, 0.135), P(0.074, -0.530, 0.200), 14, 6), glove);
+        [-0.052, 0, 0.052].forEach((z) => h.add(ihBone(K([[0, 0.030], [0.55, 0.033], [0.90, 0.024], [1, 0.010]]), P(0.074, -0.505, 0.200 + z), P(0.050, -0.625, 0.235 + z * 1.15), 10, 5), glove));
+        h.add(ihBone(K([[0, 0.028], [0.6, 0.032], [0.92, 0.022], [1, 0.010]]), P(0.050, -0.450, 0.215), P(0.012, -0.520, 0.285), 10, 5), glove);
+        b.into(arm);
+        if (pisah) { const siku = ihHipGroup(arm, el), tangan = ihHipGroup(siku, wr); siku.parent.name = 'IH_SIKU'; tangan.parent.name = 'IH_TANGAN'; f.into(siku); h.into(tangan); pisah.lengan.push({ side: s, bahu: arm, siku: siku.parent, tangan: tangan.parent, telapak: tangan }); }
+        body.add(arm); rig.arms.push({ mesh: arm, side: s });
         return arm;
       });
     }
@@ -3491,15 +3494,16 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Kaki pendek bersepatu: pinggul bola, betis, sepatu dengan sol dan pelindung jari
     function ihBootLegs(body, x, y, z, k, shell, boot, fr) {
       [1, -1].forEach((s) => {
-        const leg = new THREE.Group(), b = ihBin(), dy = -y, Y = (S) => S.map((e) => e.map((v) => v * k)), at = [s * 0.02, dy, 0.03 * k], ry = [0, s * 0.16, 0];
+        const leg = new THREE.Group(), b = ihBin(), dy = -y, Y = (S) => S.map((e) => e.map((v) => v * k)), at = [s * 0.02, dy, 0.03 * k], ry = [0, s * 0.16, 0], pisah = IH.sendi, c = pisah ? ihBin() : b;
         leg.name = 'IH_LEG'; leg.position.set(s * x, y, z);
         b.add(ihBall(0.115 * k, 14, 10), fr);
         b.add(ihBone([[0, 0.100 * k], [0.4, 0.148 * k, 0.155 * k], [0.85, 0.128 * k, 0.138 * k], [1, 0.100 * k]], [0, 0.02, 0], [s * 0.015, dy + 0.125 * k, 0.01], 16, 6), shell);
-        b.add(ihLoft(Y([[0.000, 0.135, 0.215, 0.135], [0.030, 0.148, 0.232, 0.145], [0.052, 0.142, 0.224, 0.140]]), 18, 2), fr, at, ry);
-        b.add(ihLoft(Y([[0.046, 0.132, 0.208, 0.130], [0.100, 0.130, 0.195, 0.128], [0.150, 0.115, 0.135, 0.115], [0.190, 0.098, 0.100, 0.098]]), 18, 6), boot, at, ry);
+        c.add(ihLoft(Y([[0.000, 0.135, 0.215, 0.135], [0.030, 0.148, 0.232, 0.145], [0.052, 0.142, 0.224, 0.140]]), 18, 2), fr, at, ry);
+        c.add(ihLoft(Y([[0.046, 0.132, 0.208, 0.130], [0.100, 0.130, 0.195, 0.128], [0.150, 0.115, 0.135, 0.115], [0.190, 0.098, 0.100, 0.098]]), 18, 6), boot, at, ry);
         const cap = Y([[0.046, 0.132, 0.208, 0.130], [0.100, 0.130, 0.195, 0.128], [0.150, 0.115, 0.135, 0.115]]);
-        b.add(ihPlate(cap, { a: [-0.95, 0.95], u: [0.05, 1.45], t: 0.020 * k, n: 8, k: 3, back: true }), shell, at, ry);
-        b.into(leg); body.add(leg);
+        c.add(ihPlate(cap, { a: [-0.95, 0.95], u: [0.05, 1.45], t: 0.020 * k, n: 8, k: 3, back: true }), shell, at, ry);
+        if (pisah) { const mata = [s * 0.015, dy + 0.125 * k, 0.01], betis = new THREE.Group(), sepatu = ihHipGroup(leg, mata); betis.name = 'IH_BETIS'; sepatu.parent.name = 'IH_SEPATU'; leg.add(betis); b.into(betis); c.into(sepatu); pisah.kaki.push({ side: s, pangkal: leg, betis, sepatu: sepatu.parent, mata }); } else b.into(leg);
+        body.add(leg);
       });
     }
 
