@@ -57,6 +57,13 @@
   // Denyut: antrean benda dan ingatan bersama. Halaman yang membutuhkannya menunggu SEMESTA.denyut
   const muat = (src) => new Promise((ya) => { const s = D.createElement('script'); s.src = akar + src; s.onload = s.onerror = ya; D.head.append(s); });
   window.SEMESTA.denyut = muat('balai/bersama/antrean.js').then(() => muat('js/denyut.js')).then(() => window.DENYUT || null);
+
+  // ================= Rasa yang sama di semua halaman (v13.10.0) =================
+  // Tiap ketukan dijawab: tombolnya mengecil sedikit lalu memantul, dan HP bergetar halus. Memakai sifat `scale`, jadi tidak mengganggu letak tombol.
+  // Bilah menu diam di tempat sementara isi halaman berganti, dan halaman yang hampir dibuka sudah diunduh lebih dulu.
+  { const g = D.createElement('style'); g.textContent = '@media(prefers-reduced-motion:no-preference){:where(button,a[href],summary,[role=button]){transition:scale .22s cubic-bezier(.3,1.8,.5,1)}:where(button,summary,[role=button],li>a[href],.btn):active{scale:.955}}#nav,#semesta-bilah{view-transition-name:bilah}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}::view-transition-group(bilah){animation:none;z-index:9}'; D.head.append(g);
+    if (navigator.vibrate) D.addEventListener('click', (e) => { if (!e.isTrusted) return; const q = e.composedPath().find((x) => x.matches && x.matches('button,a[href],summary,[role=button]')); if (q && !q.disabled) try { navigator.vibrate(6); } catch (x) {} }, { capture: true, passive: true });
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) { const q = D.createElement('script'); q.type = 'speculationrules'; q.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { selector_matches: '[download],[target=_blank]' } }] }, eagerness: 'moderate' }] }); D.head.append(q); } }
   if (folder === null) return;
 
   // ================= Di halaman balai =================

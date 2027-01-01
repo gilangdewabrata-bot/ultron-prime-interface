@@ -175,6 +175,8 @@
   // Buka karakter di panggung (door mulai 0, phase mulai 0)
   IH.openStage = (door, phase, variant) => { IHShow(door, phase, variant); IH.go(`pintu-${door + 1}-fase-${phase + 1}-opsi-${variant}`); };
   IH.film = () => { if (IH.view !== 'panggung') IH.go('panggung'); stage().then(() => requestAnimationFrame(() => { close(); IH.sutradara.open(); }), () => {}); };
-  window.addEventListener('hashchange', () => { if (IH.sutradara && IH.directorActive) IH.sutradara.close(); show(...parse()); });
+  window.addEventListener('hashchange', () => { if (IH.sutradara && IH.directorActive) IH.sutradara.close(); const ke = parse();
+    // berganti bagian: isi lama memudar ke isi baru, bilah menu tetap diam (gayanya di js/semesta.js)
+    if (IH.view && IH.view !== ke[0] && document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion:reduce)').matches) { try { document.startViewTransition(() => show(...ke)).finished.catch(() => {}); return; } catch (e) {} } show(...ke); });
   IH.start = () => show(...parse());
 })();

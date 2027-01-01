@@ -7895,7 +7895,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // CHARACTER INSTANCE FACTORY
     // =========================================================================
     function buildCharacterInstance(cfg, phaseIdx, xOffset = 0, labelText = null) {
-      if (window.IH && IH.mauSendi && !IH.sendi && cfg.id !== 'megababy' && phaseIdx === 0 && IH.gerak) { const q = IH.gerak.rakit(() => buildCharacterInstance(cfg, phaseIdx, xOffset, labelText)); q.rig.sendi = q.sendi; return q.rig; }   // siku dan lutut, hanya selama menari
+      if (window.IH && IH.mauSendi && !IH.sendi && DOORS[currentDoorIdx].id !== 'megababy' && phaseIdx === 0 && IH.gerak) { const q = IH.gerak.rakit(() => buildCharacterInstance(cfg, phaseIdx, xOffset, labelText)); q.rig.sendi = q.sendi; return q.rig; }   // siku dan lutut, hanya selama menari
       ihBuild = { id: cfg.id, variant: currentVariant, phase: phaseIdx };
       const m = createPaletteMaterials(cfg, phaseIdx);
       if (!isSilhouette && IH.kulit) IH.kulit.pasang(m, cfg.id, currentVariant, phaseIdx, (ihRingan || isLineupActive()) && window.innerWidth < 768);   // relief khas spesies, js/kulit.js
