@@ -1,7 +1,7 @@
 # Kanon bentuk Infinite Hub Universe
 
 Ditetapkan 1 Januari 2027. Bentuk dasar kedelapan balai sudah final dan menjadi rujukan semua cerita berikutnya.
-Central Hub dan Ruang Makan di berkas ini adalah usulan pertama dan belum dikunci.
+Bentuk dasar Central Hub dan Ruang Makan disetujui dan dikunci pada hari yang sama.
 
 Satuan: 1 B = tinggi satu Baby tanpa antena. Teen sekitar 1,9 B, Adult 3 B, Elder 3,4 sampai 3,7 B dan melayang.
 

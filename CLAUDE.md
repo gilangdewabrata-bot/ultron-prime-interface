@@ -7,16 +7,31 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 
 | Peran | Fokus | Berkas |
 | --- | --- | --- |
-| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/soket.js` |
-| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js` |
+| Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
+| Arsitek | tempat, dunia, model balai | `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
 | Pencerita | film, teks, data semesta | `js/fitur.js`, `js/halaman.js`, `js/daur.js`, `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
 | Penguji | uji headless, anggaran segitiga, lebar 360 px | semua |
 
 Urutan: Pemahat dan Arsitek atau Pencerita bekerja terpisah, lalu Penjaga Kanon memeriksa, lalu Penguji. Berhenti di tahap yang gagal.
 
+## Evolusi bertahap
+Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tempat. Pembagian tenaganya:
+
+| Bagian | Isi |
+| --- | --- |
+| 50% | satu fitur utama |
+| 25% | satu peningkatan karakter atau part |
+| 15% | kelancaran di HP: segitiga, memori, waktu buka |
+| 10% | sisi kecil: teks, tautan, gambar, widget |
+
+## Folder balai
+- `balai/` diganti utuh dari berkas pemilik, lalu jalankan `node alat/sambung-balai.js`.
+- Bentuk dasar kedelapan balai, Central Hub, dan Ruang Makan dikunci di `KANON-BENTUK.md`.
+
 ## Aturan part
 - Setiap part adalah bentuk tertutup dengan sambungan yang masuk akal. Pakai `ihLoft`, `ihBone`, dan `ihPlate` dengan `back: true`.
+- Sparky adalah tolok ukur kerumitan. Klan lain tidak boleh lebih polos dari Sparky, dan warna kanonnya tetap terbaca di bawah kilau.
 - Siluet mengikuti serangganya. Tidak semua badan bulat.
 - Bayi sekitar 20 ribu segitiga. Ramah anak: ujung tumpul, tanpa senjata atau duri tajam.
 
