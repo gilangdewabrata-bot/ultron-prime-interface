@@ -56,6 +56,7 @@ Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lal
 ### v12.3.0
 - **Enam belas badan Elder baru** di `js/sesepuh.js`. Tiap Elder menjadi sebuah tempat: kumbang Hercules berlengkung petir, skarab di atas bola matahari anyaman, belalang daun yang duduk melayang, bengkel berjalan dengan kota kecil di punggung, semut pembawa lampu madu, gaun lonceng berpiringan suara, kecapi bulan sabit, sarang berlaci, angka delapan dari kristal, observatorium berkaki tiga, ekor galaksi, pohon berpintu dan berjendela, bunga lonceng terbalik, giroskop, dan layang-layang naga.
 - **Panel "18 soket"** di menu Alat (`js/soket.js`). Soket menyala menurut urutan tumbuhnya: 6 saat Baby, 10 saat Teen, 14 saat Adult, 18 saat Elder. Ketuk satu nomor untuk memutar kamera ke letaknya.
+- **Meja "Langsung coba"** di kedelapan halaman balai: mesin gambar dua roda, pelat petir, melukis dengan arus, melempar bulan, pelat yang bernyanyi, sel yang saling mendesak, tunas yang mengejar cahaya, dan jaringan yang menutup lukanya. Semuanya digerakkan dengan jari. Mesinnya satu, di `balai/bersama/coba.js`.
 - Panel Daur hidup menjelaskan bentuk tiap Elder satu per satu, dengan catatan bahwa serangga asli tidak punya tahap ini.
 - Bongkar pasang mengenali Elder yang beratap di atas kepala (kanopi, teropong, lampu madu). Kepalanya keluar miring ke depan.
 - Hasil uji part cocok dan audit Pixel serta Nova di `js/audit.js` dihitung ulang dengan badan Teen, Adult, dan Elder yang baru. Angka lama masih memakai bentuk sebelumnya.
