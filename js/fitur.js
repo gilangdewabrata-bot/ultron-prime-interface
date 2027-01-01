@@ -2095,7 +2095,7 @@ Permintaan: ${text.slice(0, 400)}`;
       const bolts = head.children.filter((c) => c.isMesh && c.geometry.type === 'ExtrudeGeometry');
       const pivot = new THREE.Group(); pivot.position.set(0, 1.08 - naik, 0.04); body.add(pivot);
       body.remove(head); head.position.sub(pivot.position); pivot.add(head);
-      const { grup: bawaan, kaca, di } = head.userData.wajah; head.remove(bawaan); bawaan.children.forEach((c) => c.geometry.dispose());
+      const { grup: bawaan, kaca, di } = head.userData.wajah; head.remove(bawaan); bawaan.traverse((c) => c.geometry && c.geometry.dispose());
       const wajah = IH.ekspresi.pasang(head, { kaca: head.children.find((c) => c.material === kaca), di });
       const hornMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#ffcf3f').convertSRGBToLinear(), emissive: new THREE.Color('#ffb703').convertSRGBToLinear(), emissiveIntensity: 0.5, metalness: 0.45, roughness: 0.25 });
       hornMat.onBeforeCompile = () => {};   // warnanya mengikuti tenaga, jadi tidak ikut dijahit

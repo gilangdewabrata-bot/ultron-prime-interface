@@ -1470,7 +1470,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (isSilhouette) return;
       const face = new THREE.Group();
       face.position.set(0, yOff, zPos);
-      const expr = EXPRESSIONS[exprIdx] || 'Senang', b = ihBin(), sc = scale, baby = ihBuild.phase === 0, muda = ihBuild.phase === 1;
+      const expr = EXPRESSIONS[exprIdx] || 'Senang', b = ihBin(), bm = ihBin(), sc = scale, baby = ihBuild.phase === 0, muda = ihBuild.phase === 1;
       const eyeMat = m.core, dark = m.visor || m.core, lite = m.warmWhite || m.core, dx = (baby ? 0.150 : 0.130) * sc;
       const round = (s, r) => {
         b.add(ihBall(r, 16, 10), eyeMat, [s * dx, 0.022 * sc, -0.018 * sc], [0, 0, 0], [0.92, 1.08, 0.30]);
@@ -1519,8 +1519,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       });
       const mw = expr === 'Kaget' ? [0.55, 1.35, 1] : expr === 'Ragu' ? [0.62, 0.4, 1] : expr === 'Malu' ? [0.55, 0.6, 1] : expr === 'Lega' ? [1.22, 0.85, 1] : [1, 1, 1];
       const mz = Math.PI * 1.07 + (expr === 'Ragu' ? 0.32 : 0);
-      b.add(new THREE.TorusGeometry((baby ? 0.062 : 0.052) * sc, 0.012 * sc, 8, 16, Math.PI * 0.86), eyeMat, [0, (baby ? -0.066 : -0.062) * sc, 0], [0, 0, mz], mw);
-      b.into(face);
+      bm.add(new THREE.TorusGeometry((baby ? 0.062 : 0.052) * sc, 0.012 * sc, 8, 16, Math.PI * 0.86), eyeMat, [0, (baby ? -0.066 : -0.062) * sc, 0], [0, 0, mz], mw);
+      // v13.10.0: mata dan mulut di grup sendiri, berporos di tengahnya, supaya bisa berkedip (js/tari-panggung.js). Bentuk dan letaknya sama
+      [[b, 'IH_MATA', 0.022 * sc], [bm, 'IH_MULUT', (baby ? -0.066 : -0.062) * sc]].forEach(([q, nama, y]) => { const g = new THREE.Group(); g.name = nama; g.position.y = y; q.into(g); g.children.forEach((c) => { c.position.y -= y; }); face.add(g); });
       parent.add(face);
     }
 
@@ -7894,6 +7895,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // CHARACTER INSTANCE FACTORY
     // =========================================================================
     function buildCharacterInstance(cfg, phaseIdx, xOffset = 0, labelText = null) {
+      if (window.IH && IH.mauSendi && !IH.sendi && cfg.id !== 'megababy' && phaseIdx === 0 && IH.gerak) { const q = IH.gerak.rakit(() => buildCharacterInstance(cfg, phaseIdx, xOffset, labelText)); q.rig.sendi = q.sendi; return q.rig; }   // siku dan lutut, hanya selama menari
       ihBuild = { id: cfg.id, variant: currentVariant, phase: phaseIdx };
       const m = createPaletteMaterials(cfg, phaseIdx);
       if (!isSilhouette && IH.kulit) IH.kulit.pasang(m, cfg.id, currentVariant, phaseIdx, (ihRingan || isLineupActive()) && window.innerWidth < 768);   // relief khas spesies, js/kulit.js
@@ -10654,6 +10656,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         });
 
         tumpukReaksi(rig, urutan, tG);
+        if (IH.tari) IH.tari.lapis(rig, urutan, tG, dtG);
         if (rig.panelMesin) rig.panelMesin.forEach((q) => q.mesh.scale.setScalar(1 + q.amp * (0.5 + 0.5 * Math.sin(tG * 1.3)) + (isActing ? actWave * 0.16 : 0)));   // zirah Titan membuka dan menutup
 
         if (rig.ombak) IH.titan.gerak(rig, tG, isActing ? 1 + actWave * 1.6 : 1);   // kaki dan sirip Titan berombak
