@@ -1,6 +1,6 @@
 /* Halaman anatomi balai: gulir memimpin, model mengikuti. Dipakai bersama semua balai.
    mulaiHalaman({ buat, latar: [siang, malam], SIKAP, TANDA, surya, langkah }) */
-window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, langit: kuatLangit = .75, bola = '#a9a48f' }) {
+window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, langit: kuatLangit = .75, bola = '#a9a48f', lensa = null }) {
   const T = window.THREE, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lp = (a, b, t) => a + (b - a) * t, ss = t => t * t * (3 - 2 * t);
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, pang = $('#panggung'), bab = [$('.judul'), ...$$('.bab')], N = SIKAP.length - 1;
@@ -17,6 +17,8 @@ window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, 
   const langit = new T.HemisphereLight(0xdfeaf2, 0x8a7355, kuatLangit), surya = new T.DirectionalLight(0xfff0d8, kuat), kecil = Math.min(innerWidth, innerHeight) < 600;
   surya.position.set(-28, 50, 40); surya.castShadow = true; surya.shadow.mapSize.set(kecil ? 1024 : 2048, kecil ? 1024 : 2048); Object.assign(surya.shadow.camera, { left: -44, right: 44, top: 66, bottom: -40, near: 1, far: 170 }); surya.shadow.bias = -.0006; surya.shadow.normalBias = .06; S.add(langit, surya, surya.target);
   let kotor = true; M = buat(T, { gambar: '../../img/', latar: latar[0], siap: () => { kotor = true; } }); S.add(M.grup);
+  /* lensa dari js/sinema.js: celah gelap dan fokus. Dilepas lebih dulu kalau ponselnya berat, sebelum ketajaman diturunkan */
+  let lens = lensa && window.LENSA ? window.LENSA(T, R) : null, tataan = new T.Vector2(); if (lens) lens.tandai(M.grup, true);
 
   /* ---------- ukuran ---------- */
   let W = 1, H = 1, q = 1; const ukur = () => { W = pang.clientWidth; H = pang.clientHeight; const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.7e6 / (W * H))) * q; R.setPixelRatio(d); R.setSize(W, H, false); kotor = true; tata(); };
@@ -71,7 +73,7 @@ window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, 
     const r = Math.exp(lp(Math.log(P.r), Math.log(Q.r), e)) * (keMaket ? 1 : 1 + .1 * Math.sin(Math.PI * f)), w = keMaket && !tiba ? 1 - (r - Q.r) / (P.r - Q.r) : e, az = lp(P.az, Q.az, e) + st.yaw, el = cl(lp(P.el, Q.el, e) + st.pit, .01, 1.2), x = lp(P.x, Q.x, w), y = lp(P.y, Q.y, w), z = lp(P.z, Q.z, w);
     K.aspect = asp; K.position.set(x + Math.sin(az) * Math.cos(el) * r, y + Math.sin(el) * r, z + Math.cos(az) * Math.cos(el) * r); K.lookAt(x, y, z); K.near = Math.max(r * .22, r - 90); K.far = r + 170; K.updateProjectionMatrix(); K.updateMatrixWorld();
     langit.intensity = lp(kuatLangit, .16, malam) + (tenang ? 0 : (M.kilat || 0) * 1.1); surya.intensity = lp(kuat, .34, malam); surya.color.setRGB(1, lp(.87, .93, malam), lp(.69, 1.25, malam)); if (M.rendah) { surya.color.g *= 1 - .20 * M.rendah * (1 - malam); surya.color.b *= 1 - .46 * M.rendah * (1 - malam); } M.latar.copy(A).lerp(B, malam);
-    if (M.lihat) M.lihat(st.yaw, az, K); R.render(S, K); const dekat = Math.round(p); tandai(dekat, pilih || napas >= 0 ? 0 : cl(1 - Math.abs(p - dekat) * 7) * cl(1.7 - Math.abs(st.yaw) * 2.2 - Math.abs(st.pit) * 2)); };
+    if (M.lihat) M.lihat(st.yaw, az, K); if (lens && !larut) { R.getDrawingBufferSize(tataan); lens.gambar(S, K, tataan.x, tataan.y, { fokus: r, near: Math.max(.5, r - 14), far: r + 22, tepi: 0, ...lensa }); } else R.render(S, K); const dekat = Math.round(p); tandai(dekat, pilih || napas >= 0 ? 0 : cl(1 - Math.abs(p - dekat) * 7) * cl(1.7 - Math.abs(st.yaw) * 2.2 - Math.abs(st.pit) * 2)); };
   const putaran = w => { requestAnimationFrame(putaran); if (!tampil || document.hidden) { akhir = w; return; } const mentah = w - akhir, dt = Math.min(.05, mentah / 1000);
     let gerak = kotor; const s0 = p; p += (tuju - p) * (tenang ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(tuju - p) < .0005) p = tuju; const jalan = Math.abs(p - s0); if (jalan) { gerak = true; const e = Math.exp(-jalan * 6); st.ty *= e; st.tp *= e; }
     const d = Math.round(p); if (d !== babKini) { babKini = d; paksa = null; if (pilih) sorot(null); }
@@ -81,11 +83,11 @@ window.mulaiHalaman = function ({ buat, latar, SIKAP, TANDA, surya: kuat = 2.2, 
     if (!gerak && tenang && !M.langkah(9, true)) return; if (!gerak && !tenang && mentah < 32) return; if (!tenang || gerak) M.langkah(tenang ? 9 : Math.min(.05, mentah / 1000) * lambat, tenang);
     akhir = w; kotor = false; gambar(dt); if (pertama) { pertama = false; $('#diam').style.opacity = 0; }
     /* ponsel yang berat: turunkan ketajaman sedikit demi sedikit, bukan kelancarannya */
-    if (gerak && mentah < 250) { lama += mentah; if (++hit === 24) { if (lama / 24 > 42 && q > .68) { q *= .84; ukur(); } lama = hit = 0; } } };
+    if (gerak && mentah < 250) { lama += mentah; if (++hit === 24) { if (lama / 24 > 42 && lens) { lens.buang(); lens = null; } else if (lama / 24 > 42 && q > .68) { q *= .84; ukur(); } lama = hit = 0; } } };
   new IntersectionObserver(e => { tampil = e[0].isIntersecting; }).observe(pang);
   const pengukur = new ResizeObserver(() => { ukur(); jangkarkan(); gulir(); }); pengukur.observe(pang); pengukur.observe($('#teks'));
   addEventListener('scroll', gulir, { passive: true }); document.fonts && document.fonts.ready.then(() => { tata(); jangkarkan(); gulir(); kotor = true; });
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); $('#diam').style.opacity = 1; }); cv.addEventListener('webglcontextrestored', () => { R.shadowMap.needsUpdate = true; kotor = true; $('#diam').style.opacity = 0; });
   ukur(); jangkarkan(); gulir(); p = tuju; R.shadowMap.needsUpdate = true; requestAnimationFrame(putaran);
-  window.BALAI = { M, st, R, S, K, gambarUlang: () => { kotor = true; }, jangkar: () => jangkar, p: () => p, segi: () => [M.segitiga(), R.info.render.calls, R.info.render.triangles, q] };
+  window.BALAI = { get lensa() { return !!lens; }, M, st, R, S, K, gambarUlang: () => { kotor = true; }, jangkar: () => jangkar, p: () => p, segi: () => [M.segitiga(), R.info.render.calls, R.info.render.triangles, q] };
 };

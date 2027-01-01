@@ -31,6 +31,7 @@ button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 .bab{min-height:74vh;min-height:74svh;padding:24px 20px 30px}
 .bab p{margin-top:10px}
 @media(max-width:899px){.bab:first-child{padding-top:9vh;min-height:84vh}}
+.saji{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.saji button{min-height:44px;border:2px solid var(--biru);border-radius:22px;background:none;color:var(--ink);padding:6px 4px;line-height:1.1}.saji button[aria-pressed=true]{background:var(--tombol);border-color:var(--tombol);color:var(--tulis)}
 .bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--biru)}
 .bagian[aria-pressed=true]{background:var(--biru);color:var(--bg);text-decoration:none;box-shadow:0 0 0 2px var(--biru);border-radius:2px}
 @media(min-width:900px){.cerita{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
@@ -50,7 +51,7 @@ button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 <section class="bab"><h2>Meja yang menanjak</h2><p><button class="bagian" data-b="meja">Meja</button> ini punya dua belas daun yang naik memutari batangnya, dari 0,62 B sampai hampir 2 B. Baby makan di daun terendah dan Elder di daun tertinggi, di meja yang sama. Semut juga begitu: makanan berpindah dari mulut ke mulut sampai seluruh koloni punya <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6681937">satu perut bersama</a>.</p></section>
 <section class="bab"><h2>Jendela yang bernapas</h2><p>Dua belas bilah tembaga membuka dan menutup seperti pori Central Hub. Pagi hari ia terbuka penuh, dan satu berkas cahaya jatuh ke lantai.</p></section>
 <section class="bab"><h2>Ubin yang bersisik</h2><p><button class="bagian" data-b="ubin">Ubin</button> birunya disusun seperti sisik sayap kupu-kupu: baris atas menindih baris bawah, jadi cipratan kuah mengalir turun tanpa masuk ke sela. Di kanan bawah ada satu <button class="bagian" data-b="lubang">bingkai tembaga</button> yang bundar.</p></section>
-<section class="bab"><h2>Delapan mangkuk</h2><p>Setiap klan membawa satu <button class="bagian" data-b="rak">mangkuk</button> dari bahan balainya sendiri. Bentuknya sama persis, supaya tidak ada yang mendapat lebih banyak.</p></section>
+<section class="bab"><h2>Delapan mangkuk</h2><div class="saji" id="saji" role="group" aria-label="Sajikan mangkuk"></div><p>Setiap klan membawa satu <button class="bagian" data-b="rak">mangkuk</button> dari bahan balainya sendiri. Bentuknya sama persis, supaya tidak ada yang mendapat lebih banyak. Ketuk nama klan untuk menyajikan mangkuknya ke daun meja yang sewarna.</p></section>
 <section class="bab"><h2>Malam di bawah serbuk sari</h2><p><button class="bagian" data-b="lampu">Lampunya</button> kembaran kecil Central Hub: dua belas muka, dua belas pori bercahaya. Jendelanya menyempit, dan meja menjadi tempat paling terang.</p></section>
 <section class="bab"><h2>Kalau dikeluarkan</h2><p>Tujuh kelompok benda, dan semuanya tercatat di <a href="../katalog-aset/index.html">Katalog Aset</a> dengan ukuran dan bahannya, siap dipakai lagi di adegan lain.</p></section>
 <section class="bab" data-akhir="1"><div class="tetap"><h2>Ruang di atas rak</h2><p>Di rak paling atas ada satu ruang makan kecil, lengkap dengan mejanya. Gulir terus, dan kamu masuk lagi.</p></div></section>
@@ -64,6 +65,8 @@ button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../bersama/balai.js"></script>
 <script src="../bersama/aset.js"></script>
+<script src="../../js/sinema.js"></script>
+<script src="mesin.js"></script>
 <script src="makan.js"></script>
 <script src="../bersama/halaman.js"></script>
 <script src="../bersama/suara.js"></script>
@@ -73,7 +76,8 @@ button{font:500 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 <script>pasangCoba('es')</script>
 <script>
 /* satu sikap kamera per bab: l dan t = lebar dan tinggi yang harus masuk gambar, tx ty tz = titik yang dilihat (dalam B); jam = bukaan jendela; tumbuh = baterai hilang */
-mulaiHalaman({ buat: window.buatRuangMakan, latar: ['#bcd8c8', '#1d2b3a'], surya: 1.0, langit: .36, bola: '#8f9a8f',
+const RAK = { az: .16, el: .06, l: 2.6, t: 2.2, tx: -2.5, ty: 4.1, tz: -2.9, jam: .6, lihatMaket: 1 }; window.SIKAP_RAK = [RAK, { ...RAK }, { ...RAK, az: .05, el: .2, l: 7.6, t: 5.6, tx: .1, ty: 2.7, tz: -1.2 }];
+mulaiHalaman({ buat: window.buatRuangMakan, latar: ['#bcd8c8', '#1d2b3a'], surya: 1.0, langit: .36, bola: '#8f9a8f', lensa: { jari: .62, mulai: 2.6, panjang: 9, lunak: .7, kontras: .16, jenuh: 1.06 },
   SIKAP: [
     { az: .12, el: .12, l: 9.6, t: 8.6, ty: 2.1, jam: .8 },
     { az: -.1, el: .1, l: 8.8, t: 7.6, ty: 2.3, jam: 1 },
@@ -82,7 +86,7 @@ mulaiHalaman({ buat: window.buatRuangMakan, latar: ['#bcd8c8', '#1d2b3a'], surya
     { az: .1, el: .24, l: 4.6, t: 4.2, tx: 2.0, ty: 1.35, tz: -.5, jam: .8 },
     { az: -.16, el: .02, l: 3.4, t: 3.2, tx: 1.15, ty: 3.3, tz: -3, jam: 1 },
     { az: -.42, el: .04, l: 2.6, t: 2.4, tx: 2.7, ty: 1.05, tz: -2.9, jam: .6, hujan: 1 },
-    { az: .16, el: .06, l: 2.6, t: 2.2, tx: -2.5, ty: 4.1, tz: -2.9, jam: .6, lihatMaket: 1 },
+    RAK,
     { az: .14, el: .08, l: 7.6, t: 6.8, ty: 2.4, malam: 1, jam: 0 },
     { az: .52, el: .2, l: 13, t: 10.5, ty: 1.9, tz: 2.6, urai: 1, jam: .7 },
     { maket: 1, jam: .8 }],
@@ -95,6 +99,10 @@ mulaiHalaman({ buat: window.buatRuangMakan, latar: ['#bcd8c8', '#1d2b3a'], surya
     6: [['Bingkai tembaga', 'lubang', [3.05, .9, -2.9], [26, 9]]],
     7: [['Mangkuk Nova', 'rak', [-1.98, 4.3, -2.6], [82, 9]], ['Mangkuk Sparky', 'rak', [-3.1, 3.8, -2.6], [20, 92]]],
     8: [['Lampu serbuk sari', 'lampu', [1.9, 3.8, -.5], [28, 9]]] } });
+/* sajikan mangkuk: kamera mundur dulu supaya rak dan meja terlihat bersama */
+{ const w = document.getElementById('saji'), M = window.BALAI && window.BALAI.M, N = ['Sparky', 'Turbo', 'Flora', 'Doc-Bot', 'Gearbox', 'Melody', 'Pixel', 'Nova'];
+  if (!M) w.hidden = true; else { const t = N.map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { M.sajikan(i, !M.sajian[i]); segar(); if (window.BUNYI && window.BUNYI.ketuk) window.BUNYI.ketuk(i / 7, .4); }; w.append(b); return b; }), s = document.createElement('button'); s.type = 'button'; s.onclick = () => { const ya = !M.sajian.every(Boolean); N.forEach((_, i) => setTimeout(() => { M.sajikan(i, ya); segar(); }, i * 140)); }; w.append(s);
+    const segar = () => { t.forEach((b, i) => b.setAttribute('aria-pressed', !!M.sajian[i])); s.textContent = M.sajian.every(Boolean) ? 'Kembalikan semua' : 'Sajikan semua'; window.BALAI.gambarUlang(); }; segar(); } }
 pasangSuara({ motif: '../../audio/motif/SPK.mp3', suasana: 'bisik' }); pasangLingkar('Ruang Makan');
 pasangBahan(['#14586b', '#eefaf0'], [
   ['sisik', 'Ubin biru laut', 'Lapisan tipisnya memantulkan warna yang sedikit berbeda dari tiap sudut, seperti sisik sayap.'],
