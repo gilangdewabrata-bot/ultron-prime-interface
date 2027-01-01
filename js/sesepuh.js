@@ -11,6 +11,12 @@
   // Urutan soket sesuai registri: 6 saat Baby, 10 Teen, 14 Adult, 18 Elder
   const SOKET = ['kepala', 'bahu', 'bahu', 'pinggang', 'kaki', 'kaki', 'punggung', 'lengan', 'lengan', 'optik', 'lutut', 'lutut', 'rel', 'fusi', 'mahkota', 'energi', 'energi', 'jangkar'];
   const Z3 = new THREE.Vector3(0, 0, 1);
+  // v13.3.0: konektor yang dulu tertindih part di dekatnya berdiri di atas leher sendiri. Nomor soket: tinggi leher (hasil ukur)
+  const LEHER = {
+    sparkyA: { 5: 0.10, 6: 0.10, 12: 0.10, 13: 0.13, 16: 0.09, 17: 0.09 }, sparkyB: { 9: 0.09, 16: 0.03, 17: 0.03 }, gearboxA: { 2: 0.07, 3: 0.07, 9: 0.04 }, gearboxB: { 1: 0.05 },
+    melodyA: { 2: 0.04, 3: 0.04, 8: 0.03 }, melodyB: { 8: 0.03, 9: 0.09, 17: 0.04 }, pixelA: { 8: 0.04, 9: 0.04, 18: 0.05 }, pixelB: { 8: 0.04, 9: 0.04 },
+    novaA: { 1: 0.19, 8: 0.07 }, floraA: { 8: 0.09, 9: 0.09 }, floraB: { 8: 0.06, 9: 0.06 }, turboA: { 8: 0.06, 9: 0.19 }, turboB: { 7: 0.15, 8: 0.04, 9: 0.13 }
+  };
   // letak: { nama: [titik, arah, induk, ukuran, [titik kiri, arah kiri]] }. Nama berpasangan dicerminkan ke sisi kiri, kecuali titik kirinya disebut
   function soket(T, letak) {
     const isi = new Map(), hit = {}, daftar = T.rig.soket = [];
@@ -18,9 +24,10 @@
       const q = letak[nama]; if (!q) { console.warn('[IH] soket kosong', nama); return; }
       const ke = hit[nama] = (hit[nama] || 0) + 1, kembar = SOKET.filter((x) => x === nama).length > 1, s = kembar && ke === 2 ? -1 : 1;
       const induk = Array.isArray(q[2]) ? q[2][ke - 1] : q[2] || T.body, k = q[3] || 1, kiri = s < 0 && q[4], p = kiri ? kiri[0].slice() : [q[0][0] * s, q[0][1], q[0][2]], a = (kiri ? new THREE.Vector3(...kiri[1]) : new THREE.Vector3(q[1][0] * s, q[1][1], q[1][2])).normalize();
+      const naik = (LEHER[ihBuild.id + ihBuild.variant] || {})[i + 1] || 0; [0, 1, 2].forEach((x) => { p[x] += a.getComponent(x) * naik; });
       if (!isi.has(induk)) isi.set(induk, ihBin());
       const b = isi.get(induk), M = new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromUnitVectors(Z3, a), new THREE.Vector3(k, k, k)), taruh = (g, mat) => b.add(g.applyMatrix4(M), mat);
-      const d = (r0, r1, z, n) => { const g = ihFlat(ihLoft([[-0.045, r0, r0, r0], [z * 0.6, r0, r0, r0], [z, r1, r1, r1]], n, 2)); g.rotateX(PI / 2); return g; };
+      const d = (r0, r1, z, n) => { const g = ihFlat(ihLoft([[-0.045 - naik / k, r0, r0, r0], [z * 0.6, r0, r0, r0], [z, r1, r1, r1]], n, 2)); g.rotateX(PI / 2); return g; };
       taruh(d(0.082, 0.070, 0.022, 6), T.m.gold); taruh(d(0.058, 0.052, 0.034, 6), T.fr); const c = ihLens(0.040, 0.026); c.translate(0, 0, 0.026); taruh(c, T.m.core);
       daftar.push({ n: i + 1, nama, induk, p: [p[0] + a.x * 0.05 * k, p[1] + a.y * 0.05 * k, p[2] + a.z * 0.05 * k], arah: a });
     });

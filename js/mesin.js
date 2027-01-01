@@ -1,5 +1,5 @@
 // =========================================================================
-// MESIN (v13.2.0): bahasa bentuk tubuh mekanis asli semesta ini. Dipakai js/titan.js.
+// MESIN (v13.2.0): bahasa bentuk tubuh mekanis asli semesta ini. Dipakai js/titan.js dan tubuh semua klan.
 // Kerangka diambil dari bangun ruang: simpul, batang, dan muka dihitung, bukan dikira-kira.
 // Semua bentuk tertutup dan sudutnya dipotong tumpul.
 // =========================================================================
@@ -91,6 +91,45 @@
     });
     return M;
   }
+
+  // =======================================================================
+  // TUBUH (v13.3.0): badan mesin asli di balik cangkang serangga. Dipanggil ihBin setiap kali sebuah kerangka gelap
+  // ditambahkan, jadi setiap celah di antara pelat klan mana pun memperlihatkan anyaman segitiga yang sama.
+  // Cangkang berbeda-beda, tubuh di dalamnya satu keluarga. Segitiga dipilih karena tidak bisa berubah bentuk tanpa mengubah
+  // panjang batangnya, aturan yang sama dengan rangka Titan.
+  // =======================================================================
+  function tubuh(b, geo, mat, M) {
+    const B = ihBuild, m = B && B.m; if (!m || isSilhouette || ihRingan || isLineupActive() || (mat !== m.frame && mat !== m.joint) || mat === m.secondary) return;
+    if (B.id === 'megababy' || (B.phase === 0 && B.id === 'sparky')) return;   // Titan punya rangkanya sendiri; Sparky Baby adalah bintang film
+    const S = geo.userData.loft.map((q) => [q[0], q[1], q[2], q[3] === undefined ? q[2] : q[3], q[4] || 0, q[5] || 0, q[6] || 2]), n = S.length - 1;
+    const R = Math.max(...S.map((q) => Math.max(q[1], q[2], q[3]))), y0 = S[0][0], H = S[n][0] - y0, T = geo.userData.letak ? M.clone().multiply(geo.userData.letak) : M.clone();
+    const baja = m.rangka || (m.rangka = new THREE.MeshStandardMaterial({ color: 0x8792a8, metalness: 0.86, roughness: 0.34 }));
+    const taruh = (g, bahan) => { g.applyMatrix4(T); b.add(g, bahan); };
+    if (R < 0.085) {   // tulang anggota badan: tiga kabel otot dan dua kerah
+      if (H < 0.11 || n > 3) return; const r = S[0][1];
+      for (let i = 0; i < 3; i++) { const a = i / 3 * PI * 2 + 0.5, g = new THREE.CylinderGeometry(r * 0.30, r * 0.30, H * 0.94, 5, 1); g.translate(Math.sin(a) * r * 0.98, y0 + H / 2, Math.cos(a) * r * 0.98); taruh(g, baja); }
+      return;
+    }
+    if (R < 0.17 || H < 0.40) return;
+    const bayi = B.phase === 0, N = bayi ? 6 : 8, putar = PI / 2, r = Math.min(0.017, Math.max(0.009, R * 0.036));
+    const U = (v) => { const y = y0 + H * v; let i = 0; while (i < n - 1 && S[i + 1][0] < y) i++; return i + Math.min(1, Math.max(0, (y - S[i][0]) / Math.max(1e-5, S[i + 1][0] - S[i][0]))); };
+    const di = (v, a, o) => ihPoint(S, U(v), a, o === undefined ? r * 0.25 : o), v0 = 0.06, v1 = 0.94, hp = window.innerWidth < 768, rows = bayi || hp ? 7 : 10, sisi = hp ? 4 : 5;
+    for (let i = 0; i < N; i++) [1, -1].forEach((s) => taruh(IH.pahat.selang(Array.from({ length: rows + 1 }, (_, j) => { const v = j / rows; return di(v0 + (v1 - v0) * v, (i / N) * PI * 2 + s * putar * v); }), () => r, rows, sisi), baja));
+    const baris = Math.round(2 * putar / (PI * 2 / N));   // baris persilangan dua arah anyaman
+    for (let q = 1; q < baris; q++) {
+      const v = v0 + (v1 - v0) * q / baris, L = Array.from({ length: 24 }, (_, j) => new THREE.Vector3(...di(v, j / 24 * PI * 2)));
+      taruh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L, true), hp ? 18 : 24, r * 0.8, sisi, true), baja);
+      for (let i = 0; i < N; i++) { const a = (i + (q % 2) * 0.5) / N * PI * 2 , g = ihBall(r * 2.1, hp ? 5 : 6, hp ? 4 : 5), p = di(v, a); g.translate(p[0], p[1], p[2]); taruh(g, (i + q) % 3 ? mat : m.core); }
+    }
+    // Roda gigi yang berputar, duduk di persilangan anyaman di sisi badan. Hanya di kerangka terbesar
+    if (bayi || b.roda || R < 0.26 || !B.rig) return; b.roda = true; b.gerak = b.gerak || [];
+    const RODA = [[1.02, 0.30, 1], [-1.02, 0.30, -1], [1.35, 0.62, -1], [-1.35, 0.62, 1], [0.42, 0.90, -1], [-0.42, 0.90, 1]]; if (B.id === 'turbo' && B.phase === 1) RODA.length = 4;   // kerah Turbo sudah menutup dadanya
+    RODA.forEach(([a, v, arahnya]) => {
+      const p = V(di(v, a, 0)).applyMatrix4(T), z = V(di(v, a, 1)).applyMatrix4(T).sub(p).normalize(), k = Math.min(0.082, R * 0.19), g = makeGearGeo(k, k * 0.80, 12, 0.022), o = new THREE.Group(), w = new THREE.Mesh(g, baja);
+      g.center(); o.position.copy(p).addScaledVector(z, 0.006); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), z); o.add(w); b.gerak.push(o); B.rig.spinners.push({ mesh: w, dir: arahnya * 0.9, zSpin: true });
+    });
+  }
+  IH.tubuh = tubuh;
 
   IH.mesin = { V, G, campur, geser, acuan, titik, arah, keping, kotak, segi, batang, piston, selang, engsel, bangun, panel, zirah };
 })();

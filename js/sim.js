@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v13.2.0 (Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v13.3.0 (tubuh mesin di balik cangkang, Titan empat fase, Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -479,7 +479,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v13.2.0)`,
+          `Kartu lore Infinite Hub (v13.3.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -1160,7 +1160,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const a = j * W, b = a + seg, v = new THREE.Vector3(N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)).normalize();
         N.setXYZ(a, v.x, v.y, v.z); N.setXYZ(b, v.x, v.y, v.z);
       }
-      return geo;
+      geo.userData.loft = S; return geo;   // profilnya dipakai tubuh mesin, js/mesin.js
     }
     // Pelat zirah: potongan permukaan S yang menonjol, tepinya miring dan masuk ke badan.
     // o: { a:[a0,a1], u:[u0,u1], t, n, k, round, sink, back } ; a/u boleh fungsi (v|c dalam 0..1)
@@ -1227,6 +1227,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         add(geo, mat, p = [0, 0, 0], r = [0, 0, 0], sc = [1, 1, 1]) {
           if (typeof sc === 'number') sc = [sc, sc, sc];
           M.compose(new THREE.Vector3(p[0], p[1], p[2]), Q.setFromEuler(E.set(r[0], r[1], r[2])), new THREE.Vector3(sc[0], sc[1], sc[2]));
+          if (geo.userData.loft && IH.tubuh && !this.polos) { const K = M.clone(); IH.tubuh(this, geo, mat, K); M.copy(K); }   // v13.3.0: rangka mesin di celah cangkang
           geo.applyMatrix4(M);
           if (mat.userData && mat.userData.kulit) mat.userData.kulit.uv(geo);
           if (!by.has(mat)) by.set(mat, []);
@@ -1258,6 +1259,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         into(group, mirror = 1) {
           by.forEach((list, mat) => group.add(new THREE.Mesh(this.geo(list, mirror), mat)));
           by.clear();
+          if (this.gerak && mirror > 0) { this.gerak.forEach((g) => group.add(g)); this.gerak = null; }   // bagian tubuh mesin yang bergerak
           return group;
         },
         one(mirror = 1) { const all = []; by.forEach((l) => all.push(...l)); by.clear(); return this.geo(all, mirror); }
@@ -3427,11 +3429,12 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     function ihBone(S, A, B, seg = 14, rows = 10) {
       const a = new THREE.Vector3(A[0], A[1], A[2]), d = new THREE.Vector3(B[0], B[1], B[2]).sub(a), len = d.length();
       const g = ihLoft(S.map((r) => [r[0] * len, r[1], r[2] === undefined ? r[1] : r[2], r[3] === undefined ? (r[2] === undefined ? r[1] : r[2]) : r[3], r[4] || 0]), seg, rows);
-      g.applyMatrix4(new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1)));
+      const L = new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1));
+      g.applyMatrix4(L); g.userData.letak = L;
       return g;
     }
     // Rebahkan loft: sumbu tegak menjadi arah depan (+z), sisi belakang menjadi sisi atas
-    const ihLay = (g) => { g.rotateX(Math.PI / 2); return g; };
+    const ihLay = (g) => { g.rotateX(Math.PI / 2); g.userData.letak = new THREE.Matrix4().makeRotationX(Math.PI / 2); return g; };
 
     const ihFlat = (g) => { const f = g.toNonIndexed(); f.computeVertexNormals(); return f; };
     // Lensa bulat menghadap depan
@@ -3499,7 +3502,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Kepala bayi dari profil S: cangkang, bingkai, kaca, wajah. u: tinggi bawah dan atas kaca
     const ihKit = (m) => ({ m, fr: ihFrame(m), arm: m.armor, sec: m.secondary, tr: m.trim || m.secondary });   // bahan untuk js/kit.js
     function ihBabyHead(m, h, head, S, o = {}) {
-      const u = o.u || [1.15, 4.20], w = o.w || 1.03, pad = 0.13;
+      const u = o.u || [1.15, 4.20], w = o.w || 1.03, pad = 0.13; h.polos = true;   // kepala tetap seperti rancangannya
       h.add(ihLoft(S, 26, 14), o.shell || m.armor);
       h.add(ihPlate(S, { a: [-w - 0.10, w + 0.10], u: [u[0] - pad, u[1] + pad], t: 0.026, n: 14, k: 6, round: 0.14, back: true }), o.rim || m.trim || m.secondary);
       head.add(new THREE.Mesh(ihPlate(S, { a: [-w, w], u, t: 0.022, lift: 0.026, n: 18, k: 8, round: 0.14, back: true }), m.visor));
@@ -7893,7 +7896,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         wings: [], arms: [], spinners: [], floaters: [], orbiters: [], corePulseMeshes: [],
         pedRim: null, pedestal: null
       };
-      ihBuild.m = m;
+      ihBuild.m = m; ihBuild.rig = rig;
       rig.root.position.x = xOffset;
       rig.root.userData.clickPhase = phaseIdx;
       rig.root.add(rig.body);

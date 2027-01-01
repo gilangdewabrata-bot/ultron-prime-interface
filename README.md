@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.2.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.3.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,12 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.3.0
+- **Tubuh mesin di balik cangkang** (`js/mesin.js`, fungsi `tubuh`): pelat serangga adalah zirah. Di celahnya kini terlihat badan aslinya, yaitu anyaman batang yang membentuk segitiga, simpul yang menyala dengan warna inti, kabel otot di tulang anggota badan, dan roda gigi yang berputar lebih cepat saat tombol aksi ditekan.
+- **Satu keluarga.** Anyamannya sama untuk semua klan dan mengikuti bentuk badan masing-masing. Segitiga dipilih karena tidak bisa berubah bentuk tanpa mengubah panjang batangnya, aturan yang sama dengan rangka Titan.
+- **Konektor Elder**: 35 konektor di 13 badan yang tertindih part lain diberi leher, tingginya dari hasil ukur.
+- **Kepala, film, dan Sparky Baby tidak berubah.** Di barisan karakter dan Belajar serempak, tubuh mesin dimatikan supaya HP tetap ringan.
 
 ### v13.2.0
 - **Titan empat fase** (`js/titan.js`): Gabungan 4 Robot kini punya satu wujud untuk tiap fase, masing-masing dua opsi. Siluetnya mesin, tanpa bentuk serangga. Kepala dari Sparky, inti dari Doc-Bot, lengan dari Gearbox, kaki dari Turbo.

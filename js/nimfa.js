@@ -21,7 +21,9 @@
   // Pindahkan bentuk yang tumbuh ke +y supaya membentang dari A ke B
   const bentang = (g, A, B) => {
     const a = new THREE.Vector3(...A), d = new THREE.Vector3(...B).sub(a).normalize();
-    return g.applyMatrix4(new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d), new THREE.Vector3(1, 1, 1)));
+    const L = new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d), new THREE.Vector3(1, 1, 1));
+    if (g.userData.loft) g.userData.letak = g.userData.letak ? L.clone().multiply(g.userData.letak) : L;
+    return g.applyMatrix4(L);
   };
   // Batang melengkung tertutup dengan ujung bulat. jari(t) = [a, b] atau angka
   function selang(pts, jari, rows, seg) {
