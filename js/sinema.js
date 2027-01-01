@@ -49,7 +49,7 @@
 
   // ---------- lensa: bisa dipasang pada renderer mana pun ----------
   window.LENSA = function (T, R) {
-    let dalam = null, celah = null, warna = null, matDalam = null, matCelah = null, matAkhir = null, bidang = null, kamera = null, layar = null, sembunyi = [], papan = [], lebar = 0, tinggi = 0; const Z = new T.Vector2(0, 0), simpanWarna = new T.Color();
+    let dalam = null, celah = null, warna = null, matDalam = null, matCelah = null, matAkhir = null, bidang = null, kamera = null, layar = null, sembunyi = [], papan = [], jahitan = [], lebar = 0, tinggi = 0; const Z = new T.Vector2(0, 0), simpanWarna = new T.Color();
     function buangSasaran() { [dalam, celah, warna].forEach((x) => x && x.dispose()); dalam = celah = warna = null; lebar = tinggi = 0; }
     function siapkan(W, H) {
       if (!bidang) {
@@ -65,25 +65,28 @@
       dalam = new T.WebGLRenderTarget(w, h, o); celah = new T.WebGLRenderTarget(w, h, { minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false });
       warna = new T.DataTexture(new Uint8Array(W * H * 4), W, H, T.RGBAFormat); warna.minFilter = warna.magFilter = T.LinearFilter; warna.generateMipmaps = false; warna.needsUpdate = true;
     }
+    // keduanya digambar lewat adegan pinjaman tanpa lampu. Kalau lewat adegan asli, jumlah lampunya ikut berubah dan semua bahan disiapkan ulang tiap bingkai
+    const susulan = new T.Scene(); susulan.autoUpdate = false;
+    // jala jahitan yang bergerak (js/jahit.js) juga digambar dengan bahan kedalamannya sendiri, karena letak bagiannya dihitung di kode gambar
     // papan tokoh (sprite) menulis kedalamannya sendiri, jadi sudut di belakangnya tidak tembus ke gambarnya
     const jadiPapan = (m) => { const q = new T.SpriteMaterial({ map: m.map, alphaTest: 0.5, blending: T.NoBlending, transparent: false, toneMapped: false }); q.onBeforeCompile = (h) => { h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\n#include <packing>').replace(/}\s*$/, 'gl_FragColor = packDepthToRGBA(gl_FragCoord.z); }'); }; return q; };
-    const tandai = (akar, tokoh) => { sembunyi = []; papan = []; akar.traverse((m) => { if (m.isSprite) { sembunyi.push(m); if (tokoh) papan.push(m); return; } if (m.isPoints || m.isLine) { sembunyi.push(m); return; } if (!m.isMesh) return; const a = Array.isArray(m.material) ? m.material[0] : m.material; if (a.transparent) sembunyi.push(m); }); };
+    const tandai = (akar, tokoh) => { sembunyi = []; papan = []; jahitan = []; akar.traverse((m) => { if (m.isSprite) { sembunyi.push(m); if (tokoh) papan.push(m); return; } if (m.isPoints || m.isLine) { sembunyi.push(m); return; } if (!m.isMesh) return; if (m.userData.dalam) { sembunyi.push(m); jahitan.push(m); return; } const a = Array.isArray(m.material) ? m.material[0] : m.material; if (a.transparent) sembunyi.push(m); }); };
     // o = { fokus, lunak, mulai, panjang, near, far, jari, tepi, kontras, jenuh, gelap, penuh }
     function gambar(adegan, kam, W, H, o) {
-      R.render(adegan, kam); siapkan(W, H); const u = matAkhir.uniforms, c = matCelah.uniforms, penuh = o.penuh !== false, near = o.near || 0.3, far = o.far || 24, fokus = o.fokus || 4;
+      R.render(adegan, kam); const segar = adegan.autoUpdate; adegan.autoUpdate = false; siapkan(W, H); const u = matAkhir.uniforms, c = matCelah.uniforms, penuh = o.penuh !== false, near = o.near || 0.3, far = o.far || 24, fokus = o.fokus || 4;
       R.copyFramebufferToTexture(Z, warna); const bersih = R.autoClear, alfa = R.getClearAlpha(); R.getClearColor(simpanWarna);
       if (penuh) {
         const kn = kam.near, kf = kam.far, latar = adegan.background, sendiri = R.shadowMap.autoUpdate, perlu = R.shadowMap.needsUpdate; kam.near = near; kam.far = far; kam.updateProjectionMatrix(); const tampak = sembunyi.filter((x) => x.visible); tampak.forEach((x) => { x.visible = false; });
         adegan.overrideMaterial = matDalam; adegan.background = null; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = false; R.setRenderTarget(dalam); R.setClearColor(0xffffff, 1); R.clear(); R.render(adegan, kam); adegan.overrideMaterial = null; tampak.forEach((x) => { x.visible = true; });
-        const p = papan.filter((x) => x.visible && x.material.map && x.material.map.image); if (p.length) { const m = p.map((x) => x.material), l = kam.layers.mask; p.forEach((x) => { x.userData.papan = x.userData.papan || jadiPapan(x.material); x.userData.papan.map = x.material.map; x.material = x.userData.papan; x.layers.enable(3); }); kam.layers.set(3); R.autoClear = false; R.render(adegan, kam); R.autoClear = bersih; kam.layers.mask = l; p.forEach((x, i) => { x.material = m[i]; x.layers.disable(3); }); }
+        const p = papan.filter((x) => x.visible && x.material.map && x.material.map.image).concat(jahitan.filter((x) => x.visible)); if (p.length) { const m = p.map((x) => x.material); p.forEach((x) => { if (x.userData.dalam) { x.material = x.userData.dalam; x.material.side = T.DoubleSide; } else { x.userData.papan = x.userData.papan || jadiPapan(x.material); x.userData.papan.map = x.material.map; x.material = x.userData.papan; } }); susulan.children = p; R.autoClear = false; R.render(susulan, kam); R.autoClear = bersih; susulan.children = []; p.forEach((x, i) => { x.material = m[i]; }); }
         adegan.background = latar; R.shadowMap.autoUpdate = sendiri; R.shadowMap.needsUpdate = perlu; kam.near = kn; kam.far = kf; kam.updateProjectionMatrix();
         const t = Math.tan(T.MathUtils.degToRad(kam.fov / 2)); c.skala.value.set(t * kam.aspect, t); c.tD.value = dalam.texture; c.near.value = near; c.far.value = far; c.R.value = o.jari || 0.34; c.px.value.set(1 / dalam.width, 1 / dalam.height); bidang.material = matCelah; R.setRenderTarget(celah); R.render(layar, kamera); R.setClearColor(simpanWarna, alfa);
       }
       u.tC.value = warna; u.tA.value = penuh ? celah.texture : null; u.tD.value = penuh ? dalam.texture : null; u.near.value = near; u.far.value = far; u.px.value.set(2 / W, 2 / H); u.qx.value.set(H * 0.0042 / W, 0.0042);
       u.fokus.value = fokus; u.mulai.value = o.mulai || 0.9; u.panjang.value = o.panjang || fokus * 0.85; u.lunak.value = penuh ? (o.lunak === undefined ? 1 : o.lunak) : 0; u.gelap.value = penuh ? (o.gelap === undefined ? 0.9 : o.gelap) : 0; u.tepi.value = o.tepi === undefined ? 0.26 : o.tepi; u.kontras.value = o.kontras === undefined ? 0.24 : o.kontras; u.jenuh.value = o.jenuh || 1.10;
-      bidang.material = matAkhir; R.setRenderTarget(null); R.autoClear = false; R.render(layar, kamera); R.autoClear = bersih;
+      bidang.material = matAkhir; R.setRenderTarget(null); R.autoClear = false; R.render(layar, kamera); R.autoClear = bersih; adegan.autoUpdate = segar;   // letak benda cukup dihitung sekali per bingkai
     }
-    return { gambar, tandai, buang() { buangSasaran(); papan.forEach((x) => { if (x.userData.papan) { x.userData.papan.dispose(); delete x.userData.papan; } }); sembunyi = []; papan = []; if (bidang) { bidang.geometry.dispose(); [matDalam, matCelah, matAkhir].forEach((m) => m.dispose()); bidang = null; } } };
+    return { gambar, tandai, buang() { buangSasaran(); papan.forEach((x) => { if (x.userData.papan) { x.userData.papan.dispose(); delete x.userData.papan; } }); sembunyi = []; papan = []; jahitan = []; if (bidang) { bidang.geometry.dispose(); [matDalam, matCelah, matAkhir].forEach((m) => m.dispose()); bidang = null; } } };
   };
 
   // Bayangan: memakai lampu utama yang sudah ada. o = { dari, pusat, lebar }

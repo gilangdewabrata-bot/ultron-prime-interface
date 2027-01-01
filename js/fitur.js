@@ -1806,11 +1806,13 @@ Permintaan: ${text.slice(0, 400)}`;
   const db = (x) => Math.pow(10, x / 20);
   const FONT = '"Baloo 2", "Nunito", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif';
 
+  // Tampilan baru adalah bawaan. Yang lama disimpan: buka dengan ?film=lama, dan tombol gantinya muncul lagi
+  const LAMA = new URLSearchParams(location.search).get('film') === 'lama';
   const S = {
     open: false, t: 0, playing: false, dirty: true, ratio: '9:16', hi: false,
     music: true, sfx: true, text: true, bed: true, narr: false, mic: false,
     thumb: false, clock: null, audio: null, buf: null, rec: null, lastCap: -1,
-    voice: {}, take: null, peek: null, gaya: 'lama'
+    voice: {}, take: null, peek: null, gaya: LAMA ? 'lama' : 'baru'
   };
   let ov = null, canvas = null, g = null, ui = {};
   let set = null, saved = null;
@@ -2748,7 +2750,7 @@ Permintaan: ${text.slice(0, 400)}`;
   }
   function drawFrame(t) {
     const [W, H] = size();
-    pose(t);
+    pose(t); if (set.jahit) set.jahit.perbarui();
     placeCamera(S.thumb ? THUMB_T : t, W / H);
     if (S.gaya === 'baru' && IH.sinema.aktif) IH.sinema.gambar(scene, camera, W, H, { fokus: S.fokus });
     else renderer.render(scene, camera);
@@ -3267,7 +3269,7 @@ Permintaan: ${text.slice(0, 400)}`;
 
     const r3 = row();
     ui.ratios = ['9:16', '16:9'].map((r) => { const b = btn(r, '', () => { pause(); S.ratio = r; applySize(); refresh(); }); r3.append(b); return [b, r]; });
-    ui.gaya = btn('Tampilan lama', '', () => { ui.gaya.disabled = true; setTimeout(() => gantiGaya(S.gaya === 'baru' ? 'lama' : 'baru'), 30); }, 'Ganti tampilan film: lama atau baru'); r3.append(ui.gaya);
+    ui.gaya = btn('Tampilan lama', '', () => { ui.gaya.disabled = true; setTimeout(() => gantiGaya(S.gaya === 'baru' ? 'lama' : 'baru'), 30); }, 'Ganti tampilan film: lama atau baru'); if (LAMA) r3.append(ui.gaya);
     ui.res = btn('720p', '', () => { pause(); S.hi = !S.hi; applySize(); refresh(); }, 'Resolusi rekaman');
     r3.append(ui.res);
     const toggle = (label, key, title) => {
@@ -3389,10 +3391,17 @@ Permintaan: ${text.slice(0, 400)}`;
     if (S.gaya === 'baru') {
       lamp(ambLight, 0xeef0ff, 0.29, 0, 0, 0); lamp(dirLight, 0xffedd0, 1.75, 3.2, 6.4, 5.2); lamp(fillLight, 0x9cc4ff, 0.34, -6, 3, 5); lamp(rimLight, 0xffb964, 0.55, 1, 5, -1);
       set.root.traverse((o) => { const m = o.material; if (m && m.isMeshStandardMaterial) m.envMapIntensity = m.metalness > 0.5 ? 0.85 : 0.42; });
+      jahitSet();
       IH.sinema.mulai(set.root, { pusat: [0, 0.8, 0], dari: [3.0, 5.6, 5.4], lebar: 3.7 });
     } else { lamp(ambLight, 0xfff1dc, 0.52, 0, 0, 0); lamp(dirLight, 0xfff4e2, 0.88, 3.5, 7, 6); lamp(fillLight, 0xbcd8ff, 0.28, -6, 3, 5); lamp(rimLight, 0xffc46b, 0.45, 1, 5, -1); }
   }
-  const buangSet = () => { scene.remove(set.root); const holder = new THREE.Group(); holder.add(set.root); disposeHierarchy(holder); set = null; };
+  // Tampilan baru: ratusan potongan set dijahit jadi beberapa jala (js/jahit.js). Pose tetap menggerakkan benda aslinya
+  function jahitSet() {
+    if (set.jahit || !IH.jahit) return; const k = set.sparky, s = set;
+    try { set.jahit = IH.jahit(s.root, { petak: 1.6, gerak: IH.jahit.kumpul([s, k.horns.children]), nyala: new Set([s.panel.material, s.socketRing.material, s.batMat, s.banMat, k.hornMat]), rombongan: [[k.rig.root], [s.table], [s.tik, s.bat, s.ban, s.spoon], s.pools.confetti] }); }
+    catch (e) { console.warn('[IH] jahit', e); }
+  }
+  const buangSet = () => { if (set.jahit) set.jahit.buang(); scene.remove(set.root); const holder = new THREE.Group(); holder.add(set.root); disposeHierarchy(holder); set = null; };
   function gantiGaya(x) {
     if (!S.open || S.rec || x === S.gaya) return; pause(); const lama = S.gaya; S.gaya = x; buangSet();
     try { set = buildSet(); } catch (e) { console.warn('[IH] tampilan film', e); S.gaya = lama; set = buildSet(); IH.ui.toast('Tampilan baru gagal dibangun di perangkat ini.'); }
@@ -3417,7 +3426,8 @@ Permintaan: ${text.slice(0, 400)}`;
       bg: scene.background, exposure: renderer.toneMappingExposure, fov: camera.fov, focus: document.activeElement,
       lights: lights.map((l) => [l, l.color.clone(), l.intensity, l.position.clone()])
     };
-    try { set = buildSet(); }
+    // perangkat yang tidak bisa membangun tampilan baru tetap mendapat film lama
+    try { try { set = buildSet(); } catch (e) { if (S.gaya === 'lama') throw e; console.warn('[IH] tampilan film', e); S.gaya = 'lama'; set = buildSet(); } }
     catch (e) {
       console.warn('[IH] sutradara set', e);
       IH.directorActive = false; saved = null; set = null;

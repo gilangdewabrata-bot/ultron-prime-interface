@@ -9,7 +9,7 @@ Satu pembaruan berisi satu fitur dan satu peningkatan desain karakter atau part.
 | --- | --- | --- |
 | Pemahat | bentuk karakter dan part | `js/sim.js`, `js/nimfa.js` (badan Teen), `js/dewasa.js` (badan Adult), `js/sesepuh.js` (badan Elder), `js/mesin.js` (perkakas mekanis), `js/titan.js` (makhluk Pintu 12), `js/gabung.js` (dua robot jadi satu), `js/kit.js` (lapisan badan kedua), `js/kulit.js` (tekstur spesies), `js/soket.js` |
 | Arsitek | tempat, dunia, model balai | `balai/tablet/`, `balai/bersama/roda.js`, `balai/bersama/sketsa.js`, `js/dunia.js`, `js/ruang.js`, `balai/`, `js/habitat.js`, `js/kamar.js`, `js/kamar-pola.js` (kamar film tampilan baru), `js/semesta.js` (bilah, daftar tempat, pilihan karakter) |
-| Pencerita | film, teks, data semesta | `js/fitur.js`, `js/rekam.js` (perekam mulus), `js/sinema.js` (bayangan dan kedalaman), `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
+| Pencerita | film, teks, data semesta | `js/fitur.js`, `js/rekam.js` (perekam mulus), `js/sinema.js` (bayangan dan kedalaman), `js/jahit.js` (penjahit potongan set), `js/halaman.js`, `js/daur.js`, `js/bertemu.js` (salam dan percakapan), `data/` |
 | Penjaga Kanon | teks DOORS, 64 karakter, urutan dunia D1 sampai D6 tidak berubah | semua |
 | Penguji | uji headless, anggaran segitiga, lebar 360 px | semua |
 
@@ -51,6 +51,7 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 - Setiap klan punya kamar sendiri di `js/kamar.js`. Ruangnya dibangun orang dewasa sesuai balai klannya, isinya dibuat untuk bayi spesies itu.
 - Jangan menaruh benda kuning lain di dekat baterai dan pisang.
 - Tanpa lampu baru. Benda diam digabung per bahan.
+- Set tampilan baru dijahit `js/jahit.js` setelah dibangun. Benda baru yang digerakkan `pose` harus bisa dicapai dari catatan `s` di `js/fitur.js` (atau `gerak` di `js/kamar-pola.js`), dan bahan yang pijarnya berubah masuk daftar `nyala` di `jahitSet`. Kalau terlewat, bendanya diam di tempat.
 
 ## Fondasi mesin dunia
 - Semesta ini akan menjadi dasar mesin pembangun dunia 3D. Anatomi, letak, dan sambungan disimpan sebagai data, lalu gambarnya dibangun dari data itu.
@@ -63,7 +64,7 @@ Setiap pembaruan membawa perbaikan kecil di banyak sisi, bukan hanya di satu tem
 ## Gambar dan aset selalu selaras
 - Setelah mengubah bentuk, jalankan `node alat/cocok-gambar.js`, potret ulang kelompok yang disebut, lalu catat dengan `--catat`. Tidak boleh ada gambar lama yang bertentangan dengan desain baru.
 - `img/rumah/` dan `balai/gambar/k-*.webp` dilihat dengan mata, belum dijaga alat itu.
-- Film, Ruang Makan, dan Katalog memakai benda yang sama dari `balai/bersama/aset.js`. Film lama tetap tampilan bawaan sampai pemilik setuju.
+- Film, Ruang Makan, dan Katalog memakai benda yang sama dari `balai/bersama/aset.js`. Tampilan baru adalah bawaan film. Tampilan lama disimpan di `?film=lama` dan belum boleh dihapus sampai yang baru terbukti lancar di HP.
 
 ## Beban komputasi
 - Mulai dari `node alat/ukur-beban.js`: buku ukur di `alat/beban.json` menyebut kelompok mana yang berubah. Setelah mengubah bentuk atau bahan, jalankan `--hitung`; kelompok yang lain tidak perlu digambar ulang. Uji yang mengharuskan gambar sama persis memakai `--periksa`.

@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.8.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.9.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -52,6 +52,12 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.9.0
+- **Tampilan baru menjadi bawaan film Episode 1.** Tampilan lama disimpan: buka dengan `?film=lama`, dan tombol gantinya muncul lagi di Mode Sutradara. Perangkat yang tidak bisa membangun tampilan baru memakai yang lama.
+- **Film tampilan baru digambar dengan jauh lebih sedikit perintah** (`js/jahit.js`). Ratusan potongan set dijahit menjadi beberapa jala. Bagian yang bergerak tetap punya sendi sendiri: letak semua bagian satu rombongan dikirim sebagai satu daftar angka per bingkai. Gambar per bingkai turun dari 265 sampai 712 menjadi 60 sampai 115. Rupanya sama: selisihnya hanya beberapa titik di garis tepi.
+- **Segitiga yang tidak pernah terlihat tidak dibuat lagi** (`js/kamar-pola.js`): punggung ubin yang menempel di dinding, dan kisi rapat di bidang dinding yang datar. Puncaknya turun dari 862 ribu menjadi 743 ribu per bingkai.
+- **Kedalaman gambar lebih hemat** (`js/sinema.js`): letak benda dihitung sekali per bingkai, dan gambar susulan tidak lagi mengubah daftar lampu, yang membuat semua bahan disiapkan ulang.
 
 ### v13.8.0
 - **Balai bisa digulir selagi disiapkan** (`balai/bersama/halaman.js`). Bahan disusun satu per satu selagi halaman tetap bisa digulir. Saat halaman diam, bahan untuk bagian berikutnya disiapkan lebih dulu, jadi guliran pertama ke ruang baru tidak tersendat.
