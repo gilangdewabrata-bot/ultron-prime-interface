@@ -11,7 +11,7 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v12.0.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
+`index.html` adalah aplikasi v12.1.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
@@ -51,6 +51,13 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v12.1.0
+- **Enam belas badan Adult baru** di `js/dewasa.js`. Tiap karakter memakai bentuk serangga dewasanya: kumbang tanduk, belalang sembah berkaki empat, semut, tonggeret, ngengat, lebah, kunang-kunang berperut lentera, serangga daun, kupu-kupu, capung, dan capung jarum. Kepala, dada, perut, kaki, dan sayapnya berbeda satu sama lain.
+- **Delapan rumah klan dalam 3D** di halaman Cerita: bab, bahan, mesin klan, ukuran empat generasi, dan percobaan kecil. Modelnya ada di `js/balai/` dan datanya di `data/rumah/`. Rumah yang sama kini berdiri di panggung untuk 12 Pintu (`js/habitat.js`), menggantikan habitat lama.
+- Gambar karakter dan ikon pintu dibuat ulang dari model sekarang. Ikon mengikuti fase dan opsi yang dipilih.
+- Partikel semesta mati saat sunyi, lalu menyala saat musik atau Imersif.
+- Badan Elder belum berubah.
 
 ### v12.0.0
 - **Enam belas badan Teen baru** di `js/nimfa.js`. Tiap spesies memakai bentuk masa mudanya sendiri: nimfa belalang sembah berkaki empat, larva kunang-kunang beruas, nimfa tonggeret yang bungkuk, ngengat di kepompong, calon ratu di sel sarang, nimfa capung, dan lainnya. Kepala, perut, kaki, sikap berdiri, dan sayapnya berbeda satu sama lain.

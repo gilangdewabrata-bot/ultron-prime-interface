@@ -97,6 +97,11 @@
         l.add(ihBone(K([[0, 0.030], [1, 0.030]]), off(campur(P[0], P[1], 0.35), 0.10), off(campur(P[0], P[1], 0.72), 0.10), 10, 1), fr);
         l.add(ihBone(K([[0, 0.018], [1, 0.018]]), off(campur(P[0], P[1], 0.70), 0.10), campur(P[1], P[2], 0.20), 8, 1), T.m.gold);
       }
+      if (o.zirah) { // pelindung lutut dan tulang kering fase Adult
+        const mj = (p, q, y) => [p[0] + d.x * q * k, p[1] + (y || 0) * k, p[2] + d.z * q * k];
+        l.add(ihBone(K([[0, 0.030, 0.026], [0.25, 0.066, 0.050], [0.60, 0.074, 0.052], [0.9, 0.042, 0.034], [1, 0.012, 0.012]]), mj(P[1], 0.052, -0.105), mj(P[1], 0.050, 0.125), 16, 8), o.zirah);
+        l.add(ihBone(K([[0, 0.014, 0.012], [0.12, 0.044, 0.030], [0.45, 0.050, 0.034], [0.85, 0.030, 0.024], [1, 0.010, 0.010]]), mj(campur(P[1], P[2], 0.22), 0.058), mj(campur(P[1], P[2], 0.88), 0.040), 14, 8), o.zirah);
+      }
       let ujung = P[2];
       if (n > 3) { // kaki pelari: tumit tinggi, ruas telapak panjang
         engsel(l, P[2], ax, 0.052 * k, 0.048 * k, fr, dua);
@@ -915,6 +920,9 @@
     K.selesai(); pixelOrbitDots(T.body, rig, m, 4, 0.92, 0.85, 0.32, 1.8, 0.034);
     b.into(T.body);
   };
+
+  // Perkakas pahat yang dipakai bersama js/dewasa.js
+  IH.pahat = { mulai, nyala, sumbu, bentang, selang, meruncing, antara, perut, engsel, campur, kaki, jari, lengan, kepala, leher, mataBaru, mata, bahanMata: () => bahanMata, H7, kristal, cakram, rotor };
 
   IH.nimfa = (id, varian, m, rig) => { N[id + varian](m, rig); };
   IH.nimfa.ada = (id, varian) => !!N[id + varian];

@@ -942,7 +942,7 @@
     void main() { float d = length(vUv - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.2); gl_FragColor = vec4(uColor, a * uAlpha); }`;
   const UV_VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 
-  const S = { tier: 14000, shape: 'LOGO', manual: null, on: true, nebula: true, ripple: true, mix: 1, dur: 2.4, pulse: 0, lastBeat: -1, fpsAcc: 0, fpsN: 0, lowWindows: 0, ready: false, timer: 0 };
+  const S = { tier: 14000, shape: 'LOGO', manual: null, mode: 'auto', ada: 0, nebula: true, ripple: true, mix: 1, dur: 2.4, pulse: 0, lastBeat: -1, fpsAcc: 0, fpsN: 0, lowWindows: 0, ready: false, timer: 0 };
   let root = null, points = null, sky = null, aura = null, rings = [], ringIdx = 0;
   const skyTarget = { a: null, b: null };
   const UNI = () => ({ uMix: { value: 1 }, uTime: { value: 0 }, uBeat: { value: 0 }, uPix: { value: 600 }, uOpacity: { value: 0.85 } });
@@ -1015,7 +1015,7 @@
     const c = IH.score && IH.score.suggested();
     return c && SHAPES[c.sc] ? c.sc : 'LOGO';
   }
-  function schedule(ms) { clearTimeout(S.timer); S.timer = setTimeout(() => morphTo(wanted()), ms === undefined ? 350 : ms); }
+  function schedule(ms) { clearTimeout(S.timer); S.timer = setTimeout(() => { if (tampak() || S.ada) morphTo(wanted()); else setColors(wanted()); }, ms === undefined ? 350 : ms); }   // tersembunyi: cukup ganti warna langit
 
   function setTier(n, quiet) {
     n = Math.round(n);
@@ -1027,12 +1027,19 @@
     if (!quiet) { IH.ui.refresh('semesta'); IH.ui.refresh('batas'); }
   }
 
+  // v12.1.0: bawaan "Ikut musik". Rasi partikel baru muncul saat Musik menyala atau di Imersif (tema klan yang singkat tidak menghitung), supaya karakter dan rumahnya terlihat jelas dan HP tetap ringan.
+  const MODE = [['auto', 'Ikut musik'], ['on', 'Selalu'], ['off', 'Mati']];
+  try { const m = localStorage.getItem('ih-partikel'); if (MODE.some((x) => x[0] === m)) S.mode = m; } catch (e) {}
+  const berbunyi = () => !!(IH.score && (IH.score.enabled || IH.score.current));
+  const tampak = () => IH.testing || S.mode === 'on' || (S.mode === 'auto' && (IH.immersive || berbunyi()));
+  function setMode(m) { S.mode = m; try { localStorage.setItem('ih-partikel', m); } catch (e) {} schedule(0); IH.ui.refresh('semesta'); }
+
   function defaultTier() {
     try {
       const saved = JSON.parse(localStorage.getItem('ih-batas') || 'null');
       if (saved && okTier(saved.tier)) return Math.round(saved.tier);
     } catch (e) {}
-    return window.innerWidth < 768 ? 14000 : 30000;
+    return window.innerWidth < 768 ? 6000 : 14000;   // HP mulai dari yang teringan; Uji Batas boleh menaikkannya
   }
 
   function init() {
@@ -1068,7 +1075,7 @@
     setColors('LOGO');
     S.shape = 'LOGO';
     S.ready = true;
-    S.timer = setTimeout(() => morphTo(wanted(), 2.6), 3600);
+    schedule(3600);
   }
 
   function ripple() {
@@ -1085,7 +1092,10 @@
     if (!S.ready) return;
     const dt = f.dt, t = f.t;
     const live = !IH.directorActive;
-    points.visible = S.on && live;
+    const mau = live && tampak();
+    if (mau && !S.ada && S.shape !== wanted()) morphTo(wanted(), 1.6);
+    S.ada = IH.testing ? 1 : clamp(S.ada + (mau ? dt / 1.4 : -dt / 0.9), 0, 1);
+    points.visible = live && S.ada > 0;
     sky.visible = S.nebula && live && lightModeIdx === 0;
     aura.visible = S.ripple && live;
 
@@ -1100,7 +1110,7 @@
     const u = points.material.uniforms;
     if (S.mix < 1) { S.mix = Math.min(1, S.mix + dt / S.dur); u.uMix.value = S.mix; }
     u.uTime.value = t; u.uBeat.value = S.pulse;
-    u.uOpacity.value = (IH.immersive ? 0.95 : 0.3) + (lv ? Math.min(0.15, lv.low * 0.2) : 0);   // softer behind the character while the UI is up
+    u.uOpacity.value = ((IH.immersive ? 0.95 : 0.3) + (lv ? Math.min(0.15, lv.low * 0.2) : 0)) * S.ada;   // softer behind the character while the UI is up
     const bufH = renderer.domElement.height;
     u.uPix.value = bufH / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
 
@@ -1138,7 +1148,7 @@
     u.uPix.value *= scaleNow;
 
     // step back one tier when the device cannot keep up even at reduced resolution
-    if (!IH.testing && live && S.on) {
+    if (!IH.testing && points.visible) {
       S.fpsAcc += f.raw || dt; S.fpsN++;
       if (S.fpsAcc >= 4) {
         const fps = S.fpsN / S.fpsAcc; S.fpsAcc = 0; S.fpsN = 0;
@@ -1167,8 +1177,11 @@
       b.setAttribute('aria-pressed', String(S[key]));
       return b;
     };
-    row.append(flag('Partikel', 'on'), flag('Nebula', 'nebula'), flag('Riak lantai', 'ripple'));
-    box.append(row);
+    const pilih = el('div', 'ih-row');
+    MODE.forEach(([id, label]) => { const b = btn(label, '', () => setMode(id)); b.setAttribute('aria-pressed', String(S.mode === id)); pilih.append(b); });
+    box.append(el('div', 'ih-label', 'Partikel tampil'), pilih, el('p', 'ih-note', 'Ikut musik: partikel mati saat sunyi, lalu muncul saat musik menyala atau di Imersif. Karakternya lebih jelas dan HP lebih ringan.'));
+    row.append(flag('Nebula', 'nebula'), flag('Riak lantai', 'ripple'));
+    box.append(el('div', 'ih-label', 'Langit dan lantai'), row);
     box.append(el('p', 'ih-note', `${S.tier.toLocaleString('id-ID')} partikel. Batas perangkat ini bisa diukur di Uji Batas.`));
   }
 
@@ -1185,7 +1198,7 @@
     get shape() { return S.shape; },
     setTier, morphTo, ripple,
     setShape(id) { S.manual = id; morphTo(wanted()); },
-    setVisible(v) { S.on = v; },
+    get mode() { return S.mode; }, setMode, get tampak() { return S.ada > 0; },
     build
   };
 })();
@@ -3501,7 +3514,6 @@ Permintaan: ${text.slice(0, 400)}`;
     state.running = true; state.abort = false; state.rows = []; state.verdict = ''; state.stress = '';
     const before = { tier: IH.semesta.tier, q: qualityScale, cap: IH.dprCap };
     IH.testing = true;
-    IH.semesta.setVisible(true);
     qualityScale = 1; updateAdaptivePixelRatio(); renderer.setSize(window.innerWidth, window.innerHeight);
     try {
       let pass = 0, fail = 0;

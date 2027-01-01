@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v12.0.0 (badan Teen dan Daur hidup di atas v11.9.0): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v12.1.0 (badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -467,7 +467,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v12.0.0)`,
+          `Kartu lore Infinite Hub (v12.1.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -8091,6 +8091,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
 
       if (phaseIdx === 1 && IH.nimfa.ada(cfg.id, currentVariant)) {   // v12.0.0: badan muda serangga, js/nimfa.js
         IH.nimfa(cfg.id, currentVariant, m, rig);
+      } else if (phaseIdx === 2 && IH.dewasa.ada(cfg.id, currentVariant)) {   // v12.1.0: badan dewasa serangga, js/dewasa.js
+        IH.dewasa(cfg.id, currentVariant, m, rig);
       } else if (cfg.id === 'sparky' && currentVariant === 'A') {
         if (phaseIdx === 0) buildSparkyBabyA(m, rig);
         else if (phaseIdx === 2) buildSparkyAdultA(m, rig);
@@ -8198,7 +8200,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     }
 
     // =========================================================================
-    // DUNIA D 1/6: MENARA INTI (SPARKY), TAMAN PENYEMBUH (DOC-BOT), MUKA PORTAL {5,3,3}
+    // HABITAT: MENARA INTI (SPARKY), TAMAN PENYEMBUH (DOC-BOT), MUKA PORTAL {5,3,3}. Enam klan lain di js/habitat.js
     // =========================================================================
     // Anggaran per habitat: 9 ribu segitiga, 40 mesh, 6 mesh transparan, tanpa lampu baru.
     let habitat = null, lastPortalDoor = null;
@@ -8281,39 +8283,19 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       lastPortalDoor = targetId;
     }
 
-    // Menara Inti: mungil di Baby, kolom Cahaya Inti emas di Elder
+    // Pintu 1 dan duetnya: landasan rel daya, pagar menara kecil, portal, dan Menara Inti yang sama dengan anatomi balai
     function buildHabitatSparky(targetId) {
-      const p = targetId === 'megababy' ? 3 : currentPhaseIdx, H = [3.1, 4.7, 6.0, 6.6][p], R = [0.5, 0.66, 0.8, 0.9][p], elder = p === 3;
+      const p = targetId === 'megababy' ? 3 : currentPhaseIdx, H = [3.1, 4.7, 6.0, 6.6][p], R = [0.92, 1.16, 1.4, 1.54][p] * (targetId === 'duet9' ? 0.72 : 1), DX = -[2.0, 2.4, 2.8, 3.0][p], elder = p === 3;
       const amber = 0xa8560a, honey = 0xc9780f, plum = 0x2a1f5c, cyan = elder ? 0xe8940f : 0x0a9fbe, core = [0xf0a63a, 0xf5b52e, 0xf7bb30, 0xf59a12][p];
-      const g = habPiece(0, -5.6), solid = habBag(), glow = habBag();
+      const g = habPiece(targetId === 'duet9' ? DX : -0.7, targetId === 'duet9' ? -7.2 : -8.4), solid = habBag(), glow = habBag();
       const lathe = (pts, seg = 22) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * R, y)), seg);
       solid.add(lathe([[0, 0], [2.25, 0], [2.4, 0.08], [2.3, 0.22], [1.8, 0.28], [1.72, 0.44], [1.3, 0.54], [0, 0.56]]), plum);
-      for (let i = 0; i < 4; i++) {
-        const a = Math.PI / 4 + i * Math.PI / 2, at = (r, y) => [Math.cos(a) * r * R, y, Math.sin(a) * r * R];
-        solid.add(habTube([at(1.35, 0.4), at(1.62, H * 0.3), at(1.35, H * 0.65), at(0.86, H * 0.96)], 0.1 + R * 0.05), amber);
-        glow.add(new THREE.SphereGeometry(0.09 + R * 0.05, 8, 6), core, at(1.62, H * 0.3));
-      }
-      solid.add(lathe([[1.12, 0], [1.2, 0.1], [1.05, 0.26], [0.6, 0.42], [0, 0.48]]), honey, [0, H * 0.94, 0]);
-      glow.add(new THREE.CylinderGeometry(R * 0.36, R * 0.42, H * 0.9, 16, 1, true), core, [0, H * 0.5, 0]);
-      const halo = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.92, R * 1.02, H * 0.88, 24, 1, true), habGlass(core, elder ? 0.34 : 0.2, THREE.DoubleSide));
-      halo.position.y = H * 0.5; g.add(halo);
-      // Cincin koil berputar pelan, dengan manik supaya putarannya terbaca
-      const ringMat = habGlow(), coils = [2, 3, 4, 4][p];
-      for (let i = 0; i < coils; i++) {
-        const b = habBag(), r = R * (1.95 - i * 0.12);
-        b.add(new THREE.TorusGeometry(r, 0.05 + R * 0.03, 5, 32), cyan, [0, 0, 0], [Math.PI / 2, 0, 0]);
-        for (let k = 0; k < 3; k++) b.add(new THREE.SphereGeometry(0.1 + R * 0.06, 8, 6), honey, [Math.cos(k * 2.094) * r, 0, Math.sin(k * 2.094) * r]);
-        const m = b.mesh(ringMat); m.position.y = H * (0.2 + i * 0.62 / Math.max(1, coils - 1)); g.add(m);
-        workplaceSpinners.push({ mesh: m, dir: (i % 2 ? -1 : 1) * 0.45, zSpin: false });
-      }
-      if (elder) {
-        const big = habBag().add(new THREE.TorusGeometry(2.5, 0.06, 6, 48), 0xe8940f).add(new THREE.TorusGeometry(2.15, 0.03, 4, 48), 0xf3b54a);
-        for (let k = 0; k < 12; k++) big.add(new THREE.SphereGeometry(k % 3 ? 0.08 : 0.15, 6, 4), k % 3 ? 0xf3b54a : 0xe8940f, [Math.cos(k * Math.PI / 6) * 2.5, Math.sin(k * Math.PI / 6) * 2.5, 0]);
-        const m = big.mesh(ringMat); m.position.set(0, 4.6, -0.5); g.add(m); workplaceSpinners.push({ mesh: m, dir: 0.12, zSpin: true });
-      }
+      // Bangunan Menara Inti dari artefak anatomi berdiri di atas landasan ini
+      const duo = targetId === 'duet9', ringMat = habGlow();
+      IH.habitat.pasangRumah('inti', duo ? DX : -0.7, duo ? -7.2 : -8.4, duo ? 0.72 : 1, { target: targetId, y: 0.24, ry: duo ? 0.3 : 0, lod: duo ? 1 : undefined });
+      if (duo) IH.habitat.pasangRumah('penyembuh', -DX, -7.2, 0.8, { target: targetId, ry: -0.85, lod: 1 });
       // Empat menara kecil bulat sebagai pagar, tersambung busur cahaya lembut
       const h = [1.0, 1.5, 1.9, 2.2][p];
-      const duo = targetId === 'duet9';
       [[p ? -3.6 : -3.1, -4.9], [2.9, -4.9], [-5.6, -2.6], [5.0, -3.3], [-3.2, 4.8], [3.2, 4.8]].forEach(([x, z], i) => {
         if ((i === 2 || i === 3) && p === 0) return;
         const f = habPiece(x, z), gate = i === 0 && !duo, k = i > 1 ? 0.8 : gate ? 0.72 : 1, b = habBag(), top = h * k;
@@ -8322,7 +8304,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const o = habBag(); if (!gate) o.add(new THREE.SphereGeometry(0.3, 12, 8), cyan, [0, top + 0.18, 0]); o.add(new THREE.TorusGeometry(0.4, 0.035, 4, 22), honey, [0, top + 0.18, 0], [Math.PI / 2, 0, 0]);
         f.add(o.mesh(ringMat));
         if (gate) buildPortalFace(f, [0, top + [1.05, 1.2, 1.3, 1.4][p], 0], [0.82, 0.95, 1.05, 1.15][p], targetId);
-        if (i < 2 && p > 0) glow.add(habTube([[x, top + 0.42, z + 5.6], [x * 0.7, top + 1.3, (z + 5.6) * 0.7], [Math.sign(x) * R * 1.5, H * 0.5, 0]], 0.035, 12), cyan);
+        if (i < 2 && p > 0) glow.add(habTube([[x, top + 0.42, z + 8.4], [x * 0.7, top + 1.3, (z + 8.4) * 0.7], [Math.sign(x) * R * 1.2, H * 0.45, 2.4]], 0.035, 12), cyan);
       });
       // v11.6 Luka Hub: bekas jelaga halus di tepi rel daya dan satu tambalan berbaut
       [[0.40, 2.08, 1.0], [0.55, 1.96, 0.62]].forEach(([a, r, k]) => {
@@ -8373,14 +8355,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const f = habPiece(x, z, y - (p ? 0 : 0.7)), b = habBag(); plus(b, elder ? gold : i % 2 ? sky : mint, 0, 0, 0, 0.8); b.add(new THREE.TorusGeometry(0.42, 0.025, 3, 20), aqua);
         f.add(b.mesh(glowMat)); habitat.bob.push({ g: f, y: f.position.y, a: i * 1.7 });
       });
-      // Kubah rumah kaca: hanya sisi jauh yang digambar, jadi tidak pernah menutupi karakter
-      if (p > 1) {
-        const ribs = habBag(), rad = 8.3;
-        for (let i = 0; i < 14; i++) ribs.add(new THREE.SphereGeometry(rad, 1, 12, i * Math.PI / 7, 0.02, 0, Math.PI / 2), bone);
-        [0.42, 0.86, 1.28].forEach((t) => ribs.add(new THREE.SphereGeometry(rad, 42, 1, 0, Math.PI * 2, t, 0.016), bone));
-        const rm = ribs.mesh(new THREE.MeshBasicMaterial({ color: 0x4f8f8c, side: THREE.BackSide })), glass = new THREE.Mesh(new THREE.SphereGeometry(rad + 0.03, 20, 6, 0, Math.PI * 2, 0, Math.PI / 2), habGlass(0x6fd8c8, 0.1, THREE.BackSide));
-        rm.scale.y = glass.scale.y = 0.86; workplaceGroup.add(glass, rm);
-      }
+      // Taman Penyembuh dari artefak anatomi, di seberang lengkung taman
+      IH.habitat.pasangRumah('penyembuh', 0, -9.4, 1.1, { target: targetId, y: 0 });
       // Portal di sisi kanan taman, dikelilingi daun hologram
       const gate = habPiece([1.4, 1.65, 1.95, 2.0][p], -5.0), gy = [1.8, 2.3, 2.75, 2.95][p], gs = [0.7, 0.86, 0.98, 1.05][p];
       const vine = habBag().add(habTube([[0, 0.1, -0.1], [0.35, gy * 0.35, -0.15], [-0.1, gy - gs * 1.25, 0]], 0.07, 8), leaf).add(new THREE.TorusGeometry(gs * 0.62, 0.05, 5, 24), elder ? gold : aqua, [0, gy - gs * 1.2, 0], [Math.PI / 2, 0, 0]);
@@ -8388,17 +8364,6 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (p > 0) {
         const b = habBag(), n = 5 + p; for (let i = 0; i < n; i++) { const a = i * Math.PI * 2 / n; b.add(blade, mint, [Math.cos(a) * 1.5 * gs, Math.sin(a * 2) * 0.12, Math.sin(a) * 1.5 * gs], [0, -a, 0.5], [1.5, 0.25, 0.8]); }
         const m = b.mesh(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false })); m.position.y = gy; gate.add(m); workplaceSpinners.push({ mesh: m, dir: -0.3, zSpin: false });
-      }
-      // Pohon obat dengan lentera lotus
-      if (elder) {
-        const t = habPiece(0, -6.6), wood = habBag(), lotus = habBag();
-        wood.add(new THREE.CylinderGeometry(0.24, 0.62, 3.6, 10), 0x6a4428, [0, 1.8, 0]);
-        [[-1, 0.2], [1, 0.1], [-0.4, -0.6], [0.5, -0.5]].forEach(([x, z]) => wood.add(habTube([[0, 2.7, 0], [x * 0.7, 3.5, z * 0.6], [x * 1.6, 4.2, z]], 0.12, 5), 0x6a4428));
-        const crown = habBag(); [[0, 5.3, 0, 1.25], [-1.55, 4.6, 0, 0.98], [1.55, 4.7, 0, 1.02], [-0.8, 5.0, 0.7, 0.85], [0.85, 4.95, 0.7, 0.85], [0, 4.5, -0.8, 1.0]].forEach(([x, y, z, r], i) => crown.add(new THREE.SphereGeometry(r, 9, 6), i % 2 ? 0x2b8f6e : 0x1d7558, [x, y, z], [0, i, 0], [1.1, 0.78, 1]));
-        [[-2.0, 3.55, 0.5], [-0.95, 3.75, 1.1], [1.0, 3.7, 1.1], [2.05, 3.6, 0.5]].forEach(([x, y, z]) => { for (let q = 0; q < 6; q++) { const w = q * 1.047; lotus.add(petal, q % 2 ? gold : 0xffd98a, [x + Math.cos(w) * 0.17, y, z + Math.sin(w) * 0.17], [0, -w, 0.7], [1.9, 0.8, 1.2]); } lotus.add(eye, 0xfff0c4, [x, y + 0.06, z], [0, 0, 0], 1.6).add(stem, 0xb9d8cf, [x, y + 0.5, z], [0, 0, 0], [0.7, 0.8, 0.7]); });
-        t.add(wood.mesh(matte), crown.mesh(habMatte(0x0f4a38, 0.5)), lotus.mesh(glowMat));
-        const pet = habBag(); for (let i = 0; i < 14; i++) { const a = i * 2.399; pet.add(petal, i % 3 ? 0xffd98a : aqua, [Math.cos(a) * (2.3 + (i % 4) * 0.15), 1.2 + (i / 14) * 4, Math.sin(a) * (2.3 + (i % 4) * 0.15)], [a, a, 0.4], [1.5, 0.5, 0.9]); }
-        const pm = pet.mesh(glowMat); t.add(pm); workplaceSpinners.push({ mesh: pm, dir: 0.28, zSpin: false });
       }
       // v11.6 Luka Hub: stiker label lama yang pudar di alas kiri, salah satu sudutnya sedikit terkelupas
       solid.add(new THREE.BoxGeometry(0.27, 0.13, 0.012), 0xc9cfc3, [-R + 0.02, 0.15, 0.358], [0, 0, 0.05]);
@@ -8415,6 +8380,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // Gerak habitat: tanpa alokasi, dipanggil sekali per bingkai
     function habitatTick(dt, t) {
       if (!habitat) return;
+      IH.habitat.tick(dt);
       const cx = camera.position.x, cz = camera.position.z, cr = Math.hypot(cx, cz) || 1;
       for (let i = 0; i < habitat.pieces.length; i++) {
         const h = habitat.pieces[i], d = (h.x * cx + h.z * cz) / (h.r * cr), k = Math.min(1, Math.max(0, (0.4 - d) / 0.35));
@@ -8443,78 +8409,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (!['sparky', 'docbot', 'duet9'].includes(targetId)) lastPortalDoor = null;
       if (!isWorkplaceOn || isSilhouette || lightModeIdx === 2) return;
 
-      if (targetId === 'flora') {
-        const glassRib = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.35, transparent: true, opacity: 0.72, metalness: 0.4, roughness: 0.18 });
-        const barkMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.85 });
-        for (let i = -2; i <= 2; i++) {
-          const arch = new THREE.Mesh(new THREE.TorusGeometry(7.2, 0.08, 8, 32, Math.PI), glassRib);
-          arch.position.set(0, 0, -4.5); arch.rotation.y = i * 0.24;
-          workplaceGroup.add(arch);
-        }
-        [-4.5, 4.5].forEach((x) => {
-          const tree = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.45, 5.2, 10), barkMat);
-          tree.position.set(x, 2.6, -5.2);
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 10), glassRib);
-          cap.scale.set(1.2, 0.5, 1.2); cap.position.set(x, 5.2, -5.2);
-          workplaceGroup.add(tree, cap);
-        });
-      } else if (targetId === 'turbo' || targetId === 'duet11') {
-        const steelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.78, roughness: 0.25 });
-        const orangeGlow = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 1.0 });
-        for (let i = 0; i < 3; i++) {
-          const gate = new THREE.Mesh(new THREE.TorusGeometry(4.8 + i * 1.1, 0.12, 8, 28, Math.PI), steelMat);
-          gate.position.set(0, 0, -3.5 - i * 1.8);
-          workplaceGroup.add(gate);
-        }
-        const radar = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.04, 8, 32), orangeGlow);
-        radar.position.set(0, 4.2, -6.2);
-        workplaceGroup.add(radar); workplaceSpinners.push({ mesh: radar, dir: 0.7, zSpin: true });
-      } else if (targetId === 'sparky' || targetId === 'duet9') {
-        habitat = { pieces: [], motes: [], bob: [], portal: null }; buildHabitatSparky(targetId);
-      } else if (targetId === 'docbot') {
-        habitat = { pieces: [], motes: [], bob: [], portal: null }; buildHabitatDocBot(targetId);
-      } else if (targetId === 'gearbox' || targetId === 'duet10') {
-        const sMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.78, roughness: 0.26 });
-        const oMat = new THREE.MeshStandardMaterial({ color: 0xd98a3c, emissive: 0xb45309, emissiveIntensity: 0.35 });
-        [-4.6, 4.6].forEach((x) => {
-          const col = new THREE.Mesh(new THREE.BoxGeometry(0.42, 5.4, 0.42), sMat);
-          col.position.set(x, 2.7, -5.2);
-          workplaceGroup.add(col);
-        });
-        const bigGear = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.22, 8, 12), oMat);
-        bigGear.position.set(0, 3.2, -5.8);
-        workplaceGroup.add(bigGear);
-        workplaceSpinners.push({ mesh: bigGear, dir: 0.35, zSpin: true });
-      } else if (targetId === 'melody') {
-        const eqMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xec4899, emissiveIntensity: 0.85 });
-        for (let i = -3; i <= 3; i++) {
-          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 2.4 + (3 - Math.abs(i)) * 0.7, 12), eqMat);
-          bar.position.set(i * 1.35, 1.8, -5.4);
-          workplaceGroup.add(bar);
-        }
-      } else if (targetId === 'pixel') {
-        const cGlass = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.45, transparent: true, opacity: 0.55, map: tex.hex });
-        const pCry = new THREE.MeshStandardMaterial({ color: 0x9333ea, emissive: 0x7e22ce, emissiveIntensity: 0.92 });
-        [-4.8, -2.5, 2.5, 4.8].forEach((x, i) => {
-          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.58, 4.6 + (i % 2) * 1.1, 6), cGlass);
-          pil.position.set(x, 2.4, -5.2);
-          workplaceGroup.add(pil);
-        });
-        const tess = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshBasicMaterial({ color: 0x67e8f9, wireframe: true }));
-        tess.position.set(0, 3.8, -5.6);
-        const pCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), pCry);
-        pCore.position.set(0, 3.8, -5.6);
-        workplaceGroup.add(tess, pCore);
-        workplaceSpinners.push({ mesh: tess, dir: 0.6 }, { mesh: pCore, dir: -0.9 });
-      } else if (targetId === 'nova' || targetId === 'megababy') {
-        const gMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55, metalness: 0.82, roughness: 0.20 });
-        const r1 = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.06, 8, 36), gMat);
-        r1.position.set(0, 3.4, -5.8);
-        const r2 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.05, 8, 32), gMat);
-        r2.position.set(0, 3.4, -5.8); r2.rotation.x = Math.PI / 3;
-        workplaceGroup.add(r1, r2);
-        workplaceSpinners.push({ mesh: r1, dir: 0.35, zSpin: true }, { mesh: r2, dir: -0.55 });
-      }
+      habitat = { pieces: [], motes: [], bob: [], portal: null };
+      if (targetId === 'sparky' || targetId === 'duet9') buildHabitatSparky(targetId);
+      else if (targetId === 'docbot') buildHabitatDocBot(targetId);
+      else IH.habitat.bangun(targetId);   // Pintu 3 sampai 8, dua duet, dan Central Hub: js/habitat.js
     }
 
     // =========================================================================
@@ -9283,6 +9181,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     // =========================================================================
     // UI, MOBILE BOTTOM-SHEET DOSSIER, KEYBOARD SHORTCUTS & CONTROLS
     // =========================================================================
+    // Rumah klan tiap pintu: id di data/semesta.json dan namanya
+    const RUMAH_PINTU = { sparky: [['inti', 'Menara Inti']], docbot: [['penyembuh', 'Taman Penyembuh']], gearbox: [['bengkel', 'Benteng Bengkel']], melody: [['gema', 'Panggung Gema']], pixel: [['arsip', 'Perpustakaan Tersembunyi']], nova: [['bintang', 'Observatorium Antariksa']], flora: [['pohon', 'Pohon Besar di Taman Botani']], turbo: [['navigasi', 'Menara Navigasi']], megababy: [['hub', 'Central Hub']] };
+    RUMAH_PINTU.duet9 = RUMAH_PINTU.sparky.concat(RUMAH_PINTU.docbot); RUMAH_PINTU.duet10 = RUMAH_PINTU.gearbox.concat(RUMAH_PINTU.melody); RUMAH_PINTU.duet11 = RUMAH_PINTU.pixel.concat(RUMAH_PINTU.turbo);
+    const ikonPintu = (i) => `img/i-${IH.ART[i]}-${i === 11 ? 4 : currentPhaseIdx + 1}${currentVariant}.webp`;
     function buildDoorButtons() {
       const bar = document.getElementById('door-bar');
       if (!bar) return;
@@ -9293,7 +9195,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         b.style.setProperty('--clan', d.hex);
         b.setAttribute('aria-label', `Pintu ${d.door}, ${d.name}`);
         const img = document.createElement('img');
-        img.src = `img/i-${IH.ART[idx]}.webp`; img.alt = ''; img.width = 48; img.height = 48;
+        img.src = ikonPintu(idx); img.alt = ''; img.width = 48; img.height = 48;
         b.append(img);
         b.addEventListener('click', () => {
           isMasterTour = false; isEvolving = false; disposeCustomGLB();
@@ -9333,13 +9235,16 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         $('dos-phase').textContent = cfg.id === 'megababy' ? 'Gabungan 4 Robot' : pData.title.replace(/^FASE (\d) (\w)(\w*)/, (x, n, a, b) => `Fase ${n} ${a}${b.toLowerCase()}`).replace(' • ', ', ');
         $('dos-voice').textContent = pData.voice.replace(/^"|"$/g, '');
         $('dos-desc').textContent = pData.desc.replace(/`/g, '');
-        $('dos-workplace-label').textContent = isElder ? cfg.elder.location : cfg.workplace;
+        $('dos-workplace-label').textContent = cfg.workplace;
+        $('dos-kerja-row').style.display = isElder ? 'none' : '';
+        $('dos-rumah').textContent = RUMAH_PINTU[cfg.id].map((r) => r[1]).join(' dan ');
         $('dos-acc-row').hidden = !isElder;
         if (isElder) $('dos-acc').textContent = cfg.elder.accessory;
         const tags = $('dos-tags');
         tags.textContent = '';
         pData.tags.forEach((t) => { const s = document.createElement('li'); s.textContent = t; tags.appendChild(s); });
 
+        document.querySelectorAll('#door-bar .door-btn img').forEach((im, i) => { const u = ikonPintu(i); if (im.getAttribute('src') !== u) im.src = u; });   // ikon mengikuti siluet fase dan opsi
         document.querySelectorAll('.door-btn').forEach((el, i) => {
           el.setAttribute('aria-pressed', String(i === currentDoorIdx));
           if (i === currentDoorIdx && shownDoor !== i && el.parentNode.scrollWidth > el.parentNode.clientWidth + 4) {
@@ -10305,6 +10210,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         };
         document.querySelectorAll('.var-btn').forEach((b) => b.addEventListener('click', () => variantClick(b.dataset.v)));
 
+        document.getElementById('btn-rumah').addEventListener('click', () => { IH.ui.close(); IH.go('cerita-rumah-' + RUMAH_PINTU[DOORS[currentDoorIdx].id][0][0]); });
         document.getElementById('btn-workplace').addEventListener('click', () => {
           isWorkplaceOn = !isWorkplaceOn;
           buildWorkplaceBackdrop(DOORS[currentDoorIdx].id);

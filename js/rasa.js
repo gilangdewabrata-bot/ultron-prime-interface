@@ -142,6 +142,9 @@
     b.textContent = '';
     b.append(el('b', '', item.who), el('span', '', item.t));
     if (item.s) b.append(el('small', '', item.s));
+    // v12.1.0: di layar tegak, kata duduk tepat di atas panel supaya wajah karakter tidak tertutup
+    const pn = document.getElementById('panel'), tegak = innerWidth < 900 && innerHeight > innerWidth && pn;
+    b.style.top = tegak ? 'auto' : ''; b.style.bottom = tegak ? Math.max(8, innerHeight - pn.getBoundingClientRect().top + 10) + 'px' : '';
     b.classList.add('on');
     clearTimeout(K.hideTimer);
     K.hideTimer = setTimeout(hideKata, Math.min(9000, 4200 + item.t.length * 45));

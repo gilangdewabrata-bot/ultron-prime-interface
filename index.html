@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Infinite Hub Universe</title>
-<meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
+<title>Infinite Hub Universe v12.1.0</title>
+<meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, delapan rumah klan yang bisa disusuri dalam 3D, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v12.0.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
+<meta name="description" content="Infinite Hub Universe v12.1.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -261,10 +261,14 @@ body.sheet-on #stage-side{display:none}
 .cari{display:flex;align-items:center;gap:10px;margin-bottom:16px}.cari label{font-weight:600}.cari input{width:84px;height:44px;padding:0 10px;font:600 16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
 .info h3{font-size:26px;outline:0}.info .judul{font-weight:700;margin:2px 0 8px}.info p{max-width:52ch}.info .sub{margin-top:14px}.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tet{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 18px}
 .info button{min-height:44px;border:0;border-radius:12px;font:700 17px inherit;font-family:inherit;color:#21183d;background:color-mix(in oklab,var(--clan) 45%,#fff);cursor:pointer}.info .dua button{padding:8px 12px;text-align:left;font-size:22px;background:#fff}.info .dua small{display:block;font-size:14px;font-weight:600}.info .kuning{border:4px solid #d99a00}.info .hijau{border:4px dashed #2f8f4e}
-.balai{grid-column:1/-1;--p:#dfba78;--s:#ebcd97;--t:#0f2c3f;border-radius:18px;overflow:hidden;background:var(--p);color:var(--t);transition:background-color .7s,color .7s}.balai.malam{--p:#123547;--s:#1f4a5f;--t:#f7ead0}
-.balai .layar{position:relative;height:min(62svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab}.balai .layar::before{content:"";position:absolute;left:50%;top:46%;height:92%;aspect-ratio:1;border-radius:50%;background:var(--s);transform:translate(-50%,-50%);transition:background-color .7s}.balai canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t-3d:empty,.t-lebih:empty{display:none}.t-isi>img{background:var(--soft)}.gen{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.gen b,.gen span{display:block}
+.meja{list-style:none;margin:0;padding:0;display:grid;gap:16px}.meja li{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}.meja i{width:84px;height:84px;background-repeat:no-repeat}.meja b,.meja span{display:block}.meja span{font-size:15px;margin-top:2px}
+.t-lebih dt{font-weight:700;margin-top:10px}.t-lebih dd{margin:2px 0 0;max-width:62ch}.t-lebih .gagasan{font-size:18px;max-width:52ch}.t-lebih a{color:inherit}
+@media(min-width:760px){.gen{grid-template-columns:repeat(4,1fr)}.meja{grid-template-columns:1fr 1fr;gap:20px 32px}}
+.balai{grid-column:1/-1;--p:var(--p0,#dfba78);--s:color-mix(in oklab,var(--p) 62%,#fff);--t:#14232b;border-radius:18px;overflow:hidden;background:var(--p);color:var(--t);transition:background-color .7s,color .7s}.balai.malam{--p:var(--p1,#123547);--s:color-mix(in oklab,var(--p) 80%,#fff);--t:#f7ead0}.balai .bagian{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}.balai .bagian[aria-pressed=true]{background:var(--t);color:var(--p);text-decoration:none;box-shadow:0 0 0 3px var(--t);border-radius:2px}.balai .aba{position:absolute;left:0;right:0;top:44%;margin:0;text-align:center;font:700 28px/1.1 var(--disp);opacity:0;transition:opacity .7s;pointer-events:none}.balai .napas .aba{opacity:1}.balai .layar{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.balai canvas{transition:opacity .9s}.balai .napas canvas{opacity:.34}
+.balai .layar{position:relative;height:min(52svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab}.balai .layar::before{content:"";position:absolute;left:50%;top:46%;height:92%;aspect-ratio:1;border-radius:50%;background:var(--s);transform:translate(-50%,-50%);transition:background-color .7s}.balai canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .balai .tanda{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}.balai .tanda svg{position:absolute;inset:0;width:100%;height:100%}.balai .tanda line{stroke:var(--t);stroke-width:1.4}.balai .tanda circle{fill:var(--t)}.balai .tanda span{position:absolute;left:0;top:0;padding:3px 7px;border-radius:4px;background:var(--p);font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap}
-.balai .bab{padding:18px 20px 8px;min-height:196px}.balai .bab h3{font-size:24px}.balai .bab p{margin:8px 0 0;max-width:60ch}.balai .bab a{color:inherit}.balai .kendali{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 20px 20px}.balai .kendali button{min-height:44px;padding:10px 18px;border:0;border-radius:22px;background:var(--t);color:var(--p);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.balai .kendali button:disabled{opacity:.35;cursor:default}.balai .kendali .lain{background:none;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}.balai .kendali span{font-variant-numeric:tabular-nums}
+.balai{display:flex;flex-direction:column}.balai .bab{order:2;padding:4px 20px 22px;min-height:206px}.balai .bab h3{font-size:24px}.balai .bab p{margin:8px 0 0;max-width:60ch}.balai .bab a{color:inherit}.balai .kendali{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px 10px}.balai .kendali button{min-height:44px;padding:10px 15px;border:0;border-radius:22px;background:var(--t);color:var(--p);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.balai .kendali button:disabled{opacity:.35;cursor:default}.balai .kendali .lain{background:none;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}.balai .kendali span{font-variant-numeric:tabular-nums}
 @media(min-width:760px){.t-isi{grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}.p120{grid-template-columns:minmax(320px,520px) 1fr;gap:12px 32px;align-items:center}.legenda{grid-column:1/-1}}
 </style>
 </head>
@@ -296,9 +300,9 @@ body.sheet-on #stage-side{display:none}
 <aside id="profil" aria-label="Profil karakter">
 <div class="top"><div><h2 id="dos-phase"></h2><p id="dos-badge"></p></div><button class="x" id="btn-profil-x" type="button">Tutup</button></div>
 <blockquote id="dos-voice"></blockquote><p id="dos-desc"></p>
-<dl class="facts"><div><dt>Desain</dt><dd id="dos-variant"></dd></div><div><dt>Tempat</dt><dd id="dos-workplace-label"></dd></div><div id="dos-acc-row"><dt>Aksesori</dt><dd id="dos-acc"></dd></div></dl>
+<dl class="facts"><div><dt>Desain</dt><dd id="dos-variant"></dd></div><div><dt>Rumah</dt><dd id="dos-rumah"></dd></div><div id="dos-kerja-row"><dt>Ruang kerja</dt><dd id="dos-workplace-label"></dd></div><div id="dos-acc-row"><dt>Aksesori</dt><dd id="dos-acc"></dd></div></dl>
 <ul class="tags" id="dos-tags" aria-label="Ciri"></ul>
-<div class="row"><button class="btn" id="btn-copy-lore" type="button">Salin kartu lore</button><button class="btn" id="btn-copy-link" type="button">Salin tautan</button></div>
+<div class="row"><button class="btn pri" id="btn-rumah" type="button">Lihat rumahnya</button></div><div class="row"><button class="btn" id="btn-copy-lore" type="button">Salin kartu lore</button><button class="btn" id="btn-copy-link" type="button">Salin tautan</button></div>
 </aside>
 </div>
 <div id="stage-side"><button class="on-stage" id="btn-profil" type="button" aria-haspopup="dialog">Profil</button><button class="on-stage" id="btn-film" type="button">Film 45 detik</button><button class="on-stage" id="btn-reaksi" type="button">Reaksi</button></div>
@@ -313,7 +317,7 @@ body.sheet-on #stage-side{display:none}
 <button class="tool" id="btn-cam" type="button"><span class="tl">Kamera</span><span class="ts"></span></button>
 <button class="tool" id="btn-light" type="button"><span class="tl">Cahaya</span><span class="ts"></span></button>
 <button class="tool" id="btn-expr" type="button"><span class="tl">Ekspresi</span><span class="ts"></span></button>
-<button class="tool" id="btn-workplace" type="button"><span class="tl">Ruang kerja</span><span class="ts"></span></button>
+<button class="tool" id="btn-workplace" type="button"><span class="tl">Rumah klan</span><span class="ts"></span></button>
 <button class="tool" id="btn-supergear" type="button"><span class="tl">Super-Gear</span><span class="ts"></span></button>
 <button class="tool" id="btn-siluet" type="button"><span class="tl">Siluet</span><span class="ts"></span></button>
 <button class="tool" id="btn-tour" type="button"><span class="tl">Tur 8 spesies</span><span class="ts">Mulai</span></button></div></div>
@@ -348,7 +352,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '12.0.0',
+    VERSION: '12.1.0',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {
