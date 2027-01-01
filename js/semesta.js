@@ -1,4 +1,4 @@
-// Penghubung semesta (v13.0.0). Dimuat oleh aplikasi dan oleh semua halaman di folder balai/.
+// Penghubung semesta (v13.1.0). Dimuat oleh aplikasi dan oleh semua halaman di folder balai/.
 // Isinya tiga: satu daftar tempat, satu bilah navigasi, dan satu ingatan karakter yang sedang dipilih.
 // Halaman balai cukup memuat satu baris skrip ini di <head>; pasang ulang dengan: node alat/sambung-balai.js
 (function () {
@@ -28,9 +28,13 @@
   // ---------- Ingatan pilihan: pintu (0-11), fase (0-3), opsi. Hanya selama tab ini terbuka ----------
   const LS = 'ih-jejak';
   let kini = { p: 0, f: 0, v: 'A' };
-  const baca = () => { try { const j = JSON.parse(sessionStorage.getItem(LS)); if (j && j.p >= 0 && j.p < 12 && j.f >= 0 && j.f < 4 && /^[AB]$/.test(j.v)) kini = { p: j.p | 0, f: j.f | 0, v: j.v, ada: true }; } catch (e) {} return kini; };
+  const baca = () => { try { const j = JSON.parse(sessionStorage.getItem(LS)); if (j && j.p >= 0 && j.p < 12 && j.f >= 0 && j.f < 4 && /^[AB]$/.test(j.v)) kini = { p: j.p | 0, f: j.f | 0, v: j.v, t: j.t && j.t.p >= 0 && j.t.p < 8 && j.t.f >= 0 && j.t.f < 4 && /^[AB]$/.test(j.t.v) ? { p: j.t.p | 0, f: j.t.f | 0, v: j.t.v } : null, ada: true }; } catch (e) {} return kini; };
   const simpan = (o) => { kini = Object.assign({}, baca(), o, { ada: true }); try { sessionStorage.setItem(LS, JSON.stringify(kini)); } catch (e) {} return kini; };
   const tautan = (p, f, v) => `pintu-${p + 1}-fase-${f + 1}-opsi-${v}`;
+
+  // Karakter hari ini: putaran 64 hari, sama persis dengan widget Android (widget-pintu)
+  const URUT = [0, 7, 6, 1, 2, 3, 4, 5];
+  const hariIni = (d = new Date()) => { const n = ((Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2027, 0, 1)) / 864e5) % 64) + 64) % 64, t = n >> 3; return { p: URUT[n % 8], f: t >> 1, v: t % 2 ? 'B' : 'A' }; };
 
   // ---------- Bilah navigasi ----------
   const IKON = {
@@ -49,7 +53,7 @@
   // Dipanggil index.html tepat setelah <nav id="nav">
   const bilah = (nav) => { nav.innerHTML = isiBilah(false); };
 
-  window.SEMESTA = { KLAN, HUB, FASE, folder, balai, app, baca, simpan, tautan, bilah };
+  window.SEMESTA = { KLAN, HUB, FASE, folder, balai, app, baca, simpan, tautan, bilah, hariIni };
   if (folder === null) return;
 
   // ================= Di halaman balai =================
@@ -76,14 +80,15 @@
 
   // Penghuni: karakter yang tinggal di sini, langsung menuju panggung
   function pasangPenghuni() {
-    const i = KLAN.findIndex((k) => k[4] === folder), ling = D.querySelector('.lingkar'); if (!ling) return;
-    const hub = folder === HUB[4], makan = folder === 'ruang-makan'; if (i < 0 && !hub && !makan) return;
+    const i = KLAN.findIndex((k) => k[4] === folder), ling = D.querySelector('.lingkar, .antre'); if (!ling) return;
+    const hub = folder === HUB[4], makan = folder === 'ruang-makan', katalog = folder === 'katalog-aset'; if (i < 0 && !hub && !makan && !katalog) return;
     const warna = i >= 0 ? KLAN[i][3] : HUB[3];
     const kartu = (href, kode, f, nama) => `<li><a href="${href}"><img src="${akar}img/${kode}-${f + 1}${kini.v}.webp" alt="" loading="lazy" width="150" height="150"><span>${nama}</span></a></li>`;
     const isi = () => {
       baca();
-      if (i >= 0) return ['Penghuni balai ini', `Empat fase ${KLAN[i][1]}. Ketuk satu untuk bertemu di panggung 3D.`, FASE.map((n, f) => kartu(app(tautan(i, f, kini.v)), KLAN[i][2], f, n)).join(''), [[app('cerita-' + KLAN[i][0]), 'Baca cerita ' + KLAN[i][1]]], true];
+      if (i >= 0) return ['Penghuni balai ini', `Empat fase ${KLAN[i][1]}. Ketuk satu untuk bertemu di panggung 3D.`, FASE.map((n, f) => kartu(app(tautan(i, f, kini.v)), KLAN[i][2], f, n)).join(''), (kini.t && kini.t.p !== i ? [[app(`${tautan(i, kini.t.f, kini.v)}-tamu-${kini.t.p + 1}-${kini.t.f + 1}${kini.t.v}`), `Ajak ${KLAN[kini.t.p][1]} berkunjung ke sini`]] : []).concat([[app('cerita-' + KLAN[i][0]), 'Baca cerita ' + KLAN[i][1]]]), true];
       if (hub) return ['Mereka bertemu di sini', 'Tiga duet dan satu gabungan. Ketuk satu untuk melihatnya di panggung 3D.', [['D9', 'Sparky dan Doc-Bot'], ['D10', 'Gearbox dan Melody'], ['D11', 'Pixel dan Turbo'], ['D12', HUB[1]]].map(([k, n], x) => kartu(app(tautan(8 + x, 3, kini.v)), k, 3, n)).join(''), [[app('cerita'), 'Buka peta 12 Pintu']], true];
+      if (katalog) return ['Dari benda ke berkas', 'Semua benda di sini dibuat dari kode. Kalau Anda punya model sendiri, periksa berkasnya di halaman Aset.', '', [[app('aset'), 'Periksa berkas aset'], [app(tautan(baca().p, baca().f, baca().v)), 'Kembali ke panggung']], false];
       return ['Dari ruang ini ke film', 'Episode 1 terjadi di sini. Filmnya bisa diputar di aplikasi.', '', [[app('produksi-pintu1'), 'Buka film Episode 1']], false];
     };
     const h = bayangan(`:host{display:block;background:color-mix(in oklab,${warna} 34%,#fff8ea);color:#21183d;font:400 17px/1.5 ${HURUF};padding:clamp(44px,7vw,88px) max(4vw,20px)}
@@ -95,12 +100,13 @@
     const d = h.shadowRoot.querySelector('.d');
     const gambar = () => { const [j, t, k, ln, ubah] = isi(); d.innerHTML = `<h2>${j}</h2><p>${t}</p>${k ? `<ul>${k}</ul>` : ''}<div class="b">${ln.map((x) => `<a href="${x[0]}">${x[1]}</a>`).join('')}${ubah ? `<button type="button">Lihat Opsi ${kini.v === 'A' ? 'B' : 'A'}</button>` : ''}</div>`; };
     d.addEventListener('click', (e) => { if (!e.target.closest('button')) return; simpan({ v: kini.v === 'A' ? 'B' : 'A' }); gambar(); d.querySelector('button').focus(); });
-    gambar(); ling.before(h);
+    gambar(); if (katalog) ling.after(h); else ling.before(h);
   }
 
   D.addEventListener('DOMContentLoaded', () => {
     const i = KLAN.findIndex((k) => k[4] === folder);
-    if (i >= 0 && baca().p !== i) simpan({ p: i }); else if (folder === HUB[4]) simpan({ p: 11, f: 3 });
+    // Karakter yang terakhir dipilih disimpan supaya bisa diajak berkunjung
+    const j = baca(); if (i >= 0 && j.p !== i) simpan(j.ada && j.p < 8 ? { p: i, t: { p: j.p, f: j.f, v: j.v } } : { p: i }); else if (folder === HUB[4]) simpan({ p: 11, f: 3 });
     pasangBilah(); pasangPenghuni();
     // Kota berputar ke balai klan yang terakhir dipilih
     if (folder === '') { const k = KLAN[baca().p], b = k && [...D.querySelectorAll('#kota button')].find((x) => (x.getAttribute('aria-label') || '').endsWith('balai ' + k[1])); if (b) b.click(); }

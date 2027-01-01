@@ -158,7 +158,7 @@
   }
   const musicOn = () => !!(IH.score.enabled && IH.score.current);
   const doorId = () => DOORS[currentDoorIdx].id;
-  const cast = (id) => SET[id] || [KLAN[id] ? id : 'sparky'];
+  const cast = (id) => Array.isArray(id) ? id : SET[id] || [KLAN[id] ? id : 'sparky'];
   const now = () => IH.score.ctx.currentTime;
 
   function group(level) {

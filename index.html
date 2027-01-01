@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Infinite Hub Universe v13.0.0</title>
+<title>Infinite Hub Universe v13.1.0</title>
 <meta name="claude:search" content="Aplikasi lengkap Infinite Hub Universe: panggung 3D 12 Pintu, 64 karakter robot serangga dengan soket dan konektor, cerita dan Dewan Sesepuh, delapan rumah klan yang bisa disusuri dalam 3D, pelacak produksi episode, Mode Sutradara film Pintu 1, skor musik asli, bunyi akustik khas tiap klan dan motif Tik-Tik, serta pemeriksa aset GLB. Gabungan simulator, dashboard, penjelajah karakter, dan pelacak 12 Pintu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Infinite Hub Universe v13.0.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
+<meta name="description" content="Infinite Hub Universe v13.1.0: panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, bunyi akustik tiap klan, alat produksi, dan rasa Rumah yang Sedikit Retak.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Infinite Hub Universe">
 <meta property="og:description" content="Panggung 3D 12 Pintu, 64 karakter robot serangga, cerita, musik, dan alat produksi.">
@@ -192,7 +192,7 @@ code{font:600 15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap
 .cmp{display:grid;gap:12px;margin-top:16px}.res li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}.res li:first-child{border:0}.ok{font-weight:700}.un{color:var(--mute)}
 .list>li{padding:14px 0;border-top:1px solid var(--line)}.list>li:first-child{border-top:0}.list h3{font-size:18px}.list p{color:var(--mute);font-size:15px;max-width:66ch}
 .picks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px}.picks::-webkit-scrollbar{display:none}
-.story .in{padding-top:24px;padding-bottom:8px}.story h1{font-size:clamp(48px,14vw,104px);font-weight:800;line-height:.95}.story .lead{font-size:18px;font-weight:600}
+.story .in{padding-top:24px;padding-bottom:8px}.story h1{font-size:clamp(48px,14vw,104px);font-weight:800;line-height:1.12;padding-bottom:.04em}.story .lead{font-size:18px;font-weight:600}
 .fase{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:center}
 .fase img{width:100%;height:190px;object-fit:contain}.fase blockquote{margin-top:4px;font-size:clamp(20px,5vw,30px)}.fase p{margin-top:8px;font-size:15px;max-width:60ch}.fase h2{font-size:18px;opacity:.86;font-weight:600}
 .sesepuh li{display:grid;grid-template-columns:56px 1fr;gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.sesepuh li:first-child{border:0}
@@ -300,6 +300,7 @@ body.sheet-on #stage-side{display:none}
 <div id="stage-side"><button class="on-stage" id="btn-profil" type="button" aria-haspopup="dialog">Profil</button><button class="on-stage" id="btn-film" type="button">Film 45 detik</button><button class="on-stage" id="btn-reaksi" type="button">Reaksi</button></div>
 
 <div id="alat-store" hidden><div id="alat">
+<div class="group"><h3>Mulai dari sini</h3><div class="tools" data-panels="bertemu,hariini"></div></div>
 <div class="group"><h3>Reaksi</h3><div class="tools" id="reaksi-grid"></div></div>
 <div class="group"><h3 id="speed-label">Kecepatan gerak</h3><div class="seg" id="speed-seg" role="group" aria-labelledby="speed-label"></div></div>
 <div class="group"><h3>Buat dan rekam</h3><div class="tools" data-panels="sutradara,daur,soket,bongkar,bengkel"><button class="tool" id="btn-swap" type="button" aria-haspopup="dialog"><span class="tl">Tukar part</span><span class="ts">Pilih part</span></button><button class="tool" id="btn-rec" type="button"><span class="tl">Rekam klip</span><span class="ts">4 detik</span></button></div></div>
@@ -344,7 +345,7 @@ window.IH = (function () {
   const hooks = Object.create(null);
   const capPromises = Object.create(null);
   const IH = {
-    VERSION: '13.0.0',
+    VERSION: '13.1.0',
     // Data semesta (naskah film, tempat, dan ruang), dibaca sekali dari data/semesta.json
     dataSemesta() {
       if (!this._data) {

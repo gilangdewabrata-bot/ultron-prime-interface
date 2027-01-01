@@ -22,7 +22,7 @@
     '#ih-kata b{display:block;font-size:12px;letter-spacing:.04em;color:#ffcf8a;margin-bottom:2px}',
     '#ih-kata small{display:block;font-size:12px;opacity:.8;margin-top:4px}',
     'body:not([data-view=panggung]) #ih-kata,body.ih-immersive #ih-kata{display:none}',
-    '@media(min-width:900px){#ih-kata{left:380px;top:140px}}@media(min-width:900px) and (max-width:1100px){#ih-kata{left:330px}}',
+    '@media(min-width:900px){#ih-kata{left:380px;top:auto;bottom:28px}}@media(min-width:900px) and (max-width:1100px){#ih-kata{left:330px}}',
     '#ih-jeda{position:fixed;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:16px;padding:24px;background:rgba(34,18,12,.64);color:#fff3e4;text-align:center;opacity:0;transition:opacity .6s}',
     '#ih-jeda[hidden]{display:none}#ih-jeda.on{opacity:1}',
     '#ih-jeda .lingkar{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:800;color:#ffe2b8;background:radial-gradient(circle,rgba(255,196,120,.5),rgba(255,160,80,.1) 70%);border:2px solid rgba(255,210,150,.6);transform:scale(.72);transition:transform 3s ease-in-out}',
@@ -137,7 +137,10 @@
     if (!item) return;
     K.last = item; K.lastAt = performance.now(); remember(item);
     IH.ui.refresh('kata');
-    if (!canSay()) return;
+    if (!canSay() || K.tahan) return;
+    gambar(item);
+  }
+  function gambar(item) {
     const b = bubble();
     b.textContent = '';
     b.append(el('b', '', item.who), el('span', '', item.t));
@@ -147,13 +150,16 @@
     b.style.top = tegak ? 'auto' : ''; b.style.bottom = tegak ? Math.max(8, innerHeight - pn.getBoundingClientRect().top + 10) + 'px' : '';
     b.classList.add('on');
     clearTimeout(K.hideTimer);
-    K.hideTimer = setTimeout(hideKata, Math.min(9000, 4200 + item.t.length * 45));
+    K.hideTimer = setTimeout(hideKata, item.lama || Math.min(9000, 4200 + item.t.length * 45));
   }
   function say(kind, delay) {
     clearTimeout(K.timer);
     K.timer = setTimeout(() => { load().then(() => { if (canSay() || kind === 'manual') show(pick(kind === 'manual' ? 'karakter' : kind)); }); }, delay || 0);
   }
-  IH.kata = { pick, say, load, next(kind) { const it = pick(kind); if (it) remember(it); return it; }, get on() { return K.on; } };
+  // Percakapan Bertemu: giliran bicara yang sudah ditentukan. Kata acak menunggu sampai percakapan selesai
+  const tampil = (item) => { if (IH.view === 'panggung' && !IH.directorActive && !IH.immersive && !J.active && !document.hidden) gambar(item); };
+  const tahan = (on) => { if (K.tahan && !on) hideKata(); K.tahan = !!on; };
+  IH.kata = { pick, say, load, tampil, tahan, next(kind) { const it = pick(kind); if (it) remember(it); return it; }, get on() { return K.on; } };
 
   function buildKata(box2) {
     load();

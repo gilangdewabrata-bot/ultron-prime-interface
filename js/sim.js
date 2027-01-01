@@ -1,5 +1,5 @@
     // =========================================================================
-    // INFINITE HUB UNIVERSE v13.0.0 (satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
+    // INFINITE HUB UNIVERSE v13.1.0 (Bertemu, satu aplikasi dengan semua balai, kulit khas 16 spesies, lapisan badan kedua, badan Elder baru, 18 soket, delapan balai, badan Adult baru, data artefak terpadu, rumah klan, dan ikon baru): gabungan v10.0 (skor, semesta, sutradara, bengkel, uji batas) dan v9.5.0 (pahatan baru, ekspor .GLB, tukar part)
     // Dasar: v9.0.4 (PART 9/9 FINAL: SPARKY–TURBO A+B + PINTU 12 MEGA-BABY TITAN SCULPTED + CINEMATIC FRAMING + STABILITAS dari v7.0)
     // Organic Sculpted Geometry Engine + Sparky Opsi A (Baby/Teen/Adult/Elder)
     // =========================================================================
@@ -310,6 +310,10 @@
       return isLineupMode && !cfg.isDuet && cfg.id !== 'megababy';
     }
 
+    // v13.1.0 Bertemu: satu karakter dari klan mana pun berkunjung ke balai tuan rumah. {tuan, p, f, v}
+    let tamu = null;
+    const tamuAktif = () => Boolean(tamu && tamu.tuan === currentDoorIdx && currentDoorIdx < 8 && !isLineupMode && !isEvolving && !isMasterTour && !customGLBModel);
+
     // v9.0.4: fase yang benar-benar tampil; Pintu 12 selalu Fase 4
     function getShownPhaseIdx() {
       if (DOORS[currentDoorIdx].id === 'megababy') return 3;
@@ -378,6 +382,7 @@
       if ((r = /fase-(\d)/.exec(h))) p.set('fase', r[1]);
       if ((r = /opsi-([ab])/.exec(h))) p.set('opsi', r[1]);
       if (/lineup/.test(h)) p.set('lineup', '1');
+      if ((r = /tamu-([1-8])-([1-4])([ab])/.exec(h))) p.set('tamu', r[1] + r[2] + r[3].toUpperCase());
       return p;
     }
 
@@ -403,6 +408,8 @@
 
         const donor = (k) => DOORS.findIndex((d) => IH_CODE[d.id] && IH_CODE[d.id] === (params.get(k) || '').toUpperCase());
 const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx ? d : null; };
+        const tm = params.get('tamu');
+        tamu = tm && currentDoorIdx < 8 && !isLineupMode ? { tuan: currentDoorIdx, p: tm[0] - 1, f: tm[1] - 1, v: tm[2], tautan: true } : null;
         partSwap = { door: currentDoorIdx, WG: pick('sayap'), SH: pick('bahu'), LM: pick('lengan') };
       } catch (e) {}
     }
@@ -417,6 +424,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         if (partSwap.SH !== null) q += `-bahu-${IH_CODE[DOORS[partSwap.SH].id]}`;
         if (partSwap.LM !== null) q += `-lengan-${IH_CODE[DOORS[partSwap.LM].id]}`;
       }
+      if (tamuAktif()) q += `-tamu-${tamu.p + 1}-${tamu.f + 1}${tamu.v}`;
       return q;
     }
 
@@ -469,7 +477,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         const phaseLabel = ['Fase 1: Baby', 'Fase 2: Teen', 'Fase 3: Adult', 'Fase 4: Elder'][dPhase] || 'Fase 4: Elder';
 
         const lines = [
-          `Kartu lore Infinite Hub (v13.0.0)`,
+          `Kartu lore Infinite Hub (v13.1.0)`,
           `Pintu ${cfg.door}: ${cfg.name} (${cfg.species}) Opsi ${currentVariant}`,
           `Tahap: ${phaseLabel}`,
           isElder ? `Gelar Dewan Sesepuh: ${cfg.elder.title}` : `Varian: ${currentVariant === 'A' ? cfg.titleA : cfg.titleB}`,
@@ -8811,7 +8819,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
     let reaksiBerikut = 0;      // klip berikutnya untuk tombol Reaksi
     let reaksi = null;          // { klip, waktu }
     let antreReaksi = false;    // rekam: reaksi menyusul setelah aksi profesi
-    const KANAL = ['y', 'kX', 'kY', 'kZ', 'pitch', 'yaw', 'roll', 'lentur', 'kaX', 'kaZ', 'kiX', 'kiZ', 'sayap'];
+    const KANAL = ['y', 'kX', 'kY', 'kZ', 'pitch', 'yaw', 'roll', 'lentur', 'kaX', 'kaZ', 'kiX', 'kiZ', 'sayap', 'denyut'];
     const lapisan = {};
     const kosongkan = (L) => { for (let i = 0; i < KANAL.length; i++) L[KANAL[i]] = 0; };
     kosongkan(lapisan);
@@ -8827,6 +8835,13 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         reaksiBerikut = (i + 1) % KLIP_REAKSI.length;
         playTone(klip.nada, '16n');
       } catch (e) {}
+    }
+
+    // v13.1.0: salam satu karakter saja, dipakai Bertemu (js/bertemu.js)
+    function mulaiSalam(urutan, klip) {
+      activeRigs.forEach((rig) => { rig.reaksiAwal = Object.assign(rig.reaksiAwal || {}, lapisan, rig.reaksiKini || {}); });
+      reaksi = { klip, waktu: 0, hanya: urutan };
+      playTone(klip.nada, '16n');
     }
 
     const teksKecepatan = (v) => `${String(v).replace('.', ',')}x`;
@@ -8890,14 +8905,14 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       if (kep) {   // kepala melihat ke sekeliling pelan-pelan, juga saat diam
         const tenang = rig.phaseIdx === 3 ? 0.5 : 1, a = t + urutan * 1.7;
         kep.rotation.set(
-          rig.kepalaAwal.x + Math.sin(a * 0.9) * 0.025 * tenang,
-          rig.kepalaAwal.y + Math.sin(a * 0.55) * 0.09 * tenang,
+          rig.kepalaAwal.x + (rig.pandang ? rig.pandang.x : 0) + Math.sin(a * 0.9) * 0.025 * tenang,
+          rig.kepalaAwal.y + (rig.pandang ? rig.pandang.y : 0) + Math.sin(a * 0.55) * 0.09 * tenang,
           rig.kepalaAwal.z + Math.sin(a * 0.7 + 1) * 0.03 * tenang);
       }
-      if (!reaksi) return;
+      if (!reaksi || (reaksi.hanya !== undefined && reaksi.hanya !== urutan)) return;
       const L = rig.reaksiKini || (rig.reaksiKini = {});
       kosongkan(L);
-      const w = reaksi.waktu - urutan * JEDA_RIG;
+      const w = reaksi.waktu - (reaksi.hanya === undefined ? urutan * JEDA_RIG : 0);
       const p = Math.max(0, Math.min(1, w / reaksi.klip.durasi));
       const elder = rig.phaseIdx === 3;
       (elder && reaksi.klip.gerakElder || reaksi.klip.gerak)(p, L);
@@ -9121,6 +9136,24 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       } catch (e) {}
     }
 
+    // Tuan rumah di kiri, tamu di kanan, badan saling menghadap dan kepala saling menatap
+    function dudukkanTamu(tuan) {
+      const v = currentVariant, ringan = ihRingan; let rig;
+      currentVariant = tamu.v; ihRingan = window.innerWidth < 768;
+      try { rig = buildCharacterInstance(DOORS[tamu.p], tamu.f, 0, null); } finally { currentVariant = v; ihRingan = ringan; }
+      characterGroup.add(rig.root); activeRigs.push(rig); rig.tamu = true;
+      const ukur = (r) => {
+        const k = new THREE.Box3(), a = new THREE.Box3(); r.root.updateMatrixWorld(true);
+        r.body.traverse((o) => { if (!o.isMesh || (o.userData && o.userData.isAura)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); k.union(a.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); });
+        return { l: Math.min(1.9, Math.max(k.max.x, -k.min.x)), h: k.max.y };
+      };
+      const a = ukur(tuan), b = ukur(rig), jarak = (a.l + b.l) * 0.90 + 0.25, tinggi = Math.atan2((a.h - b.h) * 0.62, jarak);
+      [[tuan, -1, tinggi], [rig, 1, -tinggi]].forEach(([r, s, t]) => {
+        r.root.position.x = s * jarak / 2; r.root.rotation.y = -s * 0.50;
+        r.pandang = { x: Math.max(-0.30, Math.min(0.30, t * 0.7)), y: -s * 0.26 };   // yang tinggi menunduk, yang kecil menengadah
+      });
+    }
+
     function rebuildStage() {
       try {
         if (customGLBModel && customGLBModel.parent === characterGroup) {
@@ -9131,6 +9164,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         actionTimer = 0;
         reaksi = null; antreReaksi = false;
         activeRigs = [];
+        if (tamu && !tamuAktif()) tamu = null;   // tamu pulang saat pintu, mode, atau model berganti
         updateAdaptivePixelRatio();
         const cfg = DOORS[currentDoorIdx];
 
@@ -9174,6 +9208,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           applyPartSwaps(rig);
           characterGroup.add(rig.root);
           activeRigs.push(rig);
+          if (tamuAktif()) dudukkanTamu(rig);
         }
 
         activeRigs.forEach(pasangSendiKepala);
@@ -9241,8 +9276,8 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
         document.getElementById('v-panggung').style.setProperty('--clan', cfg.hex);
 
         $('dos-badge').textContent = `Pintu ${cfg.door}, ${IH.SPECIES[currentDoorIdx]}`;
-        $('dos-title').textContent = cfg.name;
-        $('dos-role').textContent = isElder ? cfg.elder.title : `${phaseName}, Opsi ${currentVariant}`;
+        $('dos-title').textContent = cfg.id === 'megababy' ? cfg.name.replace('-', '\u2011') : cfg.name;   // tanda hubung yang tidak memecah baris
+        $('dos-role').textContent = cfg.id === 'megababy' ? `Gabungan 4 Robot, Opsi ${currentVariant}` : isElder ? cfg.elder.title : `${phaseName}, Opsi ${currentVariant}`;
         $('dos-variant').textContent = (currentVariant === 'A' ? cfg.titleA : cfg.titleB).replace(/^(Option [AB]|Pintu \d+): /, '');
         $('dos-phase').textContent = cfg.id === 'megababy' ? 'Gabungan 4 Robot' : pData.title.replace(/^FASE (\d) (\w)(\w*)/, (x, n, a, b) => `Fase ${n} ${a}${b.toLowerCase()}`).replace(' • ', ', ');
         $('dos-voice').textContent = pData.voice.replace(/^"|"$/g, '');
@@ -10728,7 +10763,9 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
       majukanReaksi(dtG);
 
       const gearMul = isSuperGear ? 1.85 : 1.0;
+      const aksiPanggung = isActing;
       activeRigs.forEach((rig, urutan) => {
+        const isActing = aksiPanggung && !rig.tamu;   // aksi profesi milik tuan rumah, tamunya menonton
         const hover = rig.phaseIdx === 3 ? 0.14 : 0.05;
         let actLift = 0;
         let bodyPitch = 0;
@@ -10820,9 +10857,10 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           o.mesh.position.z = Math.sin(o.angle) * o.radius * 0.78 * rBoost;
           o.mesh.position.y = o.baseY + Math.sin(tG * 2.5 + o.angle) * 0.12;
         });
-        nyalakanLentera(rig, tG);
+        const dn = rig.reaksiKini && reaksi ? rig.reaksiKini.denyut || 0 : 0;   // salam kunang-kunang: cahayanya berkedip
+        nyalakanLentera(rig, tG, dn > 0.02 ? dn * 1.3 : undefined);
         rig.corePulseMeshes.forEach((c) => {
-          const s = 1 + Math.sin(tG * 3.8 * gearMul) * (isActing ? 0.14 : 0.08);
+          const s = 1 + Math.sin(tG * 3.8 * gearMul) * (isActing ? 0.14 : 0.08) + dn * 0.35;
           c.scale.setScalar(s);
         });
       });
@@ -10874,7 +10912,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
           qualityScale = Math.max(0.6, qualityScale - 0.15);
           perfGoodWindows = 0; perfGrace = 1.0;
           updateAdaptivePixelRatio();
-          if (!perfNotified) { perfNotified = true; showToast('Mode hemat aktif'); }
+          perfNotified = true;   // diam-diam saja: pesannya dulu menutupi judul
         } else if (fps > 52 && qualityScale < 1) {
           perfGoodWindows++;
           if (perfGoodWindows >= 3) {
@@ -10942,7 +10980,7 @@ const pick = (k) => { const d = donor(k); return d >= 0 && d !== currentDoorIdx 
 
     // Dipakai halaman lain untuk membuka karakter tertentu
     window.IHShow = function (door, phase, variant) {
-      isMasterTour = false; isEvolving = false; isLineupMode = false; isSilhouette = false;
+      isMasterTour = false; isEvolving = false; isLineupMode = false; isSilhouette = false; tamu = null;
       if (renderer) disposeCustomGLB();
       currentDoorIdx = door; currentPhaseIdx = phase; lineupHighlightIdx = phase; currentVariant = variant;
       if (renderer) rebuildStage();

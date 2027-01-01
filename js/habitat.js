@@ -139,16 +139,9 @@
     });
   }
 
-  // Pintu 12: halaman Central Hub. Dinding rendah berpintu dua belas warna, kolam jam matahari, tanpa singgasana
+  // Pintu 12: Central Hub yang sebenarnya, kelopaknya terbuka, dipanggang dari balai/central-hub (v13.1.0)
   function hub() {
-    const batu = habBag(), cat = habBag(), krem = L(0xd9bf92), R = 8.1;
-    for (let i = 0; i < 12; i++) {
-      const a = -PI * 0.92 + i * (PI * 0.84 / 11) , x = Math.cos(a) * R, z = Math.sin(a) * R, f = habPiece(x, z), b = habBag(), g = habBag(), w = L(DOORS[i].hex);
-      b.add(new T.BoxGeometry(1.92, 2.5, 0.5), krem, [0, 1.25, 0]).add(new T.CylinderGeometry(0.3, 0.3, 1.98, 10), L(0xf0dfb8), [0, 2.52, 0], [0, 0, PI / 2]);
-      b.add(new T.TorusGeometry(0.56, 0.08, 6, 24), L(0xb9824a), [0, 1.05, 0.27]);
-      g.add(new T.CircleGeometry(0.52, 24), w, [0, 1.05, 0.28]).add(new T.SphereGeometry(0.12, 10, 8), w, [0, 2.8, 0]);
-      f.add(b.mesh(matte()), g.mesh(nyala())); f.rotation.y = -a - PI / 2;
-    }
+    rumah('hub', 0, -9.6, { besar: 11.6, malam: 0.25, ry: 0.3, y: -0.1 });
     const lantai = habBag(); for (let i = 0; i < 8; i++) lantai.add(new T.RingGeometry(3.75, 4.25, 12, 1, i * PI / 4 + 0.03, PI / 4 - 0.06), L(DOORS[i].hex), [0, -0.05, 0], [-PI / 2, 0, 0]);
     lantai.add(new T.RingGeometry(4.36, 4.42, 72), L(0xf0c668), [0, -0.05, 0], [-PI / 2, 0, 0]); for (let i = 0; i < 12; i++) { const a = i * PI / 6; lantai.add(new T.PlaneGeometry(0.4, 0.06), L(0xffe2a0), [Math.cos(a) * 4.75, -0.05, Math.sin(a) * 4.75], [-PI / 2, 0, -a]); }
     workplaceGroup.add(lantai.mesh(nyala()));

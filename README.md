@@ -11,13 +11,13 @@ Semesta robot serangga ramah anak: panggung 3D, 64 karakter, cerita, dan bengkel
 `pemeriksa.html` (halaman lama, isinya kini ada di bagian Aset) memeriksa pasangan `.glb` dan `.sidecar.json` langsung di browser, lalu mengunduh `manifest_sync.json`. Berkas tidak dikirim ke server.
 
 ## Aplikasi utama
-`index.html` adalah aplikasi v13.0.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
+`index.html` adalah aplikasi v13.1.0: panggung 3D, 64 karakter, cerita, produksi, dan pemeriksa aset dalam satu halaman, tersambung langsung ke semua halaman tempat di `balai/`.
 
 Situs: https://gilangdewabrata-bot.github.io/ultron-prime-interface/
 
 Untuk membuka salinan lokal, jalankan server sederhana, misalnya `python3 -m http.server`, supaya lagu dan gambar termuat. Koneksi internet diperlukan karena Three.js dan huruf dimuat dari CDN.
 
-Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di Pintu 1 sampai 8. Tautan lama `?pintu=7&fase=4&opsi=A` tetap berfungsi.
+Tautan langsung: `#pintu-7-fase-4-opsi-A`, tambahkan `-lineup` untuk Lineup di Pintu 1 sampai 8. Tambahkan `-tamu-2-1b` supaya Doc-Bot Baby Opsi B datang berkunjung (nomor pintu, fase, opsi). Tautan lama `?pintu=7&fase=4&opsi=A` tetap berfungsi.
 
 Tautan panggung untuk rekam layar dan tangkapan gambar: `?door=sparky&phase=baby&variant=B&noUI=1&bg=transparent&yaw=30&pitch=8&dist=9`.
 
@@ -36,7 +36,7 @@ Reaksi karakter ada di daftar `KLIP_REAKSI` di `js/sim.js`. Satu objek baru di d
 | `js/` | Simulator, fitur, halaman, dan pemeriksa aset |
 | `img/` | Gambar karakter dan ikon pintu hasil render simulator |
 | `audio/` | 10 lagu penuh, potongan suasana, dan motif klan |
-| `alat/` | Pembuat remix musik dan dialog film. `sambung-balai.js` menyambungkan ulang halaman tempat setelah folder `balai/` diganti |
+| `alat/` | Pembuat remix musik dan dialog film. `sambung-balai.js` menyambungkan ulang halaman tempat setelah folder `balai/` diganti. `panggang-balai.js` mengubah model balai menjadi latar ringan di `data/rumah/` |
 | `data/` | `semesta.json`: naskah film, tempat, dan ruang. `suara_ep1.json`: daftar berkas suara Episode 1 |
 
 Lagu di `audio/` adalah musik asli Infinite Hub yang dibuat dengan AI Gemini.
@@ -52,6 +52,12 @@ Mode Sutradara punya 13 slot suara, satu untuk tiap baris dialog. Rekam langsung
 Supaya suara ikut di situs untuk semua orang, simpan berkasnya di repositori lalu daftarkan di `data/suara_ep1.json`, misalnya `{ "berkas": { "1": "audio/suara/ep1/01.mp3" } }`.
 
 ## Riwayat versi
+
+### v13.1.0
+- **Bertemu** (`js/bertemu.js`): dua karakter dari klan dan fase mana pun bisa bertemu di panggung. Badan saling menghadap, yang tinggi menunduk, yang kecil menengadah. Tiap klan punya salam khas serangganya, lalu percakapan empat giliran. Tautannya menyimpan pertemuan itu, dan tiap halaman balai bisa mengajak karakter yang terakhir dipilih.
+- **Central Hub asli di belakang Pintu 12**, dipanggang dari model di `balai/central-hub` tanpa mengubah bentuknya.
+- **Lebih cepat dibuka**: berkas panggung diunduh bersamaan. Di jaringan uji dengan jeda 150 ms, panggung siap dalam 2,1 detik, sebelumnya 3,9 detik.
+- **Sisi kecil**: Karakter hari ini (sama dengan widget), tautan dua arah antara halaman Aset dan Katalog Aset, balon kata di layar lebar tidak lagi menutupi wajah, judul halaman Cerita tidak lagi menabrak subjudul, dan pesan mode hemat tidak lagi muncul.
 
 ### v13.0.0
 - **Satu aplikasi.** Aplikasi dan semua halaman di `balai/` memakai satu bilah, satu daftar tempat, dan satu pilihan karakter yang sama (`js/semesta.js`). Pilih Flora Opsi B di Panggung, lalu kota berputar ke Pohon Besar, balainya menampilkan empat fase Flora B, dan halaman Cerita membuka Flora B.
