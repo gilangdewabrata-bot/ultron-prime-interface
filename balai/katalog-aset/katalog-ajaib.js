@@ -1,0 +1,58 @@
+/* Benda Ajaib (v13.10.0): baris Katalog untuk benda di bersama/benda-ajaib.js dan bersama/benda-depan.js.
+   kel = kelompok di Katalog; gerak = mekanismenya dalam satu kalimat. Nama dan tempat benda balai dibaca dari antrean.js lewat kunci yang sama. */
+{ const Q = Object.fromEntries((window.ANTREAN || []).map(a => [a.id, a])), b = (kel, kunci, guna, gerak, bahan, kamera, o) => { const a = Q[kunci] || {}; window.KATALOG.push({ kel, kunci, nama: a.nama, guna, gerak, bahan, balai: a.untuk, kamera, hidup: 1, ...o }); };
+  /* delapan benda kecil */
+  b('kecil', 'lampu-kecil', 'Lampu tidur ruang Baby. Cahayanya tetap di tengah walaupun rangkanya diputar ke mana pun.', 'Tiga bola berongga bersarang satu di dalam yang lain. Semuanya lahir bersama, jadi tidak ada celah untuk memasukkannya.', 'Kuningan, tembaga, biru Menara Inti', [.3, .12, 1.35, .6]);
+  b('kecil', 'bangku-laken', 'Bangku tribun yang ikut mengangguk mengikuti ketukan lagu.', 'Delapan belas pilinan menjadi kaki sekaligus pegas. Saat diduduki, kakinya memilin dan menggembung, lalu kembali.', 'Kain laken, tembaga', [.3, .2, 1.2, .36]);
+  b('kecil', 'balok-gigi', 'Balok susun kamar magang. Satu balok sudah menjadi mesin.', 'Roda planet di dalam rangka segi enam, dicetak dalam keadaan sudah terpasang.', 'Kayu bengkel, tembaga, kuningan', [.35, .12, 1.65, .64]);
+  b('kecil', 'ubin-opal', 'Dinding parit yang bisa bernapas saat air naik.', 'Lembar auksetik: ditarik ke samping, ia melebar ke semua arah karena ubinnya saling memutar.', 'Keramik opal, kuningan', [.28, .06, 2.3, 0], { dinding: 1 });
+  b('kecil', 'jendela-nila', 'Jendela kepompong Teen. Langitnya diredupkan sedikit demi sedikit sebelum tidur.', 'Dua lapis iris berputar berlawanan: satu kaca nila, satu bilah gelap.', 'Kaca nila, logam malam', [.25, .06, 2.4, 0], { dinding: 1 });
+  b('kecil', 'meja-tiga', 'Meja Baby bertingkat tiga. Yang tidak dipakai tidur kembali menjadi kuncup.', 'Engsel lentur dua keadaan: daunnya berbunyi klik, lalu diam terbuka tanpa kunci.', 'Serat daun, kayu muda', [.4, .24, 2.1, .6]);
+  b('kecil', 'rak-kulit', 'Kulit lama ditinggalkan saat tumbuh, lalu dipakai lagi menjadi wadah.', 'Rantai yang cincinnya sudah saling terkait sejak dicetak. Tidak ada satu pun yang disambung.', 'Kulit lepasan, kuningan', [.3, .1, 2.35, 1.15], { dinding: 0 });
+  b('kecil', 'sendok-halaman', 'Penunjuk baris untuk yang baru belajar membaca.', 'Sendok Embun yang menyusuri baris, dan halaman yang membalik dengan lengkungnya sendiri.', 'Kuningan, kertas, sampul ungu', [.35, .62, 1.7, .15]);
+  /* delapan benda dari Buku Pola */
+  b('pola', 'lampu-langit', 'Cahayanya lebar dan datang dari atas, jadi siapa pun yang terbang di bawahnya tetap tegak.', 'Satu lembar datar dipotong melingkar. Ditarik dari tengahnya, lembar itu turun menjadi kubah.', 'Serat krem, kuningan', [.3, -.12, 2.3, 1.9], { gantung: 1 });
+  b('pola', 'kubah-kamboja', 'Peredam suara lima bilah yang selalu bergerak bersama.', 'Tiap kelopak menindih tetangganya, jadi satu yang didorong membuka semuanya.', 'Porselen merah muda, madu', [.3, .42, 2.5, .55]);
+  b('pola', 'tiang-akar', 'Batang sisa bengkel yang dikaitkan tanpa las. Setiap magang menambahkan satu.', 'Tujuh puluh dua batang lurus. Puncaknya diputar, pinggangnya mengecil, dan tiangnya menjadi lebih kuat.', 'Kayu sisa, tembaga', [.3, .12, 2.7, 1.1]);
+  b('pola', 'tirai-embun', 'Untaian penangkap embun. Warnanya memberi tahu kapan airnya cukup.', 'Dua ratus lebih butir menggembung bergantian saat airnya turun.', 'Kaca, kuningan', [.25, .06, 2.5, 1.05], { dinding: 0 });
+  b('pola', 'lantai-retak', 'Lempeng pecah yang disambung logam terang, seperti peta langit.', 'Pecahannya pulang sendiri ke tempatnya, lalu sambungannya menyala.', 'Batu malam, opal, logam terang', [.3, .62, 2.9, .12]);
+  b('pola', 'rak-tepi', 'Pot memanjang yang bibitnya tumbuh di bibir pot, lalu dipetik Baby.', 'Tepi yang tumbuh lebih cepat daripada tengahnya selalu berombak, sama seperti daun selada.', 'Tanah liat koral', [.35, .3, 2.1, .5]);
+  b('pola', 'roda-ombak', 'Roda kereta barang dari satu lembar, tanpa angin dan tanpa pelumas.', 'Jari-jarinya berombak. Yang sedang menanggung beban melentur, yang lain beristirahat.', 'Karet, logam anodis', [.35, .1, 2.5, .8]);
+  b('pola', 'kisi-celah', 'Sekat baca. Lubang besarnya untuk cahaya, celah kecilnya untuk menyelipkan catatan.', 'Bilahnya membuka seperti gelombang yang berjalan dari ujung ke ujung.', 'Kayu tua, ungu Perpustakaan', [.35, .08, 2.3, .95]);
+  /* delapan perabot dari dongeng laut */
+  b('laut', 'laut-ubur', 'Lampu gantung yang mendenyut pelan, secepat napas orang tidur.', 'Kubahnya satu lembar lentur. Denyutnya mendorong cahaya turun ke juntaiannya.', 'Kaca biru, opal', [.3, .02, 2.3, 1.35], { gantung: 1 });
+  b('laut', 'laut-genta', 'Genta yang memukul dirinya sendiri, delapan nada bergantian.', 'Delapan lengan dari ruas yang makin kecil menggulung dari ujung, lalu melepas.', 'Kuningan, lak merah muda', [.3, .05, 2.6, 1.3]);
+  b('laut', 'laut-nautilus', 'Roda gigi yang tidak bundar. Putarannya lambat, lalu cepat, lalu lambat lagi.', 'Dua spiral yang jumlah jari-jarinya selalu sama, jadi giginya tetap bertaut di setiap sudut.', 'Kerang, tembaga', [.25, .1, 2.9, 1.0]);
+  b('laut', 'laut-bintang', 'Bantal periksa yang memeluk siapa pun yang sedang dirawat.', 'Isinya kisi lunak. Tiap lengan bisa melengkung sendiri.', 'Kain koral', [.25, .55, 2.1, .22]);
+  b('laut', 'laut-lensa', 'Teropong dua mata. Masing-masing bisa melihat ke arah yang berbeda.', 'Ratusan tabung segi enam di satu kubah, dengan enam baris warna di tengahnya seperti mata udang mantis.', 'Kaca, batang hijau', [.3, .05, 2.1, 1.0]);
+  b('laut', 'laut-siput', 'Hiasan meja yang memakan cahaya dan membagikannya saat gelap.', 'Enam puluh enam daun lunak bergoyang dari kepala ke ekor.', 'Porselen, serat daun', [.55, .28, 2.2, .45]);
+  b('laut', 'laut-penyu', 'Kompas perjalanan jauh. Kepalanya selalu kembali ke arah rumah.', 'Dua cincin bersarang menjaga penyunya tetap rata walaupun kapalnya miring.', 'Kuningan, toska', [.35, .48, 2.0, .7]);
+  b('laut', 'laut-sifonofor', 'Tali penunjuk jalan di rak paling gelap.', 'Lima puluh dua lonceng kecil di satu batang. Cahaya berjalan dari lonceng ke lonceng.', 'Kaca lentur', [.3, .05, 2.6, 1.3], { gantung: 1 });
+  /* tujuh bangunan dari sketsa */
+  b('bangunan', 'sketsa-rak-jamur', 'Tempat duduk bertingkat di luar Teras Baby.', 'Tiap kipas punya insang di bawahnya. Insang itu pegasnya.', 'Kayu tua, kipas jamur', [.5, .1, 2.9, 1.15]);
+  b('bangunan', 'sketsa-tangga-akar', 'Jalan masuk kedua ke ruang Baby di bawah aula.', 'Anak tangganya tumbuh satu per satu dari tiang akar saat ada yang datang, lalu masuk kembali.', 'Akar, kayu madu', [.4, .14, 3.0, 1.25]);
+  b('bangunan', 'sketsa-menara-sel', 'Ruang baca untuk satu orang.', 'Dindingnya gelembung yang saling menekan. Ruangnya membesar saat ia menarik napas.', 'Sel ungu bening', [.1, .08, 3.0, 1.2]);
+  b('bangunan', 'sketsa-teater-celah', 'Panggung latihan yang tenang untuk Baby dan Teen.', 'Dua dinding batu bergeser. Lekuk kirinya cocok dengan lekuk kanannya.', 'Batu pasir berlapis', [.2, .12, 3.2, 1.0]);
+  b('bangunan', 'sketsa-paviliun-teratai', 'Gazebo di tepi parit Taman Penyembuh.', 'Enam belas kelopak membuka saat pagi dan menutup saat hujan.', 'Kelopak lunak, batu krem', [.3, .32, 3.2, .7]);
+  b('bangunan', 'sketsa-menara-batu', 'Tempat belajar seimbang di tepi kolam.', 'Tiap batu bertumpu pada satu bola kuningan. Yang atas bergerak membalas yang bawah.', 'Batu sungai, kuningan', [.3, .12, 2.5, 1.0]);
+  b('bangunan', 'sketsa-rumah-keong', 'Jalan pelan dari taman Baby ke tempat melihat bintang.', 'Satu lorong yang mengecil dengan perbandingan yang sama di setiap putaran.', 'Kerang kayu, kaca', [.45, .22, 3.0, .75]); }
+/* pajangan: belum punya cerita, jadi keterangannya hanya tentang bendanya */
+{ const c = (kunci, nama, guna, gerak, bahan, kamera, o) => window.KATALOG.push({ kel: 'pajangan', kunci, nama, guna, gerak, bahan, balai: 'Belum ditentukan', kamera, hidup: 1, ...o });
+  c('poster-kebun', 'Poster Kebun Malam', 'Poster timbul. Tanaman di dalamnya bereaksi saat disentuh.', 'Rahang daunnya menutup cepat, lalu membuka pelan.', 'Kertas timbul, embun merah muda', [.25, .04, 2.3, 0], { dinding: 1 });
+  c('poster-laut', 'Poster Bawah Ombak', 'Poster timbul dengan empat lapis ombak.', 'Tiap lapis bergeser berlawanan arah, seperti panggung boneka kertas.', 'Kertas timbul, kerang', [.25, .04, 2.3, 0], { dinding: 1 });
+  c('konsol-kacamata', 'Konsol Kacamata', 'Konsol permainan yang layarnya dipakai di wajah.', 'Pengendalinya cincin yang melayang di tangan.', 'Resin putih, kaca gelap', [.35, .16, 2.0, .6]);
+  c('kapal-botol', 'Kapal dalam Botol', 'Kapal kecil bersayap yang berlayar di tempat.', 'Kapalnya dicetak di dalam botolnya, jadi tidak pernah lewat lehernya.', 'Kaca, kayu, kain sayap', [.25, .14, 2.3, .6]);
+  c('tambang-kristal', 'Miniatur Tambang', 'Satu kereta kecil yang tidak pernah berhenti.', 'Kristalnya tumbuh di dinding dalam, menghadap ke tengah.', 'Batu, kristal ungu dan toska', [0, .3, 2.5, .5]);
+  c('kursi-menunggu', 'Kursi yang Menunggu', 'Kursi tinggi yang selalu dibersihkan walaupun tidak ada yang duduk.', 'Bantalnya melayang setinggi dua jari.', 'Logam malam, kain laken', [.5, .12, 2.9, 1.15]);
+  c('bola-terbang', 'Bola Terbang', 'Mainan angin. Tiup, lalu tunggu semuanya pulang.', 'Sembilan puluh dua tangkai yang lepas satu per satu dan kembali ke lubangnya sendiri.', 'Serat bening', [.2, .08, 2.7, 1.1]);
+  c('empat-vas', 'Empat Vas', 'Empat bunga yang tidak pernah mekar bersamaan.', 'Saat satu membuka, yang sebelumnya menutup.', 'Tanah liat empat warna', [.2, .2, 2.8, .6]);
+  c('lentera-berantai', 'Lentera Berantai', 'Hanya lentera pertama yang dinyalakan. Sisanya saling memberi.', 'Satu bola cahaya melompat dari lentera ke lentera.', 'Kaca tujuh warna, kuningan', [.2, .12, 2.9, .6]);
+  c('tiga-topeng', 'Tiga Topeng', 'Tiga wajah untuk perasaan yang susah disebut.', 'Matanya berkedip bergantian.', 'Kertas keras, pita koral', [.22, .05, 2.8, 0], { dinding: 1 });
+  c('tangga-pilin', 'Tangga Pilin', 'Patung meja yang bentuknya tidak pernah sama dua kali.', 'Dua pita berputar bersama, dan jaraknya berubah mengikuti gelombang.', 'Pita lentur, anak tangga warna', [.3, .08, 2.7, 1.15]);
+  c('meja-cahaya', 'Meja Cahaya', 'Meja yang menggambar benda di udara.', 'Lima ratus lebih titik cahaya yang dipindai dari bawah ke atas.', 'Logam malam, cahaya toska', [.3, .14, 2.3, .9]);
+  c('empat-teman', 'Empat Teman', 'Lampu meja yang ikut mengangguk saat diajak bicara.', 'Tiap teman punya satu cincin lebih banyak daripada yang sebelumnya.', 'Kaca empat warna', [.15, .14, 2.9, .6]);
+  c('mesin-cetak', 'Mesin Cetak Mini', 'Mencetak satu benda kecil setiap hari.', 'Kepalanya menyusun benda selapis demi selapis.', 'Logam malam, kuningan', [.4, .2, 2.5, .9]);
+  c('buku-berkunci', 'Buku Berkunci', 'Buku untuk nanti, kalau pembacanya sudah lebih besar.', 'Tiga roda di sampulnya harus berhenti di tempat yang tepat.', 'Kulit ungu, kuningan', [.45, .55, 1.9, .18]);
+  c('kotak-kiriman', 'Kotak Kiriman', 'Kotak dari satu lembar yang membuka sendiri.', 'Enam sisi dengan lipatan lentur, tanpa lem dan tanpa selotip.', 'Karton, cahaya', [.45, .32, 2.3, .45]);
+  c('dua-menara', 'Dua Menara', 'Timbangan yang belum mau memilih.', 'Menara pendek dan menara tinggi beratnya sama.', 'Kuningan, biru Menara Inti', [.2, .1, 2.7, .95]);
+  c('jam-delapan', 'Jam Delapan Warna', 'Jam yang urutannya berganti, dan tetap benar.', 'Delapan butir bertukar tempat tanpa pernah bertabrakan.', 'Kayu tua, delapan bahan klan', [.2, .06, 2.4, .95], {}); }
